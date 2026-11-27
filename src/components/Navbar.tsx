@@ -1,0 +1,98 @@
+import React from 'react';
+import { BarChart3, Database, History, LayoutDashboard, Settings } from 'lucide-react';
+import type { NavSection } from '../types/epl';
+
+interface NavbarProps {
+  activeSection: NavSection;
+  onNavigate: (section: NavSection) => void;
+  onNewAnalysis: () => void;
+}
+
+const NAV_ITEMS: Array<{ id: NavSection; label: string; mobileLabel: string; icon: React.ComponentType<{ className?: string }> }> = [
+  { id: 'dashboard', label: 'Dashboard', mobileLabel: 'Dashboard', icon: LayoutDashboard },
+  { id: 'data-entry', label: 'Data Entry', mobileLabel: 'Data Entry', icon: Database },
+  { id: 'match-analysis', label: 'Match Analysis', mobileLabel: 'Analysis', icon: BarChart3 },
+  { id: 'match-history', label: 'Match History', mobileLabel: 'History', icon: History },
+  { id: 'settings', label: 'Settings', mobileLabel: 'Settings', icon: Settings },
+];
+
+export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate, onNewAnalysis }) => {
+  return (
+    <>
+      {/* Desktop & Mobile Top Header */}
+      <header className="border-b border-[#2D313A] bg-[#1F2228]/95 md:sticky md:top-0 md:z-40 md:backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-8 px-4 py-3 sm:px-6">
+          {/* Zone 1: Single-line Brand Wordmark */}
+          <button
+            type="button"
+            onClick={() => onNavigate('dashboard')}
+            className="shrink-0 whitespace-nowrap text-left text-base font-bold tracking-tight text-white transition-colors hover:text-[#F6C945] focus-visible:outline-2 focus-visible:outline-[#F6C945] sm:text-lg"
+          >
+            EPL ANALYSIS
+          </button>
+
+          {/* Zone 2: 5 Nav Links (Desktop) */}
+          <nav className="hidden items-center gap-6 md:flex" aria-label="Main Navigation">
+            {NAV_ITEMS.map((item) => {
+              const active = activeSection === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onNavigate(item.id)}
+                  className={`relative shrink-0 whitespace-nowrap py-1 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-[#F6C945] ${
+                    active ? 'text-[#F6C945]' : 'text-[#C2C6CE] hover:text-white'
+                  }`}
+                >
+                  {item.label}
+                  {active && (
+                    <span className="absolute right-0 -bottom-[13px] left-0 h-0.5 bg-[#F6C945]" aria-hidden="true" />
+                  )}
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Zone 3: 1 Primary CTA */}
+          <div className="shrink-0">
+            <button
+              type="button"
+              onClick={onNewAnalysis}
+              className="min-h-[40px] shrink-0 whitespace-nowrap rounded-xl bg-[#F6C945] px-4 py-2 text-xs font-bold text-[#181A1F] transition-colors hover:bg-[#E8B832] focus-visible:outline-2 focus-visible:outline-white sm:text-sm"
+            >
+              Match Analysis
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Mobile Fixed Bottom Tab Bar */}
+      <nav
+        className="fixed right-0 bottom-0 left-0 z-40 border-t border-[#2D313A] bg-[#1F2228]/95 backdrop-blur-md md:hidden"
+        aria-label="Mobile Navigation"
+      >
+        <div className="grid h-14 grid-cols-5 items-center">
+          {NAV_ITEMS.map((item) => {
+            const Icon = item.icon;
+            const active = activeSection === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onNavigate(item.id)}
+                className={`flex min-h-[44px] flex-col items-center justify-center gap-0.5 px-1 transition-colors focus-visible:outline-2 focus-visible:outline-[#F6C945] ${
+                  active ? 'text-[#F6C945]' : 'text-[#8E9299] hover:text-slate-200'
+                }`}
+              >
+                <Icon className="h-5 w-5" />
+                <span className="truncate text-[10px] font-medium tracking-tight">
+                  {item.mobileLabel}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
+    </>
+  );
+};
