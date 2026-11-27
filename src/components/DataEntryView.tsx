@@ -32,6 +32,7 @@ import type {
   MatchRecord,
   MatchResultType,
   MotivationLevel,
+  NavSection,
   OpponentStrength,
   PlayerAbsence,
   StandingSplit,
@@ -43,10 +44,14 @@ import type {
 } from '../types/epl';
 import { ConfirmDialog } from './ConfirmDialog';
 
+export type WorkspaceSection = 'standing' | 'formation' | 'data-entry' | 'record';
+
 interface DataEntryViewProps {
+  activeSection: WorkspaceSection;
   records: MatchRecord[];
   standings: TeamPointsEntry[];
   weeklyMatches: WeeklyMatchEntry[];
+  onNavigate: (section: NavSection) => void;
   onSaveStanding: (entry: TeamPointsEntry) => Promise<void>;
   onSaveWeeklyMatch: (entry: WeeklyMatchEntry) => Promise<void>;
   onDeleteWeeklyMatch: (id: string) => Promise<void>;
@@ -173,9 +178,11 @@ function nextFormToken(token: FormToken): FormToken {
 }
 
 export const DataEntryView: React.FC<DataEntryViewProps> = ({
+  activeSection,
   records,
   standings,
   weeklyMatches,
+  onNavigate,
   onSaveStanding,
   onSaveWeeklyMatch,
   onDeleteWeeklyMatch,
@@ -481,7 +488,8 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
           ? prev.coachName || EPL_2026_27_ROSTERS[team].coach
           : EPL_2026_27_ROSTERS[team].coach,
     }));
-    formSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    onNavigate('data-entry');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleClearWeeklyMatch = () => {
@@ -783,7 +791,8 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
     });
     setIsEditing(true);
     setStatusMessage(null);
-    formSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    onNavigate('data-entry');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleClear = () => {
@@ -801,10 +810,6 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
       setStatusMessage({ type: 'error', text: 'Please select a Team.' });
       return;
     }
-    if (!form.matchDate) {
-      setStatusMessage({ type: 'error', text: 'Please select a Match Date.' });
-      return;
-    }
     if (!form.opponent) {
       setStatusMessage({ type: 'error', text: 'Please select a Match Opponent.' });
       return;
@@ -813,11 +818,22 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
       setStatusMessage({ type: 'error', text: 'Team and Opponent cannot be the same club.' });
       return;
     }
-    if (!form.homeAway) {
+
+    const isFormationSave = activeSection === 'formation';
+    const effectiveMatchDate =
+      form.matchDate || (isFormationSave ? new Date().toISOString().slice(0, 10) : '');
+    const effectiveHomeAway = form.homeAway || (isFormationSave ? 'Home' : '');
+    const effectiveMatchResult = form.matchResult || (isFormationSave ? 'Upcoming' : '');
+
+    if (!effectiveMatchDate) {
+      setStatusMessage({ type: 'error', text: 'Please select a Match Date.' });
+      return;
+    }
+    if (!effectiveHomeAway) {
       setStatusMessage({ type: 'error', text: 'Please select Home or Away.' });
       return;
     }
-    if (!form.matchResult) {
+    if (!effectiveMatchResult) {
       setStatusMessage({ type: 'error', text: 'Please select a Match Result.' });
       return;
     }
@@ -837,6 +853,9 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
     try {
       const payload: MatchRecord = {
         ...form,
+        matchDate: effectiveMatchDate,
+        homeAway: effectiveHomeAway,
+        matchResult: effectiveMatchResult,
         updatedAt: new Date().toISOString(),
         createdAt: isEditing ? form.createdAt : new Date().toISOString(),
       };
@@ -1066,7 +1085,8 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
 
   return (
     <div className="space-y-5">
-      {/* STEP 1: PREMIER LEAGUE STANDING (Compact 20-Club View: Overall / Home / Away, Enter Scores, Full Stats, Recent Form) */}
+      {/* STEP 1: PREMIER LEAGUE STANDING (Standing Tab) */}
+      {activeSection === 'standing' && (
       <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2D0BA] px-4 py-2 sm:px-5">
           <div className="flex items-center gap-2">
@@ -1378,13 +1398,17 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
           </table>
         </div>
       </section>
+      )}
 
-      {/* STEP 2: CLEAN, ORGANIZED ALL-IN-ONE TEAM DATA ENTRY FORM (A -> E) */}
+      {/* STEP 2: DATA ENTRY & FORMATION FORMS */}
+      {(activeSection === 'data-entry' || activeSection === 'formation') && (
       <form
         ref={formSectionRef}
         onSubmit={validateAndSubmit}
         className="space-y-4"
       >
+        {activeSection === 'data-entry' && (
+        <>
         {/* Sticky-free Top Form Bar & Match Setup */}
         <section className="rounded-2xl border border-[#E6D1BA] bg-[#FCEAD7] text-[#181A1F]">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2CBB2] px-4 py-3.5 sm:px-6">
@@ -2249,6 +2273,23 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
             </div>
           )}
         </section>
+        </>
+        )}
+
+        {activeSection === 'formation' && (
+        <>
+        {statusMessage && (
+          <div
+            role="status"
+            className={`rounded-xl border px-4 py-2.5 text-sm font-semibold ${
+              statusMessage.type === 'success'
+                ? 'border-emerald-300 bg-emerald-50 text-[#15803D]'
+                : 'border-red-300 bg-red-50 text-[#B91C1C]'
+            }`}
+          >
+            {statusMessage.text}
+          </div>
+        )}
 
         {/* Confirmed Starting XI (Formation-driven 2026-2027 Squad Dropdowns) */}
         <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
@@ -3186,6 +3227,8 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
             </div>
           )}
         </section>
+        </>
+        )}
 
         {/* Bottom Save / Update Action Card */}
         <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] px-4 py-3 sm:px-5">
@@ -3215,8 +3258,10 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
           </div>
         </section>
       </form>
+      )}
 
-      {/* STEP 3: WEEKLY MATCH RECORD INPUT & SAVED MATCH RECORDS */}
+      {/* STEP 3: WEEKLY MATCH RECORD INPUT & SAVED MATCH RECORDS (Record Tab) */}
+      {activeSection === 'record' && (
       <section
         ref={weeklySectionRef}
         className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]"
@@ -3529,6 +3574,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
           )}
         </div>
       </section>
+      )}
 
       <ConfirmDialog
         open={deleteDialogOpen}

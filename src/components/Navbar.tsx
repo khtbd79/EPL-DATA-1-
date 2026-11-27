@@ -1,5 +1,5 @@
 import React from 'react';
-import { BarChart3, Database, History, LayoutDashboard, Settings } from 'lucide-react';
+import { BarChart3, ClipboardList, Database, LayoutDashboard, Settings, Shield, Trophy } from 'lucide-react';
 import type { NavSection } from '../types/epl';
 
 interface NavbarProps {
@@ -9,10 +9,12 @@ interface NavbarProps {
 }
 
 const NAV_ITEMS: Array<{ id: NavSection; label: string; mobileLabel: string; icon: React.ComponentType<{ className?: string }> }> = [
-  { id: 'dashboard', label: 'Dashboard', mobileLabel: 'Dashboard', icon: LayoutDashboard },
-  { id: 'data-entry', label: 'Data Entry', mobileLabel: 'Data Entry', icon: Database },
+  { id: 'dashboard', label: 'Dashboard', mobileLabel: 'Home', icon: LayoutDashboard },
+  { id: 'standing', label: 'Standing', mobileLabel: 'Standing', icon: Trophy },
+  { id: 'formation', label: 'Formation', mobileLabel: 'Formation', icon: Shield },
+  { id: 'data-entry', label: 'Data Entry', mobileLabel: 'Entry', icon: Database },
   { id: 'match-analysis', label: 'Match Analysis', mobileLabel: 'Analysis', icon: BarChart3 },
-  { id: 'match-history', label: 'Match History', mobileLabel: 'History', icon: History },
+  { id: 'record', label: 'Record', mobileLabel: 'Record', icon: ClipboardList },
   { id: 'settings', label: 'Settings', mobileLabel: 'Settings', icon: Settings },
 ];
 
@@ -21,7 +23,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate, onNew
     <>
       {/* Desktop & Mobile Top Header */}
       <header className="border-b border-[#2D313A] bg-[#1F2228]/95 md:sticky md:top-0 md:z-40 md:backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-8 px-4 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:gap-8">
           {/* Zone 1: Single-line Brand Wordmark */}
           <button
             type="button"
@@ -31,8 +33,8 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate, onNew
             EPL ANALYSIS
           </button>
 
-          {/* Zone 2: 5 Nav Links (Desktop) */}
-          <nav className="hidden items-center gap-6 md:flex" aria-label="Main Navigation">
+          {/* Zone 2: 7 Nav Links (Desktop) */}
+          <nav className="hidden items-center gap-4 lg:gap-6 md:flex" aria-label="Main Navigation">
             {NAV_ITEMS.map((item) => {
               const active = activeSection === item.id;
               return (
@@ -40,7 +42,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate, onNew
                   key={item.id}
                   type="button"
                   onClick={() => onNavigate(item.id)}
-                  className={`relative shrink-0 whitespace-nowrap py-1 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-[#F6C945] ${
+                  className={`relative shrink-0 whitespace-nowrap py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-[#F6C945] lg:text-sm ${
                     active ? 'text-[#F6C945]' : 'text-[#C2C6CE] hover:text-white'
                   }`}
                 >
@@ -71,7 +73,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate, onNew
         className="fixed right-0 bottom-0 left-0 z-40 border-t border-[#2D313A] bg-[#1F2228]/95 backdrop-blur-md md:hidden"
         aria-label="Mobile Navigation"
       >
-        <div className="grid h-14 grid-cols-5 items-center">
+        <div className="grid h-14 grid-cols-7 items-center">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = activeSection === item.id;
@@ -80,12 +82,12 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate, onNew
                 key={item.id}
                 type="button"
                 onClick={() => onNavigate(item.id)}
-                className={`flex min-h-[44px] flex-col items-center justify-center gap-0.5 px-1 transition-colors focus-visible:outline-2 focus-visible:outline-[#F6C945] ${
+                className={`flex min-h-[44px] flex-col items-center justify-center gap-0.5 px-0.5 transition-colors focus-visible:outline-2 focus-visible:outline-[#F6C945] ${
                   active ? 'text-[#F6C945]' : 'text-[#8E9299] hover:text-slate-200'
                 }`}
               >
-                <Icon className="h-5 w-5" />
-                <span className="truncate text-[10px] font-medium tracking-tight">
+                <Icon className="h-4 w-4" />
+                <span className="max-w-full truncate text-[9px] font-medium tracking-tight">
                   {item.mobileLabel}
                 </span>
               </button>

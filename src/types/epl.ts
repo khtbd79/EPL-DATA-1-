@@ -1,6 +1,13 @@
 import type { EplTeam } from '../constants/teams';
 
-export type NavSection = 'dashboard' | 'data-entry' | 'match-analysis' | 'match-history' | 'settings';
+export type NavSection =
+  | 'dashboard'
+  | 'standing'
+  | 'formation'
+  | 'data-entry'
+  | 'match-analysis'
+  | 'record'
+  | 'settings';
 
 export type HomeAway = 'Home' | 'Away';
 export type MatchResultType = 'Upcoming' | 'Win' | 'Draw' | 'Loss';

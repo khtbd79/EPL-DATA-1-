@@ -5,7 +5,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { DashboardView } from './components/DashboardView';
-import { DataEntryView } from './components/DataEntryView';
+import { DataEntryView, type WorkspaceSection } from './components/DataEntryView';
 import { MatchAnalysisView } from './components/MatchAnalysisView';
 import { MatchHistoryView } from './components/MatchHistoryView';
 import { Navbar } from './components/Navbar';
@@ -197,18 +197,39 @@ export default function App() {
               />
             )}
 
-            {activeSection === 'data-entry' && (
-              <DataEntryView
-                records={records}
-                standings={standings}
-                weeklyMatches={weeklyMatches}
-                onSaveStanding={handleSaveStanding}
-                onSaveWeeklyMatch={handleSaveWeeklyMatch}
-                onDeleteWeeklyMatch={handleDeleteWeeklyMatch}
-                onSaveRecord={handleSaveRecord}
-                onDeleteRecord={handleDeleteRecord}
-              />
-            )}
+            {(() => {
+              const isWorkspaceSection =
+                activeSection === 'standing' ||
+                activeSection === 'formation' ||
+                activeSection === 'data-entry' ||
+                activeSection === 'record';
+              const workspaceTab: WorkspaceSection = isWorkspaceSection
+                ? activeSection
+                : 'data-entry';
+              return (
+                <div className={isWorkspaceSection ? 'space-y-6' : 'hidden'}>
+                  <DataEntryView
+                    activeSection={workspaceTab}
+                    records={records}
+                    standings={standings}
+                    weeklyMatches={weeklyMatches}
+                    onNavigate={setActiveSection}
+                    onSaveStanding={handleSaveStanding}
+                    onSaveWeeklyMatch={handleSaveWeeklyMatch}
+                    onDeleteWeeklyMatch={handleDeleteWeeklyMatch}
+                    onSaveRecord={handleSaveRecord}
+                    onDeleteRecord={handleDeleteRecord}
+                  />
+                  {activeSection === 'record' && (
+                    <MatchHistoryView
+                      analyses={analyses}
+                      onOpenAnalysis={handleOpenSavedAnalysis}
+                      onDeleteAnalysis={handleDeleteAnalysis}
+                    />
+                  )}
+                </div>
+              );
+            })()}
 
             {activeSection === 'match-analysis' && (
               <MatchAnalysisView
@@ -230,14 +251,6 @@ export default function App() {
                 }}
                 onSaveAnalysis={handleSaveAnalysis}
                 onNavigate={setActiveSection}
-              />
-            )}
-
-            {activeSection === 'match-history' && (
-              <MatchHistoryView
-                analyses={analyses}
-                onOpenAnalysis={handleOpenSavedAnalysis}
-                onDeleteAnalysis={handleDeleteAnalysis}
               />
             )}
 
