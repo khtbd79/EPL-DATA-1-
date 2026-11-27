@@ -267,7 +267,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             {analyses.length > 0 && (
               <button
                 type="button"
-                onClick={() => onNavigate('record')}
+                onClick={() => onNavigate('match-analysis')}
                 className="min-h-[34px] text-xs font-semibold text-[#EAB308] transition-colors hover:text-[#181A1F]"
               >
                 View All

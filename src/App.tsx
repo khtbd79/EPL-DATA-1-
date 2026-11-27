@@ -6,14 +6,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import { DashboardView } from './components/DashboardView';
 import { DataEntryView, type WorkspaceSection } from './components/DataEntryView';
+import { MarketView } from './components/MarketView';
 import { MatchAnalysisView } from './components/MatchAnalysisView';
-import { MatchHistoryView } from './components/MatchHistoryView';
 import { Navbar } from './components/Navbar';
 import { SettingsView } from './components/SettingsView';
 import type { EplTeam } from './constants/teams';
 import {
   clearAllDatabaseData,
-  deleteAnalysis,
   deleteMatchRecord,
   deleteWeeklyMatch,
   getAllMatchRecords,
@@ -111,15 +110,6 @@ export default function App() {
     setAnalyses(updated);
   };
 
-  const handleDeleteAnalysis = async (id: string) => {
-    await deleteAnalysis(id);
-    if (editingAnalysis?.id === id) {
-      setEditingAnalysis(null);
-    }
-    const updated = await getAllSavedAnalyses();
-    setAnalyses(updated);
-  };
-
   const handleImportBundle = async (bundle: ExportBundle, mode: 'merge' | 'replace') => {
     const res = await importDatabaseBundle(bundle, mode);
     await loadAllData();
@@ -201,8 +191,7 @@ export default function App() {
               const isWorkspaceSection =
                 activeSection === 'standing' ||
                 activeSection === 'formation' ||
-                activeSection === 'data-entry' ||
-                activeSection === 'record';
+                activeSection === 'data-entry';
               const workspaceTab: WorkspaceSection = isWorkspaceSection
                 ? activeSection
                 : 'data-entry';
@@ -220,16 +209,23 @@ export default function App() {
                     onSaveRecord={handleSaveRecord}
                     onDeleteRecord={handleDeleteRecord}
                   />
-                  {activeSection === 'record' && (
-                    <MatchHistoryView
-                      analyses={analyses}
-                      onOpenAnalysis={handleOpenSavedAnalysis}
-                      onDeleteAnalysis={handleDeleteAnalysis}
-                    />
-                  )}
                 </div>
               );
             })()}
+
+            {activeSection === 'market' && (
+              <MarketView
+                records={records}
+                standings={standings}
+                weeklyMatches={weeklyMatches}
+                selectedHomeTeam={selectedHomeTeam}
+                selectedAwayTeam={selectedAwayTeam}
+                onChangeTeams={(home, away) => {
+                  setSelectedHomeTeam(home);
+                  setSelectedAwayTeam(away);
+                }}
+              />
+            )}
 
             {activeSection === 'match-analysis' && (
               <MatchAnalysisView

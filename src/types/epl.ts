@@ -6,7 +6,7 @@ export type NavSection =
   | 'formation'
   | 'data-entry'
   | 'match-analysis'
-  | 'record'
+  | 'market'
   | 'settings';
 
 export type HomeAway = 'Home' | 'Away';

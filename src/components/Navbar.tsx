@@ -1,5 +1,5 @@
 import React from 'react';
-import { BarChart3, ClipboardList, Database, LayoutDashboard, Settings, Shield, Trophy } from 'lucide-react';
+import { BarChart3, Database, LayoutDashboard, Settings, Shield, TrendingUp, Trophy } from 'lucide-react';
 import type { NavSection } from '../types/epl';
 
 interface NavbarProps {
@@ -14,7 +14,7 @@ const NAV_ITEMS: Array<{ id: NavSection; label: string; mobileLabel: string; ico
   { id: 'formation', label: 'Formation', mobileLabel: 'Formation', icon: Shield },
   { id: 'data-entry', label: 'Data Entry', mobileLabel: 'Entry', icon: Database },
   { id: 'match-analysis', label: 'Match Analysis', mobileLabel: 'Analysis', icon: BarChart3 },
-  { id: 'record', label: 'Record', mobileLabel: 'Record', icon: ClipboardList },
+  { id: 'market', label: 'Market', mobileLabel: 'Market', icon: TrendingUp },
   { id: 'settings', label: 'Settings', mobileLabel: 'Settings', icon: Settings },
 ];
 

@@ -44,7 +44,7 @@ import type {
 } from '../types/epl';
 import { ConfirmDialog } from './ConfirmDialog';
 
-export type WorkspaceSection = 'standing' | 'formation' | 'data-entry' | 'record';
+export type WorkspaceSection = 'standing' | 'formation' | 'data-entry';
 
 interface DataEntryViewProps {
   activeSection: WorkspaceSection;
@@ -3260,8 +3260,8 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
       </form>
       )}
 
-      {/* STEP 3: WEEKLY MATCH RECORD INPUT & SAVED MATCH RECORDS (Record Tab) */}
-      {activeSection === 'record' && (
+      {/* STEP 3: WEEKLY MATCH RECORD INPUT & SAVED MATCH RECORDS (Under Standing Tab) */}
+      {activeSection === 'standing' && (
       <section
         ref={weeklySectionRef}
         className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]"
