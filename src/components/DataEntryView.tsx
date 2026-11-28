@@ -1,13 +1,13 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDownUp, ArrowUp, Check, ChevronDown, Pencil, Plus, Trash2, Trophy, X } from 'lucide-react';
+import { ArrowDownUp, ArrowUp, Check, ChevronDown, ChevronLeft, ChevronRight, Pencil, Plus, Trash2, Trophy, X } from 'lucide-react';
 import {
   ABSENCE_STATUS_OPTIONS,
+  EPL_TEAM_CODES,
   EPL_TEAMS,
   FORMATIONS,
   getFormationLines,
   H2H_RESULTS,
   MOTIVATION_OPTIONS,
-  OPPONENT_STRENGTH_OPTIONS,
   SEASONS,
   type EplTeam,
   type TacticalPosGroup,
@@ -31,7 +31,6 @@ import type {
   MatchRecord,
   MotivationLevel,
   NavSection,
-  OpponentStrength,
   PlayerAbsence,
   StandingSplit,
   StandingSplitKey,
@@ -86,11 +85,18 @@ function createEmptyForm(team: EplTeam | '' = ''): MatchRecord {
     xga: null,
     xgotAgainst: null,
     shotsAgainst: null,
+    shotsOnTargetAgainst: null,
     cleanSheets: null,
     failedToScore: null,
     cornersAgainst: null,
+    firstHalfConceded: null,
+    secondHalfConceded: null,
     gkSavePct: null,
     defensiveErrors: null,
+    cardsPerMatch: null,
+    cardsAgainstPerMatch: null,
+    bttsPct: null,
+    over25Pct: null,
     ppda: null,
     opponentPpda: null,
     possessionPct: null,
@@ -304,8 +310,10 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
   const [manualFields, setManualFields] = useState<Set<string>>(() => new Set());
   const manualFieldsRef = useRef<Set<string>>(manualFields);
   manualFieldsRef.current = manualFields;
+  const [autoFilledFields, setAutoFilledFields] = useState<Set<string>>(() => new Set());
   const [isEditing, setIsEditing] = useState(false);
   const [formationMode, setFormationMode] = useState<'preset' | 'custom'>('preset');
+  const [dataEntryExtraTab, setDataEntryExtraTab] = useState<'tactical' | 'odds' | 'h2h'>('tactical');
   const [statusMessage, setStatusMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [swapTargetSubId, setSwapTargetSubId] = useState<string | null>(null);
@@ -412,6 +420,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
     if (!form.team) {
       setHomePerf(emptyVenuePerf());
       setAwayPerf(emptyVenuePerf());
+      setAutoFilledFields(new Set());
       return;
     }
 
@@ -419,6 +428,25 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
     const derivedHome = deriveVenuePerf(selectedTeam, 'Home', standings, weeklyMatches, records);
     const derivedAway = deriveVenuePerf(form.team, 'Away', standings, weeklyMatches, records);
     const manual = manualFieldsRef.current;
+
+    const autoSet = new Set<string>(['team']);
+    const markAuto = (key: string, val: unknown) => {
+      if (!manual.has(key) && val !== null && val !== undefined && val !== '') {
+        autoSet.add(key);
+      }
+    };
+
+    derivedHome.last5.forEach((tok, idx) => markAuto(`homePerf.last5.${idx}`, tok));
+    markAuto('homePerf.goalsScored', derivedHome.goalsScored);
+    markAuto('homePerf.goalsConceded', derivedHome.goalsConceded);
+    markAuto('homePerf.pointsPerGame', derivedHome.pointsPerGame);
+    markAuto('homePerf.leaguePosition', derivedHome.leaguePosition);
+
+    derivedAway.last5.forEach((tok, idx) => markAuto(`awayPerf.last5.${idx}`, tok));
+    markAuto('awayPerf.goalsScored', derivedAway.goalsScored);
+    markAuto('awayPerf.goalsConceded', derivedAway.goalsConceded);
+    markAuto('awayPerf.pointsPerGame', derivedAway.pointsPerGame);
+    markAuto('awayPerf.leaguePosition', derivedAway.leaguePosition);
 
     setHomePerf((prev) => ({
       last5: [
@@ -448,7 +476,10 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
       leaguePosition: manual.has('awayPerf.leaguePosition') ? prev.leaguePosition : derivedAway.leaguePosition,
     }));
 
-    if (isEditing) return;
+    if (isEditing) {
+      setAutoFilledFields(autoSet);
+      return;
+    }
 
     const activeVenue: HomeAway = form.homeAway === 'Away' ? 'Away' : 'Home';
     const derived = deriveTeamPerformanceFromStandings(
@@ -492,14 +523,69 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
     const teamOwnRecords = records
       .filter((r) => r.team === selectedTeam)
       .sort((a, b) => (b.matchDate || '').localeCompare(a.matchDate || '') || b.updatedAt.localeCompare(a.updatedAt));
-    const savedOppStrength =
-      teamOwnRecords.find((r) => r.opponentStrength)?.opponentStrength ?? '';
     const savedOppFormation =
       records.find((r) => r.opponent === selectedTeam && r.opponentFormation?.trim())?.opponentFormation?.trim() ?? '';
     const savedH2H =
       teamOwnRecords.find((r) => r.headToHead && r.headToHead.length > 0)?.headToHead ?? [];
 
     const activeSplit = activeVenue === 'Away' ? derivedAway : derivedHome;
+
+    const resolvedCleanSheets = profile.cleanSheets ?? weeklyCleanSheets ?? standingCleanSheets;
+    const resolvedFailedToScore = profile.failedToScore ?? weeklyFailedToScore ?? standingFailedToScore;
+    const resolvedFormation = profile.formation || savedOppFormation || '';
+    const resolvedCoachName = profile.coachName || EPL_2026_27_ROSTERS[selectedTeam].coach;
+    const resolvedOppCoachName = form.opponent
+      ? EPL_2026_27_ROSTERS[form.opponent].coach
+      : '';
+
+    markAuto('xg', profile.xg);
+    markAuto('xgot', profile.xgot);
+    markAuto('shots', profile.shots);
+    markAuto('shotsOnTarget', profile.shotsOnTarget);
+    markAuto('bigChancesCreated', profile.bigChancesCreated);
+    markAuto('bigChancesMissed', profile.bigChancesMissed);
+    markAuto('cornersFor', profile.cornersFor);
+    markAuto('firstHalfGoals', profile.firstHalfGoals);
+    markAuto('secondHalfGoals', profile.secondHalfGoals);
+    markAuto('xga', profile.xga);
+    markAuto('xgotAgainst', profile.xgotAgainst);
+    markAuto('shotsAgainst', profile.shotsAgainst);
+    markAuto('shotsOnTargetAgainst', profile.shotsOnTargetAgainst);
+    markAuto('cleanSheets', resolvedCleanSheets);
+    markAuto('failedToScore', resolvedFailedToScore);
+    markAuto('cornersAgainst', profile.cornersAgainst);
+    markAuto('firstHalfConceded', profile.firstHalfConceded);
+    markAuto('secondHalfConceded', profile.secondHalfConceded);
+    markAuto('gkSavePct', profile.gkSavePct);
+    markAuto('defensiveErrors', profile.defensiveErrors);
+    markAuto('cardsPerMatch', profile.cardsPerMatch);
+    markAuto('cardsAgainstPerMatch', profile.cardsAgainstPerMatch);
+    markAuto('bttsPct', profile.bttsPct);
+    markAuto('over25Pct', profile.over25Pct);
+    markAuto('ppda', profile.ppda);
+    markAuto('opponentPpda', profile.opponentPpda);
+    markAuto('possessionPct', profile.possessionPct);
+    markAuto('formation', resolvedFormation);
+    markAuto('setPieceGoals', profile.setPieceGoals);
+    markAuto('restDays', profile.restDays);
+    markAuto('referee', profile.referee ?? '');
+    markAuto('weather', profile.weather ?? '');
+    markAuto('motivation', profile.motivation ?? '');
+    markAuto('coachName', resolvedCoachName);
+    markAuto('opponentCoachName', resolvedOppCoachName);
+    markAuto('marketOdds.homeWin', profile.marketOdds?.homeWin ?? null);
+    markAuto('marketOdds.draw', profile.marketOdds?.draw ?? null);
+    markAuto('marketOdds.awayWin', profile.marketOdds?.awayWin ?? null);
+    markAuto('marketOdds.over25', profile.marketOdds?.over25 ?? null);
+    markAuto('marketOdds.under25', profile.marketOdds?.under25 ?? null);
+    markAuto('marketOdds.bttsYes', profile.marketOdds?.bttsYes ?? null);
+    markAuto('marketOdds.bttsNo', profile.marketOdds?.bttsNo ?? null);
+    markAuto('marketOdds.doubleChance1X', profile.marketOdds?.doubleChance1X ?? null);
+    markAuto('marketOdds.doubleChanceX2', profile.marketOdds?.doubleChanceX2 ?? null);
+    markAuto('marketOdds.doubleChance12', profile.marketOdds?.doubleChance12 ?? null);
+    markAuto('marketOdds.cornersOverUnder', profile.marketOdds?.cornersOverUnder ?? null);
+
+    setAutoFilledFields(autoSet);
 
     setForm((prev) => {
       if (prev.team !== selectedTeam) return prev;
@@ -511,11 +597,6 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
         goalsConceded: activeSplit.goalsConceded,
         pointsPerGame: activeSplit.pointsPerGame,
         leaguePosition: activeSplit.leaguePosition ?? derived.leaguePosition,
-        opponentStrength: manual.has('opponentStrength')
-          ? prev.opponentStrength
-          : prev.opponent
-            ? derived.opponentStrength || savedOppStrength || prev.opponentStrength
-            : savedOppStrength,
         xg: manual.has('xg') ? prev.xg : profile.xg,
         xgot: manual.has('xgot') ? prev.xgot : profile.xgot,
         shots: manual.has('shots') ? prev.shots : profile.shots,
@@ -528,33 +609,44 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
         xga: manual.has('xga') ? prev.xga : profile.xga,
         xgotAgainst: manual.has('xgotAgainst') ? prev.xgotAgainst : profile.xgotAgainst,
         shotsAgainst: manual.has('shotsAgainst') ? prev.shotsAgainst : profile.shotsAgainst,
-        cleanSheets: manual.has('cleanSheets')
-          ? prev.cleanSheets
-          : profile.cleanSheets ?? weeklyCleanSheets ?? standingCleanSheets,
-        failedToScore: manual.has('failedToScore')
-          ? prev.failedToScore
-          : profile.failedToScore ?? weeklyFailedToScore ?? standingFailedToScore,
+        shotsOnTargetAgainst: manual.has('shotsOnTargetAgainst')
+          ? prev.shotsOnTargetAgainst ?? null
+          : profile.shotsOnTargetAgainst,
+        cleanSheets: manual.has('cleanSheets') ? prev.cleanSheets : resolvedCleanSheets,
+        failedToScore: manual.has('failedToScore') ? prev.failedToScore : resolvedFailedToScore,
         cornersAgainst: manual.has('cornersAgainst') ? prev.cornersAgainst : profile.cornersAgainst,
+        firstHalfConceded: manual.has('firstHalfConceded')
+          ? prev.firstHalfConceded ?? null
+          : profile.firstHalfConceded,
+        secondHalfConceded: manual.has('secondHalfConceded')
+          ? prev.secondHalfConceded ?? null
+          : profile.secondHalfConceded,
         gkSavePct: manual.has('gkSavePct') ? prev.gkSavePct : profile.gkSavePct,
         defensiveErrors: manual.has('defensiveErrors') ? prev.defensiveErrors : profile.defensiveErrors,
+        cardsPerMatch: manual.has('cardsPerMatch')
+          ? prev.cardsPerMatch ?? null
+          : profile.cardsPerMatch,
+        cardsAgainstPerMatch: manual.has('cardsAgainstPerMatch')
+          ? prev.cardsAgainstPerMatch ?? null
+          : profile.cardsAgainstPerMatch,
+        bttsPct: manual.has('bttsPct') ? prev.bttsPct ?? null : profile.bttsPct,
+        over25Pct: manual.has('over25Pct') ? prev.over25Pct ?? null : profile.over25Pct,
         ppda: manual.has('ppda') ? prev.ppda : profile.ppda,
         opponentPpda: manual.has('opponentPpda') ? prev.opponentPpda : profile.opponentPpda,
         possessionPct: manual.has('possessionPct') ? prev.possessionPct : profile.possessionPct,
         formation: manual.has('formation')
           ? prev.formation
-          : prev.formation || profile.formation || savedOppFormation || '',
+          : prev.formation || resolvedFormation,
         setPieceGoals: manual.has('setPieceGoals') ? prev.setPieceGoals : profile.setPieceGoals,
         restDays: manual.has('restDays') ? prev.restDays : profile.restDays,
         referee: manual.has('referee') ? prev.referee : profile.referee ?? '',
         weather: manual.has('weather') ? prev.weather : profile.weather ?? '',
         motivation: manual.has('motivation') ? prev.motivation : profile.motivation ?? '',
-        coachName: manual.has('coachName')
-          ? prev.coachName
-          : profile.coachName || EPL_2026_27_ROSTERS[selectedTeam].coach,
+        coachName: manual.has('coachName') ? prev.coachName : resolvedCoachName,
         opponentCoachName: manual.has('opponentCoachName')
           ? prev.opponentCoachName
           : prev.opponent
-            ? prev.opponentCoachName || EPL_2026_27_ROSTERS[prev.opponent].coach
+            ? prev.opponentCoachName || resolvedOppCoachName
             : prev.opponentCoachName,
         marketOdds: {
           homeWin: manual.has('marketOdds.homeWin') ? prev.marketOdds.homeWin : profile.marketOdds?.homeWin ?? null,
@@ -1082,6 +1174,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
     setHomePerf(emptyVenuePerf());
     setAwayPerf(emptyVenuePerf());
     setManualFields(new Set());
+    setAutoFilledFields(new Set());
     setIsEditing(false);
     setFormationMode('preset');
     setStatusMessage(null);
@@ -1094,13 +1187,94 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
       else next.delete(key);
       return next;
     });
+    setAutoFilledFields((prev) => {
+      if (!prev.has(key)) return prev;
+      const next = new Set(prev);
+      next.delete(key);
+      return next;
+    });
   };
 
   const fieldBorder = (base: string, key: string) =>
-    manualFields.has(key) ? `${base} !border-2 !border-[#2563EB]` : base;
+    !autoFilledFields.has(key) ? `${base} !border-2 !border-[#2563EB]` : base;
 
-  const validateAndSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const selectTeamForEntry = (nextTeam: EplTeam | '', keepStatus = false) => {
+    setManualFields(nextTeam ? new Set(['team']) : new Set());
+    if (!keepStatus) setStatusMessage(null);
+    setForm((p) => {
+      if (p.team === nextTeam) return p;
+      const fresh = createEmptyForm(nextTeam);
+      const wasOpponent = p.opponent === nextTeam;
+      const opp = wasOpponent ? '' : p.opponent;
+      return {
+        ...fresh,
+        formation: wasOpponent ? p.opponentFormation ?? '' : '',
+        opponent: opp,
+        opponentCoachName: opp ? p.opponentCoachName || EPL_2026_27_ROSTERS[opp].coach : '',
+        opponentFormation: opp ? p.opponentFormation : '',
+        homeAway: p.homeAway,
+        confirmedStartingXI: {
+          ...fresh.confirmedStartingXI,
+          awayPlayers: p.homeAway === 'Away' ? fresh.confirmedStartingXI.awayPlayers : p.confirmedStartingXI.awayPlayers,
+          homePlayers: p.homeAway === 'Away' ? p.confirmedStartingXI.homePlayers : fresh.confirmedStartingXI.homePlayers,
+        },
+      };
+    });
+  };
+
+  const teamReadinessMap = useMemo(() => {
+    const map = new Map<EplTeam, 'ready' | 'partial' | 'empty'>();
+    for (const club of EPL_TEAMS) {
+      const clubRecords = records.filter((r) => r.team === club);
+      const hasXg = clubRecords.some((r) => r.xg !== null);
+      const hasXga = clubRecords.some((r) => r.xga !== null);
+      const hasExtra = clubRecords.some(
+        (r) => r.firstHalfGoals !== null || r.cornersFor !== null || (r.cardsPerMatch ?? null) !== null
+      );
+      if (hasXg && hasXga && hasExtra) {
+        map.set(club, 'ready');
+      } else {
+        const st = standingsMap.get(club);
+        const hasStanding = Boolean(st && ((st.played ?? 0) > 0 || (st.home?.played ?? 0) > 0));
+        const hasWeekly = weeklyMatches.some((w) => w.team === club || w.opponent === club);
+        if (clubRecords.length > 0 || hasStanding || hasWeekly) {
+          map.set(club, 'partial');
+        } else {
+          map.set(club, 'empty');
+        }
+      }
+    }
+    return map;
+  }, [records, standingsMap, weeklyMatches]);
+
+  const readyTeamsCount = useMemo(
+    () => Array.from(teamReadinessMap.values()).filter((v) => v === 'ready').length,
+    [teamReadinessMap]
+  );
+
+  const coreBettingFieldsFilled = useMemo(() => {
+    const keys: Array<number | null | undefined> = [
+      form.xg,
+      form.xga,
+      form.over25Pct,
+      form.bttsPct,
+      form.firstHalfGoals,
+      form.firstHalfConceded,
+      form.cornersFor,
+      form.cornersAgainst,
+      form.cardsPerMatch,
+      form.cleanSheets,
+    ];
+    return keys.filter((v) => v !== null && v !== undefined && !Number.isNaN(v)).length;
+  }, [form]);
+
+  const stepTeam = (delta: -1 | 1) => {
+    const idx = form.team ? EPL_TEAMS.indexOf(form.team) : -1;
+    const nextIdx = idx === -1 ? (delta > 0 ? 0 : EPL_TEAMS.length - 1) : (idx + delta + EPL_TEAMS.length) % EPL_TEAMS.length;
+    selectTeamForEntry(EPL_TEAMS[nextIdx]);
+  };
+
+  const submitFormRecord = async (advanceToNext = false) => {
     setStatusMessage(null);
 
     if (!form.team) {
@@ -1108,7 +1282,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
         type: 'error',
         text:
           activeSection === 'data-entry'
-            ? 'Please select a Team in Team Performance.'
+            ? 'Please select a Team first.'
             : 'Please select a Team.',
       });
       return;
@@ -1147,8 +1321,17 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
       setStatusMessage({ type: 'error', text: 'Goalkeeper Save % must be between 0 and 100.' });
       return;
     }
+    if ((form.bttsPct ?? null) !== null && ((form.bttsPct ?? 0) < 0 || (form.bttsPct ?? 0) > 100)) {
+      setStatusMessage({ type: 'error', text: 'BTTS % must be between 0 and 100.' });
+      return;
+    }
+    if ((form.over25Pct ?? null) !== null && ((form.over25Pct ?? 0) < 0 || (form.over25Pct ?? 0) > 100)) {
+      setStatusMessage({ type: 'error', text: 'Over 2.5 % must be between 0 and 100.' });
+      return;
+    }
 
     try {
+      const savedTeam = form.team;
       const nowIso = new Date().toISOString();
       const payload: MatchRecord = {
         ...form,
@@ -1170,7 +1353,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
         const otherVenue: HomeAway = effectiveHomeAway === 'Home' ? 'Away' : 'Home';
         const otherPerf = otherVenue === 'Away' ? awayPerf : homePerf;
         const otherPayload: MatchRecord = {
-          ...createEmptyForm(form.team),
+          ...createEmptyForm(savedTeam),
           opponent: form.opponent,
           matchDate: effectiveMatchDate,
           homeAway: otherVenue,
@@ -1191,12 +1374,22 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
       }
 
       setManualFields(new Set());
-      setStatusMessage({
-        type: 'success',
-        text: isEditing ? `Updated match record for ${form.team}.` : `Saved match record for ${form.team}.`,
-      });
-      if (!isEditing) {
-        setForm(createEmptyForm(form.team));
+      if (advanceToNext && activeSection === 'data-entry') {
+        const curIdx = EPL_TEAMS.indexOf(savedTeam);
+        const nextTeam = EPL_TEAMS[(curIdx + 1) % EPL_TEAMS.length];
+        selectTeamForEntry(nextTeam, true);
+        setStatusMessage({
+          type: 'success',
+          text: `Saved ${savedTeam}. Now editing ${nextTeam}.`,
+        });
+      } else {
+        setStatusMessage({
+          type: 'success',
+          text: isEditing ? `Updated match record for ${savedTeam}.` : `Saved match record for ${savedTeam}.`,
+        });
+        if (!isEditing) {
+          setForm(createEmptyForm(savedTeam));
+        }
       }
     } catch (err) {
       setStatusMessage({
@@ -1204,6 +1397,11 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
         text: err instanceof Error ? err.message : 'Unable to save match record.',
       });
     }
+  };
+
+  const validateAndSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await submitFormRecord(false);
   };
 
   const handleConfirmDelete = async () => {
@@ -1772,13 +1970,21 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
           </div>
         )}
 
-        {/* Team Performance */}
+        {/* Quick Team Switcher & Save Workspace */}
         <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2D0BA] px-4 py-2.5 sm:px-5">
-            <h3 className="text-base font-bold text-[#EAB308]">
-              Team Performance
-            </h3>
             <div className="flex flex-wrap items-center gap-2.5">
+              <h2 className="text-base font-bold text-[#EAB308]">Data Entry</h2>
+              <span className="text-xs font-medium text-[#5E564D]">
+                {readyTeamsCount} / 20 Teams Ready
+                {form.team ? ` · Core Betting: ${coreBettingFieldsFilled} / 10` : ''}
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#5E564D]">
+                <span className="h-3 w-3 rounded border border-[#DECBB5] bg-white" />
+                Auto-Filled
+              </span>
               <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#2563EB]">
                 <span className="h-3 w-3 rounded border-2 border-[#2563EB] bg-white" />
                 Manual Input
@@ -1788,89 +1994,120 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                   Editing Saved Record
                 </span>
               )}
-              {form.team && (
-                <span className="rounded-lg bg-[#181A1F] px-2.5 py-0.5 text-xs font-bold text-[#F6C945]">
-                  {form.team}
-                </span>
-              )}
             </div>
           </div>
 
           <div className="p-3.5 sm:p-4 space-y-3">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div>
-                <label htmlFor="perf-team" className="mb-1 block text-xs font-semibold text-[#4A433B]">
-                  Team *
-                </label>
+            {/* 20-Team 1-Click Selector Grid */}
+            <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-10">
+              {EPL_TEAMS.map((club) => {
+                const isActive = form.team === club;
+                const status = teamReadinessMap.get(club) ?? 'empty';
+                const statusBar =
+                  status === 'ready'
+                    ? 'bg-[#16A34A]'
+                    : status === 'partial'
+                      ? 'bg-[#D97706]'
+                      : 'bg-[#DECBB5]';
+                return (
+                  <button
+                    key={club}
+                    type="button"
+                    title={club}
+                    onClick={() => selectTeamForEntry(club)}
+                    className={`relative flex h-9 flex-col items-center justify-center overflow-hidden rounded-lg border text-xs font-bold transition-colors ${
+                      isActive
+                        ? 'border-[#181A1F] bg-[#181A1F] text-[#F6C945]'
+                        : 'border-[#DECBB5] bg-white text-[#181A1F] hover:bg-[#F3E5D3]'
+                    }`}
+                  >
+                    <span className="tracking-wide">{EPL_TEAM_CODES[club]}</span>
+                    <span className={`absolute bottom-0 left-0 right-0 h-[3px] ${statusBar}`} />
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Active Team Dropdown + Prev/Next + Quick Save Actions */}
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+              <div className="flex min-w-[240px] flex-1 items-center gap-1.5">
+                <button
+                  type="button"
+                  aria-label="Previous team"
+                  onClick={() => stepTeam(-1)}
+                  className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-xl border border-[#DECBB5] bg-white text-[#181A1F] hover:bg-[#F3E5D3]"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
                 <select
                   id="perf-team"
+                  aria-label="Team"
                   value={form.team}
-                  onChange={(e) => {
-                    const nextTeam = e.target.value as EplTeam | '';
-                    setManualFields(nextTeam ? new Set(['team']) : new Set());
-                    setForm((p) => {
-                      const changed = p.team !== nextTeam;
-                      if (!changed) return p;
-                      const fresh = createEmptyForm(nextTeam);
-                      const wasOpponent = p.opponent === nextTeam;
-                      const opp = wasOpponent ? '' : p.opponent;
-                      return {
-                        ...fresh,
-                        formation: wasOpponent ? p.opponentFormation ?? '' : '',
-                        opponent: opp,
-                        opponentCoachName: opp ? p.opponentCoachName || EPL_2026_27_ROSTERS[opp].coach : '',
-                        opponentFormation: opp ? p.opponentFormation : '',
-                        homeAway: p.homeAway,
-                        confirmedStartingXI: {
-                          ...fresh.confirmedStartingXI,
-                          awayPlayers: p.homeAway === 'Away' ? fresh.confirmedStartingXI.awayPlayers : p.confirmedStartingXI.awayPlayers,
-                          homePlayers: p.homeAway === 'Away' ? p.confirmedStartingXI.homePlayers : fresh.confirmedStartingXI.homePlayers,
-                        },
-                      };
-                    });
-                  }}
+                  onChange={(e) => selectTeamForEntry(e.target.value as EplTeam | '')}
                   className={fieldBorder(
                     'h-[38px] w-full rounded-xl border border-[#DECBB5] bg-white px-3 text-sm font-semibold text-[#181A1F] focus:border-[#D9A418] focus:outline-none',
                     'team'
                   )}
                 >
-                  <option value="">Select Team</option>
+                  <option value="">Select Team (or click club code above)</option>
                   {EPL_TEAMS.filter((t) => t !== form.opponent).map((t) => (
                     <option key={t} value={t}>
                       {t}
                     </option>
                   ))}
                 </select>
+                <button
+                  type="button"
+                  aria-label="Next team"
+                  onClick={() => stepTeam(1)}
+                  className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-xl border border-[#DECBB5] bg-white text-[#181A1F] hover:bg-[#F3E5D3]"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
               </div>
 
-              <div>
-                <label htmlFor="perf-opp-str" className="mb-1 block text-xs font-semibold text-[#4A433B]">
-                  Opponent Strength
-                </label>
-                <select
-                  id="perf-opp-str"
-                  value={form.opponentStrength}
-                  onChange={(e) => {
-                    const val = e.target.value as OpponentStrength | '';
-                    markManual('opponentStrength', val !== '');
-                    setForm((p) => ({ ...p, opponentStrength: val }));
-                  }}
-                  className={fieldBorder(
-                    'h-[38px] w-full rounded-xl border border-[#DECBB5] bg-white px-3 text-sm text-[#181A1F] focus:border-[#D9A418] focus:outline-none',
-                    'opponentStrength'
-                  )}
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleClear}
+                  className="min-h-[38px] rounded-xl border border-[#DECBB5] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#181A1F] hover:bg-[#F3E5D3]"
                 >
-                  <option value="">N/A</option>
-                  {OPPONENT_STRENGTH_OPTIONS.map((o) => (
-                    <option key={o} value={o}>
-                      {o}
-                    </option>
-                  ))}
-                </select>
+                  Clear
+                </button>
+                <button
+                  type="submit"
+                  className="min-h-[38px] rounded-xl border border-[#D9A418] bg-[#FCEAD7] px-4 py-1.5 text-xs font-bold text-[#181A1F] hover:bg-[#F6DFC2]"
+                >
+                  {isEditing ? 'Update' : 'Save'}
+                </button>
+                {!isEditing && (
+                  <button
+                    type="button"
+                    onClick={() => submitFormRecord(true)}
+                    className="min-h-[38px] rounded-xl bg-[#F6C945] px-4 py-1.5 text-xs font-bold text-[#181A1F] hover:bg-[#E8B832]"
+                  >
+                    Save & Next →
+                  </button>
+                )}
               </div>
             </div>
+          </div>
+        </section>
 
-            {/* Compact Home & Away Split inside the single Team Performance Card */}
+        {/* Card 1: Team Performance (Home & Away Split) */}
+        <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2D0BA] px-4 py-2.5 sm:px-5">
+            <h3 className="text-base font-bold text-[#EAB308]">
+              Team Performance
+            </h3>
+            {form.team && (
+              <span className="text-xs font-bold text-[#181A1F]">
+                {form.team}
+              </span>
+            )}
+          </div>
+
+          <div className="p-3.5 sm:p-4">
             <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
               {(
                 [
@@ -2012,222 +2249,298 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
           </div>
         </section>
 
-        {/* Attacking Strength */}
+        {/* Card 2: Core Betting Stats (Unified Must-Have Betting Inputs) */}
         <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
-          <div className="border-b border-[#E2D0BA] px-4 py-3 sm:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2D0BA] px-4 py-2.5 sm:px-5">
             <h3 className="text-base font-bold text-[#EAB308]">
-              Attacking Strength
+              Core Betting Stats
             </h3>
+            <span className="text-xs font-medium text-[#5E564D]">
+              Essential inputs for 1X2 · Goals · BTTS · Half-Time · Corners · Cards
+            </span>
           </div>
-          <div className="p-4 sm:p-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {(
-              [
-                ['xg', 'xG', '0.01'],
-                ['xgot', 'xGOT', '0.01'],
-                ['shots', 'Shots', 'any'],
-                ['shotsOnTarget', 'Shots on Target', 'any'],
-                ['bigChancesCreated', 'Big Chances Created', 'any'],
-                ['bigChancesMissed', 'Big Chances Missed', 'any'],
-                ['cornersFor', 'Corners For', 'any'],
-                ['firstHalfGoals', '1st Half Goals', 'any'],
-                ['secondHalfGoals', '2nd Half Goals', 'any'],
-              ] as Array<[keyof MatchRecord, string, string]>
-            ).map(([field, label, step]) => (
-              <div key={field}>
-                <label htmlFor={`atk-${field}`} className={labelCls}>
-                  {label}
-                </label>
-                <input
-                  id={`atk-${field}`}
-                  type="number"
-                  step={step}
-                  min="0"
-                  placeholder="Blank if N/A"
-                  value={numVal(form[field] as number | null)}
-                  onChange={(e) => setNumField(field, e.target.value)}
-                  className={fieldBorder(inputCls, String(field))}
-                />
+
+          <div className="p-4 sm:p-5 space-y-5">
+            {/* Group 1: Expected Goals & Hit Rates */}
+            <div className="space-y-2.5">
+              <h4 className="text-xs font-bold uppercase tracking-wide text-[#9A6E04]">
+                Expected Goals & Market Hit Rates
+              </h4>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {(
+                  [
+                    ['xg', 'xG / Match *', '0.01', '1.85'],
+                    ['xga', 'xGA / Match *', '0.01', '0.95'],
+                    ['over25Pct', 'Over 2.5 % *', '0.1', '0 - 100'],
+                    ['bttsPct', 'BTTS Yes % *', '0.1', '0 - 100'],
+                  ] as Array<[keyof MatchRecord, string, string, string]>
+                ).map(([field, label, step, ph]) => (
+                  <div key={field}>
+                    <label htmlFor={`bet-${field}`} className={labelCls}>
+                      {label}
+                    </label>
+                    <input
+                      id={`bet-${field}`}
+                      type="number"
+                      step={step}
+                      min="0"
+                      max={field === 'over25Pct' || field === 'bttsPct' ? '100' : undefined}
+                      placeholder={ph}
+                      value={numVal((form[field] as number | null | undefined) ?? null)}
+                      onChange={(e) => setNumField(field, e.target.value)}
+                      className={fieldBorder(inputCls, String(field))}
+                    />
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
+
+            {/* Group 2: Half-Time & Clean Sheet Splits */}
+            <div className="border-t border-[#E6D5C0] pt-4 space-y-2.5">
+              <h4 className="text-xs font-bold uppercase tracking-wide text-[#9A6E04]">
+                Half-Time & Scoring Splits
+              </h4>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+                {(
+                  [
+                    ['firstHalfGoals', '1st Half Goals *', '0.01'],
+                    ['firstHalfConceded', '1st Half Conceded *', '0.01'],
+                    ['secondHalfGoals', '2nd Half Goals', '0.01'],
+                    ['secondHalfConceded', '2nd Half Conceded', '0.01'],
+                    ['cleanSheets', 'Clean Sheets', '1'],
+                    ['failedToScore', 'Failed to Score', '1'],
+                  ] as Array<[keyof MatchRecord, string, string]>
+                ).map(([field, label, step]) => (
+                  <div key={field}>
+                    <label htmlFor={`ht-${field}`} className={labelCls}>
+                      {label}
+                    </label>
+                    <input
+                      id={`ht-${field}`}
+                      type="number"
+                      step={step}
+                      min="0"
+                      placeholder="Blank if N/A"
+                      value={numVal((form[field] as number | null | undefined) ?? null)}
+                      onChange={(e) => setNumField(field, e.target.value, step === '1')}
+                      className={fieldBorder(inputCls, String(field))}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Group 3: Corners & Bookings (Cards) */}
+            <div className="border-t border-[#E6D5C0] pt-4 space-y-2.5">
+              <h4 className="text-xs font-bold uppercase tracking-wide text-[#9A6E04]">
+                Corners & Cards (Bookings)
+              </h4>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {(
+                  [
+                    ['cornersFor', 'Corners For / M *', '0.1'],
+                    ['cornersAgainst', 'Corners Against / M *', '0.1'],
+                    ['cardsPerMatch', 'Cards / M *', '0.1'],
+                    ['cardsAgainstPerMatch', 'Opp Cards / M', '0.1'],
+                  ] as Array<[keyof MatchRecord, string, string]>
+                ).map(([field, label, step]) => (
+                  <div key={field}>
+                    <label htmlFor={`cc-${field}`} className={labelCls}>
+                      {label}
+                    </label>
+                    <input
+                      id={`cc-${field}`}
+                      type="number"
+                      step={step}
+                      min="0"
+                      placeholder="Blank if N/A"
+                      value={numVal((form[field] as number | null | undefined) ?? null)}
+                      onChange={(e) => setNumField(field, e.target.value)}
+                      className={fieldBorder(inputCls, String(field))}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Group 4: Shot Quality & Goalkeeping */}
+            <div className="border-t border-[#E6D5C0] pt-4 space-y-2.5">
+              <h4 className="text-xs font-bold uppercase tracking-wide text-[#9A6E04]">
+                Shots, Finishing & Goalkeeping
+              </h4>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+                {(
+                  [
+                    ['shots', 'Shots / M', '0.1'],
+                    ['shotsOnTarget', 'Shots on Target / M', '0.1'],
+                    ['shotsAgainst', 'Shots Against / M', '0.1'],
+                    ['shotsOnTargetAgainst', 'SoT Against / M', '0.1'],
+                    ['gkSavePct', 'GK Save %', '0.1'],
+                    ['xgot', 'xGOT', '0.01'],
+                    ['xgotAgainst', 'xGOT Against', '0.01'],
+                    ['bigChancesCreated', 'Big Chances Created', '0.1'],
+                    ['bigChancesMissed', 'Big Chances Missed', '0.1'],
+                    ['defensiveErrors', 'Defensive Errors', '0.1'],
+                  ] as Array<[keyof MatchRecord, string, string]>
+                ).map(([field, label, step]) => (
+                  <div key={field}>
+                    <label htmlFor={`shot-${field}`} className={labelCls}>
+                      {label}
+                    </label>
+                    <input
+                      id={`shot-${field}`}
+                      type="number"
+                      step={step}
+                      min="0"
+                      max={field === 'gkSavePct' ? '100' : undefined}
+                      placeholder="Blank if N/A"
+                      value={numVal((form[field] as number | null | undefined) ?? null)}
+                      onChange={(e) => setNumField(field, e.target.value)}
+                      className={fieldBorder(inputCls, String(field))}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* Defensive Strength */}
+        {/* Card 3: Additional Tactical, Odds & H2H Data (Tabbed for Neatness) */}
         <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
-          <div className="border-b border-[#E2D0BA] px-4 py-3 sm:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2D0BA] px-4 py-2.5 sm:px-5">
             <h3 className="text-base font-bold text-[#EAB308]">
-              Defensive Strength
+              Tactical, Context & Market Odds
             </h3>
-          </div>
-          <div className="p-4 sm:p-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {(
-              [
-                ['xga', 'xGA', '0.01'],
-                ['xgotAgainst', 'xGOT Against', '0.01'],
-                ['shotsAgainst', 'Shots Against', 'any'],
-                ['cleanSheets', 'Clean Sheets', 'any'],
-                ['failedToScore', 'Failed to Score', 'any'],
-                ['cornersAgainst', 'Corners Against', 'any'],
-                ['gkSavePct', 'Goalkeeper Save %', '0.1'],
-                ['defensiveErrors', 'Defensive Errors', 'any'],
-              ] as Array<[keyof MatchRecord, string, string]>
-            ).map(([field, label, step]) => (
-              <div key={field}>
-                <label htmlFor={`def-${field}`} className={labelCls}>
-                  {label}
-                </label>
-                <input
-                  id={`def-${field}`}
-                  type="number"
-                  step={step}
-                  min="0"
-                  max={field === 'gkSavePct' ? '100' : undefined}
-                  placeholder="Blank if N/A"
-                  value={numVal(form[field] as number | null)}
-                  onChange={(e) => setNumField(field, e.target.value)}
-                  className={fieldBorder(inputCls, String(field))}
-                />
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Tactical Strength */}
-        <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
-          <div className="border-b border-[#E2D0BA] px-4 py-3 sm:px-6">
-            <h3 className="text-base font-bold text-[#EAB308]">
-              Tactical Strength
-            </h3>
-          </div>
-          <div className="p-4 sm:p-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <div>
-              <label htmlFor="tac-ppda" className={labelCls}>
-                PPDA
-              </label>
-              <input
-                id="tac-ppda"
-                type="number"
-                step="0.1"
-                min="0"
-                placeholder="Blank if N/A"
-                value={numVal(form.ppda)}
-                onChange={(e) => setNumField('ppda', e.target.value)}
-                className={fieldBorder(inputCls, 'ppda')}
-              />
-            </div>
-
-            <div>
-              <label htmlFor="tac-opp-ppda" className={labelCls}>
-                Opponent PPDA
-              </label>
-              <input
-                id="tac-opp-ppda"
-                type="number"
-                step="0.1"
-                min="0"
-                placeholder="Blank if N/A"
-                value={numVal(form.opponentPpda)}
-                onChange={(e) => setNumField('opponentPpda', e.target.value)}
-                className={fieldBorder(inputCls, 'opponentPpda')}
-              />
-            </div>
-
-            <div>
-              <label htmlFor="tac-poss" className={labelCls}>
-                Possession %
-              </label>
-              <input
-                id="tac-poss"
-                type="number"
-                step="0.1"
-                min="0"
-                max="100"
-                placeholder="0 - 100"
-                value={numVal(form.possessionPct)}
-                onChange={(e) => setNumField('possessionPct', e.target.value)}
-                className={fieldBorder(inputCls, 'possessionPct')}
-              />
-            </div>
-
-            <div>
-              <div className="mb-1.5 flex items-center justify-between">
-                <label htmlFor="tac-formation" className="text-xs font-semibold text-[#4A433B]">
-                  Formation
-                </label>
+            <div className="flex items-center gap-1 rounded-xl bg-[#EFE1CE] p-1">
+              {(
+                [
+                  { id: 'tactical', label: 'Tactical & Context' },
+                  { id: 'odds', label: 'Market Odds' },
+                  { id: 'h2h', label: `Head-to-Head (${form.headToHead.length})` },
+                ] as const
+              ).map((tab) => (
                 <button
+                  key={tab.id}
                   type="button"
-                  onClick={() => setFormationMode((m) => (m === 'preset' ? 'custom' : 'preset'))}
-                  className="text-xs font-semibold text-[#9A6E04] hover:text-[#181A1F]"
+                  onClick={() => setDataEntryExtraTab(tab.id)}
+                  className={`rounded-lg px-3 py-1 text-xs font-bold transition-colors ${
+                    dataEntryExtraTab === tab.id
+                      ? 'bg-[#181A1F] text-[#F6C945]'
+                      : 'text-[#4A433B] hover:text-[#181A1F]'
+                  }`}
                 >
-                  {formationMode === 'preset' ? 'Enter Custom' : 'Use Dropdown'}
+                  {tab.label}
                 </button>
-              </div>
-              {formationMode === 'preset' ? (
-                <select
-                  id="tac-formation"
-                  value={form.formation}
-                  onChange={(e) => {
-                    const val = e.target.value;
-                    markManual('formation', val !== '');
-                    setForm((p) => ({ ...p, formation: val }));
-                  }}
-                  className={fieldBorder(selectCls, 'formation')}
-                >
-                  <option value="">Select Formation</option>
-                  {FORMATIONS.map((f) => (
-                    <option key={f} value={f}>
-                      {f}
-                    </option>
-                  ))}
-                </select>
-              ) : (
-                <input
-                  id="tac-formation"
-                  type="text"
-                  placeholder="e.g. 4-2-2-2"
-                  value={form.formation}
-                  onChange={(e) => {
-                    const val = e.target.value;
-                    markManual('formation', val.trim() !== '');
-                    setForm((p) => ({ ...p, formation: val }));
-                  }}
-                  className={fieldBorder(inputCls, 'formation')}
-                />
-              )}
-            </div>
-
-            <div>
-              <label htmlFor="tac-setpiece" className={labelCls}>
-                Set Piece Goals
-              </label>
-              <input
-                id="tac-setpiece"
-                type="number"
-                step="any"
-                min="0"
-                placeholder="Blank if N/A"
-                value={numVal(form.setPieceGoals)}
-                onChange={(e) => setNumField('setPieceGoals', e.target.value)}
-                className={fieldBorder(inputCls, 'setPieceGoals')}
-              />
+              ))}
             </div>
           </div>
-        </section>
 
-        {/* Match Information */}
-        <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
-          <div className="border-b border-[#E2D0BA] px-4 py-2.5 sm:px-5">
-            <h3 className="text-base font-bold text-[#EAB308]">
-              Match Information
-            </h3>
-          </div>
-
-          <div className="p-4 sm:p-5">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {dataEntryExtraTab === 'tactical' && (
+            <div className="p-4 sm:p-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <div>
-                <label htmlFor="info-rest" className={labelCls}>
-                  Rest Days
-                </label>
+                <label htmlFor="tac-ppda" className={labelCls}>PPDA</label>
+                <input
+                  id="tac-ppda"
+                  type="number"
+                  step="0.1"
+                  min="0"
+                  placeholder="Blank if N/A"
+                  value={numVal(form.ppda)}
+                  onChange={(e) => setNumField('ppda', e.target.value)}
+                  className={fieldBorder(inputCls, 'ppda')}
+                />
+              </div>
+
+              <div>
+                <label htmlFor="tac-opp-ppda" className={labelCls}>Opponent PPDA</label>
+                <input
+                  id="tac-opp-ppda"
+                  type="number"
+                  step="0.1"
+                  min="0"
+                  placeholder="Blank if N/A"
+                  value={numVal(form.opponentPpda)}
+                  onChange={(e) => setNumField('opponentPpda', e.target.value)}
+                  className={fieldBorder(inputCls, 'opponentPpda')}
+                />
+              </div>
+
+              <div>
+                <label htmlFor="tac-poss" className={labelCls}>Possession %</label>
+                <input
+                  id="tac-poss"
+                  type="number"
+                  step="0.1"
+                  min="0"
+                  max="100"
+                  placeholder="0 - 100"
+                  value={numVal(form.possessionPct)}
+                  onChange={(e) => setNumField('possessionPct', e.target.value)}
+                  className={fieldBorder(inputCls, 'possessionPct')}
+                />
+              </div>
+
+              <div>
+                <div className="mb-1.5 flex items-center justify-between">
+                  <label htmlFor="tac-formation" className="text-xs font-semibold text-[#4A433B]">
+                    Formation
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => setFormationMode((m) => (m === 'preset' ? 'custom' : 'preset'))}
+                    className="text-xs font-semibold text-[#9A6E04] hover:text-[#181A1F]"
+                  >
+                    {formationMode === 'preset' ? 'Enter Custom' : 'Use Dropdown'}
+                  </button>
+                </div>
+                {formationMode === 'preset' ? (
+                  <select
+                    id="tac-formation"
+                    value={form.formation}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      markManual('formation', val !== '');
+                      setForm((p) => ({ ...p, formation: val }));
+                    }}
+                    className={fieldBorder(selectCls, 'formation')}
+                  >
+                    <option value="">Select Formation</option>
+                    {FORMATIONS.map((f) => (
+                      <option key={f} value={f}>{f}</option>
+                    ))}
+                  </select>
+                ) : (
+                  <input
+                    id="tac-formation"
+                    type="text"
+                    placeholder="e.g. 4-2-2-2"
+                    value={form.formation}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      markManual('formation', val.trim() !== '');
+                      setForm((p) => ({ ...p, formation: val }));
+                    }}
+                    className={fieldBorder(inputCls, 'formation')}
+                  />
+                )}
+              </div>
+
+              <div>
+                <label htmlFor="tac-setpiece" className={labelCls}>Set Piece Goals</label>
+                <input
+                  id="tac-setpiece"
+                  type="number"
+                  step="any"
+                  min="0"
+                  placeholder="Blank if N/A"
+                  value={numVal(form.setPieceGoals)}
+                  onChange={(e) => setNumField('setPieceGoals', e.target.value)}
+                  className={fieldBorder(inputCls, 'setPieceGoals')}
+                />
+              </div>
+
+              <div>
+                <label htmlFor="info-rest" className={labelCls}>Rest Days</label>
                 <input
                   id="info-rest"
                   type="number"
@@ -2241,9 +2554,26 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
               </div>
 
               <div>
-                <label htmlFor="info-ref" className={labelCls}>
-                  Referee
-                </label>
+                <label htmlFor="info-motivation" className={labelCls}>Motivation</label>
+                <select
+                  id="info-motivation"
+                  value={form.motivation}
+                  onChange={(e) => {
+                    const val = e.target.value as MotivationLevel | '';
+                    markManual('motivation', val !== '');
+                    setForm((p) => ({ ...p, motivation: val }));
+                  }}
+                  className={fieldBorder(selectCls, 'motivation')}
+                >
+                  <option value="">Select Motivation</option>
+                  {MOTIVATION_OPTIONS.map((m) => (
+                    <option key={m} value={m}>{m}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="info-ref" className={labelCls}>Referee</label>
                 <input
                   id="info-ref"
                   type="text"
@@ -2259,9 +2589,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
               </div>
 
               <div>
-                <label htmlFor="info-weather" className={labelCls}>
-                  Weather
-                </label>
+                <label htmlFor="info-weather" className={labelCls}>Weather</label>
                 <input
                   id="info-weather"
                   type="text"
@@ -2277,263 +2605,230 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
               </div>
 
               <div>
-                <label htmlFor="info-motivation" className={labelCls}>
-                  Motivation
-                </label>
-                <select
-                  id="info-motivation"
-                  value={form.motivation}
-                  onChange={(e) => {
-                    const val = e.target.value as MotivationLevel | '';
-                    markManual('motivation', val !== '');
-                    setForm((p) => ({ ...p, motivation: val }));
-                  }}
-                  className={fieldBorder(selectCls, 'motivation')}
-                >
-                  <option value="">Select Motivation</option>
-                  {MOTIVATION_OPTIONS.map((m) => (
-                    <option key={m} value={m}>
-                      {m}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Head Coach / Manager */}
-        <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
-          <div className="border-b border-[#E2D0BA] px-4 py-2.5 sm:px-5">
-            <h4 className="text-sm font-bold text-[#EAB308]">Head Coach / Manager</h4>
-          </div>
-          <div className="p-4 sm:p-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div>
-              <label htmlFor="info-team-coach" className={labelCls}>
-                {form.team ? `${form.team} Coach` : 'Team Coach'}
-              </label>
-              <input
-                id="info-team-coach"
-                type="text"
-                placeholder="Coach / Manager Name"
-                value={form.coachName ?? ''}
-                onChange={(e) => {
-                  const val = e.target.value;
-                  markManual('coachName', val.trim() !== '');
-                  setForm((p) => ({ ...p, coachName: val }));
-                }}
-                className={fieldBorder(inputCls, 'coachName')}
-              />
-            </div>
-            <div>
-              <label htmlFor="info-opp-coach" className={labelCls}>
-                {form.opponent ? `${form.opponent} Coach` : 'Opponent Coach'}
-              </label>
-              <input
-                id="info-opp-coach"
-                type="text"
-                placeholder="Opponent Coach / Manager Name"
-                value={form.opponentCoachName ?? ''}
-                onChange={(e) => {
-                  const val = e.target.value;
-                  markManual('opponentCoachName', val.trim() !== '');
-                  setForm((p) => ({ ...p, opponentCoachName: val }));
-                }}
-                className={fieldBorder(inputCls, 'opponentCoachName')}
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* Market Odds */}
-        <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
-          <div className="border-b border-[#E2D0BA] px-4 py-2.5 sm:px-5">
-            <h4 className="text-sm font-bold text-[#EAB308]">Market Odds</h4>
-          </div>
-          <div className="p-4 sm:p-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            {(
-              [
-                ['homeWin', 'Home Win'],
-                ['draw', 'Draw'],
-                ['awayWin', 'Away Win'],
-                ['over25', 'Over 2.5'],
-                ['under25', 'Under 2.5'],
-                ['bttsYes', 'BTTS Yes'],
-                ['bttsNo', 'BTTS No'],
-                ['doubleChance1X', '1X'],
-                ['doubleChanceX2', 'X2'],
-                ['doubleChance12', '12'],
-                ['cornersOverUnder', 'Corners O/U'],
-              ] as Array<[keyof MatchRecord['marketOdds'], string]>
-            ).map(([oddKey, label]) => (
-              <div key={oddKey}>
-                <label htmlFor={`odd-${oddKey}`} className={labelCls}>
-                  {label}
+                <label htmlFor="info-team-coach" className={labelCls}>
+                  {form.team ? `${form.team} Coach` : 'Team Coach'}
                 </label>
                 <input
-                  id={`odd-${oddKey}`}
-                  type="number"
-                  step="0.01"
-                  min="1"
-                  placeholder="Decimal"
-                  value={numVal(form.marketOdds[oddKey])}
+                  id="info-team-coach"
+                  type="text"
+                  placeholder="Coach / Manager Name"
+                  value={form.coachName ?? ''}
                   onChange={(e) => {
-                    markManual(`marketOdds.${oddKey}`, e.target.value.trim() !== '');
-                    setForm((p) => ({
-                      ...p,
-                      marketOdds: {
-                        ...p.marketOdds,
-                        [oddKey]: parseNum(e.target.value),
-                      },
-                    }));
+                    const val = e.target.value;
+                    markManual('coachName', val.trim() !== '');
+                    setForm((p) => ({ ...p, coachName: val }));
                   }}
-                  className={fieldBorder(inputCls, `marketOdds.${oddKey}`)}
+                  className={fieldBorder(inputCls, 'coachName')}
                 />
               </div>
-            ))}
-          </div>
-        </section>
 
-        {/* Head-to-Head (Last 5) */}
-        <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2D0BA] px-4 py-2.5 sm:px-5">
-            <h4 className="text-sm font-bold text-[#EAB308]">Head-to-Head (Last 5)</h4>
-            <button
-              type="button"
-              onClick={() => {
-                markManual('headToHead', true);
-                addHeadToHead();
-              }}
-              disabled={form.headToHead.length >= 5}
-              className="flex min-h-[30px] items-center gap-1 rounded-full bg-[#F6C945] px-3 py-1 text-xs font-bold text-[#181A1F] transition-colors hover:bg-[#E8B832] disabled:opacity-40"
-            >
-              <Plus className="h-3.5 w-3.5" />
-              <span>Add H2H Match</span>
-            </button>
-          </div>
-          {form.headToHead.length > 0 && (
-            <div className="p-4 sm:p-5 space-y-2">
-              {form.headToHead.map((entry, idx) => (
-                <div
-                  key={entry.id}
-                  className="grid grid-cols-1 gap-2 rounded-xl border border-[#DECBB5] bg-[#F4E6D4] p-2.5 sm:grid-cols-6"
-                >
+              <div>
+                <label htmlFor="info-opp-coach" className={labelCls}>
+                  {form.opponent ? `${form.opponent} Coach` : 'Opponent Coach'}
+                </label>
+                <input
+                  id="info-opp-coach"
+                  type="text"
+                  placeholder="Opponent Coach / Manager Name"
+                  value={form.opponentCoachName ?? ''}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    markManual('opponentCoachName', val.trim() !== '');
+                    setForm((p) => ({ ...p, opponentCoachName: val }));
+                  }}
+                  className={fieldBorder(inputCls, 'opponentCoachName')}
+                />
+              </div>
+            </div>
+          )}
+
+          {dataEntryExtraTab === 'odds' && (
+            <div className="p-4 sm:p-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+              {(
+                [
+                  ['homeWin', 'Home Win'],
+                  ['draw', 'Draw'],
+                  ['awayWin', 'Away Win'],
+                  ['over25', 'Over 2.5'],
+                  ['under25', 'Under 2.5'],
+                  ['bttsYes', 'BTTS Yes'],
+                  ['bttsNo', 'BTTS No'],
+                  ['doubleChance1X', '1X'],
+                  ['doubleChanceX2', 'X2'],
+                  ['doubleChance12', '12'],
+                  ['cornersOverUnder', 'Corners O/U'],
+                ] as Array<[keyof MatchRecord['marketOdds'], string]>
+              ).map(([oddKey, label]) => (
+                <div key={oddKey}>
+                  <label htmlFor={`odd-${oddKey}`} className={labelCls}>
+                    {label}
+                  </label>
                   <input
-                    type="date"
-                    aria-label={`H2H ${idx + 1} Date`}
-                    value={entry.matchDate}
+                    id={`odd-${oddKey}`}
+                    type="number"
+                    step="0.01"
+                    min="1"
+                    placeholder="Decimal"
+                    value={numVal(form.marketOdds[oddKey])}
                     onChange={(e) => {
-                      markManual('headToHead', true);
-                      markManual(`h2h.${entry.id}.matchDate`, e.target.value !== '');
+                      markManual(`marketOdds.${oddKey}`, e.target.value.trim() !== '');
                       setForm((p) => ({
                         ...p,
-                        headToHead: p.headToHead.map((h) =>
-                          h.id === entry.id ? { ...h, matchDate: e.target.value } : h
-                        ),
+                        marketOdds: {
+                          ...p.marketOdds,
+                          [oddKey]: parseNum(e.target.value),
+                        },
                       }));
                     }}
-                    className={fieldBorder(miniInputCls, `h2h.${entry.id}.matchDate`)}
+                    className={fieldBorder(inputCls, `marketOdds.${oddKey}`)}
                   />
-                  <select
-                    aria-label={`H2H ${idx + 1} Home Team`}
-                    value={entry.homeTeam}
-                    onChange={(e) => {
-                      markManual('headToHead', true);
-                      markManual(`h2h.${entry.id}.homeTeam`, e.target.value !== '');
-                      setForm((p) => ({
-                        ...p,
-                        headToHead: p.headToHead.map((h) =>
-                          h.id === entry.id ? { ...h, homeTeam: e.target.value as EplTeam | '' } : h
-                        ),
-                      }));
-                    }}
-                    className={fieldBorder(miniSelectCls, `h2h.${entry.id}.homeTeam`)}
-                  >
-                    <option value="">Home Team</option>
-                    {EPL_TEAMS.map((t) => (
-                      <option key={t} value={t}>
-                        {t}
-                      </option>
-                    ))}
-                  </select>
-                  <select
-                    aria-label={`H2H ${idx + 1} Away Team`}
-                    value={entry.awayTeam}
-                    onChange={(e) => {
-                      markManual('headToHead', true);
-                      markManual(`h2h.${entry.id}.awayTeam`, e.target.value !== '');
-                      setForm((p) => ({
-                        ...p,
-                        headToHead: p.headToHead.map((h) =>
-                          h.id === entry.id ? { ...h, awayTeam: e.target.value as EplTeam | '' } : h
-                        ),
-                      }));
-                    }}
-                    className={fieldBorder(miniSelectCls, `h2h.${entry.id}.awayTeam`)}
-                  >
-                    <option value="">Away Team</option>
-                    {EPL_TEAMS.map((t) => (
-                      <option key={t} value={t}>
-                        {t}
-                      </option>
-                    ))}
-                  </select>
-                  <input
-                    type="text"
-                    placeholder="Score (e.g. 2-1)"
-                    value={entry.score}
-                    onChange={(e) => {
-                      markManual('headToHead', true);
-                      markManual(`h2h.${entry.id}.score`, e.target.value.trim() !== '');
-                      setForm((p) => ({
-                        ...p,
-                        headToHead: p.headToHead.map((h) =>
-                          h.id === entry.id ? { ...h, score: e.target.value } : h
-                        ),
-                      }));
-                    }}
-                    className={fieldBorder(miniInputCls, `h2h.${entry.id}.score`)}
-                  />
-                  <select
-                    aria-label={`H2H ${idx + 1} Result`}
-                    value={entry.matchResult}
-                    onChange={(e) => {
-                      markManual('headToHead', true);
-                      markManual(`h2h.${entry.id}.matchResult`, e.target.value !== '');
-                      setForm((p) => ({
-                        ...p,
-                        headToHead: p.headToHead.map((h) =>
-                          h.id === entry.id
-                            ? { ...h, matchResult: e.target.value as HeadToHeadEntry['matchResult'] }
-                            : h
-                        ),
-                      }));
-                    }}
-                    className={fieldBorder(miniSelectCls, `h2h.${entry.id}.matchResult`)}
-                  >
-                    <option value="">Result</option>
-                    {H2H_RESULTS.map((r) => (
-                      <option key={r} value={r}>
-                        {r}
-                      </option>
-                    ))}
-                  </select>
-                  <button
-                    type="button"
-                    aria-label="Remove H2H row"
-                    onClick={() => {
-                      markManual('headToHead', true);
-                      setForm((p) => ({
-                        ...p,
-                        headToHead: p.headToHead.filter((h) => h.id !== entry.id),
-                      }));
-                    }}
-                    className="flex h-[34px] items-center justify-center rounded-lg border border-red-200 bg-white text-[#DC2626] hover:bg-red-50"
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                  </button>
                 </div>
               ))}
+            </div>
+          )}
+
+          {dataEntryExtraTab === 'h2h' && (
+            <div className="p-4 sm:p-5 space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-medium text-[#5E564D]">
+                  Recent meetings between clubs (auto-loaded from Saved Matches when available)
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    markManual('headToHead', true);
+                    addHeadToHead();
+                  }}
+                  disabled={form.headToHead.length >= 5}
+                  className="flex min-h-[32px] items-center gap-1 rounded-full bg-[#F6C945] px-3.5 py-1 text-xs font-bold text-[#181A1F] transition-colors hover:bg-[#E8B832] disabled:opacity-40"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  <span>Add H2H Match</span>
+                </button>
+              </div>
+              {form.headToHead.length === 0 ? (
+                <p className="rounded-xl border border-dashed border-[#D8C3AA] bg-white/60 px-3 py-4 text-center text-xs text-[#5E564D]">
+                  No manual H2H rows added. Click &ldquo;Add H2H Match&rdquo; if you want to log extra historical fixtures.
+                </p>
+              ) : (
+                <div className="space-y-2">
+                  {form.headToHead.map((entry, idx) => (
+                    <div
+                      key={entry.id}
+                      className="grid grid-cols-1 gap-2 rounded-xl border border-[#DECBB5] bg-[#F4E6D4] p-2.5 sm:grid-cols-6"
+                    >
+                      <input
+                        type="date"
+                        aria-label={`H2H ${idx + 1} Date`}
+                        value={entry.matchDate}
+                        onChange={(e) => {
+                          markManual('headToHead', true);
+                          markManual(`h2h.${entry.id}.matchDate`, e.target.value !== '');
+                          setForm((p) => ({
+                            ...p,
+                            headToHead: p.headToHead.map((h) =>
+                              h.id === entry.id ? { ...h, matchDate: e.target.value } : h
+                            ),
+                          }));
+                        }}
+                        className={fieldBorder(miniInputCls, `h2h.${entry.id}.matchDate`)}
+                      />
+                      <select
+                        aria-label={`H2H ${idx + 1} Home Team`}
+                        value={entry.homeTeam}
+                        onChange={(e) => {
+                          markManual('headToHead', true);
+                          markManual(`h2h.${entry.id}.homeTeam`, e.target.value !== '');
+                          setForm((p) => ({
+                            ...p,
+                            headToHead: p.headToHead.map((h) =>
+                              h.id === entry.id ? { ...h, homeTeam: e.target.value as EplTeam | '' } : h
+                            ),
+                          }));
+                        }}
+                        className={fieldBorder(miniSelectCls, `h2h.${entry.id}.homeTeam`)}
+                      >
+                        <option value="">Home Team</option>
+                        {EPL_TEAMS.map((t) => (
+                          <option key={t} value={t}>{t}</option>
+                        ))}
+                      </select>
+                      <select
+                        aria-label={`H2H ${idx + 1} Away Team`}
+                        value={entry.awayTeam}
+                        onChange={(e) => {
+                          markManual('headToHead', true);
+                          markManual(`h2h.${entry.id}.awayTeam`, e.target.value !== '');
+                          setForm((p) => ({
+                            ...p,
+                            headToHead: p.headToHead.map((h) =>
+                              h.id === entry.id ? { ...h, awayTeam: e.target.value as EplTeam | '' } : h
+                            ),
+                          }));
+                        }}
+                        className={fieldBorder(miniSelectCls, `h2h.${entry.id}.awayTeam`)}
+                      >
+                        <option value="">Away Team</option>
+                        {EPL_TEAMS.map((t) => (
+                          <option key={t} value={t}>{t}</option>
+                        ))}
+                      </select>
+                      <input
+                        type="text"
+                        placeholder="Score (e.g. 2-1)"
+                        value={entry.score}
+                        onChange={(e) => {
+                          markManual('headToHead', true);
+                          markManual(`h2h.${entry.id}.score`, e.target.value.trim() !== '');
+                          setForm((p) => ({
+                            ...p,
+                            headToHead: p.headToHead.map((h) =>
+                              h.id === entry.id ? { ...h, score: e.target.value } : h
+                            ),
+                          }));
+                        }}
+                        className={fieldBorder(miniInputCls, `h2h.${entry.id}.score`)}
+                      />
+                      <select
+                        aria-label={`H2H ${idx + 1} Result`}
+                        value={entry.matchResult}
+                        onChange={(e) => {
+                          markManual('headToHead', true);
+                          markManual(`h2h.${entry.id}.matchResult`, e.target.value !== '');
+                          setForm((p) => ({
+                            ...p,
+                            headToHead: p.headToHead.map((h) =>
+                              h.id === entry.id
+                                ? { ...h, matchResult: e.target.value as HeadToHeadEntry['matchResult'] }
+                                : h
+                            ),
+                          }));
+                        }}
+                        className={fieldBorder(miniSelectCls, `h2h.${entry.id}.matchResult`)}
+                      >
+                        <option value="">Result</option>
+                        {H2H_RESULTS.map((r) => (
+                          <option key={r} value={r}>{r}</option>
+                        ))}
+                      </select>
+                      <button
+                        type="button"
+                        aria-label="Remove H2H row"
+                        onClick={() => {
+                          markManual('headToHead', true);
+                          setForm((p) => ({
+                            ...p,
+                            headToHead: p.headToHead.filter((h) => h.id !== entry.id),
+                          }));
+                        }}
+                        className="flex h-[34px] items-center justify-center rounded-lg border border-red-200 bg-white text-[#DC2626] hover:bg-red-50"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           )}
         </section>
@@ -3531,6 +3826,15 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
             >
               {isEditing ? 'Update Record' : 'Save Record'}
             </button>
+            {!isEditing && activeSection === 'data-entry' && (
+              <button
+                type="button"
+                onClick={() => submitFormRecord(true)}
+                className="min-h-[40px] rounded-full bg-[#181A1F] px-6 py-1.5 text-sm font-bold text-[#F6C945] transition-colors hover:bg-[#2A2D35]"
+              >
+                Save & Next Team →
+              </button>
+            )}
           </div>
         </section>
       </form>

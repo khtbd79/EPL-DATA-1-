@@ -213,6 +213,12 @@ export function calculatePoissonPrediction(
       expectedTotalCorners: null,
       cornersOver95Prob: null,
       cornersUnder95Prob: null,
+      cardsAvailable: false,
+      expectedHomeCards: null,
+      expectedAwayCards: null,
+      expectedTotalCards: null,
+      cardsOver35Prob: null,
+      cardsUnder45Prob: null,
       homeToScoreProb: null,
       awayToScoreProb: null,
       homeCleanSheetProb: null,
@@ -345,8 +351,15 @@ export function calculatePoissonPrediction(
         ? clamp(away.firstHalfGoals / away.goalsScored, 0.25, 0.7)
         : 0.44;
 
-    const htLambdaHome = clamp((lambdaHome * home1HRatio + home.firstHalfGoals) / 2, 0.1, 2.2);
-    const htLambdaAway = clamp((lambdaAway * away1HRatio + away.firstHalfGoals) / 2, 0.1, 2.2);
+    const home1HAtk = isNum(away.firstHalfConceded)
+      ? (home.firstHalfGoals + away.firstHalfConceded) / 2
+      : home.firstHalfGoals;
+    const away1HAtk = isNum(home.firstHalfConceded)
+      ? (away.firstHalfGoals + home.firstHalfConceded) / 2
+      : away.firstHalfGoals;
+
+    const htLambdaHome = clamp((lambdaHome * home1HRatio + home1HAtk) / 2, 0.1, 2.2);
+    const htLambdaAway = clamp((lambdaAway * away1HRatio + away1HAtk) / 2, 0.1, 2.2);
 
     let htH = 0;
     let htD = 0;
@@ -400,6 +413,37 @@ export function calculatePoissonPrediction(
     cornersOver95Prob = roundPct(clamp(1 - under95, 0.01, 0.99));
   } else {
     limitedReasons.push('Corner markets withheld: enter Corners For & Corners Against for both teams.');
+  }
+
+  // Cards / Bookings Poisson model (requires cardsPerMatch for both teams)
+  let cardsAvailable = false;
+  let expectedHomeCards: number | null = null;
+  let expectedAwayCards: number | null = null;
+  let expectedTotalCards: number | null = null;
+  let cardsOver35Prob: number | null = null;
+  let cardsUnder45Prob: number | null = null;
+
+  if (isNum(home.cardsPerMatch) && isNum(away.cardsPerMatch)) {
+    cardsAvailable = true;
+    const hCards = isNum(away.cardsAgainstPerMatch)
+      ? (home.cardsPerMatch + away.cardsAgainstPerMatch) / 2
+      : home.cardsPerMatch;
+    const aCards = isNum(home.cardsAgainstPerMatch)
+      ? (away.cardsPerMatch + home.cardsAgainstPerMatch) / 2
+      : away.cardsPerMatch;
+    expectedHomeCards = Number(clamp(hCards, 0.3, 5.5).toFixed(2));
+    expectedAwayCards = Number(clamp(aCards, 0.3, 5.5).toFixed(2));
+    expectedTotalCards = Number((expectedHomeCards + expectedAwayCards).toFixed(2));
+
+    let under35Cards = 0;
+    let under45Cards = 0;
+    for (let c = 0; c <= 4; c++) {
+      const p = poissonPmf(c, expectedTotalCards);
+      if (c <= 3) under35Cards += p;
+      under45Cards += p;
+    }
+    cardsOver35Prob = roundPct(clamp(1 - under35Cards, 0.01, 0.99));
+    cardsUnder45Prob = roundPct(clamp(under45Cards, 0.01, 0.99));
   }
 
   const homeWinProb = roundPct(homeWin);
@@ -477,13 +521,25 @@ export function calculatePoissonPrediction(
     doubleChance12: roundPct(homeWin + awayWin),
     over05Prob: roundPct(1 - under05),
     over15Prob: roundPct(1 - under15),
-    over25Prob: roundPct(1 - under25),
+    over25Prob:
+      isNum(home.over25Pct) && isNum(away.over25Pct)
+        ? Number((roundPct(1 - under25) * 0.85 + ((home.over25Pct + away.over25Pct) / 2) * 0.15).toFixed(1))
+        : roundPct(1 - under25),
     over35Prob: roundPct(1 - under35),
     under15Prob: roundPct(under15),
-    under25Prob: roundPct(under25),
+    under25Prob:
+      isNum(home.over25Pct) && isNum(away.over25Pct)
+        ? Number((100 - (roundPct(1 - under25) * 0.85 + ((home.over25Pct + away.over25Pct) / 2) * 0.15)).toFixed(1))
+        : roundPct(under25),
     under35Prob: roundPct(under35),
-    bttsYesProb: roundPct(bttsYes),
-    bttsNoProb: roundPct(1 - bttsYes),
+    bttsYesProb:
+      isNum(home.bttsPct) && isNum(away.bttsPct)
+        ? Number((roundPct(bttsYes) * 0.85 + ((home.bttsPct + away.bttsPct) / 2) * 0.15).toFixed(1))
+        : roundPct(bttsYes),
+    bttsNoProb:
+      isNum(home.bttsPct) && isNum(away.bttsPct)
+        ? Number((100 - (roundPct(bttsYes) * 0.85 + ((home.bttsPct + away.bttsPct) / 2) * 0.15)).toFixed(1))
+        : roundPct(1 - bttsYes),
     htAvailable,
     htHomeWinProb,
     htDrawProb,
@@ -496,6 +552,12 @@ export function calculatePoissonPrediction(
     expectedTotalCorners,
     cornersOver95Prob,
     cornersUnder95Prob,
+    cardsAvailable,
+    expectedHomeCards,
+    expectedAwayCards,
+    expectedTotalCards,
+    cardsOver35Prob,
+    cardsUnder45Prob,
     homeToScoreProb: roundPct(1 - awayCleanSheet),
     awayToScoreProb: roundPct(1 - homeCleanSheet),
     homeCleanSheetProb: roundPct(homeCleanSheet),

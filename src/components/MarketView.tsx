@@ -61,6 +61,7 @@ const GROUP_DISPLAY_ORDER: Array<{ group: MarketAnalysisItem['group']; title: st
   { group: 'Other Markets', title: 'Draw No Bet & Clean Sheet' },
   { group: 'Half-Time', title: 'Half-Time Markets' },
   { group: 'Corners', title: 'Corners' },
+  { group: 'Cards', title: 'Cards (Bookings)' },
   { group: 'Match Result', title: 'Match Result (1X2)' },
   { group: 'Double Chance', title: 'Double Chance' },
   { group: 'Both Teams to Score', title: 'Both Teams to Score' },
@@ -107,7 +108,7 @@ export const MarketView: React.FC<MarketViewProps> = ({
       .filter(
         (m) =>
           m.probability !== null &&
-          !m.market.includes('Team Corners (Projected)') &&
+          !m.market.includes('(Projected)') &&
           m.probability >= 52
       )
       .sort((a, b) => {
@@ -128,22 +129,32 @@ export const MarketView: React.FC<MarketViewProps> = ({
   const renderMarketRow = (item: MarketAnalysisItem) => {
     if (!bundle) return null;
     const isTeamCorners = item.market.includes('Team Corners (Projected)');
-    const isHomeCorners =
-      isTeamCorners && selectedHomeTeam && item.market.startsWith(selectedHomeTeam);
-    const cornerVal = isTeamCorners
-      ? isHomeCorners
+    const isTeamCards = item.market.includes('Team Cards (Projected)');
+    const isTeamProjected = isTeamCorners || isTeamCards;
+    const isHomeSide =
+      isTeamProjected && selectedHomeTeam && item.market.startsWith(selectedHomeTeam);
+    const projectedVal = isTeamCorners
+      ? isHomeSide
         ? bundle.prediction.expectedHomeCorners
         : bundle.prediction.expectedAwayCorners
-      : null;
+      : isTeamCards
+        ? isHomeSide
+          ? bundle.prediction.expectedHomeCards
+          : bundle.prediction.expectedAwayCards
+        : null;
 
     const prob = isTeamCorners
-      ? cornerVal !== null
-        ? Math.min(100, Math.round((cornerVal / 10) * 100))
+      ? projectedVal !== null
+        ? Math.min(100, Math.round((projectedVal / 10) * 100))
         : null
-      : item.probability;
+      : isTeamCards
+        ? projectedVal !== null
+          ? Math.min(100, Math.round((projectedVal / 5) * 100))
+          : null
+        : item.probability;
 
-    const tier: SignalTier = isTeamCorners
-      ? cornerVal !== null
+    const tier: SignalTier = isTeamProjected
+      ? projectedVal !== null
         ? 'Good'
         : 'N/A'
       : getSignalTier(item.probability);
@@ -157,10 +168,10 @@ export const MarketView: React.FC<MarketViewProps> = ({
             {cleanLabel}
           </span>
           <div className="flex shrink-0 items-center gap-1.5">
-            {isTeamCorners ? (
-              cornerVal !== null ? (
+            {isTeamProjected ? (
+              projectedVal !== null ? (
                 <span className="rounded border border-[#DECBB5] bg-[#FBF2E6] px-1.5 py-0.5 font-mono-num text-[11px] font-extrabold text-[#181A1F]">
-                  {cornerVal}
+                  {projectedVal}
                 </span>
               ) : (
                 <span className={`rounded px-1.5 py-0.5 text-[9px] font-bold uppercase ${tierBadgeClass('N/A')}`}>
@@ -365,6 +376,13 @@ export const MarketView: React.FC<MarketViewProps> = ({
                         Total: {bundle.prediction.expectedTotalCorners}
                       </span>
                     )}
+                  {group === 'Cards' &&
+                    bundle.prediction.cardsAvailable &&
+                    bundle.prediction.expectedTotalCards !== null && (
+                      <span className="font-mono-num text-xs font-bold text-[#5E564D]">
+                        Total: {bundle.prediction.expectedTotalCards}
+                      </span>
+                    )}
                 </div>
 
                 <div className="flex flex-1 flex-col p-3">
@@ -389,21 +407,27 @@ export const MarketView: React.FC<MarketViewProps> = ({
                   </div>
                 )}
 
-                {trailingGroups.map(({ group, title, items }) => (
-                  <section
-                    key={group}
-                    className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]"
-                  >
-                    <div className="border-b border-[#E2D0BA] px-4 py-2.5">
-                      <h3 className="text-sm font-bold text-[#EAB308]">{title}</h3>
-                    </div>
-                    <div className="p-3">
-                      <div className="grid grid-cols-1 divide-y divide-[#EFE3D3] rounded-xl border border-[#DECBB5] bg-white sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-                        {items.map((item) => renderMarketRow(item))}
+                {trailingGroups.length === 2 ? (
+                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    {trailingGroups.map((g) => renderGroupCard(g))}
+                  </div>
+                ) : (
+                  trailingGroups.map(({ group, title, items }) => (
+                    <section
+                      key={group}
+                      className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]"
+                    >
+                      <div className="border-b border-[#E2D0BA] px-4 py-2.5">
+                        <h3 className="text-sm font-bold text-[#EAB308]">{title}</h3>
                       </div>
-                    </div>
-                  </section>
-                ))}
+                      <div className="p-3">
+                        <div className="grid grid-cols-1 divide-y divide-[#EFE3D3] rounded-xl border border-[#DECBB5] bg-white sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+                          {items.map((item) => renderMarketRow(item))}
+                        </div>
+                      </div>
+                    </section>
+                  ))
+                )}
               </div>
             );
           })()}

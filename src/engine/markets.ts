@@ -264,6 +264,65 @@ export function evaluateBettingMarkets(
     }
   );
 
+  // 6b. Cards / Bookings
+  const cardStats = prediction.cardsAvailable
+    ? [
+        `${home.team} Cards/M: ${home.cardsPerMatch} · ${away.team} Cards/M: ${away.cardsPerMatch}`,
+        `Expected Cards: ${prediction.expectedHomeCards} vs ${prediction.expectedAwayCards} (Total ${prediction.expectedTotalCards})`,
+      ]
+    : ['Cards / M missing for one or both teams.'];
+  const cardCompleteness = prediction.cardsAvailable ? baseCompleteness : Math.min(baseCompleteness, 30);
+  const cardConfidence: ConfidenceLevel = prediction.cardsAvailable ? prediction.confidence : 'Low';
+
+  items.push(
+    {
+      group: 'Cards',
+      market: 'Total Cards Over 3.5',
+      probability: prediction.cardsOver35Prob,
+      supportingStats: cardStats,
+      riskFactors: [...commonRisks, 'Referee strictness and match tempo heavily affect bookings.'],
+      dataCompleteness: cardCompleteness,
+      confidence: cardConfidence,
+      note: prediction.cardsAvailable ? `Projected total cards: ${prediction.expectedTotalCards}` : 'Withheld: enter Cards / M for both teams.',
+    },
+    {
+      group: 'Cards',
+      market: 'Total Cards Under 4.5',
+      probability: prediction.cardsUnder45Prob,
+      supportingStats: cardStats,
+      riskFactors: [...commonRisks, 'Derby or high-stakes matches can raise card volume.'],
+      dataCompleteness: cardCompleteness,
+      confidence: cardConfidence,
+      note: prediction.cardsAvailable ? `Projected total cards: ${prediction.expectedTotalCards}` : 'Withheld: enter Cards / M for both teams.',
+    },
+    {
+      group: 'Cards',
+      market: `${home.team} Team Cards (Projected)`,
+      probability:
+        prediction.cardsAvailable && prediction.expectedHomeCards !== null && prediction.expectedTotalCards
+          ? Number(((prediction.expectedHomeCards / prediction.expectedTotalCards) * 100).toFixed(1))
+          : null,
+      supportingStats: cardStats,
+      riskFactors: commonRisks,
+      dataCompleteness: cardCompleteness,
+      confidence: cardConfidence,
+      note: prediction.cardsAvailable ? `Projected ${prediction.expectedHomeCards} cards.` : 'Withheld: enter Cards / M for both teams.',
+    },
+    {
+      group: 'Cards',
+      market: `${away.team} Team Cards (Projected)`,
+      probability:
+        prediction.cardsAvailable && prediction.expectedAwayCards !== null && prediction.expectedTotalCards
+          ? Number(((prediction.expectedAwayCards / prediction.expectedTotalCards) * 100).toFixed(1))
+          : null,
+      supportingStats: cardStats,
+      riskFactors: commonRisks,
+      dataCompleteness: cardCompleteness,
+      confidence: cardConfidence,
+      note: prediction.cardsAvailable ? `Projected ${prediction.expectedAwayCards} cards.` : 'Withheld: enter Cards / M for both teams.',
+    }
+  );
+
   // 7. Other Markets (Team to Score, Clean Sheet, Draw No Bet)
   items.push(
     {

@@ -104,6 +104,14 @@ export async function saveMatchRecord(record: MatchRecord): Promise<void> {
   const key = buildMatchDuplicateKey(record);
   const duplicate = existing.find((r) => r.id !== record.id && buildMatchDuplicateKey(r) === key);
   if (duplicate) {
+    if (!record.opponent.trim()) {
+      await putInStore(STORE_RECORDS, {
+        ...record,
+        id: duplicate.id,
+        createdAt: duplicate.createdAt,
+      });
+      return;
+    }
     throw new Error('Duplicate match entry detected for this season, team, date, opponent, and venue.');
   }
   await putInStore(STORE_RECORDS, record);
@@ -301,11 +309,18 @@ export function matchRecordsToCsv(records: MatchRecord[]): string {
     'xGA',
     'xGOTAgainst',
     'ShotsAgainst',
+    'ShotsOnTargetAgainst',
     'CleanSheets',
     'FailedToScore',
     'CornersAgainst',
+    'FirstHalfConceded',
+    'SecondHalfConceded',
     'GKSavePct',
     'DefensiveErrors',
+    'CardsPerMatch',
+    'CardsAgainstPerMatch',
+    'BttsPct',
+    'Over25Pct',
     'PPDA',
     'OpponentPPDA',
     'PossessionPct',
@@ -355,11 +370,18 @@ export function matchRecordsToCsv(records: MatchRecord[]): string {
     r.xga,
     r.xgotAgainst,
     r.shotsAgainst,
+    r.shotsOnTargetAgainst ?? '',
     r.cleanSheets,
     r.failedToScore,
     r.cornersAgainst,
+    r.firstHalfConceded ?? '',
+    r.secondHalfConceded ?? '',
     r.gkSavePct,
     r.defensiveErrors,
+    r.cardsPerMatch ?? '',
+    r.cardsAgainstPerMatch ?? '',
+    r.bttsPct ?? '',
+    r.over25Pct ?? '',
     r.ppda,
     r.opponentPpda,
     r.possessionPct,

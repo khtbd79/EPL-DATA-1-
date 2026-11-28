@@ -214,6 +214,7 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
     'Both Teams to Score',
     'Half-Time',
     'Corners',
+    'Cards',
     'Other Markets',
   ];
 
@@ -745,11 +746,17 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
                 <ComparisonRow label="xGA" homeVal={analysisBundle.homeProfile.xga} awayVal={analysisBundle.awayProfile.xga} higherIsBetter={false} />
                 <ComparisonRow label="xGOT Against" homeVal={analysisBundle.homeProfile.xgotAgainst} awayVal={analysisBundle.awayProfile.xgotAgainst} higherIsBetter={false} />
                 <ComparisonRow label="Shots Against" homeVal={analysisBundle.homeProfile.shotsAgainst} awayVal={analysisBundle.awayProfile.shotsAgainst} higherIsBetter={false} />
+                <ComparisonRow label="Shots on Target Against" homeVal={analysisBundle.homeProfile.shotsOnTargetAgainst} awayVal={analysisBundle.awayProfile.shotsOnTargetAgainst} higherIsBetter={false} />
+                <ComparisonRow label="1st Half Conceded" homeVal={analysisBundle.homeProfile.firstHalfConceded} awayVal={analysisBundle.awayProfile.firstHalfConceded} higherIsBetter={false} />
+                <ComparisonRow label="2nd Half Conceded" homeVal={analysisBundle.homeProfile.secondHalfConceded} awayVal={analysisBundle.awayProfile.secondHalfConceded} higherIsBetter={false} />
                 <ComparisonRow label="Clean Sheets" homeVal={analysisBundle.homeProfile.cleanSheets} awayVal={analysisBundle.awayProfile.cleanSheets} />
                 <ComparisonRow label="Failed to Score" homeVal={analysisBundle.homeProfile.failedToScore} awayVal={analysisBundle.awayProfile.failedToScore} higherIsBetter={false} />
                 <ComparisonRow label="Corners Against" homeVal={analysisBundle.homeProfile.cornersAgainst} awayVal={analysisBundle.awayProfile.cornersAgainst} higherIsBetter={false} />
                 <ComparisonRow label="Goalkeeper Save %" homeVal={analysisBundle.homeProfile.gkSavePct} awayVal={analysisBundle.awayProfile.gkSavePct} suffix="%" />
                 <ComparisonRow label="Defensive Errors" homeVal={analysisBundle.homeProfile.defensiveErrors} awayVal={analysisBundle.awayProfile.defensiveErrors} higherIsBetter={false} />
+                <ComparisonRow label="Cards / Match" homeVal={analysisBundle.homeProfile.cardsPerMatch} awayVal={analysisBundle.awayProfile.cardsPerMatch} higherIsBetter={false} />
+                <ComparisonRow label="Over 2.5 Match %" homeVal={analysisBundle.homeProfile.over25Pct} awayVal={analysisBundle.awayProfile.over25Pct} suffix="%" />
+                <ComparisonRow label="BTTS Yes %" homeVal={analysisBundle.homeProfile.bttsPct} awayVal={analysisBundle.awayProfile.bttsPct} suffix="%" />
                 </div>
               </section>
 

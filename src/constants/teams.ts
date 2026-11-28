@@ -23,6 +23,29 @@ export const EPL_TEAMS = [
 
 export type EplTeam = (typeof EPL_TEAMS)[number];
 
+export const EPL_TEAM_CODES: Record<EplTeam, string> = {
+  Arsenal: 'ARS',
+  Brighton: 'BHA',
+  'Manchester City': 'MCI',
+  Liverpool: 'LIV',
+  Bournemouth: 'BOU',
+  Brentford: 'BRE',
+  'Leeds United': 'LEE',
+  Chelsea: 'CHE',
+  Everton: 'EVE',
+  'Tottenham Hotspur': 'TOT',
+  'Hull City': 'HUL',
+  'Aston Villa': 'AVL',
+  'Newcastle United': 'NEW',
+  'Coventry City': 'COV',
+  Fulham: 'FUL',
+  'Ipswich Town': 'IPS',
+  'Nottingham Forest': 'NFO',
+  Sunderland: 'SUN',
+  'Manchester United': 'MUN',
+  'Crystal Palace': 'CRY',
+};
+
 export const SEASONS = ['2026–2027'] as const;
 
 export const FORMATIONS = [

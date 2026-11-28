@@ -107,11 +107,20 @@ export interface MatchRecord {
   xga: number | null;
   xgotAgainst: number | null;
   shotsAgainst: number | null;
+  shotsOnTargetAgainst?: number | null;
   cleanSheets: number | null;
   failedToScore: number | null;
   cornersAgainst: number | null;
+  firstHalfConceded?: number | null;
+  secondHalfConceded?: number | null;
   gkSavePct: number | null;
   defensiveErrors: number | null;
+
+  // Betting Discipline & Hit Rates
+  cardsPerMatch?: number | null;
+  cardsAgainstPerMatch?: number | null;
+  bttsPct?: number | null;
+  over25Pct?: number | null;
 
   // D. Tactical Strength
   ppda: number | null;
@@ -176,11 +185,20 @@ export interface AggregatedTeamProfile {
   xgaVenue: number | null;
   xgotAgainst: number | null;
   shotsAgainst: number | null;
+  shotsOnTargetAgainst: number | null;
   cleanSheets: number | null;
   failedToScore: number | null;
   cornersAgainst: number | null;
+  firstHalfConceded: number | null;
+  secondHalfConceded: number | null;
   gkSavePct: number | null;
   defensiveErrors: number | null;
+
+  // Discipline & Betting Rates
+  cardsPerMatch: number | null;
+  cardsAgainstPerMatch: number | null;
+  bttsPct: number | null;
+  over25Pct: number | null;
 
   // Tactical
   ppda: number | null;
@@ -248,6 +266,12 @@ export interface PoissonPrediction {
   expectedTotalCorners: number | null;
   cornersOver95Prob: number | null;
   cornersUnder95Prob: number | null;
+  cardsAvailable: boolean;
+  expectedHomeCards: number | null;
+  expectedAwayCards: number | null;
+  expectedTotalCards: number | null;
+  cardsOver35Prob: number | null;
+  cardsUnder45Prob: number | null;
   homeToScoreProb: number | null;
   awayToScoreProb: number | null;
   homeCleanSheetProb: number | null;
@@ -293,6 +317,7 @@ export interface MarketAnalysisItem {
     | 'Both Teams to Score'
     | 'Half-Time'
     | 'Corners'
+    | 'Cards'
     | 'Other Markets';
   market: string;
   probability: number | null;

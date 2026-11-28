@@ -181,11 +181,40 @@ export function buildTeamProfile(
   const xgaVenue = avgField(venueRecords, (r) => r.xga);
   const xgotAgainst = avgField(teamRecords, (r) => r.xgotAgainst);
   const shotsAgainst = avgField(teamRecords, (r) => r.shotsAgainst);
+  const shotsOnTargetAgainst = avgField(teamRecords, (r) => r.shotsOnTargetAgainst);
   const cleanSheets = avgField(teamRecords, (r) => r.cleanSheets);
   const failedToScore = avgField(teamRecords, (r) => r.failedToScore);
   const cornersAgainst = avgField(teamRecords, (r) => r.cornersAgainst);
+  const firstHalfConceded = avgField(teamRecords, (r) => r.firstHalfConceded);
+  const secondHalfConceded = avgField(teamRecords, (r) => r.secondHalfConceded);
   const gkSavePct = avgField(teamRecords, (r) => r.gkSavePct);
   const defensiveErrors = avgField(teamRecords, (r) => r.defensiveErrors);
+
+  // Discipline & Betting Rates
+  const cardsPerMatch = avgField(teamRecords, (r) => r.cardsPerMatch);
+  const cardsAgainstPerMatch = avgField(teamRecords, (r) => r.cardsAgainstPerMatch);
+  const weeklyBttsPct =
+    teamWeeklyMatches.length > 0
+      ? Number(
+          (
+            (teamWeeklyMatches.filter((wm) => wm.teamGoals > 0 && wm.opponentGoals > 0).length /
+              teamWeeklyMatches.length) *
+            100
+          ).toFixed(1)
+        )
+      : null;
+  const weeklyOver25Pct =
+    teamWeeklyMatches.length > 0
+      ? Number(
+          (
+            (teamWeeklyMatches.filter((wm) => wm.teamGoals + wm.opponentGoals >= 3).length /
+              teamWeeklyMatches.length) *
+            100
+          ).toFixed(1)
+        )
+      : null;
+  const bttsPct = avgField(teamRecords, (r) => r.bttsPct) ?? weeklyBttsPct;
+  const over25Pct = avgField(teamRecords, (r) => r.over25Pct) ?? weeklyOver25Pct;
 
   // Tactical
   const ppda = avgField(teamRecords, (r) => r.ppda);
@@ -280,11 +309,18 @@ export function buildTeamProfile(
     xga,
     xgotAgainst,
     shotsAgainst,
+    shotsOnTargetAgainst,
     cleanSheets,
     failedToScore,
     cornersAgainst,
+    firstHalfConceded,
+    secondHalfConceded,
     gkSavePct,
     defensiveErrors,
+    cardsPerMatch,
+    cardsAgainstPerMatch,
+    bttsPct,
+    over25Pct,
     ppda,
     opponentPpda,
     possessionPct,
@@ -347,11 +383,18 @@ export function buildTeamProfile(
     xgaVenue,
     xgotAgainst,
     shotsAgainst,
+    shotsOnTargetAgainst,
     cleanSheets,
     failedToScore,
     cornersAgainst,
+    firstHalfConceded,
+    secondHalfConceded,
     gkSavePct,
     defensiveErrors,
+    cardsPerMatch,
+    cardsAgainstPerMatch,
+    bttsPct,
+    over25Pct,
     ppda,
     opponentPpda,
     possessionPct,
