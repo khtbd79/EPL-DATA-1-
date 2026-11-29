@@ -7,6 +7,7 @@ export type NavSection =
   | 'data-entry'
   | 'match-analysis'
   | 'market'
+  | 'instructions'
   | 'settings';
 
 export type HomeAway = 'Home' | 'Away';
@@ -94,6 +95,7 @@ export interface MatchRecord {
 
   // B. Attacking Strength
   xg: number | null;
+  npXg?: number | null;
   xgot: number | null;
   shots: number | null;
   shotsOnTarget: number | null;
@@ -114,9 +116,11 @@ export interface MatchRecord {
   firstHalfConceded?: number | null;
   secondHalfConceded?: number | null;
   gkSavePct: number | null;
+  gkPsxgGa?: number | null;
   defensiveErrors: number | null;
 
   // Betting Discipline & Hit Rates
+  xpts?: number | null;
   cardsPerMatch?: number | null;
   cardsAgainstPerMatch?: number | null;
   bttsPct?: number | null;
@@ -170,6 +174,7 @@ export interface AggregatedTeamProfile {
 
   // Attacking
   xg: number | null;
+  npXg: number | null;
   xgVenue: number | null;
   xgot: number | null;
   shots: number | null;
@@ -182,6 +187,7 @@ export interface AggregatedTeamProfile {
 
   // Defensive
   xga: number | null;
+  xgd: number | null;
   xgaVenue: number | null;
   xgotAgainst: number | null;
   shotsAgainst: number | null;
@@ -192,9 +198,11 @@ export interface AggregatedTeamProfile {
   firstHalfConceded: number | null;
   secondHalfConceded: number | null;
   gkSavePct: number | null;
+  gkPsxgGa: number | null;
   defensiveErrors: number | null;
 
   // Discipline & Betting Rates
+  xpts: number | null;
   cardsPerMatch: number | null;
   cardsAgainstPerMatch: number | null;
   bttsPct: number | null;

@@ -5,7 +5,6 @@ import {
   EPL_TEAMS,
   FORMATIONS,
   getFormationLines,
-  MOTIVATION_OPTIONS,
   SEASONS,
   type EplTeam,
   type TacticalPosGroup,
@@ -26,7 +25,6 @@ import type {
   FormToken,
   HomeAway,
   MatchRecord,
-  MotivationLevel,
   NavSection,
   PlayerAbsence,
   StandingSplit,
@@ -71,6 +69,7 @@ function createEmptyForm(team: EplTeam | '' = ''): MatchRecord {
     leaguePosition: null,
     opponentStrength: '',
     xg: null,
+    npXg: null,
     xgot: null,
     shots: null,
     shotsOnTarget: null,
@@ -89,7 +88,9 @@ function createEmptyForm(team: EplTeam | '' = ''): MatchRecord {
     firstHalfConceded: null,
     secondHalfConceded: null,
     gkSavePct: null,
+    gkPsxgGa: null,
     defensiveErrors: null,
+    xpts: null,
     cardsPerMatch: null,
     cardsAgainstPerMatch: null,
     bttsPct: null,
@@ -286,92 +287,37 @@ function deriveVenuePerf(
   };
 }
 
-type SheetTabKey = 'core' | 'shooting' | 'tactical' | 'homeAway' | 'odds';
-
 interface SheetColumnDef {
   key: string;
   label: string;
+  bnLabel: string;
   tooltip: string;
-  kind: 'number' | 'text' | 'formation' | 'motivation';
   step?: string;
   min?: string;
   max?: string;
   integer?: boolean;
+  readOnly?: boolean;
   widthClass: string;
-  placeholder?: string;
 }
 
-const SHEET_TABS: Array<{ id: SheetTabKey; label: string }> = [
-  { id: 'core', label: 'Core Betting' },
-  { id: 'shooting', label: 'Shooting & GK' },
-  { id: 'tactical', label: 'Tactical & Info' },
-  { id: 'homeAway', label: 'Home / Away' },
-  { id: 'odds', label: 'Market Odds' },
+const ESSENTIAL_SHEET_COLUMNS: SheetColumnDef[] = [
+  { key: 'xg', label: 'xG', bnLabel: 'প্রত্যাশিত গোল', tooltip: 'Expected Goals per match', step: '0.01', min: '0', widthClass: 'w-[64px]' },
+  { key: 'xga', label: 'xGA', bnLabel: 'প্রত্যাশিত গোল বিপক্ষে', tooltip: 'Expected Goals Conceded per match', step: '0.01', min: '0', widthClass: 'w-[68px]' },
+  { key: 'npXg', label: 'NP-xG', bnLabel: 'পেনাল্টি ছাড়া xG', tooltip: 'Non-Penalty Expected Goals per match', step: '0.01', min: '0', widthClass: 'w-[66px]' },
+  { key: 'xgot', label: 'xGOT', bnLabel: 'লক্ষ্যে শটের xG', tooltip: 'Expected Goals on Target (Shot placement quality)', step: '0.01', min: '0', widthClass: 'w-[66px]' },
+  { key: 'xgd', label: 'xGD', bnLabel: 'xG ব্যবধান', tooltip: 'Expected Goal Difference (Auto: xG − xGA)', readOnly: true, widthClass: 'w-[60px]' },
+  { key: 'xpts', label: 'xPTS', bnLabel: 'প্রত্যাশিত পয়েন্ট', tooltip: 'Expected Points', step: '0.01', min: '0', widthClass: 'w-[64px]' },
+  { key: 'bigChancesCreated', label: 'BCC', bnLabel: 'বড় সুযোগ তৈরি', tooltip: 'Big Chances Created per match', step: '0.1', min: '0', widthClass: 'w-[62px]' },
+  { key: 'bigChancesMissed', label: 'BCM', bnLabel: 'বড় সুযোগ নষ্ট', tooltip: 'Big Chances Missed per match', step: '0.1', min: '0', widthClass: 'w-[62px]' },
+  { key: 'gkPsxgGa', label: 'PSxG-GA', bnLabel: 'গোলকিপার PSxG-GA', tooltip: 'Goalkeeper Post-Shot xG minus Goals Allowed (+ = strong keeper)', step: '0.01', widthClass: 'w-[72px]' },
+  { key: 'ppda', label: 'PPDA', bnLabel: 'প্রেসিং তীব্রতা', tooltip: 'Passes Allowed Per Defensive Action', step: '0.1', min: '0', widthClass: 'w-[62px]' },
+  { key: 'setPieceGoals', label: 'SP', bnLabel: 'সেট-পিস গোল', tooltip: 'Set-Piece Goals (Dead-ball & corner threat)', step: '1', min: '0', integer: true, widthClass: 'w-[60px]' },
+  { key: 'restDays', label: 'Rest', bnLabel: 'বিশ্রামের দিন', tooltip: 'Rest Days / Fixture Congestion', step: '1', min: '0', integer: true, widthClass: 'w-[60px]' },
+  { key: 'over25Pct', label: 'O2.5%', bnLabel: '২.৫+ গোল %', tooltip: 'Over 2.5 Goals % (Auto-filled from weekly scores)', step: '0.1', min: '0', max: '100', widthClass: 'w-[62px]' },
+  { key: 'bttsPct', label: 'BTTS%', bnLabel: 'উভয় দল গোল %', tooltip: 'Both Teams To Score % (Auto-filled from weekly scores)', step: '0.1', min: '0', max: '100', widthClass: 'w-[64px]' },
+  { key: 'cleanSheets', label: 'CS', bnLabel: 'ক্লিন শিট', tooltip: 'Clean Sheets (Auto-filled from weekly scores)', step: '1', min: '0', integer: true, widthClass: 'w-[56px]' },
+  { key: 'failedToScore', label: 'FTS', bnLabel: 'গোলহীন ম্যাচ', tooltip: 'Failed to Score matches (Auto-filled from weekly scores)', step: '1', min: '0', integer: true, widthClass: 'w-[58px]' },
 ];
-
-const SHEET_COLUMNS: Record<SheetTabKey, SheetColumnDef[]> = {
-  core: [
-    { key: 'xg', label: 'xG', tooltip: 'Expected Goals per match', kind: 'number', step: '0.01', min: '0', widthClass: 'w-[66px]' },
-    { key: 'xga', label: 'xGA', tooltip: 'Expected Goals Conceded per match', kind: 'number', step: '0.01', min: '0', widthClass: 'w-[66px]' },
-    { key: 'over25Pct', label: 'O2.5%', tooltip: 'Over 2.5 Goals % (0–100)', kind: 'number', step: '0.1', min: '0', max: '100', widthClass: 'w-[68px]' },
-    { key: 'bttsPct', label: 'BTTS%', tooltip: 'Both Teams To Score % (0–100)', kind: 'number', step: '0.1', min: '0', max: '100', widthClass: 'w-[68px]' },
-    { key: 'firstHalfGoals', label: '1H GF', tooltip: '1st Half Goals Scored / match', kind: 'number', step: '0.01', min: '0', widthClass: 'w-[66px]' },
-    { key: 'firstHalfConceded', label: '1H GA', tooltip: '1st Half Goals Conceded / match', kind: 'number', step: '0.01', min: '0', widthClass: 'w-[66px]' },
-    { key: 'secondHalfGoals', label: '2H GF', tooltip: '2nd Half Goals Scored / match', kind: 'number', step: '0.01', min: '0', widthClass: 'w-[66px]' },
-    { key: 'secondHalfConceded', label: '2H GA', tooltip: '2nd Half Goals Conceded / match', kind: 'number', step: '0.01', min: '0', widthClass: 'w-[66px]' },
-    { key: 'cleanSheets', label: 'CS', tooltip: 'Clean Sheets', kind: 'number', step: '1', min: '0', integer: true, widthClass: 'w-[56px]' },
-    { key: 'failedToScore', label: 'FTS', tooltip: 'Failed To Score matches', kind: 'number', step: '1', min: '0', integer: true, widthClass: 'w-[56px]' },
-    { key: 'cornersFor', label: 'CRN F', tooltip: 'Corners Won / match', kind: 'number', step: '0.1', min: '0', widthClass: 'w-[66px]' },
-    { key: 'cornersAgainst', label: 'CRN A', tooltip: 'Corners Conceded / match', kind: 'number', step: '0.1', min: '0', widthClass: 'w-[66px]' },
-    { key: 'cardsPerMatch', label: 'CRD', tooltip: 'Cards Committed / match', kind: 'number', step: '0.1', min: '0', widthClass: 'w-[64px]' },
-    { key: 'cardsAgainstPerMatch', label: 'CRD A', tooltip: 'Opponent Cards Drawn / match', kind: 'number', step: '0.1', min: '0', widthClass: 'w-[66px]' },
-  ],
-  shooting: [
-    { key: 'shots', label: 'SH', tooltip: 'Shots / match', kind: 'number', step: '0.1', min: '0', widthClass: 'w-[68px]' },
-    { key: 'shotsOnTarget', label: 'SOT', tooltip: 'Shots on Target / match', kind: 'number', step: '0.1', min: '0', widthClass: 'w-[68px]' },
-    { key: 'shotsAgainst', label: 'SH A', tooltip: 'Shots Conceded / match', kind: 'number', step: '0.1', min: '0', widthClass: 'w-[68px]' },
-    { key: 'shotsOnTargetAgainst', label: 'SOT A', tooltip: 'Shots on Target Conceded / match', kind: 'number', step: '0.1', min: '0', widthClass: 'w-[70px]' },
-    { key: 'gkSavePct', label: 'GK%', tooltip: 'Goalkeeper Save % (0–100)', kind: 'number', step: '0.1', min: '0', max: '100', widthClass: 'w-[70px]' },
-    { key: 'xgot', label: 'xGOT', tooltip: 'Expected Goals on Target For', kind: 'number', step: '0.01', min: '0', widthClass: 'w-[70px]' },
-    { key: 'xgotAgainst', label: 'xGOT A', tooltip: 'Expected Goals on Target Conceded', kind: 'number', step: '0.01', min: '0', widthClass: 'w-[72px]' },
-    { key: 'bigChancesCreated', label: 'BCC', tooltip: 'Big Chances Created / match', kind: 'number', step: '0.1', min: '0', widthClass: 'w-[68px]' },
-    { key: 'bigChancesMissed', label: 'BCM', tooltip: 'Big Chances Missed / match', kind: 'number', step: '0.1', min: '0', widthClass: 'w-[68px]' },
-    { key: 'defensiveErrors', label: 'ERR', tooltip: 'Defensive Errors / match', kind: 'number', step: '0.1', min: '0', widthClass: 'w-[68px]' },
-  ],
-  tactical: [
-    { key: 'ppda', label: 'PPDA', tooltip: 'Passes Allowed Per Defensive Action', kind: 'number', step: '0.1', min: '0', widthClass: 'w-[68px]' },
-    { key: 'opponentPpda', label: 'Opp PPDA', tooltip: 'Opponent PPDA faced', kind: 'number', step: '0.1', min: '0', widthClass: 'w-[78px]' },
-    { key: 'possessionPct', label: 'Poss%', tooltip: 'Possession % (0–100)', kind: 'number', step: '0.1', min: '0', max: '100', widthClass: 'w-[68px]' },
-    { key: 'formation', label: 'Formation', tooltip: 'Primary Tactical Formation', kind: 'formation', widthClass: 'w-[106px]' },
-    { key: 'setPieceGoals', label: 'SetPc', tooltip: 'Set-Piece Goals', kind: 'number', step: '0.1', min: '0', widthClass: 'w-[66px]' },
-    { key: 'restDays', label: 'Rest', tooltip: 'Days of Rest', kind: 'number', step: '1', min: '0', integer: true, widthClass: 'w-[60px]' },
-    { key: 'motivation', label: 'Motiv.', tooltip: 'Match / Season Motivation', kind: 'motivation', widthClass: 'w-[122px]' },
-    { key: 'coachName', label: 'Coach', tooltip: 'Head Coach Name', kind: 'text', widthClass: 'w-[148px]', placeholder: 'Coach' },
-  ],
-  homeAway: [
-    { key: 'h_gs', label: 'H GF/M', tooltip: 'Home Goals Scored / match', kind: 'number', step: '0.01', min: '0', widthClass: 'w-[76px]' },
-    { key: 'h_gc', label: 'H GA/M', tooltip: 'Home Goals Conceded / match', kind: 'number', step: '0.01', min: '0', widthClass: 'w-[76px]' },
-    { key: 'h_ppg', label: 'H PPG', tooltip: 'Home Points Per Game', kind: 'number', step: '0.01', min: '0', widthClass: 'w-[74px]' },
-    { key: 'h_pos', label: 'H Pos', tooltip: 'Home Table Position (1–20)', kind: 'number', step: '1', min: '1', max: '20', integer: true, widthClass: 'w-[68px]' },
-    { key: 'a_gs', label: 'A GF/M', tooltip: 'Away Goals Scored / match', kind: 'number', step: '0.01', min: '0', widthClass: 'w-[76px]' },
-    { key: 'a_gc', label: 'A GA/M', tooltip: 'Away Goals Conceded / match', kind: 'number', step: '0.01', min: '0', widthClass: 'w-[76px]' },
-    { key: 'a_ppg', label: 'A PPG', tooltip: 'Away Points Per Game', kind: 'number', step: '0.01', min: '0', widthClass: 'w-[74px]' },
-    { key: 'a_pos', label: 'A Pos', tooltip: 'Away Table Position (1–20)', kind: 'number', step: '1', min: '1', max: '20', integer: true, widthClass: 'w-[68px]' },
-  ],
-  odds: [
-    { key: 'odd_homeWin', label: '1', tooltip: 'Home Win Odds', kind: 'number', step: '0.01', min: '1', widthClass: 'w-[68px]' },
-    { key: 'odd_draw', label: 'X', tooltip: 'Draw Odds', kind: 'number', step: '0.01', min: '1', widthClass: 'w-[68px]' },
-    { key: 'odd_awayWin', label: '2', tooltip: 'Away Win Odds', kind: 'number', step: '0.01', min: '1', widthClass: 'w-[68px]' },
-    { key: 'odd_over25', label: 'O2.5', tooltip: 'Over 2.5 Goals Odds', kind: 'number', step: '0.01', min: '1', widthClass: 'w-[68px]' },
-    { key: 'odd_under25', label: 'U2.5', tooltip: 'Under 2.5 Goals Odds', kind: 'number', step: '0.01', min: '1', widthClass: 'w-[68px]' },
-    { key: 'odd_bttsYes', label: 'BTTS Y', tooltip: 'BTTS Yes Odds', kind: 'number', step: '0.01', min: '1', widthClass: 'w-[70px]' },
-    { key: 'odd_bttsNo', label: 'BTTS N', tooltip: 'BTTS No Odds', kind: 'number', step: '0.01', min: '1', widthClass: 'w-[70px]' },
-    { key: 'odd_doubleChance1X', label: '1X', tooltip: 'Double Chance 1X Odds', kind: 'number', step: '0.01', min: '1', widthClass: 'w-[66px]' },
-    { key: 'odd_doubleChanceX2', label: 'X2', tooltip: 'Double Chance X2 Odds', kind: 'number', step: '0.01', min: '1', widthClass: 'w-[66px]' },
-    { key: 'odd_doubleChance12', label: '12', tooltip: 'Double Chance 12 Odds', kind: 'number', step: '0.01', min: '1', widthClass: 'w-[66px]' },
-    { key: 'odd_cornersOverUnder', label: 'CRN O/U', tooltip: 'Corners Over/Under Odds', kind: 'number', step: '0.01', min: '1', widthClass: 'w-[74px]' },
-  ],
-};
 
 export const DataEntryView: React.FC<DataEntryViewProps> = ({
   activeSection,
@@ -397,7 +343,6 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
   const [, setAutoFilledFields] = useState<Set<string>>(() => new Set());
   const [isEditing, setIsEditing] = useState(false);
   const [, setFormationMode] = useState<'preset' | 'custom'>('preset');
-  const [activeSheetTab, setActiveSheetTab] = useState<SheetTabKey>('core');
   const [sheetDrafts, setSheetDrafts] = useState<Partial<Record<EplTeam, Record<string, string>>>>({});
   const [sheetManualKeys, setSheetManualKeys] = useState<Partial<Record<EplTeam, Set<string>>>>({});
   const [dirtySheetTeams, setDirtySheetTeams] = useState<Set<EplTeam>>(() => new Set());
@@ -1276,7 +1221,13 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
       const hasXg = clubRecords.some((r) => r.xg !== null);
       const hasXga = clubRecords.some((r) => r.xga !== null);
       const hasExtra = clubRecords.some(
-        (r) => r.firstHalfGoals !== null || r.cornersFor !== null || (r.cardsPerMatch ?? null) !== null
+        (r) =>
+          (r.npXg ?? null) !== null ||
+          (r.xpts ?? null) !== null ||
+          r.bigChancesCreated !== null ||
+          (r.gkPsxgGa ?? null) !== null ||
+          r.ppda !== null ||
+          r.restDays !== null
       );
       if (hasXg && hasXga && hasExtra) {
         map.set(club, 'ready');
@@ -1304,8 +1255,6 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
     const out = {} as Record<EplTeam, { values: Record<string, string>; autoKeys: Set<string> }>;
 
     for (const club of EPL_TEAMS) {
-      const derivedHome = deriveVenuePerf(club, 'Home', standings, weeklyMatches, records);
-      const derivedAway = deriveVenuePerf(club, 'Away', standings, weeklyMatches, records);
       const profile = buildTeamProfile(club, 'Home', '', club, records, standings, weeklyMatches);
 
       const teamWeekly = weeklyMatches.filter((wm) => wm.team === club || wm.opponent === club);
@@ -1313,6 +1262,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
         teamWeekly.length > 0
           ? teamWeekly.filter((wm) => (wm.team === club ? wm.opponentGoals === 0 : wm.teamGoals === 0)).length
           : null;
+
       const weeklyFailedToScore =
         teamWeekly.length > 0
           ? teamWeekly.filter((wm) => (wm.team === club ? wm.teamGoals === 0 : wm.opponentGoals === 0)).length
@@ -1329,69 +1279,32 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
           ? standingPlayed
           : null;
 
-      const savedOppFormation =
-        records.find((r) => r.opponent === club && r.opponentFormation?.trim())?.opponentFormation?.trim() ?? '';
-
       const resolvedCleanSheets = profile.cleanSheets ?? weeklyCleanSheets ?? standingCleanSheets;
       const resolvedFailedToScore = profile.failedToScore ?? weeklyFailedToScore ?? standingFailedToScore;
-      const resolvedFormation = profile.formation || savedOppFormation || '';
-      const resolvedCoachName = profile.coachName || EPL_2026_27_ROSTERS[club].coach;
 
       const values: Record<string, string> = {
         xg: numVal(profile.xg),
         xga: numVal(profile.xga),
-        over25Pct: numVal(profile.over25Pct),
-        bttsPct: numVal(profile.bttsPct),
-        firstHalfGoals: numVal(profile.firstHalfGoals),
-        firstHalfConceded: numVal(profile.firstHalfConceded),
-        secondHalfGoals: numVal(profile.secondHalfGoals),
-        secondHalfConceded: numVal(profile.secondHalfConceded),
-        cleanSheets: numVal(resolvedCleanSheets),
-        failedToScore: numVal(resolvedFailedToScore),
-        cornersFor: numVal(profile.cornersFor),
-        cornersAgainst: numVal(profile.cornersAgainst),
-        cardsPerMatch: numVal(profile.cardsPerMatch),
-        cardsAgainstPerMatch: numVal(profile.cardsAgainstPerMatch),
-        shots: numVal(profile.shots),
-        shotsOnTarget: numVal(profile.shotsOnTarget),
-        shotsAgainst: numVal(profile.shotsAgainst),
-        shotsOnTargetAgainst: numVal(profile.shotsOnTargetAgainst),
-        gkSavePct: numVal(profile.gkSavePct),
+        npXg: numVal(profile.npXg),
         xgot: numVal(profile.xgot),
-        xgotAgainst: numVal(profile.xgotAgainst),
+        xgd:
+          profile.xgd !== null
+            ? `${profile.xgd > 0 ? '+' : ''}${profile.xgd.toFixed(2)}`
+            : '',
+        xpts: numVal(profile.xpts),
         bigChancesCreated: numVal(profile.bigChancesCreated),
         bigChancesMissed: numVal(profile.bigChancesMissed),
-        defensiveErrors: numVal(profile.defensiveErrors),
+        gkPsxgGa: numVal(profile.gkPsxgGa),
         ppda: numVal(profile.ppda),
-        opponentPpda: numVal(profile.opponentPpda),
-        possessionPct: numVal(profile.possessionPct),
-        formation: resolvedFormation,
         setPieceGoals: numVal(profile.setPieceGoals),
         restDays: numVal(profile.restDays),
-        motivation: profile.motivation ?? '',
-        coachName: resolvedCoachName,
-        h_gs: numVal(derivedHome.goalsScored),
-        h_gc: numVal(derivedHome.goalsConceded),
-        h_ppg: numVal(derivedHome.pointsPerGame),
-        h_pos: numVal(derivedHome.leaguePosition),
-        a_gs: numVal(derivedAway.goalsScored),
-        a_gc: numVal(derivedAway.goalsConceded),
-        a_ppg: numVal(derivedAway.pointsPerGame),
-        a_pos: numVal(derivedAway.leaguePosition),
-        odd_homeWin: numVal(profile.marketOdds?.homeWin ?? null),
-        odd_draw: numVal(profile.marketOdds?.draw ?? null),
-        odd_awayWin: numVal(profile.marketOdds?.awayWin ?? null),
-        odd_over25: numVal(profile.marketOdds?.over25 ?? null),
-        odd_under25: numVal(profile.marketOdds?.under25 ?? null),
-        odd_bttsYes: numVal(profile.marketOdds?.bttsYes ?? null),
-        odd_bttsNo: numVal(profile.marketOdds?.bttsNo ?? null),
-        odd_doubleChance1X: numVal(profile.marketOdds?.doubleChance1X ?? null),
-        odd_doubleChanceX2: numVal(profile.marketOdds?.doubleChanceX2 ?? null),
-        odd_doubleChance12: numVal(profile.marketOdds?.doubleChance12 ?? null),
-        odd_cornersOverUnder: numVal(profile.marketOdds?.cornersOverUnder ?? null),
+        over25Pct: numVal(profile.over25Pct),
+        bttsPct: numVal(profile.bttsPct),
+        cleanSheets: numVal(resolvedCleanSheets),
+        failedToScore: numVal(resolvedFailedToScore),
       };
 
-      const autoKeys = new Set<string>();
+      const autoKeys = new Set<string>(['xgd']);
       for (const [k, v] of Object.entries(values)) {
         if (v.trim() !== '') autoKeys.add(k);
       }
@@ -1444,13 +1357,10 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
   ): Promise<boolean> => {
     const baseline = sheetBaselineMap[club];
     const draft = overrideDraft ?? sheetDrafts[club] ?? baseline.values;
-    const manualSet = sheetManualKeys[club];
 
     const pctChecks: Array<[string, string]> = [
       ['over25Pct', 'Over 2.5 %'],
       ['bttsPct', 'BTTS %'],
-      ['gkSavePct', 'GK Save %'],
-      ['possessionPct', 'Possession %'],
     ];
     for (const [k, label] of pctChecks) {
       const n = parseNum(draft[k] ?? '');
@@ -1459,26 +1369,11 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
         return false;
       }
     }
-    const posChecks: Array<[string, string]> = [
-      ['h_pos', 'Home Position'],
-      ['a_pos', 'Away Position'],
-    ];
-    for (const [k, label] of posChecks) {
-      const n = parseNum(draft[k] ?? '', true);
-      if (n !== null && (n < 1 || n > 20)) {
-        setSheetStatus({ type: 'error', text: `${club}: ${label} must be between 1 and 20.` });
-        return false;
-      }
-    }
 
     const existingHomeRec = records.find(
       (r) => r.team === club && !r.opponent.trim() && (r.homeAway === 'Home' || r.homeAway === '')
     );
-    const existingAwayRec = records.find(
-      (r) => r.team === club && !r.opponent.trim() && r.homeAway === 'Away'
-    );
-    const derivedHome = deriveVenuePerf(club, 'Home', standings, weeklyMatches, records);
-    const derivedAway = deriveVenuePerf(club, 'Away', standings, weeklyMatches, records);
+    const derivedOverall = deriveVenuePerf(club, 'Home', standings, weeklyMatches, records);
 
     const nowIso = new Date().toISOString();
     const todayDate = nowIso.slice(0, 10);
@@ -1494,89 +1389,32 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
       matchDate: baseHome.matchDate || todayDate,
       last5Matches: baseHome.last5Matches.some((t) => t !== '')
         ? baseHome.last5Matches
-        : derivedHome.last5,
-      goalsScored: parseNum(draft.h_gs ?? ''),
-      goalsConceded: parseNum(draft.h_gc ?? ''),
-      pointsPerGame: parseNum(draft.h_ppg ?? ''),
-      leaguePosition: parseNum(draft.h_pos ?? '', true),
+        : derivedOverall.last5,
+      goalsScored: baseHome.goalsScored ?? derivedOverall.goalsScored,
+      goalsConceded: baseHome.goalsConceded ?? derivedOverall.goalsConceded,
+      pointsPerGame: baseHome.pointsPerGame ?? derivedOverall.pointsPerGame,
+      leaguePosition: baseHome.leaguePosition ?? derivedOverall.leaguePosition,
       xg: parseNum(draft.xg ?? ''),
       xga: parseNum(draft.xga ?? ''),
-      over25Pct: parseNum(draft.over25Pct ?? ''),
-      bttsPct: parseNum(draft.bttsPct ?? ''),
-      firstHalfGoals: parseNum(draft.firstHalfGoals ?? ''),
-      firstHalfConceded: parseNum(draft.firstHalfConceded ?? ''),
-      secondHalfGoals: parseNum(draft.secondHalfGoals ?? ''),
-      secondHalfConceded: parseNum(draft.secondHalfConceded ?? ''),
-      cleanSheets: parseNum(draft.cleanSheets ?? '', true),
-      failedToScore: parseNum(draft.failedToScore ?? '', true),
-      cornersFor: parseNum(draft.cornersFor ?? ''),
-      cornersAgainst: parseNum(draft.cornersAgainst ?? ''),
-      cardsPerMatch: parseNum(draft.cardsPerMatch ?? ''),
-      cardsAgainstPerMatch: parseNum(draft.cardsAgainstPerMatch ?? ''),
-      shots: parseNum(draft.shots ?? ''),
-      shotsOnTarget: parseNum(draft.shotsOnTarget ?? ''),
-      shotsAgainst: parseNum(draft.shotsAgainst ?? ''),
-      shotsOnTargetAgainst: parseNum(draft.shotsOnTargetAgainst ?? ''),
-      gkSavePct: parseNum(draft.gkSavePct ?? ''),
+      npXg: parseNum(draft.npXg ?? ''),
       xgot: parseNum(draft.xgot ?? ''),
-      xgotAgainst: parseNum(draft.xgotAgainst ?? ''),
+      xpts: parseNum(draft.xpts ?? ''),
       bigChancesCreated: parseNum(draft.bigChancesCreated ?? ''),
       bigChancesMissed: parseNum(draft.bigChancesMissed ?? ''),
-      defensiveErrors: parseNum(draft.defensiveErrors ?? ''),
+      gkPsxgGa: parseNum(draft.gkPsxgGa ?? ''),
       ppda: parseNum(draft.ppda ?? ''),
-      opponentPpda: parseNum(draft.opponentPpda ?? ''),
-      possessionPct: parseNum(draft.possessionPct ?? ''),
-      formation: (draft.formation ?? '').trim(),
-      setPieceGoals: parseNum(draft.setPieceGoals ?? ''),
+      setPieceGoals: parseNum(draft.setPieceGoals ?? '', true),
       restDays: parseNum(draft.restDays ?? '', true),
-      motivation: (draft.motivation ?? '') as MotivationLevel | '',
-      coachName: (draft.coachName ?? '').trim(),
-      marketOdds: {
-        homeWin: parseNum(draft.odd_homeWin ?? ''),
-        draw: parseNum(draft.odd_draw ?? ''),
-        awayWin: parseNum(draft.odd_awayWin ?? ''),
-        over25: parseNum(draft.odd_over25 ?? ''),
-        under25: parseNum(draft.odd_under25 ?? ''),
-        bttsYes: parseNum(draft.odd_bttsYes ?? ''),
-        bttsNo: parseNum(draft.odd_bttsNo ?? ''),
-        doubleChance1X: parseNum(draft.odd_doubleChance1X ?? ''),
-        doubleChanceX2: parseNum(draft.odd_doubleChanceX2 ?? ''),
-        doubleChance12: parseNum(draft.odd_doubleChance12 ?? ''),
-        cornersOverUnder: parseNum(draft.odd_cornersOverUnder ?? ''),
-      },
+      over25Pct: parseNum(draft.over25Pct ?? ''),
+      bttsPct: parseNum(draft.bttsPct ?? ''),
+      cleanSheets: parseNum(draft.cleanSheets ?? '', true),
+      failedToScore: parseNum(draft.failedToScore ?? '', true),
       createdAt: existingHomeRec?.createdAt ?? nowIso,
       updatedAt: nowIso,
     };
 
     try {
       await onSaveRecord(homePayload);
-
-      const awayTouched = ['a_gs', 'a_gc', 'a_ppg', 'a_pos'].some(
-        (k) => Boolean(manualSet?.has(k)) || (draft[k] ?? '') !== (baseline.values[k] ?? '')
-      );
-      if (awayTouched || existingAwayRec) {
-        const baseAway = existingAwayRec ?? createEmptyForm(club);
-        const awayPayload: MatchRecord = {
-          ...baseAway,
-          team: club,
-          opponent: '',
-          homeAway: 'Away',
-          homeAwayPerformance: 'Away',
-          matchResult: baseAway.matchResult || 'Upcoming',
-          matchDate: baseAway.matchDate || homePayload.matchDate,
-          last5Matches: baseAway.last5Matches.some((t) => t !== '')
-            ? baseAway.last5Matches
-            : derivedAway.last5,
-          goalsScored: parseNum(draft.a_gs ?? ''),
-          goalsConceded: parseNum(draft.a_gc ?? ''),
-          pointsPerGame: parseNum(draft.a_ppg ?? ''),
-          leaguePosition: parseNum(draft.a_pos ?? '', true),
-          coachName: homePayload.coachName,
-          createdAt: existingAwayRec?.createdAt ?? nowIso,
-          updatedAt: nowIso,
-        };
-        await onSaveRecord(awayPayload);
-      }
 
       setDirtySheetTeams((prev) => {
         if (!prev.has(club)) return prev;
@@ -2193,13 +2031,13 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
       </section>
       )}
 
-      {/* STEP 2: EXCEL-SHEET TEAM DATA ENTRY */}
+      {/* STEP 2: EXCEL-SHEET TEAM DATA ENTRY (Essential Betting Only) */}
       {activeSection === 'data-entry' && (
       <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
         <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#E2D0BA] px-4 py-2.5 sm:px-5">
           <div className="flex flex-wrap items-center gap-2.5">
             <h2 className="text-sm font-bold text-[#EAB308] sm:text-base">
-              Team Data Sheet
+              Essential Betting Sheet
             </h2>
             <span className="font-mono-num text-xs font-medium text-[#5E564D]">
               {readyTeamsCount} / 20 Ready
@@ -2216,32 +2054,6 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
             )}
           </div>
 
-          <div
-            className="inline-flex flex-wrap rounded-full border border-[#DECBB5] bg-white p-0.5"
-            role="tablist"
-            aria-label="Team Data Sheet Categories"
-          >
-            {SHEET_TABS.map((tab) => {
-              const active = activeSheetTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setActiveSheetTab(tab.id)}
-                  className={`h-[24px] rounded-full px-2.5 text-[11px] font-bold transition-colors ${
-                    active
-                      ? 'bg-[#F6C945] text-[#181A1F]'
-                      : 'text-[#5E564D] hover:text-[#181A1F]'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
-
           <div className="flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#5E564D]">
               <span className="h-3 w-3 rounded border border-[#DECBB5] bg-white" />
@@ -2249,7 +2061,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
             </span>
             <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#2563EB]">
               <span className="h-3 w-3 rounded border-2 border-[#2563EB] bg-white" />
-              Manual
+              Manual Input
             </span>
             <button
               type="button"
@@ -2273,19 +2085,34 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
           <table className="w-full border-collapse text-left text-xs">
             <thead>
               <tr className="border-b border-[#E2D0BA] text-[11px] font-semibold uppercase tracking-wide text-[#5E564D]">
-                <th className="sticky left-0 z-20 w-9 min-w-[36px] bg-[#FBF2E6] py-1.5 pr-1 text-center">
-                  #
+                <th className="sticky left-0 z-20 w-9 min-w-[36px] bg-[#FBF2E6] py-1.5 pr-1 text-center align-top">
+                  <div className="flex flex-col items-center justify-start leading-tight">
+                    <span>#</span>
+                    <span className="mt-0.5 text-[9px] font-medium normal-case tracking-normal text-[#786F65]">
+                      ক্রম
+                    </span>
+                  </div>
                 </th>
-                <th className="sticky left-[36px] z-20 min-w-[144px] border-r border-[#E2D0BA] bg-[#FBF2E6] px-2 py-1.5">
-                  Team
+                <th className="sticky left-[36px] z-20 min-w-[132px] border-r border-[#E2D0BA] bg-[#FBF2E6] px-2 py-1.5 align-top">
+                  <div className="flex flex-col items-start justify-start leading-tight">
+                    <span>Team</span>
+                    <span className="mt-0.5 text-[9px] font-medium normal-case tracking-normal text-[#786F65]">
+                      দল
+                    </span>
+                  </div>
                 </th>
-                {SHEET_COLUMNS[activeSheetTab].map((col) => (
+                {ESSENTIAL_SHEET_COLUMNS.map((col) => (
                   <th
                     key={col.key}
                     title={col.tooltip}
-                    className={`${col.widthClass} px-1 py-1.5 text-center whitespace-nowrap`}
+                    className={`${col.widthClass} px-1 py-1.5 text-center align-top`}
                   >
-                    {col.label}
+                    <div className="flex flex-col items-center justify-start leading-tight">
+                      <span className="whitespace-nowrap">{col.label}</span>
+                      <span className="mt-0.5 text-[9px] font-medium normal-case tracking-normal leading-[1.15] text-[#786F65]">
+                        {col.bnLabel}
+                      </span>
+                    </div>
                   </th>
                 ))}
               </tr>
@@ -2298,6 +2125,13 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                 const manualSet = sheetManualKeys[club];
                 const isSelected = form.team === club;
                 const isDirty = dirtySheetTeams.has(club);
+
+                const xgNum = parseNum(draft.xg ?? '');
+                const xgaNum = parseNum(draft.xga ?? '');
+                const liveXgd =
+                  xgNum !== null && xgaNum !== null
+                    ? `${xgNum - xgaNum > 0 ? '+' : ''}${(xgNum - xgaNum).toFixed(2)}`
+                    : '';
 
                 const stickyBgCls = isSelected
                   ? 'bg-[#FCEAD7]'
@@ -2343,7 +2177,30 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                       </button>
                     </td>
 
-                    {SHEET_COLUMNS[activeSheetTab].map((col) => {
+                    {ESSENTIAL_SHEET_COLUMNS.map((col) => {
+                      if (col.readOnly) {
+                        const xgdNum =
+                          xgNum !== null && xgaNum !== null ? xgNum - xgaNum : null;
+                        const xgdColor =
+                          xgdNum === null
+                            ? 'text-[#8A8075]'
+                            : xgdNum > 0
+                              ? 'text-[#15803D]'
+                              : xgdNum < 0
+                                ? 'text-[#B91C1C]'
+                                : 'text-[#181A1F]';
+                        return (
+                          <td key={col.key} className="px-0.5 py-[3px]">
+                            <div
+                              title={col.tooltip}
+                              className={`flex h-[28px] w-full items-center justify-center rounded border border-[#DECBB5] bg-[#FDF9F3] px-1 text-[11px] font-bold font-mono-num ${xgdColor}`}
+                            >
+                              {liveXgd || '—'}
+                            </div>
+                          </td>
+                        );
+                      }
+
                       const val = draft[col.key] ?? '';
                       const isManualCell =
                         !baseline.autoKeys.has(col.key) ||
@@ -2355,85 +2212,6 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                         : 'border border-[#DECBB5]';
 
                       const baseCellCls = `h-[28px] w-full rounded bg-white px-1 text-[11px] font-semibold text-[#181A1F] placeholder:text-[#A3988C] focus:border-[#D9A418] focus:outline-none ${cellBorderCls}`;
-
-                      if (col.kind === 'formation') {
-                        const hasCustom =
-                          val !== '' && !FORMATIONS.includes(val as (typeof FORMATIONS)[number]);
-                        return (
-                          <td key={col.key} className="px-0.5 py-[3px]">
-                            <select
-                              aria-label={`${club} ${col.tooltip}`}
-                              value={val}
-                              onChange={(e) => {
-                                const nextVal = e.target.value;
-                                const nextRow = { ...draft, [col.key]: nextVal };
-                                handleSheetCellChange(club, col.key, nextVal);
-                                void commitSheetRow(club, nextRow);
-                              }}
-                              className={`${baseCellCls} px-1 text-left`}
-                            >
-                              <option value="">—</option>
-                              {hasCustom && <option value={val}>{val}</option>}
-                              {FORMATIONS.map((f) => (
-                                <option key={f} value={f}>
-                                  {f}
-                                </option>
-                              ))}
-                            </select>
-                          </td>
-                        );
-                      }
-
-                      if (col.kind === 'motivation') {
-                        return (
-                          <td key={col.key} className="px-0.5 py-[3px]">
-                            <select
-                              aria-label={`${club} ${col.tooltip}`}
-                              value={val}
-                              onChange={(e) => {
-                                const nextVal = e.target.value;
-                                const nextRow = { ...draft, [col.key]: nextVal };
-                                handleSheetCellChange(club, col.key, nextVal);
-                                void commitSheetRow(club, nextRow);
-                              }}
-                              className={`${baseCellCls} px-1 text-left`}
-                            >
-                              <option value="">—</option>
-                              {MOTIVATION_OPTIONS.map((m) => (
-                                <option key={m} value={m}>
-                                  {m}
-                                </option>
-                              ))}
-                            </select>
-                          </td>
-                        );
-                      }
-
-                      if (col.kind === 'text') {
-                        return (
-                          <td key={col.key} className="px-0.5 py-[3px]">
-                            <input
-                              type="text"
-                              aria-label={`${club} ${col.tooltip}`}
-                              placeholder={col.placeholder ?? '—'}
-                              value={val}
-                              onChange={(e) => handleSheetCellChange(club, col.key, e.target.value)}
-                              onBlur={() => {
-                                if (dirtySheetTeams.has(club)) {
-                                  void commitSheetRow(club);
-                                }
-                              }}
-                              onKeyDown={(e) => {
-                                if (e.key === 'Enter') {
-                                  e.preventDefault();
-                                  void commitSheetRow(club);
-                                }
-                              }}
-                              className={`${baseCellCls} px-1.5 text-left`}
-                            />
-                          </td>
-                        );
-                      }
 
                       return (
                         <td key={col.key} className="px-0.5 py-[3px]">

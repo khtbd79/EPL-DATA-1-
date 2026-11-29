@@ -347,7 +347,13 @@ export const MarketView: React.FC<MarketViewProps> = ({
               title,
               items: bundle.markets.filter((m) => m.group === group),
             }))
-              .filter((g) => g.items.length > 0)
+              .filter((g) => {
+                if (g.items.length === 0) return false;
+                if (g.group === 'Half-Time' && !bundle.prediction.htAvailable) return false;
+                if (g.group === 'Corners' && !bundle.prediction.cornersAvailable) return false;
+                if (g.group === 'Cards' && !bundle.prediction.cardsAvailable) return false;
+                return true;
+              })
               .sort((a, b) => b.items.length - a.items.length);
 
             const row1Groups = populatedGroups.slice(0, 3);

@@ -28,12 +28,13 @@ export function runFootballAnalysisEngine(
   // Check missing key categories
   const checkMissing = (team: AggregatedTeamProfile) => {
     if (team.sampleSize === 0) return;
-    if (team.xg === null && team.goalsScored === null) missingInformation.push(`${team.team}: Goals Scored & xG missing`);
-    if (team.xga === null && team.goalsConceded === null) missingInformation.push(`${team.team}: Goals Conceded & xGA missing`);
-    if (team.xgot === null) missingInformation.push(`${team.team}: xGOT missing`);
-    if (team.shots === null || team.shotsOnTarget === null) missingInformation.push(`${team.team}: Shot volume / Shots on Target missing`);
-    if (team.ppda === null && team.possessionPct === null) missingInformation.push(`${team.team}: Tactical pressing (PPDA) & Possession missing`);
-    if (team.gkSavePct === null) missingInformation.push(`${team.team}: Goalkeeper Save % missing`);
+    if (team.xg === null && team.goalsScored === null) missingInformation.push(`${team.team}: xG / Goals Scored missing`);
+    if (team.xga === null && team.goalsConceded === null) missingInformation.push(`${team.team}: xGA / Goals Conceded missing`);
+    if (team.npXg === null) missingInformation.push(`${team.team}: NP-xG missing`);
+    if (team.xpts === null) missingInformation.push(`${team.team}: xPTS missing`);
+    if (team.bigChancesCreated === null) missingInformation.push(`${team.team}: Big Chances Created missing`);
+    if (team.gkPsxgGa === null) missingInformation.push(`${team.team}: GK PSxG-GA missing`);
+    if (team.ppda === null) missingInformation.push(`${team.team}: PPDA pressing data missing`);
     if (team.restDays === null) missingInformation.push(`${team.team}: Rest days missing`);
     if (!team.confirmedStartingXI) missingInformation.push(`${team.team}: Confirmed Starting XI not entered`);
   };
@@ -109,16 +110,17 @@ export function runFootballAnalysisEngine(
       atkEdge = 'Balanced';
       parts.push(`Attacking output is similar (${home.team} ${hAtkMetric.toFixed(2)} vs ${away.team} ${aAtkMetric.toFixed(2)} ${label}).`);
     }
-    if (isNum(home.xgot) && isNum(away.xgot)) {
-      parts.push(`Post-shot xGOT: ${home.xgot.toFixed(2)} vs ${away.xgot.toFixed(2)}.`);
+    if (isNum(home.npXg) && isNum(away.npXg)) {
+      parts.push(`NP-xG: ${home.npXg.toFixed(2)} vs ${away.npXg.toFixed(2)}.`);
     }
-    if (isNum(home.shotsOnTarget) && isNum(home.shots) && home.shots > 0 && isNum(away.shotsOnTarget) && isNum(away.shots) && away.shots > 0) {
-      const hAcc = Math.round((home.shotsOnTarget / home.shots) * 100);
-      const aAcc = Math.round((away.shotsOnTarget / away.shots) * 100);
-      parts.push(`Shot accuracy: ${home.team} ${hAcc}% vs ${away.team} ${aAcc}%.`);
+    if (isNum(home.xgot) && isNum(away.xgot)) {
+      parts.push(`xGOT: ${home.xgot.toFixed(2)} vs ${away.xgot.toFixed(2)}.`);
     }
     if (isNum(home.bigChancesCreated) && isNum(away.bigChancesCreated)) {
       parts.push(`Big chances created: ${home.bigChancesCreated.toFixed(1)} vs ${away.bigChancesCreated.toFixed(1)}.`);
+    }
+    if (isNum(home.bigChancesMissed) && isNum(away.bigChancesMissed)) {
+      parts.push(`Big chances missed: ${home.bigChancesMissed.toFixed(1)} vs ${away.bigChancesMissed.toFixed(1)}.`);
     }
     attackingAdvantage = parts.join(' ');
   }
@@ -143,12 +145,12 @@ export function runFootballAnalysisEngine(
       defEdge = 'Balanced';
       parts.push(`Defensive concession rates are comparable (${hDefMetric.toFixed(2)} vs ${aDefMetric.toFixed(2)} ${label}).`);
     }
-    if (isNum(home.gkSavePct) && isNum(away.gkSavePct)) {
-      parts.push(`GK Save %: ${home.team} ${home.gkSavePct}% vs ${away.team} ${away.gkSavePct}%.`);
+    if (isNum(home.gkPsxgGa) && isNum(away.gkPsxgGa)) {
+      const fmtSigned = (n: number) => `${n > 0 ? '+' : ''}${n.toFixed(2)}`;
+      parts.push(`GK PSxG-GA: ${home.team} ${fmtSigned(home.gkPsxgGa)} vs ${away.team} ${fmtSigned(away.gkPsxgGa)}.`);
     }
-    if (isNum(home.defensiveErrors) && isNum(away.defensiveErrors)) {
-      if (home.defensiveErrors >= 1) potentialRisks.push(`${home.team} averages ${home.defensiveErrors} defensive errors.`);
-      if (away.defensiveErrors >= 1) potentialRisks.push(`${away.team} averages ${away.defensiveErrors} defensive errors.`);
+    if (isNum(home.failedToScore) && isNum(away.failedToScore)) {
+      parts.push(`Failed to score: ${home.failedToScore} vs ${away.failedToScore} matches.`);
     }
     defensiveAdvantage = parts.join(' ');
   }
@@ -304,17 +306,46 @@ export function runFootballAnalysisEngine(
         );
       }
     }
-    if (isNum(team.bigChancesCreated) && isNum(team.bigChancesMissed) && team.bigChancesCreated > 0) {
-      if (team.bigChancesMissed / team.bigChancesCreated >= 0.7) {
+    if (isNum(team.xg) && isNum(team.npXg) && team.xg - team.npXg >= 0.35) {
+      statisticalContradictions.push(
+        `${team.team} relies heavily on penalties (xG ${team.xg.toFixed(2)} vs NP-xG ${team.npXg.toFixed(2)}).`
+      );
+    }
+    if (isNum(team.xg) && isNum(team.xgot)) {
+      if (team.xgot - team.xg >= 0.25) {
         statisticalContradictions.push(
-          `${team.team} misses a high share of big chances (${team.bigChancesMissed.toFixed(1)} missed of ${team.bigChancesCreated.toFixed(1)} created).`
+          `${team.team} shows strong shot placement (xGOT ${team.xgot.toFixed(2)} > xG ${team.xg.toFixed(2)}), boosting finishing efficiency.`
+        );
+      } else if (team.xg - team.xgot >= 0.3) {
+        statisticalContradictions.push(
+          `${team.team} generates chances with weak shot quality (xGOT ${team.xgot.toFixed(2)} vs xG ${team.xg.toFixed(2)}).`
         );
       }
     }
-    if (isNum(team.xgot) && isNum(team.xg) && team.xg > 0 && team.xgot < team.xg * 0.78) {
+    if (
+      isNum(team.bigChancesMissed) &&
+      isNum(team.bigChancesCreated) &&
+      team.bigChancesCreated > 0 &&
+      team.bigChancesMissed >= 1.5 &&
+      team.bigChancesMissed / team.bigChancesCreated >= 0.7
+    ) {
       statisticalContradictions.push(
-        `${team.team} shot placement reduces goal threat (xGOT ${team.xgot.toFixed(2)} below xG ${team.xg.toFixed(2)}).`
+        `${team.team} wastes a high share of big chances (${team.bigChancesMissed.toFixed(1)} missed vs ${team.bigChancesCreated.toFixed(1)} created).`
       );
+    }
+    if (isNum(team.xpts) && isNum(team.pointsPerGame) && team.sampleSize > 0) {
+      // Handle either per-match xPTS (<= 3.5) or season-total xPTS (> 3.5)
+      const actualPts = team.xpts <= 3.5 ? team.pointsPerGame : team.pointsPerGame * team.sampleSize;
+      const ptsGap = actualPts - team.xpts;
+      if (team.xpts <= 3.5 ? ptsGap >= 0.4 : ptsGap >= 4.0) {
+        statisticalContradictions.push(
+          `${team.team} is outperforming xPTS (${actualPts.toFixed(1)} vs ${team.xpts.toFixed(1)} xPTS), indicating regression risk.`
+        );
+      } else if (team.xpts <= 3.5 ? ptsGap <= -0.4 : ptsGap <= -4.0) {
+        statisticalContradictions.push(
+          `${team.team} is underperforming xPTS (${actualPts.toFixed(1)} vs ${team.xpts.toFixed(1)} xPTS), suggesting stronger underlying form.`
+        );
+      }
     }
   }
 

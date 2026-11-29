@@ -166,6 +166,7 @@ export function buildTeamProfile(
 
   // Attacking
   const xg = avgField(teamRecords, (r) => r.xg);
+  const npXg = avgField(teamRecords, (r) => r.npXg);
   const xgVenue = avgField(venueRecords, (r) => r.xg);
   const xgot = avgField(teamRecords, (r) => r.xgot);
   const shots = avgField(teamRecords, (r) => r.shots);
@@ -178,19 +179,30 @@ export function buildTeamProfile(
 
   // Defensive
   const xga = avgField(teamRecords, (r) => r.xga);
+  const xgd = isNum(xg) && isNum(xga) ? Number((xg - xga).toFixed(2)) : null;
   const xgaVenue = avgField(venueRecords, (r) => r.xga);
   const xgotAgainst = avgField(teamRecords, (r) => r.xgotAgainst);
   const shotsAgainst = avgField(teamRecords, (r) => r.shotsAgainst);
   const shotsOnTargetAgainst = avgField(teamRecords, (r) => r.shotsOnTargetAgainst);
-  const cleanSheets = avgField(teamRecords, (r) => r.cleanSheets);
-  const failedToScore = avgField(teamRecords, (r) => r.failedToScore);
+  const weeklyCleanSheets =
+    teamWeeklyMatches.length > 0
+      ? teamWeeklyMatches.filter((wm) => (wm.team === team ? wm.opponentGoals === 0 : wm.teamGoals === 0)).length
+      : null;
+  const weeklyFailedToScore =
+    teamWeeklyMatches.length > 0
+      ? teamWeeklyMatches.filter((wm) => (wm.team === team ? wm.teamGoals === 0 : wm.opponentGoals === 0)).length
+      : null;
+  const cleanSheets = avgField(teamRecords, (r) => r.cleanSheets) ?? weeklyCleanSheets;
+  const failedToScore = avgField(teamRecords, (r) => r.failedToScore) ?? weeklyFailedToScore;
   const cornersAgainst = avgField(teamRecords, (r) => r.cornersAgainst);
   const firstHalfConceded = avgField(teamRecords, (r) => r.firstHalfConceded);
   const secondHalfConceded = avgField(teamRecords, (r) => r.secondHalfConceded);
   const gkSavePct = avgField(teamRecords, (r) => r.gkSavePct);
+  const gkPsxgGa = avgField(teamRecords, (r) => r.gkPsxgGa);
   const defensiveErrors = avgField(teamRecords, (r) => r.defensiveErrors);
 
   // Discipline & Betting Rates
+  const xpts = avgField(teamRecords, (r) => r.xpts);
   const cardsPerMatch = avgField(teamRecords, (r) => r.cardsPerMatch);
   const cardsAgainstPerMatch = avgField(teamRecords, (r) => r.cardsAgainstPerMatch);
   const weeklyBttsPct =
@@ -296,45 +308,23 @@ export function buildTeamProfile(
     goalsConceded,
     pointsPerGame,
     leaguePosition,
-    opponentStrength,
     xg,
+    xga,
+    npXg,
     xgot,
-    shots,
-    shotsOnTarget,
+    xpts,
     bigChancesCreated,
     bigChancesMissed,
-    cornersFor,
-    firstHalfGoals,
-    secondHalfGoals,
-    xga,
-    xgotAgainst,
-    shotsAgainst,
-    shotsOnTargetAgainst,
+    gkPsxgGa,
+    ppda,
+    setPieceGoals,
+    over25Pct,
+    bttsPct,
     cleanSheets,
     failedToScore,
-    cornersAgainst,
-    firstHalfConceded,
-    secondHalfConceded,
-    gkSavePct,
-    defensiveErrors,
-    cardsPerMatch,
-    cardsAgainstPerMatch,
-    bttsPct,
-    over25Pct,
-    ppda,
-    opponentPpda,
-    possessionPct,
-    formation,
-    setPieceGoals,
-    headToHead.length > 0 ? headToHead : null,
+    restDays,
     injuriesSuspensions.length > 0 || suspendedPlayers.length > 0 ? true : null,
     confirmedStartingXI,
-    restDays,
-    fixtureCongestion.length > 0 ? fixtureCongestion : null,
-    referee,
-    weather,
-    motivation,
-    marketOdds,
   ];
 
   const populatedFieldsCount = trackedValues.filter((v) => v !== null && v !== undefined).length;
@@ -370,6 +360,7 @@ export function buildTeamProfile(
     leaguePosition,
     opponentStrength,
     xg,
+    npXg,
     xgVenue,
     xgot,
     shots,
@@ -380,6 +371,7 @@ export function buildTeamProfile(
     firstHalfGoals,
     secondHalfGoals,
     xga,
+    xgd,
     xgaVenue,
     xgotAgainst,
     shotsAgainst,
@@ -390,7 +382,9 @@ export function buildTeamProfile(
     firstHalfConceded,
     secondHalfConceded,
     gkSavePct,
+    gkPsxgGa,
     defensiveErrors,
+    xpts,
     cardsPerMatch,
     cardsAgainstPerMatch,
     bttsPct,

@@ -33,11 +33,16 @@ function blendAttackRate(profile: AggregatedTeamProfile): { rate: number | null;
           ? profile.goalsScoredVenue
           : null;
 
+  const effectiveXg =
+    isNum(profile.xg) && isNum(profile.npXg)
+      ? profile.xg * 0.75 + profile.npXg * 0.25
+      : profile.xg;
+
   const overallRate =
-    isNum(profile.xg) && isNum(profile.goalsScored)
-      ? profile.xg * 0.6 + profile.goalsScored * 0.4
-      : isNum(profile.xg)
-        ? profile.xg
+    isNum(effectiveXg) && isNum(profile.goalsScored)
+      ? effectiveXg * 0.6 + profile.goalsScored * 0.4
+      : isNum(effectiveXg)
+        ? effectiveXg
         : isNum(profile.goalsScored)
           ? profile.goalsScored
           : null;
@@ -268,6 +273,50 @@ export function calculatePoissonPrediction(
   if (isNum(home.restDays) && home.restDays <= 3) lambdaHome *= 0.96;
   if (isNum(away.restDays) && away.restDays <= 3) lambdaAway *= 0.96;
 
+  // Goalkeeper PSxG-GA shot-stopping adjustment (positive = concedes fewer than expected)
+  if (isNum(away.gkPsxgGa)) {
+    lambdaHome *= clamp(1 - away.gkPsxgGa * 0.012, 0.94, 1.06);
+  }
+  if (isNum(home.gkPsxgGa)) {
+    lambdaAway *= clamp(1 - home.gkPsxgGa * 0.012, 0.94, 1.06);
+  }
+
+  // Shot placement quality (xGOT vs xG)
+  if (isNum(home.xgot) && isNum(home.xg)) {
+    lambdaHome *= clamp(1 + (home.xgot - home.xg) * 0.12, 0.94, 1.06);
+  }
+  if (isNum(away.xgot) && isNum(away.xg)) {
+    lambdaAway *= clamp(1 + (away.xgot - away.xg) * 0.12, 0.94, 1.06);
+  }
+
+  // Big-chance wastefulness drag when BCM is high relative to BCC
+  if (
+    isNum(home.bigChancesMissed) &&
+    isNum(home.bigChancesCreated) &&
+    home.bigChancesCreated > 0 &&
+    home.bigChancesMissed >= 1.2 &&
+    home.bigChancesMissed / home.bigChancesCreated >= 0.75
+  ) {
+    lambdaHome *= 0.97;
+  }
+  if (
+    isNum(away.bigChancesMissed) &&
+    isNum(away.bigChancesCreated) &&
+    away.bigChancesCreated > 0 &&
+    away.bigChancesMissed >= 1.2 &&
+    away.bigChancesMissed / away.bigChancesCreated >= 0.75
+  ) {
+    lambdaAway *= 0.97;
+  }
+
+  // Set-piece threat subtle dead-ball uplift
+  if (isNum(home.setPieceGoals) && home.setPieceGoals > 0) {
+    lambdaHome *= clamp(1 + home.setPieceGoals * 0.004, 1.0, 1.04);
+  }
+  if (isNum(away.setPieceGoals) && away.setPieceGoals > 0) {
+    lambdaAway *= clamp(1 + away.setPieceGoals * 0.004, 1.0, 1.04);
+  }
+
   lambdaHome = Number(clamp(lambdaHome, 0.25, 4.2).toFixed(2));
   lambdaAway = Number(clamp(lambdaAway, 0.25, 4.2).toFixed(2));
   const totalExpectedGoals = Number((lambdaHome + lambdaAway).toFixed(2));
@@ -382,8 +431,6 @@ export function calculatePoissonPrediction(
     htAwayWinProb = roundPct(htA / htSum);
     htOver05Prob = roundPct(1 - htU05 / htSum);
     htOver15Prob = roundPct(1 - htU15 / htSum);
-  } else {
-    limitedReasons.push('Half-Time model withheld: enter 1st Half Goals for both teams.');
   }
 
   // Corners Poisson model (strictly requires cornersFor & cornersAgainst on both teams)
@@ -411,8 +458,6 @@ export function calculatePoissonPrediction(
     }
     cornersUnder95Prob = roundPct(clamp(under95, 0.01, 0.99));
     cornersOver95Prob = roundPct(clamp(1 - under95, 0.01, 0.99));
-  } else {
-    limitedReasons.push('Corner markets withheld: enter Corners For & Corners Against for both teams.');
   }
 
   // Cards / Bookings Poisson model (requires cardsPerMatch for both teams)

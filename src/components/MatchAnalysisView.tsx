@@ -206,22 +206,31 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
     setTimeout(() => setSaveFeedback(''), 3000);
   };
 
-  const marketGroups = [
-    'All',
-    'Match Result',
-    'Double Chance',
-    'Goals',
-    'Both Teams to Score',
-    'Half-Time',
-    'Corners',
-    'Cards',
-    'Other Markets',
-  ];
+  const marketGroups = useMemo(() => {
+    const groups = [
+      'All',
+      'Match Result',
+      'Double Chance',
+      'Goals',
+      'Both Teams to Score',
+      'Other Markets',
+    ];
+    if (analysisBundle?.prediction.htAvailable) groups.push('Half-Time');
+    if (analysisBundle?.prediction.cornersAvailable) groups.push('Corners');
+    if (analysisBundle?.prediction.cardsAvailable) groups.push('Cards');
+    return groups;
+  }, [analysisBundle]);
 
   const filteredMarkets = useMemo(() => {
     if (!analysisBundle) return [];
-    if (marketGroupFilter === 'All') return analysisBundle.markets;
-    return analysisBundle.markets.filter((m) => m.group === marketGroupFilter);
+    const activeMarkets = analysisBundle.markets.filter((m) => {
+      if (m.group === 'Half-Time' && !analysisBundle.prediction.htAvailable) return false;
+      if (m.group === 'Corners' && !analysisBundle.prediction.cornersAvailable) return false;
+      if (m.group === 'Cards' && !analysisBundle.prediction.cardsAvailable) return false;
+      return true;
+    });
+    if (marketGroupFilter === 'All') return activeMarkets;
+    return activeMarkets.filter((m) => m.group === marketGroupFilter);
   }, [analysisBundle, marketGroupFilter]);
 
   const h2hEntries = useMemo(() => {
@@ -663,7 +672,7 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
               {/* A. Team Performance */}
               <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
                 <div className="border-b border-[#E2D0BA] px-5 py-3">
-                  <h2 className="text-sm font-bold text-[#EAB308]">Team Performance Comparison</h2>
+                  <h2 className="text-sm font-bold text-[#EAB308]">Team Performance &amp; Home/Away Split</h2>
                 </div>
                 <div className="p-5">
                 <ComparisonRow
@@ -679,22 +688,14 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
                   }
                 />
                 <ComparisonRow
-                  label="Home/Away Performance"
-                  homeVal={null}
-                  awayVal={null}
-                  noBar
-                  homeText={analysisBundle.homeProfile.homeAwayPerformance ?? 'N/A'}
-                  awayText={analysisBundle.awayProfile.homeAwayPerformance ?? 'N/A'}
+                  label="Goals Scored (Venue Avg)"
+                  homeVal={analysisBundle.homeProfile.goalsScoredVenue ?? analysisBundle.homeProfile.goalsScored}
+                  awayVal={analysisBundle.awayProfile.goalsScoredVenue ?? analysisBundle.awayProfile.goalsScored}
                 />
                 <ComparisonRow
-                  label="Goals Scored (Avg)"
-                  homeVal={analysisBundle.homeProfile.goalsScored}
-                  awayVal={analysisBundle.awayProfile.goalsScored}
-                />
-                <ComparisonRow
-                  label="Goals Conceded (Avg)"
-                  homeVal={analysisBundle.homeProfile.goalsConceded}
-                  awayVal={analysisBundle.awayProfile.goalsConceded}
+                  label="Goals Conceded (Venue Avg)"
+                  homeVal={analysisBundle.homeProfile.goalsConcededVenue ?? analysisBundle.homeProfile.goalsConceded}
+                  awayVal={analysisBundle.awayProfile.goalsConcededVenue ?? analysisBundle.awayProfile.goalsConceded}
                   higherIsBetter={false}
                 />
                 <ComparisonRow
@@ -703,72 +704,40 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
                   awayVal={analysisBundle.awayProfile.pointsPerGame}
                 />
                 <ComparisonRow
+                  label="Expected Points (xPTS)"
+                  homeVal={analysisBundle.homeProfile.xpts}
+                  awayVal={analysisBundle.awayProfile.xpts}
+                />
+                <ComparisonRow
                   label="League Position"
                   homeVal={analysisBundle.homeProfile.leaguePosition}
                   awayVal={analysisBundle.awayProfile.leaguePosition}
                   higherIsBetter={false}
                 />
-                <ComparisonRow
-                  label="Opponent Strength"
-                  homeVal={null}
-                  awayVal={null}
-                  noBar
-                  homeText={analysisBundle.homeProfile.opponentStrength ?? 'N/A'}
-                  awayText={analysisBundle.awayProfile.opponentStrength ?? 'N/A'}
-                />
                 </div>
               </section>
 
-              {/* B. Attacking Comparison */}
+              {/* B. Core Expected & Attacking/Defensive Quality */}
               <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
                 <div className="border-b border-[#E2D0BA] px-5 py-3">
-                  <h2 className="text-sm font-bold text-[#EAB308]">Attacking Comparison</h2>
+                  <h2 className="text-sm font-bold text-[#EAB308]">Core Betting Metrics</h2>
                 </div>
                 <div className="p-5">
                 <ComparisonRow label="xG" homeVal={analysisBundle.homeProfile.xg} awayVal={analysisBundle.awayProfile.xg} />
-                <ComparisonRow label="xGOT" homeVal={analysisBundle.homeProfile.xgot} awayVal={analysisBundle.awayProfile.xgot} />
-                <ComparisonRow label="Shots" homeVal={analysisBundle.homeProfile.shots} awayVal={analysisBundle.awayProfile.shots} />
-                <ComparisonRow label="Shots on Target" homeVal={analysisBundle.homeProfile.shotsOnTarget} awayVal={analysisBundle.awayProfile.shotsOnTarget} />
+                <ComparisonRow label="NP-xG (Non-Penalty)" homeVal={analysisBundle.homeProfile.npXg} awayVal={analysisBundle.awayProfile.npXg} />
+                <ComparisonRow label="xGOT (Shot Quality)" homeVal={analysisBundle.homeProfile.xgot} awayVal={analysisBundle.awayProfile.xgot} />
+                <ComparisonRow label="xGA" homeVal={analysisBundle.homeProfile.xga} awayVal={analysisBundle.awayProfile.xga} higherIsBetter={false} />
+                <ComparisonRow label="xGD (xG − xGA)" homeVal={analysisBundle.homeProfile.xgd} awayVal={analysisBundle.awayProfile.xgd} />
                 <ComparisonRow label="Big Chances Created" homeVal={analysisBundle.homeProfile.bigChancesCreated} awayVal={analysisBundle.awayProfile.bigChancesCreated} />
                 <ComparisonRow label="Big Chances Missed" homeVal={analysisBundle.homeProfile.bigChancesMissed} awayVal={analysisBundle.awayProfile.bigChancesMissed} higherIsBetter={false} />
-                <ComparisonRow label="Corners For" homeVal={analysisBundle.homeProfile.cornersFor} awayVal={analysisBundle.awayProfile.cornersFor} />
-                <ComparisonRow label="1st Half Goals" homeVal={analysisBundle.homeProfile.firstHalfGoals} awayVal={analysisBundle.awayProfile.firstHalfGoals} />
-                <ComparisonRow label="2nd Half Goals" homeVal={analysisBundle.homeProfile.secondHalfGoals} awayVal={analysisBundle.awayProfile.secondHalfGoals} />
-                </div>
-              </section>
-
-              {/* C. Defensive Comparison */}
-              <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
-                <div className="border-b border-[#E2D0BA] px-5 py-3">
-                  <h2 className="text-sm font-bold text-[#EAB308]">Defensive Comparison</h2>
-                </div>
-                <div className="p-5">
-                <ComparisonRow label="xGA" homeVal={analysisBundle.homeProfile.xga} awayVal={analysisBundle.awayProfile.xga} higherIsBetter={false} />
-                <ComparisonRow label="xGOT Against" homeVal={analysisBundle.homeProfile.xgotAgainst} awayVal={analysisBundle.awayProfile.xgotAgainst} higherIsBetter={false} />
-                <ComparisonRow label="Shots Against" homeVal={analysisBundle.homeProfile.shotsAgainst} awayVal={analysisBundle.awayProfile.shotsAgainst} higherIsBetter={false} />
-                <ComparisonRow label="Shots on Target Against" homeVal={analysisBundle.homeProfile.shotsOnTargetAgainst} awayVal={analysisBundle.awayProfile.shotsOnTargetAgainst} higherIsBetter={false} />
-                <ComparisonRow label="1st Half Conceded" homeVal={analysisBundle.homeProfile.firstHalfConceded} awayVal={analysisBundle.awayProfile.firstHalfConceded} higherIsBetter={false} />
-                <ComparisonRow label="2nd Half Conceded" homeVal={analysisBundle.homeProfile.secondHalfConceded} awayVal={analysisBundle.awayProfile.secondHalfConceded} higherIsBetter={false} />
+                <ComparisonRow label="GK PSxG-GA" homeVal={analysisBundle.homeProfile.gkPsxgGa} awayVal={analysisBundle.awayProfile.gkPsxgGa} />
+                <ComparisonRow label="Set-Piece Goals" homeVal={analysisBundle.homeProfile.setPieceGoals} awayVal={analysisBundle.awayProfile.setPieceGoals} />
                 <ComparisonRow label="Clean Sheets" homeVal={analysisBundle.homeProfile.cleanSheets} awayVal={analysisBundle.awayProfile.cleanSheets} />
                 <ComparisonRow label="Failed to Score" homeVal={analysisBundle.homeProfile.failedToScore} awayVal={analysisBundle.awayProfile.failedToScore} higherIsBetter={false} />
-                <ComparisonRow label="Corners Against" homeVal={analysisBundle.homeProfile.cornersAgainst} awayVal={analysisBundle.awayProfile.cornersAgainst} higherIsBetter={false} />
-                <ComparisonRow label="Goalkeeper Save %" homeVal={analysisBundle.homeProfile.gkSavePct} awayVal={analysisBundle.awayProfile.gkSavePct} suffix="%" />
-                <ComparisonRow label="Defensive Errors" homeVal={analysisBundle.homeProfile.defensiveErrors} awayVal={analysisBundle.awayProfile.defensiveErrors} higherIsBetter={false} />
-                <ComparisonRow label="Cards / Match" homeVal={analysisBundle.homeProfile.cardsPerMatch} awayVal={analysisBundle.awayProfile.cardsPerMatch} higherIsBetter={false} />
                 <ComparisonRow label="Over 2.5 Match %" homeVal={analysisBundle.homeProfile.over25Pct} awayVal={analysisBundle.awayProfile.over25Pct} suffix="%" />
                 <ComparisonRow label="BTTS Yes %" homeVal={analysisBundle.homeProfile.bttsPct} awayVal={analysisBundle.awayProfile.bttsPct} suffix="%" />
-                </div>
-              </section>
-
-              {/* D. Tactical Comparison */}
-              <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
-                <div className="border-b border-[#E2D0BA] px-5 py-3">
-                  <h2 className="text-sm font-bold text-[#EAB308]">Tactical Comparison</h2>
-                </div>
-                <div className="p-5">
                 <ComparisonRow label="PPDA (Lower = Stronger Press)" homeVal={analysisBundle.homeProfile.ppda} awayVal={analysisBundle.awayProfile.ppda} higherIsBetter={false} />
-                <ComparisonRow label="Opponent PPDA" homeVal={analysisBundle.homeProfile.opponentPpda} awayVal={analysisBundle.awayProfile.opponentPpda} />
-                <ComparisonRow label="Possession %" homeVal={analysisBundle.homeProfile.possessionPct} awayVal={analysisBundle.awayProfile.possessionPct} suffix="%" />
+                <ComparisonRow label="Rest Days" homeVal={analysisBundle.homeProfile.restDays} awayVal={analysisBundle.awayProfile.restDays} />
                 <ComparisonRow
                   label="Formation"
                   homeVal={null}
@@ -777,52 +746,16 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
                   homeText={analysisBundle.homeProfile.formation ?? 'N/A'}
                   awayText={analysisBundle.awayProfile.formation ?? 'N/A'}
                 />
-                <ComparisonRow label="Set Piece Goals" homeVal={analysisBundle.homeProfile.setPieceGoals} awayVal={analysisBundle.awayProfile.setPieceGoals} />
                 </div>
               </section>
 
-              {/* E. Match Information */}
+              {/* C. Squad Availability & H2H */}
               <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
                 <div className="border-b border-[#E2D0BA] px-5 py-3">
-                  <h2 className="text-sm font-bold text-[#EAB308]">Match Information</h2>
+                  <h2 className="text-sm font-bold text-[#EAB308]">Squad Availability &amp; Head-to-Head</h2>
                 </div>
                 <div className="p-5 space-y-4">
-                <ComparisonRow
-                  label="Head Coach / Manager"
-                  homeVal={null}
-                  awayVal={null}
-                  noBar
-                  homeText={analysisBundle.homeProfile.coachName ?? 'N/A'}
-                  awayText={analysisBundle.awayProfile.coachName ?? 'N/A'}
-                />
-                <ComparisonRow label="Rest Days" homeVal={analysisBundle.homeProfile.restDays} awayVal={analysisBundle.awayProfile.restDays} />
-                <ComparisonRow
-                  label="Motivation"
-                  homeVal={null}
-                  awayVal={null}
-                  noBar
-                  homeText={analysisBundle.homeProfile.motivation ?? 'N/A'}
-                  awayText={analysisBundle.awayProfile.motivation ?? 'N/A'}
-                />
-                <ComparisonRow
-                  label="Referee"
-                  homeVal={null}
-                  awayVal={null}
-                  noBar
-                  homeText={analysisBundle.homeProfile.referee ?? 'N/A'}
-                  awayText={analysisBundle.awayProfile.referee ?? 'N/A'}
-                />
-                <ComparisonRow
-                  label="Weather"
-                  homeVal={null}
-                  awayVal={null}
-                  noBar
-                  homeText={analysisBundle.homeProfile.weather ?? 'N/A'}
-                  awayText={analysisBundle.awayProfile.weather ?? 'N/A'}
-                />
-
-                {/* H2H, Suspended, Substitutions, Injuries, Fixture Congestion, Odds */}
-                <div className="grid grid-cols-1 gap-4 pt-2 md:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   <div className="rounded-xl border border-[#DECBB5] bg-white">
                     <div className="border-b border-[#EFE4D6] px-4 py-2">
                       <h3 className="text-xs font-bold text-[#EAB308]">Suspended Players</h3>
@@ -908,52 +841,6 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
                         ))}
                       </ul>
                     )}
-                    </div>
-                  </div>
-
-                  <div className="rounded-xl border border-[#DECBB5] bg-white">
-                    <div className="border-b border-[#EFE4D6] px-4 py-2">
-                      <h3 className="text-xs font-bold text-[#EAB308]">Fixture Congestion</h3>
-                    </div>
-                    <div className="p-4 space-y-1 text-xs text-[#181A1F]">
-                      <div>
-                        <span className="font-semibold text-[#5E564D]">{analysisBundle.homeProfile.team}: </span>
-                        {analysisBundle.homeProfile.fixtureCongestion.length === 0
-                          ? 'N/A'
-                          : analysisBundle.homeProfile.fixtureCongestion
-                              .map((f) => `${f.matchDate} vs ${f.opponent}`)
-                              .join(', ')}
-                      </div>
-                      <div>
-                        <span className="font-semibold text-[#5E564D]">{analysisBundle.awayProfile.team}: </span>
-                        {analysisBundle.awayProfile.fixtureCongestion.length === 0
-                          ? 'N/A'
-                          : analysisBundle.awayProfile.fixtureCongestion
-                              .map((f) => `${f.matchDate} vs ${f.opponent}`)
-                              .join(', ')}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="rounded-xl border border-[#DECBB5] bg-white">
-                    <div className="border-b border-[#EFE4D6] px-4 py-2">
-                      <h3 className="text-xs font-bold text-[#EAB308]">Entered Market Odds</h3>
-                    </div>
-                    <div className="p-4">
-                    {(() => {
-                      const odds = analysisBundle.homeProfile.marketOdds ?? analysisBundle.awayProfile.marketOdds;
-                      if (!odds) return <p className="text-xs text-[#5E564D]">N/A</p>;
-                      return (
-                        <div className="grid grid-cols-3 gap-2 font-mono-num text-xs font-semibold text-[#181A1F]">
-                          <div>1: {fmt(odds.homeWin)}</div>
-                          <div>X: {fmt(odds.draw)}</div>
-                          <div>2: {fmt(odds.awayWin)}</div>
-                          <div>O2.5: {fmt(odds.over25)}</div>
-                          <div>U2.5: {fmt(odds.under25)}</div>
-                          <div>BTTS Y: {fmt(odds.bttsYes)}</div>
-                        </div>
-                      );
-                    })()}
                     </div>
                   </div>
                 </div>

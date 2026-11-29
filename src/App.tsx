@@ -6,6 +6,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { DashboardView } from './components/DashboardView';
 import { DataEntryView, type WorkspaceSection } from './components/DataEntryView';
+import { InstructionsView } from './components/InstructionsView';
 import { MarketView } from './components/MarketView';
 import { MatchAnalysisView } from './components/MatchAnalysisView';
 import { Navbar } from './components/Navbar';
@@ -287,6 +288,10 @@ export default function App() {
                 onSaveAnalysis={handleSaveAnalysis}
                 onNavigate={setActiveSection}
               />
+            )}
+
+            {activeSection === 'instructions' && (
+              <InstructionsView onNavigate={setActiveSection} />
             )}
 
             {activeSection === 'settings' && (
