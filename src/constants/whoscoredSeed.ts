@@ -23,3 +23,27 @@ export const WHOSCORED_XG_TOTAL_SEED: Record<EplTeam, number> = {
   'Coventry City': 13.87,
   'Hull City': 12.88,
 };
+
+// Season total Set-Piece Goals (Overall · For) from WhoScored Situational Statistics (Nov 29, 2026)
+export const WHOSCORED_SET_PIECE_SEED: Record<EplTeam, number> = {
+  Brentford: 6,
+  'Manchester City': 5,
+  Arsenal: 1,
+  Chelsea: 6,
+  'Ipswich Town': 2,
+  Bournemouth: 2,
+  Liverpool: 2,
+  'Aston Villa': 4,
+  Brighton: 7,
+  'Newcastle United': 3,
+  'Coventry City': 1,
+  'Tottenham Hotspur': 3,
+  'Manchester United': 1,
+  Everton: 4,
+  'Leeds United': 7,
+  'Crystal Palace': 2,
+  'Nottingham Forest': 1,
+  Fulham: 2,
+  'Hull City': 4,
+  Sunderland: 2,
+};

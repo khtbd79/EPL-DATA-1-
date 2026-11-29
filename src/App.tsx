@@ -14,7 +14,7 @@ import { SettingsView } from './components/SettingsView';
 import { DATAGAFFER_PPDA_SEED } from './constants/ppdaSeed';
 import { STATSNEXT_ADVANCED_SEED } from './constants/statsnextSeed';
 import { EPL_TEAMS, SEASONS, type EplTeam } from './constants/teams';
-import { WHOSCORED_XG_TOTAL_SEED } from './constants/whoscoredSeed';
+import { WHOSCORED_SET_PIECE_SEED, WHOSCORED_XG_TOTAL_SEED } from './constants/whoscoredSeed';
 import {
   clearAllDatabaseData,
   deleteMatchRecord,
@@ -483,6 +483,125 @@ export default function App() {
           }
         } catch {
           // Ignore StatsNext seed failure
+        }
+      }
+
+      if (typeof window !== 'undefined' && window.localStorage.getItem('epl_whoscored_sp_v1') !== '1') {
+        try {
+          const nowIso = new Date().toISOString();
+          const todayDate = nowIso.slice(0, 10);
+          let updatedSp = false;
+
+          for (const club of EPL_TEAMS) {
+            const clubRecords = loadedRecords.filter((r) => r.team === club);
+            const alreadyHasSp = clubRecords.some(
+              (r) => r.setPieceGoals !== null && r.setPieceGoals !== undefined
+            );
+            if (alreadyHasSp) continue;
+
+            const spVal = WHOSCORED_SET_PIECE_SEED[club];
+            const existingSheetRec = clubRecords.find(
+              (r) => !r.opponent.trim() && (r.homeAway === 'Home' || r.homeAway === '')
+            );
+
+            if (existingSheetRec) {
+              await saveMatchRecord({
+                ...existingSheetRec,
+                setPieceGoals: spVal,
+                updatedAt: nowIso,
+              });
+            } else {
+              await saveMatchRecord({
+                id: crypto.randomUUID
+                  ? crypto.randomUUID()
+                  : `sp_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+                season: SEASONS[0],
+                team: club,
+                matchDate: todayDate,
+                opponent: '',
+                homeAway: 'Home',
+                matchResult: 'Upcoming',
+                last5Matches: ['', '', '', '', ''],
+                homeAwayPerformance: 'Home',
+                goalsScored: null,
+                goalsConceded: null,
+                pointsPerGame: null,
+                leaguePosition: null,
+                opponentStrength: '',
+                xg: null,
+                npXg: null,
+                xgot: null,
+                shots: null,
+                shotsOnTarget: null,
+                bigChancesCreated: null,
+                bigChancesMissed: null,
+                cornersFor: null,
+                firstHalfGoals: null,
+                secondHalfGoals: null,
+                xga: null,
+                xgotAgainst: null,
+                shotsAgainst: null,
+                shotsOnTargetAgainst: null,
+                cleanSheets: null,
+                failedToScore: null,
+                cornersAgainst: null,
+                firstHalfConceded: null,
+                secondHalfConceded: null,
+                gkSavePct: null,
+                gkPsxgGa: null,
+                defensiveErrors: null,
+                xpts: null,
+                cardsPerMatch: null,
+                cardsAgainstPerMatch: null,
+                bttsPct: null,
+                over25Pct: null,
+                ppda: null,
+                opponentPpda: null,
+                possessionPct: null,
+                formation: '',
+                opponentFormation: '',
+                setPieceGoals: spVal,
+                coachName: '',
+                opponentCoachName: '',
+                headToHead: [],
+                injuriesSuspensions: [],
+                suspendedPlayers: [],
+                substitutions: [],
+                confirmedStartingXI: {
+                  homePlayers: Array.from({ length: 11 }, () => ''),
+                  awayPlayers: Array.from({ length: 11 }, () => ''),
+                },
+                restDays: null,
+                fixtureCongestion: [],
+                referee: '',
+                weather: '',
+                motivation: '',
+                marketOdds: {
+                  homeWin: null,
+                  draw: null,
+                  awayWin: null,
+                  over25: null,
+                  under25: null,
+                  bttsYes: null,
+                  bttsNo: null,
+                  doubleChance1X: null,
+                  doubleChanceX2: null,
+                  doubleChance12: null,
+                  cornersOverUnder: null,
+                },
+                createdAt: nowIso,
+                updatedAt: nowIso,
+              });
+            }
+            updatedSp = true;
+          }
+
+          window.localStorage.setItem('epl_whoscored_sp_v1', '1');
+          if (updatedSp) {
+            loadedRecords = await getAllMatchRecords();
+          }
+        } catch {
+          // Ignore SP seed failure
         }
       }
 
