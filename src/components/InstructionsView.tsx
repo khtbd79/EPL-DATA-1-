@@ -96,9 +96,9 @@ const FREE_DATA_SITES: DataSourceSite[] = [
   {
     name: 'FootyStats — EPL',
     url: 'https://footystats.org/england/premier-league',
-    tag: 'O2.5% / BTTS% / CS',
-    metrics: 'Over 2.5%, BTTS%, Clean Sheets (CS), Failed to Score (FTS)',
-    note: 'ম্যাচ স্কোর থেকে অটো না নিলে এখান থেকে সরাসরি % মিলিয়ে নিতে পারবেন।',
+    tag: 'xPTS / O2.5% / BTTS% / CS',
+    metrics: 'Expected Points (xPTS), Over 2.5%, BTTS%, Clean Sheets (CS), Failed to Score (FTS)',
+    note: 'footystats.org/england/premier-league/xpts পেজ থেকে সরাসরি Overall xPTS টেবিলও পাবেন।',
   },
   {
     name: 'Premier Injuries',
