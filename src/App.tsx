@@ -24,6 +24,7 @@ import {
   saveMatchRecord,
   saveTeamStanding,
   saveWeeklyMatch,
+  validateExportBundle,
 } from './db/indexedDb';
 import type {
   ExportBundle,
@@ -33,6 +34,11 @@ import type {
   TeamPointsEntry,
   WeeklyMatchEntry,
 } from './types/epl';
+
+interface EmbeddedSeedWindow extends Window {
+  __EPL_EMBEDDED_BACKUP__?: unknown;
+  __EPL_EMBEDDED_SEED_ID__?: string;
+}
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<NavSection>('dashboard');
@@ -52,12 +58,45 @@ export default function App() {
   const loadAllData = useCallback(async () => {
     try {
       setDbError(null);
-      const [loadedRecords, loadedAnalyses, loadedStandings, loadedWeekly] = await Promise.all([
+      let [loadedRecords, loadedAnalyses, loadedStandings, loadedWeekly] = await Promise.all([
         getAllMatchRecords(),
         getAllSavedAnalyses(),
         getAllTeamStandings(),
         getAllWeeklyMatches(),
       ]);
+
+      if (typeof window !== 'undefined') {
+        const win = window as EmbeddedSeedWindow;
+        const seedId = win.__EPL_EMBEDDED_SEED_ID__;
+        const rawBackup = win.__EPL_EMBEDDED_BACKUP__;
+        const isEmptyDb =
+          loadedRecords.length === 0 &&
+          loadedAnalyses.length === 0 &&
+          loadedStandings.length === 0 &&
+          loadedWeekly.length === 0;
+        const alreadySeeded = seedId
+          ? window.localStorage.getItem('epl_offline_seed_id') === seedId
+          : false;
+
+        if (rawBackup && isEmptyDb && !alreadySeeded) {
+          try {
+            const bundle = validateExportBundle(rawBackup);
+            await importDatabaseBundle(bundle, 'merge');
+            if (seedId) {
+              window.localStorage.setItem('epl_offline_seed_id', seedId);
+            }
+            [loadedRecords, loadedAnalyses, loadedStandings, loadedWeekly] = await Promise.all([
+              getAllMatchRecords(),
+              getAllSavedAnalyses(),
+              getAllTeamStandings(),
+              getAllWeeklyMatches(),
+            ]);
+          } catch {
+            // Ignore malformed embedded seed
+          }
+        }
+      }
+
       setRecords(loadedRecords);
       setAnalyses(loadedAnalyses);
       setStandings(loadedStandings);

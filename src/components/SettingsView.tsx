@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Download, RotateCcw, Trash2, Upload } from 'lucide-react';
+import { Download, Monitor, RotateCcw, Trash2, Upload } from 'lucide-react';
 import {
   exportDatabaseBundle,
   matchRecordsToCsv,
@@ -13,6 +13,150 @@ interface SettingsViewProps {
   analyses: SavedAnalysis[];
   onImportBundle: (bundle: ExportBundle, mode: 'merge' | 'replace') => Promise<{ addedRecords: number; addedAnalyses: number }>;
   onClearAll: () => Promise<void>;
+}
+
+const OFFLINE_SERVER_PS1 = [
+  'param([string]$RootHtml, [int]$Port = 48731)',
+  '$listener = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback, $Port)',
+  'try { $listener.Start() } catch { exit 0 }',
+  '$cachedBytes = $null',
+  '$cachedWrite = [datetime]::MinValue',
+  'while ($true) {',
+  '  $client = $listener.AcceptTcpClient()',
+  '  try {',
+  '    $stream = $client.GetStream()',
+  '    $stream.ReadTimeout = 1000',
+  '    $buf = New-Object byte[] 2048',
+  '    $read = 0',
+  '    try { $read = $stream.Read($buf, 0, $buf.Length) } catch {}',
+  '    $req = [System.Text.Encoding]::ASCII.GetString($buf, 0, $read)',
+  '    $firstLine = ($req -split "`r?`n")[0]',
+  '    if ($firstLine -match "/__epl_ping") {',
+  '      $body = [System.Text.Encoding]::ASCII.GetBytes("EPL_OK")',
+  '      $hdr = "HTTP/1.1 200 OK`r`nContent-Type: text/plain`r`nContent-Length: $($body.Length)`r`nConnection: close`r`n`r`n"',
+  '      $hb = [System.Text.Encoding]::ASCII.GetBytes($hdr)',
+  '      $stream.Write($hb, 0, $hb.Length)',
+  '      $stream.Write($body, 0, $body.Length)',
+  '    } else {',
+  '      $wt = [System.IO.File]::GetLastWriteTimeUtc($RootHtml)',
+  '      if ($null -eq $cachedBytes -or $wt -ne $cachedWrite) {',
+  '        $cachedBytes = [System.IO.File]::ReadAllBytes($RootHtml)',
+  '        $cachedWrite = $wt',
+  '      }',
+  '      $hdr = "HTTP/1.1 200 OK`r`nContent-Type: text/html; charset=utf-8`r`nCache-Control: no-store`r`nContent-Length: $($cachedBytes.Length)`r`nConnection: close`r`n`r`n"',
+  '      $hb = [System.Text.Encoding]::ASCII.GetBytes($hdr)',
+  '      $stream.Write($hb, 0, $hb.Length)',
+  '      $stream.Write($cachedBytes, 0, $cachedBytes.Length)',
+  '    }',
+  '    $stream.Flush()',
+  '  } catch {} finally {',
+  '    $client.Close()',
+  '  }',
+  '}',
+].join('\r\n');
+
+function utf8ToBase64(text: string): string {
+  const bytes = new TextEncoder().encode(text);
+  const chunkSize = 0x8000;
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+  }
+  return btoa(binary);
+}
+
+function wrapBase64(b64: string, width = 76): string {
+  const lines: string[] = [];
+  for (let i = 0; i < b64.length; i += width) {
+    lines.push(b64.slice(i, i + width));
+  }
+  return lines.join('\r\n');
+}
+
+function buildOfflineBatScript(offlineHtml: string, seedId: string): string {
+  const htmlB64 = wrapBase64(utf8ToBase64(offlineHtml));
+  const srvB64 = utf8ToBase64(OFFLINE_SERVER_PS1);
+
+  const headerLines = [
+    '@echo off',
+    'setlocal EnableExtensions',
+    'title EPL ANALYSIS',
+    'set "APP_DIR=%LOCALAPPDATA%\\EPL_ANALYSIS"',
+    'set "HTML_FILE=%APP_DIR%\\EPL-ANALYSIS.html"',
+    'set "VER_FILE=%APP_DIR%\\.build_id"',
+    'set "SRV_FILE=%APP_DIR%\\server.ps1"',
+    'set "VBS_FILE=%APP_DIR%\\launch_srv.vbs"',
+    'set "B64_FILE=%APP_DIR%\\payload.b64"',
+    'set "PROFILE_DIR=%APP_DIR%\\Profile"',
+    'set "PORT=48731"',
+    'set "APP_URL=http://127.0.0.1:48731/"',
+    `set "BUILD_ID=${seedId}"`,
+    '',
+    'if not exist "%APP_DIR%" mkdir "%APP_DIR%"',
+    'if not exist "%PROFILE_DIR%" mkdir "%PROFILE_DIR%"',
+    '',
+    'set "NEED_UNPACK=1"',
+    'set "CUR_VER="',
+    'if exist "%HTML_FILE%" if exist "%VER_FILE%" set /p CUR_VER=<"%VER_FILE%"',
+    'if "%CUR_VER%"=="%BUILD_ID%" set "NEED_UNPACK=0"',
+    '',
+    'if "%NEED_UNPACK%"=="1" goto :unpack',
+    'goto :ensure_server',
+    '',
+    ':unpack',
+    `more +__PAYLOAD_SKIP__ "%~f0" > "%B64_FILE%"`,
+    'certutil -f -decode "%B64_FILE%" "%HTML_FILE%" >nul 2>&1',
+    'if errorlevel 1 (',
+    '  powershell -NoProfile -ExecutionPolicy Bypass -Command "$b=[System.IO.File]::ReadAllText($env:B64_FILE);[System.IO.File]::WriteAllBytes($env:HTML_FILE,[Convert]::FromBase64String($b))"',
+    ')',
+    'del /q "%B64_FILE%" >nul 2>&1',
+    'if not exist "%HTML_FILE%" (',
+    '  echo Unable to extract offline application.',
+    '  pause',
+    '  exit /b 1',
+    ')',
+    `powershell -NoProfile -ExecutionPolicy Bypass -Command "[System.IO.File]::WriteAllBytes($env:SRV_FILE,[Convert]::FromBase64String('${srvB64}'))"`,
+    'echo Set sh = CreateObject("WScript.Shell")>"%VBS_FILE%"',
+    'echo sh.Run "powershell -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File """ ^& WScript.Arguments(0) ^& """ -RootHtml """ ^& WScript.Arguments(1) ^& """ -Port " ^& WScript.Arguments(2), 0, False>>"%VBS_FILE%"',
+    '>"%VER_FILE%" echo %BUILD_ID%',
+    '',
+    ':ensure_server',
+    'if not exist "%SRV_FILE%" (',
+    `  powershell -NoProfile -ExecutionPolicy Bypass -Command "[System.IO.File]::WriteAllBytes($env:SRV_FILE,[Convert]::FromBase64String('${srvB64}'))"`,
+    ')',
+    'if not exist "%VBS_FILE%" (',
+    '  echo Set sh = CreateObject("WScript.Shell")>"%VBS_FILE%"',
+    '  echo sh.Run "powershell -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File """ ^& WScript.Arguments(0) ^& """ -RootHtml """ ^& WScript.Arguments(1) ^& """ -Port " ^& WScript.Arguments(2), 0, False>>"%VBS_FILE%"',
+    ')',
+    'powershell -NoProfile -ExecutionPolicy Bypass -Command "try{$c=New-Object System.Net.Sockets.TcpClient;$ar=$c.BeginConnect(\'127.0.0.1\',%PORT%,$null,$null);if($ar.AsyncWaitHandle.WaitOne(120)){$c.EndConnect($ar);$c.Close();exit 0}else{$c.Close();exit 1}}catch{exit 1}" >nul 2>&1',
+    'if errorlevel 1 (',
+    '  wscript.exe //B //Nologo "%VBS_FILE%" "%SRV_FILE%" "%HTML_FILE%" "%PORT%"',
+    '  powershell -NoProfile -ExecutionPolicy Bypass -Command "for($i=0;$i -lt 30;$i++){try{$c=New-Object System.Net.Sockets.TcpClient(\'127.0.0.1\',%PORT%);$c.Close();exit 0}catch{Start-Sleep -Milliseconds 100}};exit 1" >nul 2>&1',
+    ')',
+    '',
+    'set "HOST_EXE="',
+    'if exist "%ProgramFiles(x86)%\\Microsoft\\Edge\\Application\\msedge.exe" set "HOST_EXE=%ProgramFiles(x86)%\\Microsoft\\Edge\\Application\\msedge.exe"',
+    'if not defined HOST_EXE if exist "%ProgramFiles%\\Microsoft\\Edge\\Application\\msedge.exe" set "HOST_EXE=%ProgramFiles%\\Microsoft\\Edge\\Application\\msedge.exe"',
+    'if not defined HOST_EXE if exist "%ProgramFiles%\\Google\\Chrome\\Application\\chrome.exe" set "HOST_EXE=%ProgramFiles%\\Google\\Chrome\\Application\\chrome.exe"',
+    'if not defined HOST_EXE if exist "%ProgramFiles(x86)%\\Google\\Chrome\\Application\\chrome.exe" set "HOST_EXE=%ProgramFiles(x86)%\\Google\\Chrome\\Application\\chrome.exe"',
+    'if not defined HOST_EXE if exist "%LocalAppData%\\Google\\Chrome\\Application\\chrome.exe" set "HOST_EXE=%LocalAppData%\\Google\\Chrome\\Application\\chrome.exe"',
+    'if not defined HOST_EXE if exist "%ProgramFiles%\\BraveSoftware\\Brave-Browser\\Application\\brave.exe" set "HOST_EXE=%ProgramFiles%\\BraveSoftware\\Brave-Browser\\Application\\brave.exe"',
+    '',
+    'if defined HOST_EXE (',
+    '  start "" "%HOST_EXE%" --app="%APP_URL%" --user-data-dir="%PROFILE_DIR%" --no-first-run --no-default-browser-check',
+    ') else (',
+    '  start "" "%APP_URL%"',
+    ')',
+    'exit /b 0',
+    '::___EPL_PAYLOAD_START___',
+  ];
+
+  const payloadSkip = headerLines.length;
+  const finalizedHeader = headerLines
+    .map((line) => line.replace('__PAYLOAD_SKIP__', String(payloadSkip)))
+    .join('\r\n');
+
+  return `${finalizedHeader}\r\n${htmlB64}\r\n`;
 }
 
 function downloadBlob(content: string, filename: string, mime: string) {
@@ -39,6 +183,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   const [status, setStatus] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [clearDialogOpen, setClearDialogOpen] = useState(false);
   const [pendingRestoreBundle, setPendingRestoreBundle] = useState<ExportBundle | null>(null);
+  const [buildingBat, setBuildingBat] = useState(false);
 
   const handleExportJson = async () => {
     try {
@@ -48,6 +193,41 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       setStatus({ type: 'success', text: 'Full JSON backup exported.' });
     } catch (err) {
       setStatus({ type: 'error', text: err instanceof Error ? err.message : 'Export failed.' });
+    }
+  };
+
+  const handleDownloadOfflineBat = async () => {
+    setBuildingBat(true);
+    setStatus(null);
+    try {
+      const resp = await fetch('/epl-offline.html', { cache: 'no-store' });
+      if (!resp.ok) {
+        throw new Error('Offline application bundle is not available yet.');
+      }
+      const templateHtml = await resp.text();
+      if (!templateHtml.includes('<!--__EPL_SEED_MARKER__-->')) {
+        throw new Error('Offline bundle template marker missing.');
+      }
+
+      const bundle = await exportDatabaseBundle();
+      const seedId = `seed_${Date.now()}`;
+      const safeJson = JSON.stringify(bundle).replace(/</g, '\\u003c');
+      const seedScript = `<script>window.__EPL_EMBEDDED_SEED_ID__=${JSON.stringify(seedId)};window.__EPL_EMBEDDED_BACKUP__=${safeJson};</script>`;
+      const hydratedHtml = templateHtml.replace('<!--__EPL_SEED_MARKER__-->', seedScript);
+
+      const batContent = buildOfflineBatScript(hydratedHtml, seedId);
+      downloadBlob(batContent, 'EPL-ANALYSIS-Offline.bat', 'text/plain;charset=utf-8');
+      setStatus({
+        type: 'success',
+        text: 'Offline launcher (EPL-ANALYSIS-Offline.bat) downloaded with your current data embedded.',
+      });
+    } catch (err) {
+      setStatus({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Failed to generate offline .bat launcher.',
+      });
+    } finally {
+      setBuildingBat(false);
     }
   };
 
@@ -147,6 +327,27 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           )}
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {/* Offline Windows Desktop Launcher (.bat) */}
+            <div className="flex flex-col justify-between rounded-xl border-2 border-[#D9A418] bg-white">
+              <div className="border-b border-[#EFE4D6] px-4 py-2.5">
+                <h2 className="text-sm font-bold text-[#EAB308]">Offline Desktop Launcher (.bat)</h2>
+              </div>
+              <div className="flex flex-1 flex-col justify-between gap-4 p-4">
+                <p className="text-xs text-[#5E564D]">
+                  Download a self-contained Windows .bat launcher with the full app and your current standings &amp; match data packed inside. Double-click to open instantly offline in a standalone app window.
+                </p>
+                <button
+                  type="button"
+                  disabled={buildingBat}
+                  onClick={handleDownloadOfflineBat}
+                  className="flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-[#181A1F] px-4 py-2 text-xs font-bold text-[#F6C945] transition-colors hover:bg-[#2A2D35] disabled:opacity-60 sm:text-sm"
+                >
+                  <Monitor className="h-4 w-4" />
+                  <span>{buildingBat ? 'Building .bat...' : 'Download .bat Launcher'}</span>
+                </button>
+              </div>
+            </div>
+
             {/* Export JSON */}
             <div className="flex flex-col justify-between rounded-xl border border-[#DECBB5] bg-white">
               <div className="border-b border-[#EFE4D6] px-4 py-2.5">
