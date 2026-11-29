@@ -736,7 +736,18 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
                 <ComparisonRow label="Failed to Score" homeVal={analysisBundle.homeProfile.failedToScore} awayVal={analysisBundle.awayProfile.failedToScore} higherIsBetter={false} />
                 <ComparisonRow label="Over 2.5 Match %" homeVal={analysisBundle.homeProfile.over25Pct} awayVal={analysisBundle.awayProfile.over25Pct} suffix="%" />
                 <ComparisonRow label="BTTS Yes %" homeVal={analysisBundle.homeProfile.bttsPct} awayVal={analysisBundle.awayProfile.bttsPct} suffix="%" />
-                <ComparisonRow label="PPDA (Lower = Stronger Press)" homeVal={analysisBundle.homeProfile.ppda} awayVal={analysisBundle.awayProfile.ppda} higherIsBetter={false} />
+                <ComparisonRow
+                  label={
+                    analysisBundle.homeProfile.ppdaHigherIsBetter || analysisBundle.awayProfile.ppdaHigherIsBetter
+                      ? 'PPDA Index (Higher = Stronger Press)'
+                      : 'PPDA (Lower = Stronger Press)'
+                  }
+                  homeVal={analysisBundle.homeProfile.ppda}
+                  awayVal={analysisBundle.awayProfile.ppda}
+                  higherIsBetter={Boolean(
+                    analysisBundle.homeProfile.ppdaHigherIsBetter || analysisBundle.awayProfile.ppdaHigherIsBetter
+                  )}
+                />
                 <ComparisonRow label="Rest Days" homeVal={analysisBundle.homeProfile.restDays} awayVal={analysisBundle.awayProfile.restDays} />
                 <ComparisonRow
                   label="Formation"

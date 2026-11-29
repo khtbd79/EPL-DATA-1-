@@ -230,6 +230,7 @@ export function buildTeamProfile(
 
   // Tactical
   const ppda = avgField(teamRecords, (r) => r.ppda);
+  const ppdaHigherIsBetter = allRecords.some((r) => isNum(r.ppda) && r.ppda > 25);
   const opponentPpda = avgField(teamRecords, (r) => r.opponentPpda);
   const possessionPct = avgField(teamRecords, (r) => r.possessionPct);
   const formation = latestNonNull(prioritizedRecords, (r) => (r.formation.trim() ? r.formation.trim() : null));
@@ -390,6 +391,7 @@ export function buildTeamProfile(
     bttsPct,
     over25Pct,
     ppda,
+    ppdaHigherIsBetter,
     opponentPpda,
     possessionPct,
     formation,

@@ -210,6 +210,7 @@ export interface AggregatedTeamProfile {
 
   // Tactical
   ppda: number | null;
+  ppdaHigherIsBetter?: boolean;
   opponentPpda: number | null;
   possessionPct: number | null;
   formation: string | null;

@@ -162,10 +162,13 @@ export function runFootballAnalysisEngine(
 
   const tacNotes: string[] = [];
   if (isNum(home.ppda) && isNum(away.ppda)) {
-    if (home.ppda < away.ppda - 1.5) {
+    const isIndexScale = Boolean(home.ppdaHigherIsBetter || away.ppdaHigherIsBetter);
+    const homeStronger = isIndexScale ? home.ppda > away.ppda + 3 : home.ppda < away.ppda - 1.5;
+    const awayStronger = isIndexScale ? away.ppda > home.ppda + 3 : away.ppda < home.ppda - 1.5;
+    if (homeStronger) {
       tacEdge = 'Home';
       tacNotes.push(`${home.team} presses more aggressively (PPDA ${home.ppda.toFixed(1)} vs ${away.ppda.toFixed(1)}).`);
-    } else if (away.ppda < home.ppda - 1.5) {
+    } else if (awayStronger) {
       tacEdge = 'Away';
       tacNotes.push(`${away.team} presses more aggressively (PPDA ${away.ppda.toFixed(1)} vs ${home.ppda.toFixed(1)}).`);
     } else {

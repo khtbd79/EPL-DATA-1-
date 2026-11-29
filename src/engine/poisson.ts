@@ -23,20 +23,31 @@ function isNum(val: number | null | undefined): val is number {
   return typeof val === 'number' && !Number.isNaN(val) && Number.isFinite(val);
 }
 
+function perMatchRate(val: number | null | undefined, sampleSize: number): number | null {
+  if (!isNum(val)) return null;
+  if (val > 4.5 && sampleSize > 1) {
+    return val / sampleSize;
+  }
+  return val;
+}
+
 function blendAttackRate(profile: AggregatedTeamProfile): { rate: number | null; usedVenue: boolean } {
+  const xgV = perMatchRate(profile.xgVenue, profile.homeSampleSize || profile.sampleSize);
   const venueRate =
-    isNum(profile.xgVenue) && isNum(profile.goalsScoredVenue)
-      ? profile.xgVenue * 0.6 + profile.goalsScoredVenue * 0.4
-      : isNum(profile.xgVenue)
-        ? profile.xgVenue
+    isNum(xgV) && isNum(profile.goalsScoredVenue)
+      ? xgV * 0.6 + profile.goalsScoredVenue * 0.4
+      : isNum(xgV)
+        ? xgV
         : isNum(profile.goalsScoredVenue)
           ? profile.goalsScoredVenue
           : null;
 
+  const xgPerMatch = perMatchRate(profile.xg, profile.sampleSize);
+  const npXgPerMatch = perMatchRate(profile.npXg, profile.sampleSize);
   const effectiveXg =
-    isNum(profile.xg) && isNum(profile.npXg)
-      ? profile.xg * 0.75 + profile.npXg * 0.25
-      : profile.xg;
+    isNum(xgPerMatch) && isNum(npXgPerMatch)
+      ? xgPerMatch * 0.75 + npXgPerMatch * 0.25
+      : xgPerMatch;
 
   const overallRate =
     isNum(effectiveXg) && isNum(profile.goalsScored)
@@ -57,20 +68,22 @@ function blendAttackRate(profile: AggregatedTeamProfile): { rate: number | null;
 }
 
 function blendDefenseRate(profile: AggregatedTeamProfile): { rate: number | null; usedVenue: boolean } {
+  const xgaV = perMatchRate(profile.xgaVenue, profile.awaySampleSize || profile.sampleSize);
   const venueRate =
-    isNum(profile.xgaVenue) && isNum(profile.goalsConcededVenue)
-      ? profile.xgaVenue * 0.6 + profile.goalsConcededVenue * 0.4
-      : isNum(profile.xgaVenue)
-        ? profile.xgaVenue
+    isNum(xgaV) && isNum(profile.goalsConcededVenue)
+      ? xgaV * 0.6 + profile.goalsConcededVenue * 0.4
+      : isNum(xgaV)
+        ? xgaV
         : isNum(profile.goalsConcededVenue)
           ? profile.goalsConcededVenue
           : null;
 
+  const xgaPerMatch = perMatchRate(profile.xga, profile.sampleSize);
   const overallRate =
-    isNum(profile.xga) && isNum(profile.goalsConceded)
-      ? profile.xga * 0.6 + profile.goalsConceded * 0.4
-      : isNum(profile.xga)
-        ? profile.xga
+    isNum(xgaPerMatch) && isNum(profile.goalsConceded)
+      ? xgaPerMatch * 0.6 + profile.goalsConceded * 0.4
+      : isNum(xgaPerMatch)
+        ? xgaPerMatch
         : isNum(profile.goalsConceded)
           ? profile.goalsConceded
           : null;

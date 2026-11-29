@@ -108,6 +108,27 @@ const FREE_DATA_SITES: DataSourceSite[] = [
     note: 'শুধু প্রিমিয়ার লিগের সব ২০ দলের ইনজুরি ও সাসপেনশন আপডেট।',
   },
   {
+    name: 'DataGaffer Indexes — EPL',
+    url: 'https://datagaffer.com/football_indexes',
+    tag: 'PPDA Index (0–100)',
+    metrics: 'PPDA (Pressing Intensity Index), Pace, AGIX, TCIX',
+    note: 'সব ২০ দলের 0–100 স্কেলের PPDA ইনডেক্স একসাথে টেবিল আকারে ফ্রিতে পাবেন (মান যত বেশি, প্রেসিং তত বেশি)।',
+  },
+  {
+    name: 'StatsNext — EPL Advanced',
+    url: 'https://statsnext.com/premier-league/advanced',
+    tag: 'xG / xGA / NP-xG / xGOT / BCC',
+    metrics: 'xG, xGA, xGD, NP-xG, xGOT, Big Chances Created (BCC), xGOTA, Possession',
+    note: 'সবগুলোই প্রতি ম্যাচের গড় (per match) হিসেবে সাজানো থাকে—সরাসরি শিটে বসানো যায়।',
+  },
+  {
+    name: 'WhoScored — EPL xG & Set-Piece',
+    url: 'https://www.whoscored.com/regions/252/tournaments/2/seasons/11141/stages/25544/teamstatistics/england-premier-league-2026-2027',
+    tag: 'xG / xGA / NP-xG / SP',
+    metrics: 'xG (For), xGA (Against), NP-xG (Exclude Penalties), Set-Piece Goals (SP)',
+    note: 'মোট xG-কে ম্যাচ সংখ্যা (যেমন ১১) দিয়ে ভাগ করে ম্যাচ-প্রতি মান বসান; Against ও Exclude Penalties ট্যাবও আছে।',
+  },
+  {
     name: 'Flashscore — EPL Fixtures',
     url: 'https://www.flashscore.com/football/england/premier-league/',
     tag: 'Rest Days / Scores',
