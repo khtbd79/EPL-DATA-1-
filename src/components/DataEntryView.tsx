@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDownUp, ArrowUp, Check, ChevronDown, Pencil, Plus, Trash2, Trophy, X } from 'lucide-react';
+import { ArrowDownUp, ArrowUp, Check, ChevronDown, Copy, Pencil, Plus, Trash2, Trophy, X } from 'lucide-react';
 import {
   ABSENCE_STATUS_OPTIONS,
   EPL_TEAMS,
@@ -348,6 +348,8 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
   const [dirtySheetTeams, setDirtySheetTeams] = useState<Set<EplTeam>>(() => new Set());
   const [sheetStatus, setSheetStatus] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [savingSheet, setSavingSheet] = useState(false);
+  const [copiedTeam, setCopiedTeam] = useState<EplTeam | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
   const [statusMessage, setStatusMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [swapTargetSubId, setSwapTargetSubId] = useState<string | null>(null);
@@ -1462,6 +1464,41 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
       });
     }
   };
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleCopyTeamName = async (club: EplTeam) => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(club);
+      } else {
+        const textarea = document.createElement('textarea');
+        textarea.value = club;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+      }
+      setCopiedTeam(club);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopiedTeam((prev) => (prev === club ? null : prev));
+      }, 1500);
+    } catch {
+      setSheetStatus({ type: 'error', text: `${club} কপি করা যায়নি।` });
+    }
+  };
   const submitFormRecord = async () => {
     setStatusMessage(null);
 
@@ -2093,7 +2130,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                     </span>
                   </div>
                 </th>
-                <th className="sticky left-[36px] z-20 min-w-[132px] border-r border-[#E2D0BA] bg-[#FBF2E6] px-2 py-1.5 align-top">
+                <th className="sticky left-[36px] z-20 min-w-[148px] border-r border-[#E2D0BA] bg-[#FBF2E6] px-2 py-1.5 align-top">
                   <div className="flex flex-col items-start justify-start leading-tight">
                     <span>Team</span>
                     <span className="mt-0.5 text-[9px] font-medium normal-case tracking-normal text-[#786F65]">
@@ -2163,18 +2200,37 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                       </span>
                     </td>
                     <td className={`sticky left-[36px] z-10 border-r border-[#E2D0BA] px-2 py-[3px] transition-colors ${stickyBgCls}`}>
-                      <button
-                        type="button"
-                        onClick={() => setForm((p) => ({ ...p, team: club }))}
-                        className="flex w-full items-center justify-between gap-1 text-left text-xs font-bold leading-tight text-[#181A1F] hover:text-[#B45309]"
-                      >
-                        <span className="truncate">{club}</span>
-                        {isDirty && (
-                          <span className="text-[10px] font-bold text-[#2563EB]" title="Unsaved changes">
-                            *
-                          </span>
-                        )}
-                      </button>
+                      <div className="flex items-center justify-between gap-1">
+                        <button
+                          type="button"
+                          onClick={() => setForm((p) => ({ ...p, team: club }))}
+                          className="flex min-w-0 flex-1 items-center gap-1 text-left text-xs font-bold leading-tight text-[#181A1F] hover:text-[#B45309]"
+                        >
+                          <span className="truncate">{club}</span>
+                          {isDirty && (
+                            <span className="text-[10px] font-bold text-[#2563EB]" title="Unsaved changes">
+                              *
+                            </span>
+                          )}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => void handleCopyTeamName(club)}
+                          title={`${club} কপি করুন`}
+                          aria-label={`Copy ${club}`}
+                          className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded transition-colors ${
+                            copiedTeam === club
+                              ? 'bg-emerald-100 text-[#15803D]'
+                              : 'text-[#8A8075] hover:bg-[#E8D8C5]/70 hover:text-[#181A1F]'
+                          }`}
+                        >
+                          {copiedTeam === club ? (
+                            <Check className="h-3 w-3" />
+                          ) : (
+                            <Copy className="h-3 w-3" />
+                          )}
+                        </button>
+                      </div>
                     </td>
 
                     {ESSENTIAL_SHEET_COLUMNS.map((col) => {

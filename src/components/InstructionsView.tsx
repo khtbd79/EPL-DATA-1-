@@ -136,6 +136,20 @@ const FREE_DATA_SITES: DataSourceSite[] = [
     note: 'মোট সংখ্যাকে ম্যাচ সংখ্যা (যেমন ১১) দিয়ে ভাগ করে ম্যাচ-প্রতি BCM বসান।',
   },
   {
+    name: 'FotMob — EPL Fixtures (By Team)',
+    url: 'https://www.fotmob.com/leagues/47/fixtures/premier-league?group=by-team',
+    tag: 'Rest Days / Schedule',
+    metrics: 'প্রতিটি দলের সব ম্যাচের তারিখ একসাথে (By team)',
+    note: 'টিম সিলেক্ট করলেই আগের ও পরের ম্যাচের তারিখ দেখে সহজেই Rest Days হিসাব করা যায় (UCL/Cup থাকলে টিম প্রোফাইল দেখুন)।',
+  },
+  {
+    name: 'SoccerSTATS — England Premier League',
+    url: 'https://www.soccerstats.com/en-gb/leagues/england/premier-league/england',
+    tag: 'Schedule / Form / Trends',
+    metrics: 'প্রিমিয়ার লিগের ম্যাচ লিস্ট, রেজাল্ট, ফর্ম ও H2H',
+    note: 'MATCHES ট্যাব বা Team ড্রপডাউন থেকে দলের আগের ও পরের ম্যাচের তারিখ দেখে Rest Days বের করতে পারবেন (আলাদা Rest কলাম নেই)।',
+  },
+  {
     name: 'Flashscore — EPL Fixtures',
     url: 'https://www.flashscore.com/football/england/premier-league/',
     tag: 'Rest Days / Scores',
