@@ -13,6 +13,7 @@ import { Navbar } from './components/Navbar';
 import { SettingsView } from './components/SettingsView';
 import { DATAGAFFER_PPDA_SEED } from './constants/ppdaSeed';
 import { FOOTYSTATS_XPTS_SEED } from './constants/footystatsSeed';
+import { FOTMOB_BCM_TOTAL_SEED } from './constants/fotmobSeed';
 import { STATSNEXT_ADVANCED_SEED } from './constants/statsnextSeed';
 import { EPL_TEAMS, SEASONS, type EplTeam } from './constants/teams';
 import { WHOSCORED_SET_PIECE_SEED, WHOSCORED_XG_TOTAL_SEED } from './constants/whoscoredSeed';
@@ -722,6 +723,128 @@ export default function App() {
           }
         } catch {
           // Ignore xPTS seed failure
+        }
+      }
+
+      if (typeof window !== 'undefined' && window.localStorage.getItem('epl_fotmob_bcm_v1') !== '1') {
+        try {
+          const nowIso = new Date().toISOString();
+          const todayDate = nowIso.slice(0, 10);
+          let updatedBcm = false;
+
+          for (const club of EPL_TEAMS) {
+            const clubRecords = loadedRecords.filter((r) => r.team === club);
+            const alreadyHasBcm = clubRecords.some(
+              (r) => r.bigChancesMissed !== null && r.bigChancesMissed !== undefined
+            );
+            if (alreadyHasBcm) continue;
+
+            const standing = loadedStandings.find((s) => s.team === club);
+            const matchesPlayed = standing?.played && standing.played > 0 ? standing.played : 11;
+            const perMatchBcm = Number((FOTMOB_BCM_TOTAL_SEED[club] / matchesPlayed).toFixed(2));
+
+            const existingSheetRec = clubRecords.find(
+              (r) => !r.opponent.trim() && (r.homeAway === 'Home' || r.homeAway === '')
+            );
+
+            if (existingSheetRec) {
+              await saveMatchRecord({
+                ...existingSheetRec,
+                bigChancesMissed: perMatchBcm,
+                updatedAt: nowIso,
+              });
+            } else {
+              await saveMatchRecord({
+                id: crypto.randomUUID
+                  ? crypto.randomUUID()
+                  : `bcm_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+                season: SEASONS[0],
+                team: club,
+                matchDate: todayDate,
+                opponent: '',
+                homeAway: 'Home',
+                matchResult: 'Upcoming',
+                last5Matches: ['', '', '', '', ''],
+                homeAwayPerformance: 'Home',
+                goalsScored: null,
+                goalsConceded: null,
+                pointsPerGame: null,
+                leaguePosition: null,
+                opponentStrength: '',
+                xg: null,
+                npXg: null,
+                xgot: null,
+                shots: null,
+                shotsOnTarget: null,
+                bigChancesCreated: null,
+                bigChancesMissed: perMatchBcm,
+                cornersFor: null,
+                firstHalfGoals: null,
+                secondHalfGoals: null,
+                xga: null,
+                xgotAgainst: null,
+                shotsAgainst: null,
+                shotsOnTargetAgainst: null,
+                cleanSheets: null,
+                failedToScore: null,
+                cornersAgainst: null,
+                firstHalfConceded: null,
+                secondHalfConceded: null,
+                gkSavePct: null,
+                gkPsxgGa: null,
+                defensiveErrors: null,
+                xpts: null,
+                cardsPerMatch: null,
+                cardsAgainstPerMatch: null,
+                bttsPct: null,
+                over25Pct: null,
+                ppda: null,
+                opponentPpda: null,
+                possessionPct: null,
+                formation: '',
+                opponentFormation: '',
+                setPieceGoals: null,
+                coachName: '',
+                opponentCoachName: '',
+                headToHead: [],
+                injuriesSuspensions: [],
+                suspendedPlayers: [],
+                substitutions: [],
+                confirmedStartingXI: {
+                  homePlayers: Array.from({ length: 11 }, () => ''),
+                  awayPlayers: Array.from({ length: 11 }, () => ''),
+                },
+                restDays: null,
+                fixtureCongestion: [],
+                referee: '',
+                weather: '',
+                motivation: '',
+                marketOdds: {
+                  homeWin: null,
+                  draw: null,
+                  awayWin: null,
+                  over25: null,
+                  under25: null,
+                  bttsYes: null,
+                  bttsNo: null,
+                  doubleChance1X: null,
+                  doubleChanceX2: null,
+                  doubleChance12: null,
+                  cornersOverUnder: null,
+                },
+                createdAt: nowIso,
+                updatedAt: nowIso,
+              });
+            }
+            updatedBcm = true;
+          }
+
+          window.localStorage.setItem('epl_fotmob_bcm_v1', '1');
+          if (updatedBcm) {
+            loadedRecords = await getAllMatchRecords();
+          }
+        } catch {
+          // Ignore BCM seed failure
         }
       }
 

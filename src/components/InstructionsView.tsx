@@ -129,6 +129,13 @@ const FREE_DATA_SITES: DataSourceSite[] = [
     note: 'মোট xG-কে ম্যাচ সংখ্যা (যেমন ১১) দিয়ে ভাগ করে ম্যাচ-প্রতি মান বসান; Against ও Exclude Penalties ট্যাবও আছে।',
   },
   {
+    name: 'FotMob — EPL Big Chances Missed',
+    url: 'https://www.fotmob.com/en/leagues/47/stats/season/36781/teams/big_chance_missed_team/premier-league',
+    tag: 'BCM (Missed Chances)',
+    metrics: 'Big Chances Missed (BCM) — সব ২০ দলের তালিকা এক পেজে',
+    note: 'মোট সংখ্যাকে ম্যাচ সংখ্যা (যেমন ১১) দিয়ে ভাগ করে ম্যাচ-প্রতি BCM বসান।',
+  },
+  {
     name: 'Flashscore — EPL Fixtures',
     url: 'https://www.flashscore.com/football/england/premier-league/',
     tag: 'Rest Days / Scores',
