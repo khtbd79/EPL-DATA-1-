@@ -44,7 +44,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     [records]
   );
 
-  const totalSavedMatches = records.length + weeklyMatches.length;
+  const totalSavedMatches = weeklyMatches.length;
 
   const teamOverviewRows = useMemo(() => {
     const activeTeams = EPL_TEAMS.filter(

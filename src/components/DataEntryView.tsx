@@ -1216,42 +1216,6 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
     setStatusMessage(null);
   };
 
-  const teamReadinessMap = useMemo(() => {
-    const map = new Map<EplTeam, 'ready' | 'partial' | 'empty'>();
-    for (const club of EPL_TEAMS) {
-      const clubRecords = records.filter((r) => r.team === club);
-      const hasXg = clubRecords.some((r) => r.xg !== null);
-      const hasXga = clubRecords.some((r) => r.xga !== null);
-      const hasExtra = clubRecords.some(
-        (r) =>
-          (r.npXg ?? null) !== null ||
-          (r.xpts ?? null) !== null ||
-          r.bigChancesCreated !== null ||
-          (r.gkPsxgGa ?? null) !== null ||
-          r.ppda !== null ||
-          r.restDays !== null
-      );
-      if (hasXg && hasXga && hasExtra) {
-        map.set(club, 'ready');
-      } else {
-        const st = standingsMap.get(club);
-        const hasStanding = Boolean(st && ((st.played ?? 0) > 0 || (st.home?.played ?? 0) > 0));
-        const hasWeekly = weeklyMatches.some((w) => w.team === club || w.opponent === club);
-        if (clubRecords.length > 0 || hasStanding || hasWeekly) {
-          map.set(club, 'partial');
-        } else {
-          map.set(club, 'empty');
-        }
-      }
-    }
-    return map;
-  }, [records, standingsMap, weeklyMatches]);
-
-  const readyTeamsCount = useMemo(
-    () => Array.from(teamReadinessMap.values()).filter((v) => v === 'ready').length,
-    [teamReadinessMap]
-  );
-
   // Compute baseline auto-filled spreadsheet values for all 20 EPL teams from existing app data
   const sheetBaselineMap = useMemo(() => {
     const out = {} as Record<EplTeam, { values: Record<string, string>; autoKeys: Set<string> }>;
@@ -2074,11 +2038,8 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#E2D0BA] px-4 py-2.5 sm:px-5">
           <div className="flex flex-wrap items-center gap-2.5">
             <h2 className="text-sm font-bold text-[#EAB308] sm:text-base">
-              Essential Betting Sheet
+              Data Entry Sheet
             </h2>
-            <span className="font-mono-num text-xs font-medium text-[#5E564D]">
-              {readyTeamsCount} / 20 Ready
-            </span>
             {sheetStatus && (
               <span
                 role="status"

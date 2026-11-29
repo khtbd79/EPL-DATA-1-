@@ -41,7 +41,7 @@ const WORKFLOW_STEPS: StepItem[] = [
     step: '২',
     title: 'শিটের নীল ঘরগুলো পূরণ (Data Entry)',
     summary:
-      'Data Entry-এর Essential Betting Sheet-এ শুধু নীল বর্ডারের ঘরগুলো (xG, xGA, NP-xG, xGOT, xPTS, BCC, BCM, PSxG-GA, PPDA, SP, Rest) বসিয়ে Save Sheet চাপুন। xGD নিজে থেকেই ক্যালকুলেট হবে।',
+      'Data Entry-এর Data Entry Sheet-এ শুধু নীল বর্ডারের ঘরগুলো (xG, xGA, NP-xG, xGOT, xPTS, BCC, BCM, PSxG-GA, PPDA, SP, Rest) বসিয়ে Save Sheet চাপুন। xGD নিজে থেকেই ক্যালকুলেট হবে।',
     target: 'data-entry',
     buttonLabel: 'Data Entry',
   },
