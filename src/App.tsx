@@ -16,7 +16,9 @@ import { FOOTYSTATS_XPTS_SEED } from './constants/footystatsSeed';
 import { FOTMOB_BCM_TOTAL_SEED } from './constants/fotmobSeed';
 import { STATSNEXT_ADVANCED_SEED } from './constants/statsnextSeed';
 import { EPL_TEAMS, SEASONS, type EplTeam } from './constants/teams';
+import { WEEK_12_MATCHES_SEED } from './constants/week12Seed';
 import { WHOSCORED_SET_PIECE_SEED, WHOSCORED_XG_TOTAL_SEED } from './constants/whoscoredSeed';
+import { applyScoreToSplit, applySplitToEntry, readSplitFromEntry } from './engine/standings';
 import {
   clearAllDatabaseData,
   deleteMatchRecord,
@@ -845,6 +847,92 @@ export default function App() {
           }
         } catch {
           // Ignore BCM seed failure
+        }
+      }
+
+      if (typeof window !== 'undefined' && window.localStorage.getItem('epl_week12_matches_v1') !== '1') {
+        try {
+          const nowIso = new Date().toISOString();
+          const standingMap = new Map<EplTeam, TeamPointsEntry>();
+          for (const st of loadedStandings) {
+            standingMap.set(st.team, st);
+          }
+
+          const week12Teams = new Set<EplTeam>();
+          for (const wm of loadedWeekly) {
+            if (wm.week === 12) {
+              week12Teams.add(wm.team);
+              week12Teams.add(wm.opponent);
+            }
+          }
+
+          let addedAnyWeek12 = false;
+          for (let idx = 0; idx < WEEK_12_MATCHES_SEED.length; idx += 1) {
+            const match = WEEK_12_MATCHES_SEED[idx];
+            if (week12Teams.has(match.home) || week12Teams.has(match.away)) {
+              continue;
+            }
+
+            const entryId = `week12_${match.home.toLowerCase().replace(/[^a-z0-9]+/g, '_')}_${match.away.toLowerCase().replace(/[^a-z0-9]+/g, '_')}`;
+            await saveWeeklyMatch({
+              id: entryId,
+              week: 12,
+              team: match.home,
+              opponent: match.away,
+              homeAway: 'Home',
+              teamGoals: match.homeGoals,
+              opponentGoals: match.awayGoals,
+              createdAt: new Date(Date.now() + idx).toISOString(),
+            });
+
+            const homeExisting = standingMap.get(match.home);
+            let updatedHome = applySplitToEntry(
+              homeExisting,
+              match.home,
+              'overall',
+              applyScoreToSplit(readSplitFromEntry(homeExisting, 'overall'), match.homeGoals, match.awayGoals)
+            );
+            updatedHome = applySplitToEntry(
+              updatedHome,
+              match.home,
+              'home',
+              applyScoreToSplit(readSplitFromEntry(updatedHome, 'home'), match.homeGoals, match.awayGoals)
+            );
+            updatedHome = { ...updatedHome, updatedAt: nowIso };
+            standingMap.set(match.home, updatedHome);
+            await saveTeamStanding(updatedHome);
+
+            const awayExisting = standingMap.get(match.away);
+            let updatedAway = applySplitToEntry(
+              awayExisting,
+              match.away,
+              'overall',
+              applyScoreToSplit(readSplitFromEntry(awayExisting, 'overall'), match.awayGoals, match.homeGoals)
+            );
+            updatedAway = applySplitToEntry(
+              updatedAway,
+              match.away,
+              'away',
+              applyScoreToSplit(readSplitFromEntry(updatedAway, 'away'), match.awayGoals, match.homeGoals)
+            );
+            updatedAway = { ...updatedAway, updatedAt: nowIso };
+            standingMap.set(match.away, updatedAway);
+            await saveTeamStanding(updatedAway);
+
+            week12Teams.add(match.home);
+            week12Teams.add(match.away);
+            addedAnyWeek12 = true;
+          }
+
+          window.localStorage.setItem('epl_week12_matches_v1', '1');
+          if (addedAnyWeek12) {
+            [loadedStandings, loadedWeekly] = await Promise.all([
+              getAllTeamStandings(),
+              getAllWeeklyMatches(),
+            ]);
+          }
+        } catch {
+          // Ignore Week 12 seed failure
         }
       }
 

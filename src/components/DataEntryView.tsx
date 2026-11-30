@@ -1167,44 +1167,6 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
     }
   };
 
-  const handleLoadRecord = (rec: MatchRecord) => {
-    const isPreset = FORMATIONS.includes(rec.formation as (typeof FORMATIONS)[number]) || rec.formation === '';
-    setFormationMode(isPreset ? 'preset' : 'custom');
-    setManualFields(new Set());
-    setForm({
-      ...rec,
-      opponentFormation: rec.opponentFormation ?? '',
-      coachName: rec.coachName ?? (rec.team ? EPL_2026_27_ROSTERS[rec.team].coach : ''),
-      opponentCoachName: rec.opponentCoachName ?? (rec.opponent ? EPL_2026_27_ROSTERS[rec.opponent].coach : ''),
-      suspendedPlayers: rec.suspendedPlayers ?? [],
-      substitutions: rec.substitutions ?? [],
-      confirmedStartingXI: {
-        homePlayers: Array.from({ length: 11 }, (_, i) => rec.confirmedStartingXI?.homePlayers?.[i] ?? ''),
-        awayPlayers: Array.from({ length: 11 }, (_, i) => rec.confirmedStartingXI?.awayPlayers?.[i] ?? ''),
-      },
-    });
-    if (rec.team) {
-      const recPerf: VenuePerfDraft = {
-        last5: rec.last5Matches,
-        goalsScored: rec.goalsScored,
-        goalsConceded: rec.goalsConceded,
-        pointsPerGame: rec.pointsPerGame,
-        leaguePosition: rec.leaguePosition,
-      };
-      if (rec.homeAway === 'Away') {
-        setAwayPerf(recPerf);
-        setHomePerf(deriveVenuePerf(rec.team, 'Home', standings, weeklyMatches, records));
-      } else {
-        setHomePerf(recPerf);
-        setAwayPerf(deriveVenuePerf(rec.team, 'Away', standings, weeklyMatches, records));
-      }
-    }
-    setIsEditing(true);
-    setStatusMessage(null);
-    onNavigate(rec.opponent ? 'formation' : 'data-entry');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   const handleClear = () => {
     setForm(createEmptyForm(''));
     setHomePerf(emptyVenuePerf());
@@ -3281,7 +3243,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
             )}
           </div>
           <span className="font-mono-num text-xs font-medium text-[#5E564D]">
-            {weeklyMatches.length + records.length} records
+            {weeklyMatches.length} {weeklyMatches.length === 1 ? 'match' : 'matches'}
           </span>
         </div>
 
@@ -3395,14 +3357,13 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
           </form>
 
           {/* Saved Weekly Matches Collapsible Arrow-Down */}
-          {weeklyMatches.length === 0 && records.length === 0 ? (
+          {weeklyMatches.length === 0 ? (
             <div className="rounded-xl border border-dashed border-[#D8C3AA] bg-white/70 px-4 py-6 text-center text-sm font-medium text-[#5E564D]">
               No weekly match records saved yet.
             </div>
           ) : (
             <div className="space-y-4">
-              {weeklyMatches.length > 0 && (
-                <div className="rounded-xl border border-[#DECBB5] bg-white/80 overflow-hidden">
+              <div className="rounded-xl border border-[#DECBB5] bg-white/80 overflow-hidden">
                   <button
                     type="button"
                     aria-expanded={showWeeklyList}
@@ -3514,67 +3475,6 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                     </div>
                   )}
                 </div>
-              )}
-
-              {records.length > 0 && (
-                <div className="overflow-x-auto border-t border-[#E2D0BA] pt-3">
-                  <table className="w-full min-w-[720px] text-left text-sm">
-                    <thead>
-                      <tr className="border-b border-[#E2D0BA] text-xs font-semibold text-[#5E564D]">
-                        <th className="py-2 pr-3">Date</th>
-                        <th className="px-2 py-2">Team</th>
-                        <th className="px-2 py-2">Venue</th>
-                        <th className="px-2 py-2">Opponent</th>
-                        <th className="px-2 py-2">Result</th>
-                        <th className="px-2 py-2 text-right">GF / GA</th>
-                        <th className="px-2 py-2 text-right">xG / xGA</th>
-                        <th className="pl-2 py-2 text-right">Action</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[#E8D8C5]">
-                      {records.map((rec) => (
-                        <tr key={rec.id} className="transition-colors hover:bg-[#F4E6D4]">
-                          <td className="py-2 pr-3 font-mono-num text-[#4A433B]">{rec.matchDate}</td>
-                          <td className="px-2 py-2 font-semibold text-[#181A1F]">{rec.team}</td>
-                          <td className="px-2 py-2 text-[#4A433B]">{rec.homeAway}</td>
-                          <td className="px-2 py-2 text-[#181A1F]">{rec.opponent || '—'}</td>
-                          <td className="px-2 py-2">
-                            <span
-                              className={`text-xs font-bold ${
-                                rec.matchResult === 'Win'
-                                  ? 'text-[#15803D]'
-                                  : rec.matchResult === 'Loss'
-                                    ? 'text-[#B91C1C]'
-                                    : rec.matchResult === 'Draw'
-                                      ? 'text-[#B45309]'
-                                      : 'text-[#5E564D]'
-                              }`}
-                            >
-                              {rec.matchResult}
-                            </span>
-                          </td>
-                          <td className="px-2 py-2 text-right font-mono-num text-[#181A1F]">
-                            {rec.goalsScored !== null ? rec.goalsScored : 'N/A'} /{' '}
-                            {rec.goalsConceded !== null ? rec.goalsConceded : 'N/A'}
-                          </td>
-                          <td className="px-2 py-2 text-right font-mono-num text-[#181A1F]">
-                            {rec.xg !== null ? rec.xg : 'N/A'} / {rec.xga !== null ? rec.xga : 'N/A'}
-                          </td>
-                          <td className="pl-2 py-2 text-right">
-                            <button
-                              type="button"
-                              onClick={() => handleLoadRecord(rec)}
-                              className="min-h-[32px] rounded-full bg-[#F6C945] px-3.5 py-1 text-xs font-bold text-[#181A1F] transition-colors hover:bg-[#E8B832]"
-                            >
-                              Edit
-                            </button>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
             </div>
           )}
         </div>
