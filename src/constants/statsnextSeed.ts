@@ -9,9 +9,13 @@ export interface StatsNextTeamSeed {
   xgotAgainst: number;
   gkSavePct: number;
   possessionPct: number;
+  shots: number;
+  shotsOnTarget: number;
+  shotsAgainst: number;
+  shotsOnTargetAgainst: number;
 }
 
-// 2026-27 Premier League per-match advanced stats from StatsNext (Nov 29, 2026)
+// 2026-27 Premier League per-match advanced stats from StatsNext
 export const STATSNEXT_ADVANCED_SEED: Record<EplTeam, StatsNextTeamSeed> = {
   Arsenal: {
     xg: 1.57,
@@ -22,6 +26,10 @@ export const STATSNEXT_ADVANCED_SEED: Record<EplTeam, StatsNextTeamSeed> = {
     xgotAgainst: 0.72,
     gkSavePct: 75.9,
     possessionPct: 60.4,
+    shots: 13.7,
+    shotsOnTarget: 4.7,
+    shotsAgainst: 11.1,
+    shotsOnTargetAgainst: 2.6,
   },
   Brighton: {
     xg: 1.9,
@@ -32,6 +40,10 @@ export const STATSNEXT_ADVANCED_SEED: Record<EplTeam, StatsNextTeamSeed> = {
     xgotAgainst: 1.23,
     gkSavePct: 76.3,
     possessionPct: 60.5,
+    shots: 16.7,
+    shotsOnTarget: 5.5,
+    shotsAgainst: 11.4,
+    shotsOnTargetAgainst: 3.5,
   },
   'Manchester City': {
     xg: 1.94,
@@ -42,6 +54,10 @@ export const STATSNEXT_ADVANCED_SEED: Record<EplTeam, StatsNextTeamSeed> = {
     xgotAgainst: 1.27,
     gkSavePct: 65.1,
     possessionPct: 64.8,
+    shots: 15.0,
+    shotsOnTarget: 5.2,
+    shotsAgainst: 10.1,
+    shotsOnTargetAgainst: 3.9,
   },
   Liverpool: {
     xg: 1.69,
@@ -52,6 +68,10 @@ export const STATSNEXT_ADVANCED_SEED: Record<EplTeam, StatsNextTeamSeed> = {
     xgotAgainst: 1.11,
     gkSavePct: 76.3,
     possessionPct: 53.9,
+    shots: 17.1,
+    shotsOnTarget: 5.3,
+    shotsAgainst: 12.6,
+    shotsOnTargetAgainst: 3.5,
   },
   Bournemouth: {
     xg: 1.95,
@@ -62,6 +82,10 @@ export const STATSNEXT_ADVANCED_SEED: Record<EplTeam, StatsNextTeamSeed> = {
     xgotAgainst: 1.08,
     gkSavePct: 51.4,
     possessionPct: 48.1,
+    shots: 14.6,
+    shotsOnTarget: 5.1,
+    shotsAgainst: 11.1,
+    shotsOnTargetAgainst: 3.2,
   },
   Brentford: {
     xg: 1.62,
@@ -72,6 +96,10 @@ export const STATSNEXT_ADVANCED_SEED: Record<EplTeam, StatsNextTeamSeed> = {
     xgotAgainst: 1.21,
     gkSavePct: 71.7,
     possessionPct: 46.5,
+    shots: 13.8,
+    shotsOnTarget: 3.9,
+    shotsAgainst: 14.6,
+    shotsOnTargetAgainst: 4.2,
   },
   'Leeds United': {
     xg: 1.44,
@@ -82,6 +110,10 @@ export const STATSNEXT_ADVANCED_SEED: Record<EplTeam, StatsNextTeamSeed> = {
     xgotAgainst: 1.3,
     gkSavePct: 84.8,
     possessionPct: 47.0,
+    shots: 13.0,
+    shotsOnTarget: 4.1,
+    shotsAgainst: 13.3,
+    shotsOnTargetAgainst: 4.2,
   },
   Everton: {
     xg: 1.32,
@@ -92,6 +124,10 @@ export const STATSNEXT_ADVANCED_SEED: Record<EplTeam, StatsNextTeamSeed> = {
     xgotAgainst: 1.23,
     gkSavePct: 66.0,
     possessionPct: 45.3,
+    shots: 13.1,
+    shotsOnTarget: 4.6,
+    shotsAgainst: 15.4,
+    shotsOnTargetAgainst: 4.3,
   },
   'Tottenham Hotspur': {
     xg: 1.33,
@@ -102,6 +138,10 @@ export const STATSNEXT_ADVANCED_SEED: Record<EplTeam, StatsNextTeamSeed> = {
     xgotAgainst: 0.97,
     gkSavePct: 65.8,
     possessionPct: 62.6,
+    shots: 15.8,
+    shotsOnTarget: 4.8,
+    shotsAgainst: 12.4,
+    shotsOnTargetAgainst: 3.5,
   },
   Chelsea: {
     xg: 1.23,
@@ -112,6 +152,10 @@ export const STATSNEXT_ADVANCED_SEED: Record<EplTeam, StatsNextTeamSeed> = {
     xgotAgainst: 1.77,
     gkSavePct: 67.2,
     possessionPct: 51.7,
+    shots: 13.2,
+    shotsOnTarget: 5.2,
+    shotsAgainst: 12.8,
+    shotsOnTargetAgainst: 5.6,
   },
   'Hull City': {
     xg: 1.04,
@@ -122,6 +166,10 @@ export const STATSNEXT_ADVANCED_SEED: Record<EplTeam, StatsNextTeamSeed> = {
     xgotAgainst: 1.22,
     gkSavePct: 78.7,
     possessionPct: 33.2,
+    shots: 10.1,
+    shotsOnTarget: 3.3,
+    shotsAgainst: 15.2,
+    shotsOnTargetAgainst: 5.5,
   },
   'Aston Villa': {
     xg: 1.25,
@@ -132,6 +180,10 @@ export const STATSNEXT_ADVANCED_SEED: Record<EplTeam, StatsNextTeamSeed> = {
     xgotAgainst: 1.67,
     gkSavePct: 71.7,
     possessionPct: 48.2,
+    shots: 12.6,
+    shotsOnTarget: 3.6,
+    shotsAgainst: 15.7,
+    shotsOnTargetAgainst: 4.8,
   },
   'Newcastle United': {
     xg: 1.2,
@@ -142,6 +194,10 @@ export const STATSNEXT_ADVANCED_SEED: Record<EplTeam, StatsNextTeamSeed> = {
     xgotAgainst: 1.67,
     gkSavePct: 69.1,
     possessionPct: 48.6,
+    shots: 12.2,
+    shotsOnTarget: 3.4,
+    shotsAgainst: 16.2,
+    shotsOnTargetAgainst: 5.0,
   },
   'Coventry City': {
     xg: 1.05,
@@ -152,6 +208,10 @@ export const STATSNEXT_ADVANCED_SEED: Record<EplTeam, StatsNextTeamSeed> = {
     xgotAgainst: 1.32,
     gkSavePct: 50.0,
     possessionPct: 39.5,
+    shots: 11.2,
+    shotsOnTarget: 3.6,
+    shotsAgainst: 16.4,
+    shotsOnTargetAgainst: 4.5,
   },
   'Nottingham Forest': {
     xg: 1.52,
@@ -162,6 +222,10 @@ export const STATSNEXT_ADVANCED_SEED: Record<EplTeam, StatsNextTeamSeed> = {
     xgotAgainst: 1.19,
     gkSavePct: 61.0,
     possessionPct: 44.5,
+    shots: 15.9,
+    shotsOnTarget: 3.7,
+    shotsAgainst: 10.8,
+    shotsOnTargetAgainst: 3.4,
   },
   Fulham: {
     xg: 1.35,
@@ -172,6 +236,10 @@ export const STATSNEXT_ADVANCED_SEED: Record<EplTeam, StatsNextTeamSeed> = {
     xgotAgainst: 0.99,
     gkSavePct: 66.7,
     possessionPct: 56.2,
+    shots: 12.9,
+    shotsOnTarget: 4.5,
+    shotsAgainst: 13.8,
+    shotsOnTargetAgainst: 3.8,
   },
   'Ipswich Town': {
     xg: 1.21,
@@ -182,6 +250,10 @@ export const STATSNEXT_ADVANCED_SEED: Record<EplTeam, StatsNextTeamSeed> = {
     xgotAgainst: 1.75,
     gkSavePct: 65.0,
     possessionPct: 46.0,
+    shots: 10.8,
+    shotsOnTarget: 3.8,
+    shotsAgainst: 16.0,
+    shotsOnTargetAgainst: 5.5,
   },
   Sunderland: {
     xg: 1.48,
@@ -192,6 +264,10 @@ export const STATSNEXT_ADVANCED_SEED: Record<EplTeam, StatsNextTeamSeed> = {
     xgotAgainst: 1.17,
     gkSavePct: 62.2,
     possessionPct: 46.0,
+    shots: 11.7,
+    shotsOnTarget: 3.4,
+    shotsAgainst: 13.8,
+    shotsOnTargetAgainst: 4.1,
   },
   'Manchester United': {
     xg: 1.62,
@@ -202,6 +278,10 @@ export const STATSNEXT_ADVANCED_SEED: Record<EplTeam, StatsNextTeamSeed> = {
     xgotAgainst: 1.88,
     gkSavePct: 65.0,
     possessionPct: 52.9,
+    shots: 18.4,
+    shotsOnTarget: 5.2,
+    shotsAgainst: 13.1,
+    shotsOnTargetAgainst: 5.5,
   },
   'Crystal Palace': {
     xg: 1.38,
@@ -212,5 +292,9 @@ export const STATSNEXT_ADVANCED_SEED: Record<EplTeam, StatsNextTeamSeed> = {
     xgotAgainst: 2.08,
     gkSavePct: 60.9,
     possessionPct: 44.3,
+    shots: 11.2,
+    shotsOnTarget: 3.9,
+    shotsAgainst: 18.1,
+    shotsOnTargetAgainst: 6.3,
   },
 };

@@ -23,3 +23,27 @@ export const FOOTYSTATS_XPTS_SEED: Record<EplTeam, number> = {
   'Hull City': 6,
   'Coventry City': 5,
 };
+
+// Overall Expected Points (xPTS) from FootyStats Premier League Expected Points table (MP 12)
+export const FOOTYSTATS_XPTS_W12_SEED: Record<EplTeam, number> = {
+  'Manchester City': 31,
+  Brighton: 26,
+  'Manchester United': 23,
+  'Tottenham Hotspur': 22,
+  Liverpool: 21,
+  Bournemouth: 18,
+  Sunderland: 17,
+  Arsenal: 17,
+  Brentford: 17,
+  Everton: 17,
+  'Leeds United': 16,
+  'Nottingham Forest': 16,
+  Chelsea: 15,
+  Fulham: 14,
+  'Ipswich Town': 10,
+  'Newcastle United': 9,
+  'Aston Villa': 9,
+  'Crystal Palace': 8,
+  'Hull City': 7,
+  'Coventry City': 5,
+};

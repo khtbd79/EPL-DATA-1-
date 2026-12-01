@@ -47,3 +47,51 @@ export const WHOSCORED_SET_PIECE_SEED: Record<EplTeam, number> = {
   'Hull City': 4,
   Sunderland: 2,
 };
+
+// Season total xG (Overall · For · All) from WhoScored EPL 2026-2027 Team Statistics (12 matches played)
+export const WHOSCORED_XG_TOTAL_W12_SEED: Record<EplTeam, number> = {
+  Brighton: 25.56,
+  Bournemouth: 24.78,
+  'Manchester City': 24.24,
+  Liverpool: 22.69,
+  'Nottingham Forest': 21.8,
+  Arsenal: 21.46,
+  'Manchester United': 21.28,
+  'Leeds United': 20.47,
+  Brentford: 20.44,
+  'Aston Villa': 19.78,
+  'Crystal Palace': 18.77,
+  'Tottenham Hotspur': 18.7,
+  Sunderland: 17.93,
+  Fulham: 17.86,
+  Everton: 17.76,
+  Chelsea: 17.7,
+  'Newcastle United': 15.78,
+  'Ipswich Town': 15.59,
+  'Hull City': 14.18,
+  'Coventry City': 13.87,
+};
+
+// Season total Set-Piece Goals (Overall · For) from WhoScored Situational Statistics (Week 12)
+export const WHOSCORED_SET_PIECE_W12_SEED: Record<EplTeam, number> = {
+  'Manchester City': 5,
+  Brentford: 6,
+  Arsenal: 2,
+  Bournemouth: 2,
+  Chelsea: 6,
+  Liverpool: 2,
+  'Ipswich Town': 2,
+  'Aston Villa': 4,
+  Brighton: 7,
+  'Newcastle United': 3,
+  'Tottenham Hotspur': 4,
+  'Coventry City': 1,
+  'Manchester United': 1,
+  'Crystal Palace': 3,
+  Everton: 4,
+  'Nottingham Forest': 0,
+  'Leeds United': 7,
+  Fulham: 2,
+  'Hull City': 5,
+  Sunderland: 2,
+};

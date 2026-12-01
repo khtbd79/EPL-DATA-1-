@@ -23,3 +23,27 @@ export const DATAGAFFER_PPDA_SEED: Record<EplTeam, number> = {
   'Coventry City': 0.9,
   'Crystal Palace': 22.3,
 };
+
+// Updated PPDA Index values (0–100 scale, Higher = Stronger Press) from DataGaffer Indexes (Dec 1, 2026)
+export const DATAGAFFER_PPDA_W12_SEED: Record<EplTeam, number> = {
+  Arsenal: 71.0,
+  'Manchester City': 83.7,
+  Brighton: 98.4,
+  Liverpool: 82.4,
+  Bournemouth: 71.2,
+  Brentford: 46.0,
+  'Tottenham Hotspur': 99.3,
+  'Aston Villa': 35.0,
+  'Leeds United': 61.4,
+  Chelsea: 29.0,
+  'Newcastle United': 33.3,
+  'Hull City': 0.7,
+  Everton: 2.9,
+  Fulham: 33.7,
+  'Nottingham Forest': 56.5,
+  'Manchester United': 59.8,
+  Sunderland: 44.6,
+  'Ipswich Town': 15.0,
+  'Coventry City': 0.9,
+  'Crystal Palace': 29.2,
+};

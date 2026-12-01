@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDownUp, ArrowUp, Check, ChevronDown, Copy, Pencil, Plus, Trash2, Trophy, X } from 'lucide-react';
 import {
   ABSENCE_STATUS_OPTIONS,
@@ -10,6 +10,12 @@ import {
   type TacticalPosGroup,
 } from '../constants/teams';
 import { EPL_2026_27_ROSTERS } from '../constants/squads2026_27';
+import {
+  recordManualColumnSaves,
+  syncSheetColumnWeeksFromSeeds,
+  WEEKLY_DERIVED_SHEET_KEYS,
+  type SheetColumnWeeksMap,
+} from '../constants/sheetStatus';
 import { buildTeamProfile } from '../engine/aggregator';
 import {
   applyScoreToSplit,
@@ -348,6 +354,9 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
   const [dirtySheetTeams, setDirtySheetTeams] = useState<Set<EplTeam>>(() => new Set());
   const [sheetStatus, setSheetStatus] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [savingSheet, setSavingSheet] = useState(false);
+  const [columnWeeks, setColumnWeeks] = useState<SheetColumnWeeksMap>(() =>
+    syncSheetColumnWeeksFromSeeds()
+  );
   const [copiedTeam, setCopiedTeam] = useState<EplTeam | null>(null);
   const copyTimerRef = useRef<number | null>(null);
   const [statusMessage, setStatusMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
@@ -1257,6 +1266,83 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
     });
   }, [sheetBaselineMap, dirtySheetTeams]);
 
+  useEffect(() => {
+    setColumnWeeks(syncSheetColumnWeeksFromSeeds());
+  }, [records, weeklyMatches]);
+
+  const currentTargetWeek = useMemo(() => {
+    let maxWeek = 0;
+    for (const wm of weeklyMatches) {
+      if (wm.week > maxWeek) maxWeek = wm.week;
+    }
+    if (maxWeek > 0) return maxWeek;
+    let maxPlayed = 0;
+    for (const st of standings) {
+      if (typeof st.played === 'number' && st.played > maxPlayed) {
+        maxPlayed = st.played;
+      }
+    }
+    return maxPlayed;
+  }, [weeklyMatches, standings]);
+
+  const teamsPlayedInTargetWeek = useMemo(() => {
+    if (currentTargetWeek <= 0) return EPL_TEAMS.length;
+    const teams = new Set<EplTeam>();
+    for (const wm of weeklyMatches) {
+      if (wm.week === currentTargetWeek) {
+        teams.add(wm.team);
+        teams.add(wm.opponent);
+      }
+    }
+    return teams.size > 0 ? teams.size : EPL_TEAMS.length;
+  }, [weeklyMatches, currentTargetWeek]);
+
+  const computeAllFilledByColumn = useCallback(
+    (overrideClub?: EplTeam, overrideDraft?: Record<string, string>): Record<string, boolean> => {
+      const result: Record<string, boolean> = {};
+      for (const col of ESSENTIAL_SHEET_COLUMNS) {
+        if (col.key === 'xgd') {
+          result.xgd = EPL_TEAMS.every((club) => {
+            const draft =
+              club === overrideClub && overrideDraft
+                ? overrideDraft
+                : sheetDrafts[club] ?? sheetBaselineMap[club].values;
+            return parseNum(draft.xg ?? '') !== null && parseNum(draft.xga ?? '') !== null;
+          });
+          continue;
+        }
+        result[col.key] = EPL_TEAMS.every((club) => {
+          const draft =
+            club === overrideClub && overrideDraft
+              ? overrideDraft
+              : sheetDrafts[club] ?? sheetBaselineMap[club].values;
+          return (draft[col.key] ?? '').trim() !== '';
+        });
+      }
+      return result;
+    },
+    [sheetDrafts, sheetBaselineMap]
+  );
+
+  const sheetColumnPendingMap = useMemo(() => {
+    const allFilled = computeAllFilledByColumn();
+    const pending: Record<string, boolean> = {};
+
+    for (const col of ESSENTIAL_SHEET_COLUMNS) {
+      if (col.key === 'xgd' || WEEKLY_DERIVED_SHEET_KEYS.has(col.key)) continue;
+      const colWeek = columnWeeks[col.key] ?? 0;
+      pending[col.key] =
+        !allFilled[col.key] || (currentTargetWeek > 0 && colWeek < currentTargetWeek);
+    }
+
+    for (const colKey of WEEKLY_DERIVED_SHEET_KEYS) {
+      pending[colKey] = !allFilled[colKey];
+    }
+
+    pending.xgd = !allFilled.xgd || Boolean(pending.xg) || Boolean(pending.xga);
+    return pending;
+  }, [computeAllFilledByColumn, columnWeeks, currentTargetWeek]);
+
   const handleSheetCellChange = (club: EplTeam, key: string, value: string) => {
     setSheetStatus(null);
     setSheetDrafts((prev) => ({
@@ -1342,7 +1428,31 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
     };
 
     try {
+      const editedColumns: string[] = [];
+      for (const col of ESSENTIAL_SHEET_COLUMNS) {
+        if (col.readOnly || WEEKLY_DERIVED_SHEET_KEYS.has(col.key)) continue;
+        const nextRaw = (draft[col.key] ?? '').trim();
+        const prevRaw = (baseline.values[col.key] ?? '').trim();
+        const wasManual = Boolean(sheetManualKeys[club]?.has(col.key));
+        if (nextRaw !== '' && (nextRaw !== prevRaw || wasManual)) {
+          editedColumns.push(col.key);
+        }
+      }
+
       await onSaveRecord(homePayload);
+
+      if (editedColumns.length > 0) {
+        const updatedAllFilled = computeAllFilledByColumn(club, draft);
+        const minThreshold = Math.min(10, Math.max(1, teamsPlayedInTargetWeek));
+        const nextColumnWeeks = recordManualColumnSaves(
+          club,
+          editedColumns,
+          currentTargetWeek,
+          updatedAllFilled,
+          minThreshold
+        );
+        setColumnWeeks(nextColumnWeeks);
+      }
 
       setDirtySheetTeams((prev) => {
         if (!prev.has(club)) return prev;
@@ -2044,11 +2154,11 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
         <div className="px-3 py-2 sm:px-4 overflow-x-auto">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-[#E2D0BA] text-[11px] font-semibold uppercase tracking-wide text-[#5E564D]">
+              <tr className="border-b border-[#E2D0BA] text-[11px] font-semibold uppercase tracking-wide text-[#181A1F]">
                 <th className="sticky left-0 z-20 w-9 min-w-[36px] bg-[#FBF2E6] py-1.5 pr-1 text-center align-top">
                   <div className="flex flex-col items-center justify-start leading-tight">
                     <span>#</span>
-                    <span className="mt-0.5 text-[9px] font-medium normal-case tracking-normal text-[#786F65]">
+                    <span className="mt-0.5 text-[9px] font-medium normal-case tracking-normal text-[#3F3A34]">
                       ক্রম
                     </span>
                   </div>
@@ -2056,25 +2166,38 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                 <th className="sticky left-[36px] z-20 min-w-[148px] border-r border-[#E2D0BA] bg-[#FBF2E6] px-2 py-1.5 align-top">
                   <div className="flex flex-col items-start justify-start leading-tight">
                     <span>Team</span>
-                    <span className="mt-0.5 text-[9px] font-medium normal-case tracking-normal text-[#786F65]">
+                    <span className="mt-0.5 text-[9px] font-medium normal-case tracking-normal text-[#3F3A34]">
                       দল
                     </span>
                   </div>
                 </th>
-                {ESSENTIAL_SHEET_COLUMNS.map((col) => (
-                  <th
-                    key={col.key}
-                    title={col.tooltip}
-                    className={`${col.widthClass} px-1 py-1.5 text-center align-top`}
-                  >
-                    <div className="flex flex-col items-center justify-start leading-tight">
-                      <span className="whitespace-nowrap">{col.label}</span>
-                      <span className="mt-0.5 text-[9px] font-medium normal-case tracking-normal leading-[1.15] text-[#786F65]">
-                        {col.bnLabel}
-                      </span>
-                    </div>
-                  </th>
-                ))}
+                {ESSENTIAL_SHEET_COLUMNS.map((col) => {
+                  const isPending = Boolean(sheetColumnPendingMap[col.key]);
+                  const headingTitle =
+                    currentTargetWeek > 0
+                      ? `${col.tooltip} (${isPending ? `Week ${currentTargetWeek} আপডেট বাকি` : `Week ${currentTargetWeek} আপডেটেড`})`
+                      : col.tooltip;
+                  return (
+                    <th
+                      key={col.key}
+                      title={headingTitle}
+                      className={`${col.widthClass} px-1 py-1.5 text-center align-top ${
+                        isPending ? 'text-[#DC2626]' : 'text-[#181A1F]'
+                      }`}
+                    >
+                      <div className="flex flex-col items-center justify-start leading-tight">
+                        <span className="whitespace-nowrap">{col.label}</span>
+                        <span
+                          className={`mt-0.5 text-[9px] font-medium normal-case tracking-normal leading-[1.15] ${
+                            isPending ? 'text-[#DC2626]' : 'text-[#181A1F]'
+                          }`}
+                        >
+                          {col.bnLabel}
+                        </span>
+                      </div>
+                    </th>
+                  );
+                })}
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E8D8C5]">
