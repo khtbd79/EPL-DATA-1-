@@ -31,10 +31,13 @@ export function runFootballAnalysisEngine(
     if (team.xg === null && team.goalsScored === null) missingInformation.push(`${team.team}: xG / Goals Scored missing`);
     if (team.xga === null && team.goalsConceded === null) missingInformation.push(`${team.team}: xGA / Goals Conceded missing`);
     if (team.npXg === null) missingInformation.push(`${team.team}: NP-xG missing`);
+    if (team.shotsOnTarget === null) missingInformation.push(`${team.team}: Shots on Target (SOT) missing`);
+    if (team.shotsOnTargetAgainst === null) missingInformation.push(`${team.team}: SOT Against (SOTA) missing`);
     if (team.xpts === null) missingInformation.push(`${team.team}: xPTS missing`);
     if (team.bigChancesCreated === null) missingInformation.push(`${team.team}: Big Chances Created missing`);
-    if (team.gkPsxgGa === null) missingInformation.push(`${team.team}: GK PSxG-GA missing`);
+    if (team.gkSavePct === null) missingInformation.push(`${team.team}: GK Save % missing`);
     if (team.ppda === null) missingInformation.push(`${team.team}: PPDA pressing data missing`);
+    if (team.possessionPct === null) missingInformation.push(`${team.team}: Possession % missing`);
     if (team.restDays === null) missingInformation.push(`${team.team}: Rest days missing`);
     if (!team.confirmedStartingXI) missingInformation.push(`${team.team}: Confirmed Starting XI not entered`);
   };
@@ -113,6 +116,14 @@ export function runFootballAnalysisEngine(
     if (isNum(home.npXg) && isNum(away.npXg)) {
       parts.push(`NP-xG: ${home.npXg.toFixed(2)} vs ${away.npXg.toFixed(2)}.`);
     }
+    if (isNum(home.shots) && isNum(away.shots)) {
+      parts.push(`Shots: ${home.shots.toFixed(1)} vs ${away.shots.toFixed(1)}.`);
+    }
+    if (isNum(home.shotsOnTarget) && isNum(away.shotsOnTarget)) {
+      const hAcc = isNum(home.shots) && home.shots > 0 ? ` (${Math.round((home.shotsOnTarget / home.shots) * 100)}%)` : '';
+      const aAcc = isNum(away.shots) && away.shots > 0 ? ` (${Math.round((away.shotsOnTarget / away.shots) * 100)}%)` : '';
+      parts.push(`SOT: ${home.shotsOnTarget.toFixed(1)}${hAcc} vs ${away.shotsOnTarget.toFixed(1)}${aAcc}.`);
+    }
     if (isNum(home.xgot) && isNum(away.xgot)) {
       parts.push(`xGOT: ${home.xgot.toFixed(2)} vs ${away.xgot.toFixed(2)}.`);
     }
@@ -144,6 +155,12 @@ export function runFootballAnalysisEngine(
     } else {
       defEdge = 'Balanced';
       parts.push(`Defensive concession rates are comparable (${hDefMetric.toFixed(2)} vs ${aDefMetric.toFixed(2)} ${label}).`);
+    }
+    if (isNum(home.shotsOnTargetAgainst) && isNum(away.shotsOnTargetAgainst)) {
+      parts.push(`SOTA: ${home.shotsOnTargetAgainst.toFixed(1)} vs ${away.shotsOnTargetAgainst.toFixed(1)}.`);
+    }
+    if (isNum(home.gkSavePct) && isNum(away.gkSavePct)) {
+      parts.push(`GK Save %: ${home.gkSavePct.toFixed(1)}% vs ${away.gkSavePct.toFixed(1)}%.`);
     }
     if (isNum(home.gkPsxgGa) && isNum(away.gkPsxgGa)) {
       const fmtSigned = (n: number) => `${n > 0 ? '+' : ''}${n.toFixed(2)}`;
@@ -334,6 +351,17 @@ export function runFootballAnalysisEngine(
     ) {
       statisticalContradictions.push(
         `${team.team} wastes a high share of big chances (${team.bigChancesMissed.toFixed(1)} missed vs ${team.bigChancesCreated.toFixed(1)} created).`
+      );
+    }
+    if (isNum(team.shots) && team.shots >= 14 && isNum(team.shotsOnTarget) && team.shotsOnTarget / team.shots < 0.28) {
+      const accPct = Math.round((team.shotsOnTarget / team.shots) * 100);
+      statisticalContradictions.push(
+        `${team.team} generates high shot volume (${team.shots.toFixed(1)}/m) with low shot accuracy (${accPct}% on target).`
+      );
+    }
+    if (isNum(team.gkSavePct) && team.gkSavePct >= 75 && isNum(team.xga) && team.xga >= 1.45) {
+      statisticalContradictions.push(
+        `${team.team} concedes high xGA (${team.xga.toFixed(2)}/m) but relies on elite goalkeeper save rate (${team.gkSavePct.toFixed(1)}%).`
       );
     }
     if (isNum(team.xpts) && isNum(team.pointsPerGame) && team.sampleSize > 0) {

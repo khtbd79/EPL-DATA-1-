@@ -95,3 +95,176 @@ export const FOTMOB_BCC_TOTAL_W12_SEED: Record<EplTeam, number> = {
   'Hull City': 20,
   'Coventry City': 19,
 };
+
+// Season total xG from FotMob Premier League 2026/2027 xG table (Pl = 14)
+export const FOTMOB_XG_TOTAL_W14_SEED: Record<EplTeam, number> = {
+  Arsenal: 23.4,
+  'Manchester City': 26.4,
+  Bournemouth: 25.7,
+  Liverpool: 25.1,
+  Brighton: 26.1,
+  'Leeds United': 20.4,
+  'Tottenham Hotspur': 18.4,
+  'Nottingham Forest': 21.8,
+  'Aston Villa': 20.7,
+  Chelsea: 20.4,
+  Brentford: 23.3,
+  Fulham: 19.2,
+  Everton: 19.4,
+  'Manchester United': 24.2,
+  Sunderland: 18.3,
+  'Newcastle United': 17.5,
+  'Hull City': 15.4,
+  'Coventry City': 15.5,
+  'Crystal Palace': 18.5,
+  'Ipswich Town': 16.3,
+};
+
+// Season total xGA from FotMob Premier League 2026/2027 xG table (Pl = 14)
+export const FOTMOB_XGA_TOTAL_W14_SEED: Record<EplTeam, number> = {
+  Arsenal: 13.3,
+  'Manchester City': 18.1,
+  Bournemouth: 16.9,
+  Liverpool: 18.0,
+  Brighton: 19.5,
+  'Leeds United': 15.2,
+  'Tottenham Hotspur': 15.0,
+  'Nottingham Forest': 18.6,
+  'Aston Villa': 22.4,
+  Chelsea: 21.0,
+  Brentford: 22.7,
+  Fulham: 20.7,
+  Everton: 21.6,
+  'Manchester United': 27.8,
+  Sunderland: 22.8,
+  'Newcastle United': 22.4,
+  'Hull City': 20.4,
+  'Coventry City': 23.0,
+  'Crystal Palace': 29.0,
+  'Ipswich Town': 27.6,
+};
+
+// Overall Expected Points (xPTS) from FotMob Premier League 2026/2027 xG table (Pl = 14)
+export const FOTMOB_XPTS_W14_SEED: Record<EplTeam, number> = {
+  Arsenal: 27,
+  'Manchester City': 25,
+  Bournemouth: 25,
+  Liverpool: 23,
+  Brighton: 23,
+  'Leeds United': 22,
+  'Tottenham Hotspur': 22,
+  'Nottingham Forest': 21,
+  'Aston Villa': 19,
+  Chelsea: 19,
+  Brentford: 19,
+  Fulham: 18,
+  Everton: 18,
+  'Manchester United': 18,
+  Sunderland: 17,
+  'Newcastle United': 16,
+  'Hull City': 15,
+  'Coventry City': 14,
+  'Crystal Palace': 13,
+  'Ipswich Town': 13,
+};
+
+// Season total Big Chances Created (BCC) from FotMob Premier League 2026/2027 (Week 14, Pl = 14)
+export const FOTMOB_BCC_TOTAL_W14_SEED: Record<EplTeam, number> = {
+  Brighton: 52,
+  Bournemouth: 49,
+  'Manchester City': 45,
+  Everton: 43,
+  'Crystal Palace': 42,
+  Arsenal: 40,
+  'Leeds United': 39,
+  'Manchester United': 37,
+  'Nottingham Forest': 36,
+  Brentford: 35,
+  Chelsea: 34,
+  'Aston Villa': 33,
+  Liverpool: 33,
+  'Tottenham Hotspur': 31,
+  'Newcastle United': 30,
+  Sunderland: 30,
+  Fulham: 28,
+  'Ipswich Town': 26,
+  'Coventry City': 26,
+  'Hull City': 25,
+};
+
+// Season total Big Chances Missed (BCM) from Statz.ai Premier League 2026/2027 (Week 14, P = 14)
+export const STATZ_BCM_TOTAL_W14_SEED: Record<EplTeam, number> = {
+  Brighton: 37,
+  Bournemouth: 34,
+  Everton: 34,
+  'Crystal Palace': 31,
+  'Manchester City': 29,
+  Arsenal: 28,
+  'Nottingham Forest': 28,
+  'Leeds United': 26,
+  'Manchester United': 24,
+  Liverpool: 22,
+  'Tottenham Hotspur': 22,
+  Fulham: 22,
+  Sunderland: 22,
+  Chelsea: 21,
+  'Newcastle United': 21,
+  'Aston Villa': 19,
+  Brentford: 17,
+  'Coventry City': 17,
+  'Hull City': 15,
+  'Ipswich Town': 13,
+};
+
+// Season total Corners Taken (Corners For) from FotMob Premier League 2026/2027 (Week 14, Pl = 14)
+export const FOTMOB_CORNERS_FOR_TOTAL_W14_SEED: Record<EplTeam, number> = {
+  'Tottenham Hotspur': 96,
+  Liverpool: 89,
+  'Manchester City': 81,
+  'Manchester United': 80,
+  Chelsea: 79,
+  Fulham: 74,
+  'Newcastle United': 74,
+  Arsenal: 71,
+  Everton: 71,
+  Bournemouth: 70,
+  'Aston Villa': 69,
+  Brighton: 69,
+  'Leeds United': 62,
+  Brentford: 60,
+  'Hull City': 59,
+  'Nottingham Forest': 57,
+  'Coventry City': 52,
+  'Ipswich Town': 47,
+  'Crystal Palace': 45,
+  Sunderland: 45,
+};
+
+// Corners Against per match (CorA) from Statz.ai Premier League 2026/2027 (Week 14, Overall Season AVG)
+export const STATZ_CORNERS_AGAINST_W14_SEED: Record<EplTeam, number> = {
+  'Crystal Palace': 7.4,
+  'Hull City': 6.1,
+  Everton: 5.9,
+  Sunderland: 5.6,
+  'Ipswich Town': 5.2,
+  'Coventry City': 5.1,
+  Fulham: 5.0,
+  Brentford: 4.9,
+  'Manchester United': 4.8,
+  Brighton: 4.6,
+  'Nottingham Forest': 4.6,
+  'Aston Villa': 4.6,
+  'Manchester City': 4.4,
+  'Newcastle United': 4.4,
+  Chelsea: 4.3,
+  Liverpool: 4.3,
+  Arsenal: 4.1,
+  Bournemouth: 3.9,
+  'Leeds United': 3.9,
+  'Tottenham Hotspur': 3.7,
+};
+
+
+
+
+

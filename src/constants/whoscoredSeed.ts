@@ -95,3 +95,101 @@ export const WHOSCORED_SET_PIECE_W12_SEED: Record<EplTeam, number> = {
   'Hull City': 5,
   Sunderland: 2,
 };
+
+// Season total xG (Overall · For · All) from WhoScored EPL 2026-2027 Team Statistics (Week 14, 14 matches played)
+export const WHOSCORED_XG_TOTAL_W14_SEED: Record<EplTeam, number> = {
+  Brighton: 29.23,
+  Bournemouth: 28.57,
+  'Manchester City': 28.11,
+  Liverpool: 26.62,
+  'Manchester United': 25.62,
+  Arsenal: 25.33,
+  'Nottingham Forest': 24.83,
+  Brentford: 23.84,
+  'Aston Villa': 23.6,
+  Chelsea: 23.5,
+  Everton: 23.01,
+  'Leeds United': 22.63,
+  Fulham: 21.21,
+  'Crystal Palace': 20.97,
+  'Tottenham Hotspur': 20.9,
+  Sunderland: 19.94,
+  'Newcastle United': 19.7,
+  'Coventry City': 17.77,
+  'Hull City': 17.34,
+  'Ipswich Town': 17.33,
+};
+
+// Season total Shots (Overall · For · All) from WhoScored EPL 2026-2027 Team Statistics (Week 14, 14 matches played)
+export const WHOSCORED_SHOTS_TOTAL_W14_SEED: Record<EplTeam, number> = {
+  Brighton: 241,
+  Bournemouth: 209,
+  'Manchester City': 208,
+  Liverpool: 245,
+  'Manchester United': 265,
+  Arsenal: 191,
+  'Nottingham Forest': 217,
+  Brentford: 191,
+  'Aston Villa': 195,
+  Chelsea: 206,
+  Everton: 192,
+  'Leeds United': 182,
+  Fulham: 177,
+  'Crystal Palace': 146,
+  'Tottenham Hotspur': 207,
+  Sunderland: 151,
+  'Newcastle United': 172,
+  'Coventry City': 162,
+  'Hull City': 148,
+  'Ipswich Town': 153,
+};
+
+// Season total Set-Piece Goals (Overall · For) from WhoScored Situational Statistics (Week 14)
+export const WHOSCORED_SET_PIECE_W14_SEED: Record<EplTeam, number> = {
+  'Manchester City': 5,
+  Brentford: 6,
+  Arsenal: 3,
+  Chelsea: 7,
+  'Aston Villa': 6,
+  Liverpool: 2,
+  Bournemouth: 2,
+  'Ipswich Town': 2,
+  'Crystal Palace': 3,
+  'Tottenham Hotspur': 4,
+  Brighton: 7,
+  'Newcastle United': 3,
+  'Coventry City': 1,
+  'Manchester United': 2,
+  Everton: 6,
+  'Nottingham Forest': 0,
+  'Leeds United': 8,
+  Fulham: 3,
+  'Hull City': 5,
+  Sunderland: 2,
+};
+
+// Season total Non-Penalty xG (Overall · For · Exclude Penalties) from WhoScored EPL 2026-2027 (Week 14, 14 matches played)
+export const WHOSCORED_NP_XG_TOTAL_W14_SEED: Record<EplTeam, number> = {
+  Bournemouth: 28.57,
+  Brighton: 27.68,
+  'Manchester City': 27.33,
+  Liverpool: 25.85,
+  Arsenal: 24.56,
+  'Manchester United': 24.07,
+  'Nottingham Forest': 23.29,
+  Brentford: 23.06,
+  Everton: 23.01,
+  Chelsea: 22.72,
+  'Aston Villa': 22.06,
+  'Leeds United': 21.86,
+  'Tottenham Hotspur': 20.9,
+  Fulham: 20.43,
+  'Crystal Palace': 20.2,
+  'Newcastle United': 18.16,
+  'Coventry City': 16.22,
+  Sunderland: 16.08,
+  'Hull City': 15.8,
+  'Ipswich Town': 15.79,
+};
+
+

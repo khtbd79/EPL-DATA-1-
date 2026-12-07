@@ -41,7 +41,7 @@ const WORKFLOW_STEPS: StepItem[] = [
     step: '২',
     title: 'শিটের নীল ঘরগুলো পূরণ (Data Entry)',
     summary:
-      'Data Entry-এর Data Entry Sheet-এ শুধু নীল বর্ডারের ঘরগুলো (xG, xGA, NP-xG, xGOT, xPTS, BCC, BCM, PSxG-GA, PPDA, SP, Rest) বসিয়ে Save Sheet চাপুন। xGD নিজে থেকেই ক্যালকুলেট হবে।',
+      'Data Entry-এর Data Entry Sheet-এ শুধু নীল বর্ডারের ঘরগুলো (xG, xGA, NP-xG, xPTS, Shots, SOT, SOTA, BCC, BCM, Save%, PPDA, Poss%, SP, Cor, CorA, Rest) বসিয়ে Save Sheet চাপুন। xGD নিজে থেকেই ক্যালকুলেট হবে।',
     target: 'data-entry',
     buttonLabel: 'Data Entry',
   },
@@ -71,41 +71,276 @@ const WORKFLOW_STEPS: StepItem[] = [
   },
 ];
 
+interface ColumnLink {
+  label: string;
+  url: string;
+  primary?: boolean;
+}
+
+interface ColumnGuideRow {
+  col: string;
+  bnName: string;
+  unitHint: string;
+  howToFind: string;
+  links: ColumnLink[];
+}
+
+const COLUMN_GUIDE_ROWS: ColumnGuideRow[] = [
+  {
+    col: 'XG',
+    bnName: 'প্রত্যাশিত গোল',
+    unitHint: 'ম্যাচ প্রতি গড় (যেমন 1.67)',
+    howToFind: 'FotMob xG টেবিল বা Understat-এ মোট xG পেলে ম্যাচ সংখ্যা দিয়ে ভাগ করুন; WhoScored / Opta-তে প্রতি ম্যাচ গড়ও দেখা যায়।',
+    links: [
+      { label: 'FotMob xG Table', url: 'https://www.fotmob.com/en/leagues/47/table/premier-league?filter=xg', primary: true },
+      { label: 'Understat', url: 'https://understat.com/league/EPL' },
+      { label: 'WhoScored', url: 'https://www.whoscored.com/regions/252/tournaments/2/seasons/11141/stages/25544/teamstatistics/england-premier-league-2026-2027' },
+      { label: 'FBref', url: 'https://fbref.com/en/comps/9/Premier-League-Stats' },
+    ],
+  },
+  {
+    col: 'XGA',
+    bnName: 'প্রত্যাশিত গোল বিপক্ষে',
+    unitHint: 'ম্যাচ প্রতি গড় (যেমন 0.95)',
+    howToFind: 'FotMob xG টেবিলের "xGA" কলাম (মোট ÷ ম্যাচ), Understat বা WhoScored Defensive ট্যাবে পাবেন।',
+    links: [
+      { label: 'FotMob xG Table', url: 'https://www.fotmob.com/en/leagues/47/table/premier-league?filter=xg', primary: true },
+      { label: 'Understat', url: 'https://understat.com/league/EPL' },
+      { label: 'WhoScored', url: 'https://www.whoscored.com/regions/252/tournaments/2/seasons/11141/stages/25544/teamstatistics/england-premier-league-2026-2027' },
+    ],
+  },
+  {
+    col: 'NP-XG',
+    bnName: 'পেনাল্টি ছাড়া xG',
+    unitHint: 'ম্যাচ প্রতি গড় (যেমন 1.57)',
+    howToFind: 'Opta Analyst (The Analyst)-এ Non-Penalty xG টেবিল, Understat-এ "NPxG", বা WhoScored-এ "Exclude Penalties" চালু করে পাবেন।',
+    links: [
+      { label: 'Opta Analyst', url: 'https://theanalyst.com/competition/premier-league/stats', primary: true },
+      { label: 'Understat', url: 'https://understat.com/league/EPL' },
+      { label: 'FBref Shooting', url: 'https://fbref.com/en/comps/9/Premier-League-Stats' },
+    ],
+  },
+  {
+    col: 'XGD',
+    bnName: 'xG ব্যবধান',
+    unitHint: 'অটো হিসাব (xG − xGA)',
+    howToFind: 'হাত দিয়ে বসানোর দরকার নেই — xG এবং xGA বসালেই শিট নিজে থেকে হিসাব করে নেবে।',
+    links: [],
+  },
+  {
+    col: 'XPTS',
+    bnName: 'প্রত্যাশিত পয়েন্ট',
+    unitHint: 'মোট xPTS (যেমন 27)',
+    howToFind: 'FotMob xG টেবিলের ডানদিকের "xPTS" কলাম, Understat লিগ টেবিল বা FootyStats xPTS পেজে সব ২০ দলের মান পাবেন।',
+    links: [
+      { label: 'FotMob xG Table', url: 'https://www.fotmob.com/en/leagues/47/table/premier-league?filter=xg', primary: true },
+      { label: 'Understat', url: 'https://understat.com/league/EPL' },
+      { label: 'FootyStats xPTS', url: 'https://footystats.org/england/premier-league/xpts' },
+    ],
+  },
+  {
+    col: 'SHOTS',
+    bnName: 'মোট শট / ম্যাচ',
+    unitHint: 'ম্যাচ প্রতি গড় (যেমন 13.7)',
+    howToFind: 'WhoScored (Summary → Shots pg), FBref (Squad Shooting → Sh/90) বা Sofascore টিম Season Stats থেকে সরাসরি ম্যাচ প্রতি গড় নিন।',
+    links: [
+      { label: 'WhoScored', url: 'https://www.whoscored.com/regions/252/tournaments/2/seasons/11141/stages/25544/teamstatistics/england-premier-league-2026-2027', primary: true },
+      { label: 'FBref Shooting', url: 'https://fbref.com/en/comps/9/Premier-League-Stats' },
+      { label: 'FotMob Stats', url: 'https://www.fotmob.com/leagues/47/stats/premier-league' },
+      { label: 'Sofascore', url: 'https://www.sofascore.com/tournament/football/england/premier-league/17' },
+    ],
+  },
+  {
+    col: 'SOT',
+    bnName: 'লক্ষ্যে শট / ম্যাচ',
+    unitHint: 'ম্যাচ প্রতি গড় (যেমন 4.7)',
+    howToFind: 'FotMob Team Stats ("Shots on target per match"), FBref (Squad Shooting → SoT/90) অথবা Sofascore থেকে পাবেন।',
+    links: [
+      { label: 'FotMob SOT', url: 'https://www.fotmob.com/leagues/47/stats/premier-league', primary: true },
+      { label: 'FBref Shooting', url: 'https://fbref.com/en/comps/9/Premier-League-Stats' },
+      { label: 'Sofascore', url: 'https://www.sofascore.com/tournament/football/england/premier-league/17' },
+    ],
+  },
+  {
+    col: 'SOTA',
+    bnName: 'বিপক্ষে লক্ষ্যে শট',
+    unitHint: 'ম্যাচ প্রতি গড় (যেমন 2.6)',
+    howToFind: 'FBref-এ "Squad Goalkeeping" টেবিলের "SoTA" সংখ্যাকে ম্যাচ দিয়ে ভাগ করুন অথবা WhoScored Defensive ট্যাবে Against Shots OT দেখুন।',
+    links: [
+      { label: 'FBref Goalkeeping', url: 'https://fbref.com/en/comps/9/Premier-League-Stats', primary: true },
+      { label: 'WhoScored', url: 'https://www.whoscored.com/regions/252/tournaments/2/seasons/11141/stages/25544/teamstatistics/england-premier-league-2026-2027' },
+      { label: 'Sofascore', url: 'https://www.sofascore.com/tournament/football/england/premier-league/17' },
+    ],
+  },
+  {
+    col: 'BCC',
+    bnName: 'বড় সুযোগ তৈরি',
+    unitHint: 'ম্যাচ প্রতি গড় (যেমন 2.83)',
+    howToFind: 'FotMob-এ "Big chances" বা Sofascore টিম পেজের Season Stats → Attacking-এ Big chances পাবেন (মোট হলে ম্যাচ দিয়ে ভাগ করুন)।',
+    links: [
+      { label: 'FotMob BCC', url: 'https://www.fotmob.com/leagues/47/stats/premier-league', primary: true },
+      { label: 'Sofascore', url: 'https://www.sofascore.com/tournament/football/england/premier-league/17' },
+    ],
+  },
+  {
+    col: 'BCM',
+    bnName: 'বড় সুযোগ নষ্ট',
+    unitHint: 'ম্যাচ প্রতি গড় (যেমন 2.00)',
+    howToFind: 'Statz.ai বা FotMob-এর Big Chances Missed পেজ থেকে ২০ দলের মোট সংখ্যা নিয়ে ম্যাচ সংখ্যা দিয়ে ভাগ করুন।',
+    links: [
+      { label: 'Statz.ai BCM', url: 'https://statz.ai/competitions/premier-league/stats/teams/big-chances-missed', primary: true },
+      { label: 'FotMob BCM', url: 'https://www.fotmob.com/en/leagues/47/stats/season/36781/teams/big_chance_missed_team/premier-league' },
+      { label: 'Sofascore', url: 'https://www.sofascore.com/tournament/football/england/premier-league/17' },
+    ],
+  },
+  {
+    col: 'SAVE%',
+    bnName: 'গোলকিপার সেভ %',
+    unitHint: 'শতাংশ (যেমন 75.9)',
+    howToFind: 'FBref-এ "Squad Goalkeeping" টেবিলের "Save%" কলামে সব ২০ দলের সেভ % একসাথে পাবেন; Sofascore ও FotMob-এও থাকে।',
+    links: [
+      { label: 'FBref Goalkeeping', url: 'https://fbref.com/en/comps/9/Premier-League-Stats', primary: true },
+      { label: 'FotMob Stats', url: 'https://www.fotmob.com/leagues/47/stats/premier-league' },
+      { label: 'Sofascore', url: 'https://www.sofascore.com/tournament/football/england/premier-league/17' },
+    ],
+  },
+  {
+    col: 'PPDA',
+    bnName: 'প্রেসিং তীব্রতা',
+    unitHint: 'Index (0–100) বা PPDA',
+    howToFind: 'DataGaffer Indexes-এ ০–১০০ স্কেলের PPDA ইনডেক্স সব দলের একসাথে পাবেন; অথবা Understat থেকে সরাসরি PPDA নিতে পারেন।',
+    links: [
+      { label: 'DataGaffer Index', url: 'https://datagaffer.com/football_indexes', primary: true },
+      { label: 'Understat', url: 'https://understat.com/league/EPL' },
+    ],
+  },
+  {
+    col: 'POSS%',
+    bnName: 'বল দখল %',
+    unitHint: 'শতাংশ (যেমন 60.4)',
+    howToFind: 'FotMob "Average possession", WhoScored Summary ("Possession%") অথবা FBref Squad Possession ("Poss") থেকে নিন।',
+    links: [
+      { label: 'FotMob Possession', url: 'https://www.fotmob.com/leagues/47/stats/premier-league', primary: true },
+      { label: 'WhoScored', url: 'https://www.whoscored.com/regions/252/tournaments/2/seasons/11141/stages/25544/teamstatistics/england-premier-league-2026-2027' },
+      { label: 'FBref Possession', url: 'https://fbref.com/en/comps/9/Premier-League-Stats' },
+    ],
+  },
+  {
+    col: 'SP',
+    bnName: 'সেট-পিস গোল',
+    unitHint: 'মোট গোল সংখ্যা (পূর্ণসংখ্যা)',
+    howToFind: 'WhoScored-এ "Goal Types / Set Piece" অথবা Opta Analyst ও Understat (Corners + Free kicks)-এ সেট-পিস গোল পাবেন।',
+    links: [
+      { label: 'WhoScored', url: 'https://www.whoscored.com/regions/252/tournaments/2/seasons/11141/stages/25544/teamstatistics/england-premier-league-2026-2027', primary: true },
+      { label: 'Opta Analyst', url: 'https://theanalyst.com/competition/premier-league/stats' },
+      { label: 'Understat', url: 'https://understat.com/league/EPL' },
+    ],
+  },
+  {
+    col: 'COR',
+    bnName: 'কর্নার পক্ষে / ম্যাচ',
+    unitHint: 'ম্যাচ প্রতি গড় (যেমন 5.1)',
+    howToFind: 'Statz.ai Corners পেজে "For" ট্যাবের AVG কলাম, অথবা FotMob "Corners Taken" (মোট ÷ ম্যাচ) নিন।',
+    links: [
+      { label: 'Statz.ai Corners (For)', url: 'https://statz.ai/competitions/premier-league/corners', primary: true },
+      { label: 'FotMob Corners', url: 'https://www.fotmob.com/leagues/47/stats/season/36781/teams/corner_taken_team' },
+      { label: 'FootyStats Corners', url: 'https://footystats.org/england/premier-league/corners' },
+    ],
+  },
+  {
+    col: 'CORA',
+    bnName: 'কর্নার বিপক্ষে / ম্যাচ',
+    unitHint: 'ম্যাচ প্রতি গড় (যেমন 4.1)',
+    howToFind: 'Statz.ai Corners পেজের ওপরে "Against" বাটনে ক্লিক করে AVG কলাম নিন (কোনো দল প্রতিপক্ষকে গড়ে কয়টি কর্নার দিচ্ছে)।',
+    links: [
+      { label: 'Statz.ai Corners (Against)', url: 'https://statz.ai/competitions/premier-league/corners?metric=against', primary: true },
+      { label: 'FootyStats Corners', url: 'https://footystats.org/england/premier-league/corners' },
+      { label: 'Sofascore', url: 'https://www.sofascore.com/tournament/football/england/premier-league/17' },
+    ],
+  },
+  {
+    col: 'REST',
+    bnName: 'বিশ্রামের দিন',
+    unitHint: 'শেষ ম্যাচ থেকে দিনের ব্যবধান',
+    howToFind: 'FotMob Fixtures (By team) বা Flashscore-এ দলের আগের ও পরের ম্যাচের তারিখের পার্থক্য দেখুন (UCL/Cup ম্যাচও যোগ করবেন)।',
+    links: [
+      { label: 'FotMob Fixtures', url: 'https://www.fotmob.com/leagues/47/fixtures/premier-league?group=by-team', primary: true },
+      { label: 'Flashscore', url: 'https://www.flashscore.com/football/england/premier-league/' },
+      { label: 'SoccerSTATS', url: 'https://www.soccerstats.com/en-gb/leagues/england/premier-league/england' },
+    ],
+  },
+  {
+    col: 'O2.5% · BTTS% · CS · FTS',
+    bnName: 'ম্যাচ ট্রেন্ডস ও ক্লিন শিট',
+    unitHint: 'অটো হিসাব (Standing থেকে)',
+    howToFind: 'Standing → Enter Scores-এ প্রতি সপ্তাহের ম্যাচ স্কোর সেভ করলেই এই ৪টি কলাম স্বয়ংক্রিয়ভাবে হিসাব হয়ে যাবে।',
+    links: [],
+  },
+];
+
 const FREE_DATA_SITES: DataSourceSite[] = [
   {
-    name: 'FBref — Premier League',
+    name: 'FotMob — Premier League Stats',
+    url: 'https://www.fotmob.com/leagues/47/stats/premier-league',
+    tag: 'xG / xGA / SOT / BCC / Poss% / Cor',
+    metrics: 'xG, xGA, Shots on Target (SOT), Possession%, Corners, Big Chances Created, Save%',
+    note: 'টিম স্ট্যাটস ট্যাবে সব ২০ দলের তালিকা একসাথে পাবেন। মোট সংখ্যা দেওয়া থাকলে ম্যাচ সংখ্যা দিয়ে ভাগ করে বসান।',
+  },
+  {
+    name: 'FotMob — Big Chances Missed (BCM)',
+    url: 'https://www.fotmob.com/en/leagues/47/stats/season/36781/teams/big_chance_missed_team/premier-league',
+    tag: 'BCM (Missed Chances)',
+    metrics: 'Big Chances Missed (BCM) — সব ২০ দলের তালিকা এক পেজে',
+    note: 'মোট নষ্ট হওয়া সুযোগকে ম্যাচ সংখ্যা দিয়ে ভাগ করে ম্যাচ-প্রতি BCM বসান।',
+  },
+  {
+    name: 'FBref — Premier League Squad Stats',
     url: 'https://fbref.com/en/comps/9/Premier-League-Stats',
-    tag: 'xG / GK / PPDA',
-    metrics: 'xG, xGA, NP-xG, xGOT, PSxG-GA (Goalkeeper), Set-Piece Goals (SP)',
-    note: 'Squad Shooting, Advanced Goalkeeping ও Miscellaneous টেবিলে সব পাওয়া যায়।',
+    tag: 'Shots / SOT / SOTA / Save% / Poss%',
+    metrics: 'Shots/90, SOT/90, SOTA (Squad Goalkeeping), Save%, Possession%, xG, NP-xG',
+    note: 'Squad Shooting (Shots, SOT), Squad Goalkeeping (SOTA, Save%) এবং Squad Possession টেবিলে সব পাওয়া যায়।',
   },
   {
     name: 'Understat — EPL',
     url: 'https://understat.com/league/EPL',
-    tag: 'xPTS / PPDA / xG',
-    metrics: 'xG, xGA, NP-xG, xPTS, PPDA',
-    note: 'টিম টেবিল থেকেই প্রতি ম্যাচ বা সিজনের গড় xPTS ও PPDA সহজে নেওয়া যায়।',
+    tag: 'xG / xGA / NP-xG / xPTS / PPDA',
+    metrics: 'xG, xGA, NP-xG, xPTS, PPDA, Set-Piece/Open-Play xG',
+    note: 'মূল টেবিল থেকেই ২০ দলের xPTS, NP-xG ও PPDA একসাথে নিতে পারবেন।',
+  },
+  {
+    name: 'WhoScored — EPL Team Stats',
+    url: 'https://www.whoscored.com/regions/252/tournaments/2/seasons/11141/stages/25544/teamstatistics/england-premier-league-2026-2027',
+    tag: 'Shots / xG / Poss% / SOTA / SP',
+    metrics: 'Shots pg, Possession%, xG, xGA (Defensive), NP-xG (Exclude Penalties), Set-Piece Goals (SP)',
+    note: 'Summary, Defensive ও Expected Goals ট্যাব পাল্টে সহজেই শট, পজেশন ও সেট-পিস গোল পাওয়া যায়।',
+  },
+  {
+    name: 'FootyStats — EPL Corners',
+    url: 'https://footystats.org/england/premier-league/corners',
+    tag: 'Cor / CorA (Corners For & Against)',
+    metrics: 'Corners For / match (Cor), Corners Against / match (CorA), Total Corners Over %',
+    note: 'সব ২০ দলের কর্নার পক্ষে ও বিপক্ষে প্রতি ম্যাচ গড় সরাসরি এখানে পাবেন।',
+  },
+  {
+    name: 'FootyStats — EPL xPTS & Trends',
+    url: 'https://footystats.org/england/premier-league/xpts',
+    tag: 'xPTS / O2.5% / BTTS% / CS',
+    metrics: 'Expected Points (xPTS), Over 2.5%, BTTS%, Clean Sheets (CS), Failed to Score (FTS)',
+    note: 'সরাসরি Overall xPTS ও গোল/BTTS ট্রেন্ড দেখার জন্য সেরা।',
+  },
+  {
+    name: 'Opta Analyst — EPL Team Stats',
+    url: 'https://theanalyst.com/competition/premier-league/stats',
+    tag: 'NP-xG / xG / xGA / SP',
+    metrics: 'Non-Penalty xG (NP-xG), xG, xGA, Shots, Set-Piece Stats',
+    note: 'অপটার অফিসিয়াল Non-Penalty xG এবং ম্যাচ-প্রতি গড় দেখতে Stats → Teams ট্যাব দেখুন।',
   },
   {
     name: 'Sofascore — Premier League',
     url: 'https://www.sofascore.com/tournament/football/england/premier-league/17',
-    tag: 'BCC / BCM / Lineup',
-    metrics: 'Big Chances Created (BCC), Big Chances Missed (BCM), Confirmed Starting XI, Formation',
-    note: 'টিম পেজের Season Stats-এ BCC/BCM এবং ম্যাচের আগে লাইনআপ পাবেন।',
-  },
-  {
-    name: 'FootyStats — EPL',
-    url: 'https://footystats.org/england/premier-league',
-    tag: 'xPTS / O2.5% / BTTS% / CS',
-    metrics: 'Expected Points (xPTS), Over 2.5%, BTTS%, Clean Sheets (CS), Failed to Score (FTS)',
-    note: 'footystats.org/england/premier-league/xpts পেজ থেকে সরাসরি Overall xPTS টেবিলও পাবেন।',
-  },
-  {
-    name: 'Premier Injuries',
-    url: 'https://www.premierinjuries.com/injury-table.php',
-    tag: 'Injuries & Bans',
-    metrics: 'Injured, Suspended, Doubtful ও সম্ভাব্য ফেরার তারিখ',
-    note: 'শুধু প্রিমিয়ার লিগের সব ২০ দলের ইনজুরি ও সাসপেনশন আপডেট।',
+    tag: 'Shots / SOT / Save% / Cor / Lineup',
+    metrics: 'Shots, SOT, SOTA, Save%, Poss%, Cor, BCC, BCM, Confirmed Starting XI, Formation',
+    note: 'টিম পেজের Season Stats-এ সব কমন ডাটা এবং ম্যাচের আগে লাইনআপ পাবেন।',
   },
   {
     name: 'DataGaffer Indexes — EPL',
@@ -115,46 +350,39 @@ const FREE_DATA_SITES: DataSourceSite[] = [
     note: 'সব ২০ দলের 0–100 স্কেলের PPDA ইনডেক্স একসাথে টেবিল আকারে ফ্রিতে পাবেন (মান যত বেশি, প্রেসিং তত বেশি)।',
   },
   {
-    name: 'StatsNext — EPL Advanced',
-    url: 'https://statsnext.com/premier-league/advanced',
-    tag: 'xG / xGA / NP-xG / xGOT / BCC',
-    metrics: 'xG, xGA, xGD, NP-xG, xGOT, Big Chances Created (BCC), xGOTA, Possession',
-    note: 'সবগুলোই প্রতি ম্যাচের গড় (per match) হিসেবে সাজানো থাকে—সরাসরি শিটে বসানো যায়।',
-  },
-  {
-    name: 'WhoScored — EPL xG & Set-Piece',
-    url: 'https://www.whoscored.com/regions/252/tournaments/2/seasons/11141/stages/25544/teamstatistics/england-premier-league-2026-2027',
-    tag: 'xG / xGA / NP-xG / SP',
-    metrics: 'xG (For), xGA (Against), NP-xG (Exclude Penalties), Set-Piece Goals (SP)',
-    note: 'মোট xG-কে ম্যাচ সংখ্যা (যেমন ১১) দিয়ে ভাগ করে ম্যাচ-প্রতি মান বসান; Against ও Exclude Penalties ট্যাবও আছে।',
-  },
-  {
-    name: 'FotMob — EPL Big Chances Missed',
-    url: 'https://www.fotmob.com/en/leagues/47/stats/season/36781/teams/big_chance_missed_team/premier-league',
-    tag: 'BCM (Missed Chances)',
-    metrics: 'Big Chances Missed (BCM) — সব ২০ দলের তালিকা এক পেজে',
-    note: 'মোট সংখ্যাকে ম্যাচ সংখ্যা (যেমন ১১) দিয়ে ভাগ করে ম্যাচ-প্রতি BCM বসান।',
+    name: 'Premier Injuries',
+    url: 'https://www.premierinjuries.com/injury-table.php',
+    tag: 'Injuries & Bans',
+    metrics: 'Injured, Suspended, Doubtful ও সম্ভাব্য ফেরার তারিখ',
+    note: 'শুধু প্রিমিয়ার লিগের সব ২০ দলের ইনজুরি ও সাসপেনশন আপডেট (Formation ট্যাবের জন্য)।',
   },
   {
     name: 'FotMob — EPL Fixtures (By Team)',
     url: 'https://www.fotmob.com/leagues/47/fixtures/premier-league?group=by-team',
     tag: 'Rest Days / Schedule',
     metrics: 'প্রতিটি দলের সব ম্যাচের তারিখ একসাথে (By team)',
-    note: 'টিম সিলেক্ট করলেই আগের ও পরের ম্যাচের তারিখ দেখে সহজেই Rest Days হিসাব করা যায় (UCL/Cup থাকলে টিম প্রোফাইল দেখুন)।',
+    note: 'টিম সিলেক্ট করে আগের ও পরের ম্যাচের তারিখ থেকে Rest Days বের করা সবচেয়ে সহজ।',
+  },
+  {
+    name: 'Flashscore — EPL Fixtures',
+    url: 'https://www.flashscore.com/football/england/premier-league/',
+    tag: 'Rest Days / Scores / H2H',
+    metrics: 'সাপ্তাহিক ম্যাচ স্কোর, শেষ ম্যাচের তারিখ (Rest Days), H2H',
+    note: 'ম্যাচগুলোর মাঝে কত দিন বিরতি (Rest) আছে তা দেখে নেওয়ার জন্য।',
   },
   {
     name: 'SoccerSTATS — England Premier League',
     url: 'https://www.soccerstats.com/en-gb/leagues/england/premier-league/england',
     tag: 'Schedule / Form / Trends',
     metrics: 'প্রিমিয়ার লিগের ম্যাচ লিস্ট, রেজাল্ট, ফর্ম ও H2H',
-    note: 'MATCHES ট্যাব বা Team ড্রপডাউন থেকে দলের আগের ও পরের ম্যাচের তারিখ দেখে Rest Days বের করতে পারবেন (আলাদা Rest কলাম নেই)।',
+    note: 'MATCHES ট্যাব বা Team ড্রপডাউন থেকে দলের ম্যাচের তারিখ ও ফর্ম দেখতে পারবেন।',
   },
   {
-    name: 'Flashscore — EPL Fixtures',
-    url: 'https://www.flashscore.com/football/england/premier-league/',
-    tag: 'Rest Days / Scores',
-    metrics: 'সাপ্তাহিক ম্যাচ স্কোর, শেষ ম্যাচের তারিখ (Rest Days), H2H',
-    note: 'ম্যাচগুলোর মাঝে কত দিন বিরতি (Rest) আছে তা দেখে নেওয়ার জন্য সহজ।',
+    name: 'StatsNext — EPL Advanced (Optional)',
+    url: 'https://statsnext.com/premier-league/advanced',
+    tag: 'Optional (Slow Update)',
+    metrics: 'Shots, SOT, SOTA, Save%, Poss%, xG, xGA, NP-xG, BCC',
+    note: 'অপশনাল: এই সাইটে আপডেট দেরিতে আসে, তাই নিয়মিত ডাটার জন্য FotMob, FBref, Sofascore ও FootyStats ব্যবহার করুন।',
   },
 ];
 
@@ -173,7 +401,7 @@ export const InstructionsView: React.FC<InstructionsViewProps> = ({ onNavigate }
                 দ্রুত ব্যবহার নির্দেশিকা ও ফ্রি ডাটা সোর্স
               </h1>
               <p className="mt-0.5 text-xs text-[#5E564D]">
-                অ্যানালাইসিসের জন্য প্রতি সপ্তাহে সংক্ষেপে যে ৫টি কাজ করবেন এবং যেসব ফ্রি সাইট থেকে ডাটা আনবেন।
+                অ্যানালাইসিসের জন্য কোন কলামের ডাটা কোন ওয়েবসাইট থেকে নেবেন তার সম্পূর্ণ গাইড ও সরাসরি লিংক।
               </p>
             </div>
           </div>
@@ -188,6 +416,100 @@ export const InstructionsView: React.FC<InstructionsViewProps> = ({ onNavigate }
               সাধারণ বর্ডার = অটো ডাটা
             </span>
           </div>
+        </div>
+      </section>
+
+      {/* Column-by-Column Quick Mapping */}
+      <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2D0BA] px-5 py-3.5 sm:px-6">
+          <div>
+            <h2 className="flex items-center gap-2 text-sm font-bold text-[#EAB308]">
+              <Globe className="h-4 w-4 text-[#2563EB]" />
+              কোন কলামের ডাটা কোন সাইটে পাবেন (সরাসরি লিংকসহ)
+            </h2>
+            <p className="mt-0.5 text-[11px] text-[#5E564D]">
+              Data Entry Sheet-এর প্রতিটি কলাম অনুযায়ী সেরা ওয়েবসাইট — নীল বাটনে ক্লিক করলেই ওই পেজ খুলবে।
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('data-entry')}
+            className="inline-flex h-[32px] shrink-0 items-center gap-1.5 rounded-full border border-[#DECBB5] bg-white px-3.5 text-xs font-bold text-[#181A1F] transition-colors hover:border-[#D9A418] hover:bg-[#FCEAD7]"
+          >
+            <span>Open Data Entry Sheet</span>
+            <ArrowRight className="h-3.5 w-3.5 text-[#B45309]" />
+          </button>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[780px] border-collapse text-left text-xs">
+            <thead>
+              <tr className="border-b border-[#E2D0BA] bg-[#F6EBDC] text-[11px] font-bold text-[#4A433B]">
+                <th className="px-4 py-2.5 sm:px-6">কলাম (Sheet)</th>
+                <th className="px-4 py-2.5">কী বসাবেন</th>
+                <th className="px-4 py-2.5">কোথায় ও কীভাবে পাবেন</th>
+                <th className="px-4 py-2.5 sm:px-6">সরাসরি সাইট লিংক</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#E8D8C5]">
+              {COLUMN_GUIDE_ROWS.map((row) => {
+                const isAuto = row.links.length === 0;
+                return (
+                  <tr
+                    key={row.col}
+                    className="transition-colors hover:bg-[#F4E6D4]/45"
+                  >
+                    <td className="px-4 py-3 align-top sm:px-6">
+                      <div className="inline-flex items-center rounded-md border border-[#E2CBB2] bg-white px-2 py-0.5 font-mono-num text-[11px] font-bold text-[#B45309]">
+                        {row.col}
+                      </div>
+                      <div className="mt-1 text-[11px] font-semibold text-[#181A1F]">
+                        {row.bnName}
+                      </div>
+                    </td>
+                    <td className="px-4 py-3 align-top text-[11px] font-medium text-[#4A433B] whitespace-nowrap">
+                      {isAuto ? (
+                        <span className="inline-flex rounded bg-[#DCFCE7] px-2 py-0.5 font-semibold text-[#166534]">
+                          {row.unitHint}
+                        </span>
+                      ) : (
+                        row.unitHint
+                      )}
+                    </td>
+                    <td className="px-4 py-3 align-top text-[11px] leading-relaxed text-[#4A433B]">
+                      {row.howToFind}
+                    </td>
+                    <td className="px-4 py-3 align-top sm:px-6">
+                      {isAuto ? (
+                        <span className="text-[11px] font-medium text-[#15803D]">
+                          স্বয়ংক্রিয়ভাবে হিসাব হয়
+                        </span>
+                      ) : (
+                        <div className="flex flex-wrap gap-1.5">
+                          {row.links.map((lnk) => (
+                            <a
+                              key={`${row.col}-${lnk.label}`}
+                              href={lnk.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold transition-colors ${
+                                lnk.primary
+                                  ? 'border-[#93C5FD] bg-[#EFF6FF] text-[#1D4ED8] hover:bg-[#DBEAFE]'
+                                  : 'border-[#DECBB5] bg-white text-[#4A433B] hover:border-[#D9A418] hover:text-[#181A1F]'
+                              }`}
+                            >
+                              <span>{lnk.label}</span>
+                              <ExternalLink className="h-3 w-3 shrink-0" />
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
       </section>
 
@@ -235,7 +557,7 @@ export const InstructionsView: React.FC<InstructionsViewProps> = ({ onNavigate }
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2D0BA] px-5 py-3.5 sm:px-6">
           <h2 className="flex items-center gap-2 text-sm font-bold text-[#EAB308]">
             <Globe className="h-4 w-4 text-[#2563EB]" />
-            ফ্রি ডাটা ওয়েবসাইট ও সরাসরি লিংক
+            সব ফ্রি ডাটা ওয়েবসাইট ও সরাসরি লিংক
           </h2>
           <span className="text-[11px] font-medium text-[#5E564D]">
             লিংকে ক্লিক করলে নতুন ট্যাবে খুলবে

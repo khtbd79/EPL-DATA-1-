@@ -1245,12 +1245,23 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
                 <div className="p-5">
                 <ComparisonRow label="xG" homeVal={analysisBundle.homeProfile.xg} awayVal={analysisBundle.awayProfile.xg} />
                 <ComparisonRow label="NP-xG (Non-Penalty)" homeVal={analysisBundle.homeProfile.npXg} awayVal={analysisBundle.awayProfile.npXg} />
-                <ComparisonRow label="xGOT (Shot Quality)" homeVal={analysisBundle.homeProfile.xgot} awayVal={analysisBundle.awayProfile.xgot} />
                 <ComparisonRow label="xGA" homeVal={analysisBundle.homeProfile.xga} awayVal={analysisBundle.awayProfile.xga} higherIsBetter={false} />
                 <ComparisonRow label="xGD (xG − xGA)" homeVal={analysisBundle.homeProfile.xgd} awayVal={analysisBundle.awayProfile.xgd} />
+                <ComparisonRow label="Shots / Match" homeVal={analysisBundle.homeProfile.shots} awayVal={analysisBundle.awayProfile.shots} />
+                <ComparisonRow label="Shots on Target (SOT)" homeVal={analysisBundle.homeProfile.shotsOnTarget} awayVal={analysisBundle.awayProfile.shotsOnTarget} />
+                <ComparisonRow label="SOT Against (SOTA)" homeVal={analysisBundle.homeProfile.shotsOnTargetAgainst} awayVal={analysisBundle.awayProfile.shotsOnTargetAgainst} higherIsBetter={false} />
+                {(analysisBundle.homeProfile.xgot !== null || analysisBundle.awayProfile.xgot !== null) && (
+                  <ComparisonRow label="xGOT (Shot Quality)" homeVal={analysisBundle.homeProfile.xgot} awayVal={analysisBundle.awayProfile.xgot} />
+                )}
                 <ComparisonRow label="Big Chances Created" homeVal={analysisBundle.homeProfile.bigChancesCreated} awayVal={analysisBundle.awayProfile.bigChancesCreated} />
                 <ComparisonRow label="Big Chances Missed" homeVal={analysisBundle.homeProfile.bigChancesMissed} awayVal={analysisBundle.awayProfile.bigChancesMissed} higherIsBetter={false} />
-                <ComparisonRow label="GK PSxG-GA" homeVal={analysisBundle.homeProfile.gkPsxgGa} awayVal={analysisBundle.awayProfile.gkPsxgGa} />
+                <ComparisonRow label="GK Save %" homeVal={analysisBundle.homeProfile.gkSavePct} awayVal={analysisBundle.awayProfile.gkSavePct} suffix="%" />
+                {(analysisBundle.homeProfile.gkPsxgGa !== null || analysisBundle.awayProfile.gkPsxgGa !== null) && (
+                  <ComparisonRow label="GK PSxG-GA" homeVal={analysisBundle.homeProfile.gkPsxgGa} awayVal={analysisBundle.awayProfile.gkPsxgGa} />
+                )}
+                <ComparisonRow label="Possession %" homeVal={analysisBundle.homeProfile.possessionPct} awayVal={analysisBundle.awayProfile.possessionPct} suffix="%" />
+                <ComparisonRow label="Corners For" homeVal={analysisBundle.homeProfile.cornersFor} awayVal={analysisBundle.awayProfile.cornersFor} />
+                <ComparisonRow label="Corners Against" homeVal={analysisBundle.homeProfile.cornersAgainst} awayVal={analysisBundle.awayProfile.cornersAgainst} higherIsBetter={false} />
                 <ComparisonRow label="Set-Piece Goals" homeVal={analysisBundle.homeProfile.setPieceGoals} awayVal={analysisBundle.awayProfile.setPieceGoals} />
                 <ComparisonRow label="Clean Sheets" homeVal={analysisBundle.homeProfile.cleanSheets} awayVal={analysisBundle.awayProfile.cleanSheets} />
                 <ComparisonRow label="Failed to Score" homeVal={analysisBundle.homeProfile.failedToScore} awayVal={analysisBundle.awayProfile.failedToScore} higherIsBetter={false} />

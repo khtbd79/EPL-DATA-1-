@@ -27,7 +27,12 @@ const SEED_FLAG_COLUMN_WEEKS: Array<{
   {
     flag: 'epl_statsnext_advanced_v1',
     week: 11,
-    columns: ['xga', 'npXg', 'xgot', 'bigChancesCreated', 'gkPsxgGa'],
+    columns: ['xga', 'npXg', 'bigChancesCreated', 'gkSavePct', 'possessionPct'],
+  },
+  {
+    flag: 'epl_statsnext_shots_v1',
+    week: 11,
+    columns: ['shots', 'shotsOnTarget', 'shotsOnTargetAgainst'],
   },
   { flag: 'epl_fotmob_xga_w12_v1', week: 12, columns: ['xga'] },
   { flag: 'epl_footystats_xpts_v1', week: 11, columns: ['xpts'] },
@@ -40,6 +45,29 @@ const SEED_FLAG_COLUMN_WEEKS: Array<{
   { flag: 'epl_whoscored_sp_v1', week: 11, columns: ['setPieceGoals'] },
   { flag: 'epl_whoscored_sp_w12_v1', week: 12, columns: ['setPieceGoals'] },
   { flag: 'epl_opta_npxg_w12_v1', week: 12, columns: ['npXg'] },
+  { flag: 'epl_fotmob_xg_table_w14_v1', week: 14, columns: ['xg', 'xga', 'xpts'] },
+  {
+    flag: 'epl_opta_attack_w13_v1',
+    week: 13,
+    columns: ['npXg', 'shots', 'shotsOnTarget', 'setPieceGoals'],
+  },
+  { flag: 'epl_fotmob_bcc_w14_v1', week: 14, columns: ['bigChancesCreated'] },
+  { flag: 'epl_datagaffer_ppda_w14_v1', week: 14, columns: ['ppda'] },
+  {
+    flag: 'epl_whoscored_w14_v1',
+    week: 14,
+    columns: ['xg', 'shots', 'setPieceGoals'],
+  },
+  {
+    flag: 'epl_fbref_w14_v1',
+    week: 14,
+    columns: ['shots', 'shotsOnTarget', 'shotsOnTargetAgainst', 'gkSavePct', 'possessionPct'],
+  },
+  { flag: 'epl_statz_bcm_w14_v1', week: 14, columns: ['bigChancesMissed'] },
+  { flag: 'epl_whoscored_npxg_w14_v1', week: 14, columns: ['npXg'] },
+  { flag: 'epl_fotmob_corners_for_w14_v1', week: 14, columns: ['cornersFor'] },
+  { flag: 'epl_statz_corners_against_w14_v1', week: 14, columns: ['cornersAgainst'] },
+  { flag: 'epl_w15_rest_batch4_v1', week: 14, columns: ['restDays'] },
 ];
 
 export function readSheetColumnWeeks(): SheetColumnWeeksMap {

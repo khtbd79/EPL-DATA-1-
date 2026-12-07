@@ -286,20 +286,47 @@ export function calculatePoissonPrediction(
   if (isNum(home.restDays) && home.restDays <= 3) lambdaHome *= 0.96;
   if (isNum(away.restDays) && away.restDays <= 3) lambdaAway *= 0.96;
 
-  // Goalkeeper PSxG-GA shot-stopping adjustment (positive = concedes fewer than expected)
+  // Goalkeeper shot-stopping adjustment: use PSxG-GA if entered, else fall back cleanly to GK Save % (baseline 69%)
   if (isNum(away.gkPsxgGa)) {
     lambdaHome *= clamp(1 - away.gkPsxgGa * 0.012, 0.94, 1.06);
+  } else if (isNum(away.gkSavePct)) {
+    lambdaHome *= clamp(1 - (away.gkSavePct - 69) * 0.003, 0.95, 1.05);
   }
   if (isNum(home.gkPsxgGa)) {
     lambdaAway *= clamp(1 - home.gkPsxgGa * 0.012, 0.94, 1.06);
+  } else if (isNum(home.gkSavePct)) {
+    lambdaAway *= clamp(1 - (home.gkSavePct - 69) * 0.003, 0.95, 1.05);
   }
 
-  // Shot placement quality (xGOT vs xG)
+  // Defensive shot-on-target suppression (SOTA vs EPL avg ~4.3/match)
+  if (isNum(away.shotsOnTargetAgainst)) {
+    lambdaHome *= clamp(1 + (away.shotsOnTargetAgainst - 4.3) * 0.012, 0.96, 1.04);
+  }
+  if (isNum(home.shotsOnTargetAgainst)) {
+    lambdaAway *= clamp(1 + (home.shotsOnTargetAgainst - 4.3) * 0.012, 0.96, 1.04);
+  }
+
+  // Shot placement & finishing accuracy: use xGOT vs xG if entered, else Shots on Target (SOT) + Accuracy (SOT/Shots)
   if (isNum(home.xgot) && isNum(home.xg)) {
     lambdaHome *= clamp(1 + (home.xgot - home.xg) * 0.12, 0.94, 1.06);
+  } else if (isNum(home.shotsOnTarget)) {
+    const sotFactor = clamp(1 + (home.shotsOnTarget - 4.3) * 0.014, 0.96, 1.04);
+    const accFactor =
+      isNum(home.shots) && home.shots > 0
+        ? clamp(1 + (home.shotsOnTarget / home.shots - 0.335) * 0.3, 0.96, 1.04)
+        : 1.0;
+    lambdaHome *= clamp(sotFactor * accFactor, 0.94, 1.06);
   }
+
   if (isNum(away.xgot) && isNum(away.xg)) {
     lambdaAway *= clamp(1 + (away.xgot - away.xg) * 0.12, 0.94, 1.06);
+  } else if (isNum(away.shotsOnTarget)) {
+    const sotFactor = clamp(1 + (away.shotsOnTarget - 4.3) * 0.014, 0.96, 1.04);
+    const accFactor =
+      isNum(away.shots) && away.shots > 0
+        ? clamp(1 + (away.shotsOnTarget / away.shots - 0.335) * 0.3, 0.96, 1.04)
+        : 1.0;
+    lambdaAway *= clamp(sotFactor * accFactor, 0.94, 1.06);
   }
 
   // Big-chance wastefulness drag when BCM is high relative to BCC
@@ -543,6 +570,14 @@ export function calculatePoissonPrediction(
   if (isNum(home.bigChancesCreated) && isNum(away.bigChancesCreated)) {
     checkedCategories++;
     if ((home.bigChancesCreated > away.bigChancesCreated) === homeFavored) alignedCategories++;
+  }
+  if (isNum(home.shotsOnTarget) && isNum(away.shotsOnTarget)) {
+    checkedCategories++;
+    if ((home.shotsOnTarget > away.shotsOnTarget) === homeFavored) alignedCategories++;
+  }
+  if (isNum(home.gkSavePct) && isNum(away.gkSavePct)) {
+    checkedCategories++;
+    if ((home.gkSavePct > away.gkSavePct) === homeFavored) alignedCategories++;
   }
 
   const evidenceStrength =
