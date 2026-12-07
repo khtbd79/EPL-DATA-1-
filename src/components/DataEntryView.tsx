@@ -16,7 +16,7 @@ import {
   WEEKLY_DERIVED_SHEET_KEYS,
   type SheetColumnWeeksMap,
 } from '../constants/sheetStatus';
-import { buildTeamProfile } from '../engine/aggregator';
+import { buildTeamProfile, resolveFixtureFormations } from '../engine/aggregator';
 import {
   applyScoreToSplit,
   applySplitToEntry,
@@ -44,16 +44,25 @@ import { ConfirmDialog } from './ConfirmDialog';
 
 export type WorkspaceSection = 'standing' | 'formation' | 'data-entry';
 
+export interface FormationSeedRequest {
+  homeTeam: EplTeam;
+  awayTeam: EplTeam;
+  matchDate: string;
+  nonce: number;
+}
+
 interface DataEntryViewProps {
   activeSection: WorkspaceSection;
   records: MatchRecord[];
   standings: TeamPointsEntry[];
   weeklyMatches: WeeklyMatchEntry[];
+  formationSeed?: FormationSeedRequest | null;
   onNavigate: (section: NavSection) => void;
   onSaveStanding: (entry: TeamPointsEntry) => Promise<void>;
   onSaveWeeklyMatch: (entry: WeeklyMatchEntry) => Promise<void>;
   onDeleteWeeklyMatch: (id: string) => Promise<void>;
   onSaveRecord: (record: MatchRecord) => Promise<void>;
+  onSaveFormationAnalysis?: (record: MatchRecord) => Promise<void>;
   onDeleteRecord: (id: string) => Promise<void>;
 }
 
@@ -335,11 +344,13 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
   records,
   standings,
   weeklyMatches,
+  formationSeed,
   onNavigate,
   onSaveStanding,
   onSaveWeeklyMatch,
   onDeleteWeeklyMatch,
   onSaveRecord,
+  onSaveFormationAnalysis,
   onDeleteRecord,
 }) => {
   const formSectionRef = useRef<HTMLFormElement | null>(null);
@@ -406,6 +417,66 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
       return next;
     });
   }, [standings]);
+
+  const lastHandledSeedNonceRef = useRef<number | null>(null);
+  useEffect(() => {
+    if (!formationSeed || lastHandledSeedNonceRef.current === formationSeed.nonce) return;
+    lastHandledSeedNonceRef.current = formationSeed.nonce;
+    setStatusMessage(null);
+
+    const status = resolveFixtureFormations(
+      formationSeed.homeTeam,
+      formationSeed.awayTeam,
+      formationSeed.matchDate,
+      records
+    );
+
+    if (status.sourceRecord) {
+      const src = status.sourceRecord;
+      if (src.team === formationSeed.homeTeam) {
+        setForm({
+          ...src,
+          opponent: formationSeed.awayTeam,
+          homeAway: src.homeAway || 'Home',
+          matchDate: formationSeed.matchDate || src.matchDate,
+        });
+      } else {
+        setForm({
+          ...src,
+          team: formationSeed.homeTeam,
+          opponent: formationSeed.awayTeam,
+          homeAway: 'Home',
+          matchDate: formationSeed.matchDate || src.matchDate,
+          formation: src.opponentFormation ?? '',
+          opponentFormation: src.formation,
+          coachName: src.opponentCoachName || EPL_2026_27_ROSTERS[formationSeed.homeTeam].coach,
+          opponentCoachName: src.coachName || EPL_2026_27_ROSTERS[formationSeed.awayTeam].coach,
+          confirmedStartingXI: {
+            homePlayers: src.confirmedStartingXI?.awayPlayers ?? Array.from({ length: 11 }, () => ''),
+            awayPlayers: src.confirmedStartingXI?.homePlayers ?? Array.from({ length: 11 }, () => ''),
+          },
+        });
+      }
+      setManualFields(new Set(['formation']));
+      setIsEditing(true);
+      return;
+    }
+
+    const base = createEmptyForm(formationSeed.homeTeam);
+    setForm({
+      ...base,
+      team: formationSeed.homeTeam,
+      opponent: formationSeed.awayTeam,
+      homeAway: 'Home',
+      matchDate: formationSeed.matchDate || new Date().toISOString().slice(0, 10),
+      coachName: EPL_2026_27_ROSTERS[formationSeed.homeTeam].coach,
+      opponentCoachName: EPL_2026_27_ROSTERS[formationSeed.awayTeam].coach,
+      formation: '',
+      opponentFormation: '',
+    });
+    setManualFields(new Set(['formation']));
+    setIsEditing(false);
+  }, [formationSeed, records]);
 
   const standingsMap = useMemo(() => {
     const map = new Map<EplTeam, TeamPointsEntry>();
@@ -1552,20 +1623,20 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
       setSheetStatus({ type: 'error', text: `${club} কপি করা যায়নি।` });
     }
   };
-  const submitFormRecord = async () => {
+  const submitFormRecord = async (): Promise<boolean> => {
     setStatusMessage(null);
 
     if (!form.team) {
       setStatusMessage({ type: 'error', text: 'Please select a Team.' });
-      return;
+      return false;
     }
     if (!form.opponent) {
       setStatusMessage({ type: 'error', text: 'Please select an Away Team.' });
-      return;
+      return false;
     }
     if (form.team === form.opponent) {
       setStatusMessage({ type: 'error', text: 'Team and Opponent cannot be the same club.' });
-      return;
+      return false;
     }
 
     const effectiveMatchDate =
@@ -1578,7 +1649,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
 
     if (effectivePos !== null && (effectivePos < 1 || effectivePos > 20)) {
       setStatusMessage({ type: 'error', text: 'League Position must be between 1 and 20.' });
-      return;
+      return false;
     }
 
     try {
@@ -1599,20 +1670,28 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
         createdAt: isEditing ? form.createdAt : nowIso,
       };
       await onSaveRecord(payload);
+      if (activeSection === 'formation' && onSaveFormationAnalysis) {
+        await onSaveFormationAnalysis(payload);
+      }
 
       setManualFields(new Set());
       setStatusMessage({
         type: 'success',
         text: isEditing ? `Updated match record for ${savedTeam}.` : `Saved match record for ${savedTeam}.`,
       });
-      if (!isEditing) {
+      if (activeSection === 'formation') {
+        setForm(payload);
+        setIsEditing(true);
+      } else if (!isEditing) {
         setForm(createEmptyForm(savedTeam));
       }
+      return true;
     } catch (err) {
       setStatusMessage({
         type: 'error',
         text: err instanceof Error ? err.message : 'Unable to save match record.',
       });
+      return false;
     }
   };
 
@@ -3361,6 +3440,16 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
               className="min-h-[40px] rounded-full bg-[#F6C945] px-7 py-1.5 text-sm font-bold text-[#181A1F] transition-colors hover:bg-[#E8B832]"
             >
               {isEditing ? 'Update Record' : 'Save Record'}
+            </button>
+            <button
+              type="button"
+              onClick={async () => {
+                const ok = await submitFormRecord();
+                if (ok) onNavigate('ai-team');
+              }}
+              className="min-h-[40px] rounded-full bg-[#181A1F] px-5 py-1.5 text-sm font-bold text-[#F6C945] transition-colors hover:bg-[#2A2E37]"
+            >
+              Save & Open AI Team
             </button>
           </div>
         </section>

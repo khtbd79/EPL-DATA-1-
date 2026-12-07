@@ -1,14 +1,21 @@
 import React, { useMemo } from 'react';
 import type { EplTeam } from '../constants/teams';
 import { getAutoUpcomingFixtures } from '../constants/upcomingFixtures';
-import { scanUpcomingWeekForAiTeam, type AiTeamPickCandidate } from '../engine/aiTeam';
-import type { MatchRecord, TeamPointsEntry, WeeklyMatchEntry } from '../types/epl';
+import { resolveFixtureFormations } from '../engine/aggregator';
+import {
+  scanUpcomingWeekForAiTeam,
+  type AiTeamPickCandidate,
+  type FixtureScanSummary,
+} from '../engine/aiTeam';
+import type { MatchRecord, TeamPointsEntry, UpcomingFixtureEntry, WeeklyMatchEntry } from '../types/epl';
 
 interface AiTeamViewProps {
   records: MatchRecord[];
   standings: TeamPointsEntry[];
   weeklyMatches: WeeklyMatchEntry[];
+  customFixturesByWeek?: Record<number, UpcomingFixtureEntry[]>;
   onAnalyzeMatch: (homeTeam: EplTeam, awayTeam: EplTeam, matchDate: string) => void;
+  onOpenFormation: (homeTeam: EplTeam, awayTeam: EplTeam, matchDate: string) => void;
 }
 
 const MAX_TOP_MATCHES = 5;
@@ -36,7 +43,10 @@ const SHORT_CLUB_NAME: Record<EplTeam, string> = {
   'Crystal Palace': 'C. Palace',
 };
 
-function detectTargetWeek(weeklyMatches: WeeklyMatchEntry[], standings: TeamPointsEntry[]): number {
+export function detectUpcomingTargetWeek(
+  weeklyMatches: WeeklyMatchEntry[],
+  standings: TeamPointsEntry[]
+): number {
   const countsByWeek = new Map<number, number>();
   let maxWeek = 0;
 
@@ -58,6 +68,26 @@ function detectTargetWeek(weeklyMatches: WeeklyMatchEntry[], standings: TeamPoin
   const savedInMaxWeek = countsByWeek.get(maxWeek) ?? 0;
   if (savedInMaxWeek < 10) return maxWeek;
   return Math.min(38, maxWeek + 1);
+}
+
+export function getTopFiveAiMatches(
+  targetWeek: number,
+  records: MatchRecord[],
+  standings: TeamPointsEntry[],
+  weeklyMatches: WeeklyMatchEntry[],
+  customFixturesByWeek?: Record<number, UpcomingFixtureEntry[]>
+): FixtureScanSummary[] {
+  const autoFixtures = getAutoUpcomingFixtures(targetWeek, weeklyMatches, customFixturesByWeek);
+  const scan = scanUpcomingWeekForAiTeam(autoFixtures, records, standings, weeklyMatches);
+  return [...scan.fixtureSummaries]
+    .filter((fs) => fs.bestOverallPick !== null && fs.suitableMarkets.length > 0)
+    .sort((a, b) => {
+      const scoreA = a.bestOverallPick?.aiScore ?? 0;
+      const scoreB = b.bestOverallPick?.aiScore ?? 0;
+      if (scoreB !== scoreA) return scoreB - scoreA;
+      return (b.bestOverallPick?.probability ?? 0) - (a.bestOverallPick?.probability ?? 0);
+    })
+    .slice(0, MAX_TOP_MATCHES);
 }
 
 function marketChipClass(prob: number): string {
@@ -83,26 +113,19 @@ export const AiTeamView: React.FC<AiTeamViewProps> = ({
   records,
   standings,
   weeklyMatches,
+  customFixturesByWeek,
   onAnalyzeMatch,
+  onOpenFormation,
 }) => {
   const targetWeek = useMemo(
-    () => detectTargetWeek(weeklyMatches, standings),
+    () => detectUpcomingTargetWeek(weeklyMatches, standings),
     [weeklyMatches, standings]
   );
 
-  const topFiveMatches = useMemo(() => {
-    const autoFixtures = getAutoUpcomingFixtures(targetWeek, weeklyMatches);
-    const scan = scanUpcomingWeekForAiTeam(autoFixtures, records, standings, weeklyMatches);
-    return [...scan.fixtureSummaries]
-      .filter((fs) => fs.bestOverallPick !== null && fs.suitableMarkets.length > 0)
-      .sort((a, b) => {
-        const scoreA = a.bestOverallPick?.aiScore ?? 0;
-        const scoreB = b.bestOverallPick?.aiScore ?? 0;
-        if (scoreB !== scoreA) return scoreB - scoreA;
-        return (b.bestOverallPick?.probability ?? 0) - (a.bestOverallPick?.probability ?? 0);
-      })
-      .slice(0, MAX_TOP_MATCHES);
-  }, [targetWeek, records, standings, weeklyMatches]);
+  const topFiveMatches = useMemo(
+    () => getTopFiveAiMatches(targetWeek, records, standings, weeklyMatches, customFixturesByWeek),
+    [targetWeek, records, standings, weeklyMatches, customFixturesByWeek]
+  );
 
   return (
     <div className="space-y-4">
@@ -129,58 +152,98 @@ export const AiTeamView: React.FC<AiTeamViewProps> = ({
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#EFE2D0] bg-white">
-                {topFiveMatches.map((fs, idx) => (
-                  <tr key={fs.fixture.id} className="hover:bg-[#FDF8F1]">
-                    <td className="px-4 py-3.5 text-center">
-                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#181A1F] font-mono-num text-xs font-extrabold text-[#F6C945]">
-                        {idx + 1}
-                      </span>
-                    </td>
+                {topFiveMatches.map((fs, idx) => {
+                  const formationStatus = resolveFixtureFormations(
+                    fs.fixture.homeTeam,
+                    fs.fixture.awayTeam,
+                    fs.fixture.matchDate,
+                    records
+                  );
+                  const hasBothFormations = formationStatus.isConfigured;
 
-                    <td className="px-4 py-3.5">
-                      <div className="font-extrabold text-[#181A1F]">
-                        {fs.fixture.homeTeam} vs {fs.fixture.awayTeam}
-                      </div>
-                      <div className="mt-0.5 text-xs text-[#5E564D]">
-                        {fs.fixture.kickoffNote ?? fs.fixture.matchDate}
-                      </div>
-                    </td>
+                  return (
+                    <tr key={fs.fixture.id} className="hover:bg-[#FDF8F1]">
+                      <td className="px-4 py-3.5 text-center">
+                        <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#181A1F] font-mono-num text-xs font-extrabold text-[#F6C945]">
+                          {idx + 1}
+                        </span>
+                      </td>
 
-                    <td className="px-4 py-3.5">
-                      <div className="grid grid-cols-3 gap-2">
-                        {fs.suitableMarkets.slice(0, 3).map((m) => (
-                          <div
-                            key={m.pickId}
-                            className={`flex h-9 w-full items-center justify-between gap-2 rounded-lg border px-2.5 text-xs font-bold ${marketChipClass(
-                              m.probability
-                            )}`}
-                          >
-                            <span className="truncate">{formatShortMarketLabel(m)}</span>
-                            <span className="shrink-0 font-mono-num font-extrabold">
-                              {m.probability.toFixed(1)}%
-                            </span>
+                      <td className="px-4 py-3.5">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onOpenFormation(
+                              fs.fixture.homeTeam,
+                              fs.fixture.awayTeam,
+                              fs.fixture.matchDate
+                            )
+                          }
+                          className="group text-left focus-visible:outline-2 focus-visible:outline-[#D9A418]"
+                        >
+                          <div className="font-extrabold text-[#181A1F] transition-colors group-hover:text-[#B45309] group-hover:underline">
+                            {fs.fixture.homeTeam} vs {fs.fixture.awayTeam}
                           </div>
-                        ))}
-                      </div>
-                    </td>
+                          <div className="mt-0.5 text-xs text-[#5E564D]">
+                            {fs.fixture.kickoffNote ?? fs.fixture.matchDate}
+                          </div>
+                        </button>
+                      </td>
 
-                    <td className="px-4 py-3.5 text-right">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onAnalyzeMatch(
-                            fs.fixture.homeTeam,
-                            fs.fixture.awayTeam,
-                            fs.fixture.matchDate
-                          )
-                        }
-                        className="rounded-lg bg-[#F6C945] px-3 py-1.5 text-xs font-bold text-[#181A1F] hover:bg-[#E8B832]"
-                      >
-                        Analyze
-                      </button>
-                    </td>
-                  </tr>
-                ))}
+                      <td className="px-4 py-3.5">
+                        {hasBothFormations ? (
+                          <div className="grid grid-cols-3 gap-2">
+                            {fs.suitableMarkets.slice(0, 3).map((m) => (
+                              <div
+                                key={m.pickId}
+                                className={`flex h-9 w-full items-center justify-between gap-2 rounded-lg border px-2.5 text-xs font-bold ${marketChipClass(
+                                  m.probability
+                                )}`}
+                              >
+                                <span className="truncate">{formatShortMarketLabel(m)}</span>
+                                <span className="shrink-0 font-mono-num font-extrabold">
+                                  {m.probability.toFixed(1)}%
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              onOpenFormation(
+                                fs.fixture.homeTeam,
+                                fs.fixture.awayTeam,
+                                fs.fixture.matchDate
+                              )
+                            }
+                            className="flex h-9 w-full items-center justify-center rounded-lg border border-dashed border-[#D9A418] bg-[#FFFBEB] px-3 text-xs font-bold text-[#92400E] transition-colors hover:bg-[#FEF3C7]"
+                          >
+                            {formationStatus.homeFormation || formationStatus.awayFormation
+                              ? `Set Formation (${formationStatus.homeFormation || '?'} vs ${formationStatus.awayFormation || '?'})`
+                              : 'Set Formation to Unlock Suitable Markets'}
+                          </button>
+                        )}
+                      </td>
+
+                      <td className="px-4 py-3.5 text-right">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onAnalyzeMatch(
+                              fs.fixture.homeTeam,
+                              fs.fixture.awayTeam,
+                              fs.fixture.matchDate
+                            )
+                          }
+                          className="rounded-lg bg-[#F6C945] px-3 py-1.5 text-xs font-bold text-[#181A1F] hover:bg-[#E8B832]"
+                        >
+                          Analyze
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

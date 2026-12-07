@@ -5,6 +5,7 @@ export type NavSection =
   | 'standing'
   | 'formation'
   | 'data-entry'
+  | 'fixtures'
   | 'match-analysis'
   | 'ai-team'
   | 'settings';

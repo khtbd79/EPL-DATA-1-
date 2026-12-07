@@ -56,6 +56,50 @@ function hasAnyXI(xi: ConfirmedStartingXI | undefined): boolean {
   return xi.homePlayers.some((p) => p.trim() !== '') || xi.awayPlayers.some((p) => p.trim() !== '');
 }
 
+export interface FixtureFormationStatus {
+  homeFormation: string;
+  awayFormation: string;
+  isConfigured: boolean;
+  sourceRecord: MatchRecord | null;
+}
+
+export function resolveFixtureFormations(
+  homeTeam: EplTeam,
+  awayTeam: EplTeam,
+  matchDate: string,
+  allRecords: MatchRecord[]
+): FixtureFormationStatus {
+  const candidates = allRecords
+    .filter(
+      (r) =>
+        ((r.team === homeTeam && r.opponent === awayTeam) ||
+          (r.team === awayTeam && r.opponent === homeTeam)) &&
+        (Boolean(r.formation?.trim()) || Boolean(r.opponentFormation?.trim()) || hasAnyXI(r.confirmedStartingXI))
+    )
+    .sort((a, b) => {
+      const aDateMatch = matchDate && a.matchDate === matchDate ? 1 : 0;
+      const bDateMatch = matchDate && b.matchDate === matchDate ? 1 : 0;
+      if (bDateMatch !== aDateMatch) return bDateMatch - aDateMatch;
+      return (b.updatedAt || '').localeCompare(a.updatedAt || '');
+    });
+
+  const best = candidates[0] ?? null;
+  if (!best) {
+    return { homeFormation: '', awayFormation: '', isConfigured: false, sourceRecord: null };
+  }
+
+  const isDirect = best.team === homeTeam;
+  const homeFormation = (isDirect ? best.formation : best.opponentFormation ?? '').trim();
+  const awayFormation = (isDirect ? best.opponentFormation ?? '' : best.formation).trim();
+
+  return {
+    homeFormation,
+    awayFormation,
+    isConfigured: Boolean(homeFormation && awayFormation),
+    sourceRecord: best,
+  };
+}
+
 export function buildTeamProfile(
   team: EplTeam,
   venue: HomeAway,
@@ -85,12 +129,16 @@ export function buildTeamProfile(
   });
 
   const exactMatchRecord =
-    teamRecords.find(
-      (r) =>
-        (matchDate ? r.matchDate === matchDate : false) &&
-        (r.opponent === opponent || r.opponent === '')
-    ) ??
-    (matchDate ? teamRecords.find((r) => r.matchDate === matchDate) ?? null : null);
+    (matchDate
+      ? teamRecords.find(
+          (r) => r.matchDate === matchDate && (r.opponent === opponent || r.opponent === '')
+        )
+      : undefined) ??
+    (opponent && opponent !== team
+      ? teamRecords.find((r) => r.opponent === opponent)
+      : undefined) ??
+    (matchDate ? teamRecords.find((r) => r.matchDate === matchDate) : undefined) ??
+    null;
 
   const latestRecord = teamRecords[0] ?? null;
 
@@ -233,11 +281,38 @@ export function buildTeamProfile(
   const ppdaHigherIsBetter = allRecords.some((r) => isNum(r.ppda) && r.ppda > 25);
   const opponentPpda = avgField(teamRecords, (r) => r.opponentPpda);
   const possessionPct = avgField(teamRecords, (r) => r.possessionPct);
-  const formation = latestNonNull(prioritizedRecords, (r) => (r.formation.trim() ? r.formation.trim() : null));
+  const matchupFormationInfo =
+    opponent && opponent !== team
+      ? resolveFixtureFormations(
+          venue === 'Home' ? team : opponent,
+          venue === 'Home' ? opponent : team,
+          matchDate,
+          allRecords
+        )
+      : null;
+  const matchupFormation = matchupFormationInfo
+    ? venue === 'Home'
+      ? matchupFormationInfo.homeFormation
+      : matchupFormationInfo.awayFormation
+    : '';
+  const formation =
+    (matchupFormation ? matchupFormation : null) ??
+    latestNonNull(prioritizedRecords, (r) => (r.formation.trim() ? r.formation.trim() : null));
   const setPieceGoals = avgField(teamRecords, (r) => r.setPieceGoals);
 
-  // Match Information (prioritize exact match record if present, else latest available relevant info)
-  const coachName = latestNonNull(prioritizedRecords, (r) => (r.coachName?.trim() ? r.coachName.trim() : null));
+  // Match Information (prioritize exact match record or fixture formation record if present, else latest available relevant info)
+  const matchupRecord = matchupFormationInfo?.sourceRecord ?? null;
+  const matchupCoachName = matchupRecord
+    ? matchupRecord.team === team
+      ? matchupRecord.coachName?.trim() || null
+      : matchupRecord.opponent === team
+        ? matchupRecord.opponentCoachName?.trim() || null
+        : null
+    : null;
+  const coachName =
+    (exactMatchRecord?.coachName?.trim() ? exactMatchRecord.coachName.trim() : null) ??
+    matchupCoachName ??
+    latestNonNull(prioritizedRecords, (r) => (r.coachName?.trim() ? r.coachName.trim() : null));
 
   const headToHeadSource = prioritizedRecords.find((r) => r.headToHead && r.headToHead.length > 0);
   const weeklyH2H: HeadToHeadEntry[] = weeklyMatches
@@ -264,25 +339,51 @@ export function buildTeamProfile(
     });
   const headToHead: HeadToHeadEntry[] = headToHeadSource ? headToHeadSource.headToHead : weeklyH2H;
 
+  const filterForTeam = <T extends { team?: EplTeam | '' }>(items: T[], sourceOwner: EplTeam | ''): T[] =>
+    items.filter((item) => (item.team ? item.team === team : sourceOwner === team));
+
   const injuriesSource = exactMatchRecord?.injuriesSuspensions?.length
     ? exactMatchRecord
-    : prioritizedRecords.find((r) => r.injuriesSuspensions && r.injuriesSuspensions.length > 0);
-  const injuriesSuspensions: PlayerAbsence[] = injuriesSource ? injuriesSource.injuriesSuspensions : [];
+    : matchupRecord?.injuriesSuspensions?.length
+      ? matchupRecord
+      : prioritizedRecords.find((r) => r.injuriesSuspensions && r.injuriesSuspensions.length > 0);
+  const injuriesSuspensions: PlayerAbsence[] = injuriesSource
+    ? filterForTeam(injuriesSource.injuriesSuspensions, injuriesSource.team)
+    : [];
 
   const suspendedSource = exactMatchRecord?.suspendedPlayers?.length
     ? exactMatchRecord
-    : prioritizedRecords.find((r) => r.suspendedPlayers && r.suspendedPlayers.length > 0);
-  const suspendedPlayers = suspendedSource?.suspendedPlayers ?? [];
+    : matchupRecord?.suspendedPlayers?.length
+      ? matchupRecord
+      : prioritizedRecords.find((r) => r.suspendedPlayers && r.suspendedPlayers.length > 0);
+  const suspendedPlayers = suspendedSource
+    ? filterForTeam(suspendedSource.suspendedPlayers ?? [], suspendedSource.team)
+    : [];
 
   const subsSource = exactMatchRecord?.substitutions?.length
     ? exactMatchRecord
-    : prioritizedRecords.find((r) => r.substitutions && r.substitutions.length > 0);
-  const substitutions = subsSource?.substitutions ?? [];
+    : matchupRecord?.substitutions?.length
+      ? matchupRecord
+      : prioritizedRecords.find((r) => r.substitutions && r.substitutions.length > 0);
+  const substitutions = subsSource
+    ? filterForTeam(subsSource.substitutions ?? [], subsSource.team)
+    : [];
 
-  const xiSource = exactMatchRecord && hasAnyXI(exactMatchRecord.confirmedStartingXI)
-    ? exactMatchRecord
-    : prioritizedRecords.find((r) => hasAnyXI(r.confirmedStartingXI));
-  const confirmedStartingXI = xiSource ? xiSource.confirmedStartingXI : null;
+  const xiSource =
+    exactMatchRecord && hasAnyXI(exactMatchRecord.confirmedStartingXI)
+      ? exactMatchRecord
+      : matchupRecord && hasAnyXI(matchupRecord.confirmedStartingXI)
+        ? matchupRecord
+        : prioritizedRecords.find((r) => hasAnyXI(r.confirmedStartingXI));
+  const fixtureHomeTeam = venue === 'Home' ? team : opponent;
+  const confirmedStartingXI = xiSource
+    ? xiSource.team === fixtureHomeTeam || xiSource.opponent === ''
+      ? xiSource.confirmedStartingXI
+      : {
+          homePlayers: xiSource.confirmedStartingXI.awayPlayers,
+          awayPlayers: xiSource.confirmedStartingXI.homePlayers,
+        }
+    : null;
 
   const restDays = exactMatchRecord && isNum(exactMatchRecord.restDays)
     ? exactMatchRecord.restDays

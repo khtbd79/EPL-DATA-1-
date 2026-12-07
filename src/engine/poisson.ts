@@ -119,6 +119,48 @@ function clamp(val: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, val));
 }
 
+function getFormationTacticalFactors(formation: string | null): { attack: number; defense: number } {
+  if (!formation) return { attack: 1.0, defense: 1.0 };
+  const parts = formation
+    .trim()
+    .split('-')
+    .map((p) => Number(p))
+    .filter((n) => !Number.isNaN(n) && n > 0);
+  if (parts.length < 3) return { attack: 1.0, defense: 1.0 };
+
+  const defenders = parts[0];
+  const midfielders = parts.slice(1, -1).reduce((a, b) => a + b, 0);
+  const forwards = parts[parts.length - 1];
+
+  let attack = 1.0;
+  let defense = 1.0;
+
+  // Back-5 systems prioritize compact low/mid-block protection
+  if (defenders >= 5) {
+    defense *= 0.95;
+    attack *= 0.96;
+  } else if (defenders === 3) {
+    // Wingback back-3 setups stretch wide and push higher up
+    attack *= 1.03;
+    defense *= 1.02;
+  }
+
+  // Front-3 or dual-10 shapes increase chance creation & box presence
+  if (forwards >= 3) {
+    attack *= 1.04;
+    defense *= 1.02;
+  } else if (forwards === 1 && midfielders >= 5) {
+    // 5-midfield setups like 4-5-1 / 4-1-4-1 tighten central progression
+    defense *= 0.97;
+    attack *= 0.97;
+  }
+
+  return {
+    attack: clamp(attack, 0.94, 1.06),
+    defense: clamp(defense, 0.94, 1.06),
+  };
+}
+
 export function calculatePoissonPrediction(
   home: AggregatedTeamProfile,
   away: AggregatedTeamProfile
@@ -285,6 +327,12 @@ export function calculatePoissonPrediction(
   // Rest days fatigue adjustment if entered
   if (isNum(home.restDays) && home.restDays <= 3) lambdaHome *= 0.96;
   if (isNum(away.restDays) && away.restDays <= 3) lambdaAway *= 0.96;
+
+  // Tactical formation shape adjustment when match formations are entered
+  const homeTactical = getFormationTacticalFactors(home.formation);
+  const awayTactical = getFormationTacticalFactors(away.formation);
+  lambdaHome *= clamp(homeTactical.attack * awayTactical.defense, 0.92, 1.08);
+  lambdaAway *= clamp(awayTactical.attack * homeTactical.defense, 0.92, 1.08);
 
   // Goalkeeper shot-stopping adjustment: use PSxG-GA if entered, else fall back cleanly to GK Save % (baseline 69%)
   if (isNum(away.gkPsxgGa)) {

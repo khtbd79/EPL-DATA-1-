@@ -6,7 +6,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AiTeamView } from './components/AiTeamView';
 import { DashboardView } from './components/DashboardView';
-import { DataEntryView, type WorkspaceSection } from './components/DataEntryView';
+import { DataEntryView, type FormationSeedRequest, type WorkspaceSection } from './components/DataEntryView';
+import { FixturesView } from './components/FixturesView';
 import { MatchAnalysisView } from './components/MatchAnalysisView';
 import { Navbar } from './components/Navbar';
 import { SettingsView } from './components/SettingsView';
@@ -43,6 +44,7 @@ import {
   W15_REST_DAYS_BATCH3_SEED,
   W15_REST_DAYS_BATCH4_SEED,
 } from './constants/restSeed';
+import { buildW15IpsNewFormationRecord } from './constants/formationSeed';
 import { STATSNEXT_ADVANCED_SEED } from './constants/statsnextSeed';
 import {
   SHEET_COLUMN_EDITS_KEY,
@@ -50,6 +52,11 @@ import {
   syncSheetColumnWeeksFromSeeds,
 } from './constants/sheetStatus';
 import { EPL_TEAMS, SEASONS, type EplTeam } from './constants/teams';
+import {
+  CUSTOM_UPCOMING_FIXTURES_KEY,
+  loadCustomUpcomingFixtures,
+  saveCustomUpcomingFixtures,
+} from './constants/upcomingFixtures';
 import { WEEK_12_MATCHES_SEED } from './constants/week12Seed';
 import { WEEK_13_MATCHES_SEED } from './constants/week13Seed';
 import { WEEK_14_MATCHES_SEED } from './constants/week14Seed';
@@ -63,6 +70,10 @@ import {
   WHOSCORED_XG_TOTAL_W12_SEED,
   WHOSCORED_XG_TOTAL_W14_SEED,
 } from './constants/whoscoredSeed';
+import { buildTeamProfile } from './engine/aggregator';
+import { runFootballAnalysisEngine } from './engine/analyzer';
+import { evaluateBettingMarkets } from './engine/markets';
+import { calculatePoissonPrediction } from './engine/poisson';
 import { applyScoreToSplit, applySplitToEntry, readSplitFromEntry } from './engine/standings';
 import {
   clearAllDatabaseData,
@@ -85,6 +96,7 @@ import type {
   NavSection,
   SavedAnalysis,
   TeamPointsEntry,
+  UpcomingFixtureEntry,
   WeeklyMatchEntry,
 } from './types/epl';
 
@@ -99,6 +111,9 @@ export default function App() {
   const [analyses, setAnalyses] = useState<SavedAnalysis[]>([]);
   const [standings, setStandings] = useState<TeamPointsEntry[]>([]);
   const [weeklyMatches, setWeeklyMatches] = useState<WeeklyMatchEntry[]>([]);
+  const [customFixturesByWeek, setCustomFixturesByWeek] = useState<Record<number, UpcomingFixtureEntry[]>>(() =>
+    loadCustomUpcomingFixtures()
+  );
   const [loading, setLoading] = useState(true);
   const [dbError, setDbError] = useState<string | null>(null);
 
@@ -107,6 +122,7 @@ export default function App() {
   const [selectedAwayTeam, setSelectedAwayTeam] = useState<EplTeam | ''>('');
   const [selectedMatchDate, setSelectedMatchDate] = useState<string>('');
   const [editingAnalysis, setEditingAnalysis] = useState<SavedAnalysis | null>(null);
+  const [formationSeed, setFormationSeed] = useState<FormationSeedRequest | null>(null);
 
   const loadAllData = useCallback(async () => {
     try {
@@ -3768,6 +3784,50 @@ export default function App() {
         }
       }
 
+      if (typeof window !== 'undefined' && window.localStorage.getItem('epl_w15_ips_new_formation_v1') !== '1') {
+        try {
+          const nowIso = new Date().toISOString();
+          const existingMatchup = loadedRecords.find(
+            (r) =>
+              ((r.team === 'Ipswich Town' && r.opponent === 'Newcastle United') ||
+                (r.team === 'Newcastle United' && r.opponent === 'Ipswich Town')) &&
+              r.matchDate === '2026-12-12'
+          );
+
+          if (
+            !existingMatchup ||
+            (!existingMatchup.formation?.trim() && !existingMatchup.opponentFormation?.trim())
+          ) {
+            const seedRecord = buildW15IpsNewFormationRecord(nowIso);
+            if (existingMatchup) {
+              await saveMatchRecord({
+                ...existingMatchup,
+                team: 'Ipswich Town',
+                opponent: 'Newcastle United',
+                homeAway: 'Home',
+                matchDate: '2026-12-12',
+                formation: seedRecord.formation,
+                opponentFormation: seedRecord.opponentFormation,
+                coachName: seedRecord.coachName,
+                opponentCoachName: seedRecord.opponentCoachName,
+                injuriesSuspensions: seedRecord.injuriesSuspensions,
+                suspendedPlayers: seedRecord.suspendedPlayers,
+                substitutions: seedRecord.substitutions,
+                confirmedStartingXI: seedRecord.confirmedStartingXI,
+                updatedAt: nowIso,
+              });
+            } else {
+              await saveMatchRecord(seedRecord);
+            }
+            loadedRecords = await getAllMatchRecords();
+          }
+
+          window.localStorage.setItem('epl_w15_ips_new_formation_v1', '1');
+        } catch {
+          // Ignore W15 Ipswich vs Newcastle formation seed failure
+        }
+      }
+
       syncSheetColumnWeeksFromSeeds();
 
       setRecords(loadedRecords);
@@ -3822,6 +3882,70 @@ export default function App() {
     setAnalyses(updated);
   };
 
+  const handleSaveFormationAnalysis = async (savedRecord: MatchRecord) => {
+    if (!savedRecord.team || !savedRecord.opponent || savedRecord.team === savedRecord.opponent) {
+      return;
+    }
+    const homeTeam = (savedRecord.homeAway === 'Away' ? savedRecord.opponent : savedRecord.team) as EplTeam;
+    const awayTeam = (savedRecord.homeAway === 'Away' ? savedRecord.team : savedRecord.opponent) as EplTeam;
+    const matchDate = savedRecord.matchDate || '';
+
+    const latestRecords = await getAllMatchRecords();
+    const homeProfile = buildTeamProfile(
+      homeTeam,
+      'Home',
+      matchDate,
+      awayTeam,
+      latestRecords,
+      standings,
+      weeklyMatches
+    );
+    const awayProfile = buildTeamProfile(
+      awayTeam,
+      'Away',
+      matchDate,
+      homeTeam,
+      latestRecords,
+      standings,
+      weeklyMatches
+    );
+    const prediction = calculatePoissonPrediction(homeProfile, awayProfile);
+    const findings = runFootballAnalysisEngine(homeProfile, awayProfile, prediction);
+    const markets = evaluateBettingMarkets(homeProfile, awayProfile, prediction);
+
+    const existing = analyses.find(
+      (a) =>
+        (a.homeTeam === homeTeam && a.awayTeam === awayTeam) ||
+        (a.homeTeam === awayTeam && a.awayTeam === homeTeam)
+    );
+    const nowIso = new Date().toISOString();
+
+    const analysisEntry: SavedAnalysis = {
+      id: existing
+        ? existing.id
+        : crypto.randomUUID
+          ? crypto.randomUUID()
+          : `an_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+      season: savedRecord.season || SEASONS[0],
+      matchDate,
+      homeTeam,
+      awayTeam,
+      homeProfileSnapshot: homeProfile,
+      awayProfileSnapshot: awayProfile,
+      prediction,
+      findings,
+      markets,
+      actualResultNote: existing?.actualResultNote ?? '',
+      userNotes: existing?.userNotes ?? '',
+      createdAt: existing ? existing.createdAt : nowIso,
+      updatedAt: nowIso,
+    };
+
+    await saveAnalysis(analysisEntry);
+    const updatedAnalyses = await getAllSavedAnalyses();
+    setAnalyses(updatedAnalyses);
+  };
+
   const handleImportBundle = async (bundle: ExportBundle, mode: 'merge' | 'replace') => {
     const res = await importDatabaseBundle(bundle, mode);
     await loadAllData();
@@ -3833,12 +3957,31 @@ export default function App() {
     if (typeof window !== 'undefined') {
       window.localStorage.removeItem(SHEET_COLUMN_WEEKS_KEY);
       window.localStorage.removeItem(SHEET_COLUMN_EDITS_KEY);
+      window.localStorage.removeItem(CUSTOM_UPCOMING_FIXTURES_KEY);
     }
     setRecords([]);
     setAnalyses([]);
     setStandings([]);
     setWeeklyMatches([]);
+    setCustomFixturesByWeek({});
     setEditingAnalysis(null);
+  };
+
+  const handleSaveWeekFixtures = (week: number, fixtures: UpcomingFixtureEntry[]) => {
+    setCustomFixturesByWeek((prev) => {
+      const next = { ...prev, [week]: fixtures };
+      saveCustomUpcomingFixtures(next);
+      return next;
+    });
+  };
+
+  const handleResetWeekFixtures = (week: number) => {
+    setCustomFixturesByWeek((prev) => {
+      const next = { ...prev };
+      delete next[week];
+      saveCustomUpcomingFixtures(next);
+      return next;
+    });
   };
 
   const handleQuickAnalyze = (home: EplTeam, away: EplTeam, date: string) => {
@@ -3847,6 +3990,16 @@ export default function App() {
     setSelectedMatchDate(date);
     setEditingAnalysis(null);
     setActiveSection('match-analysis');
+  };
+
+  const handleOpenFormation = (home: EplTeam, away: EplTeam, date: string) => {
+    setFormationSeed({
+      homeTeam: home,
+      awayTeam: away,
+      matchDate: date,
+      nonce: Date.now(),
+    });
+    setActiveSection('formation');
   };
 
   const handleOpenSavedAnalysis = (analysis: SavedAnalysis) => {
@@ -3897,9 +4050,11 @@ export default function App() {
                 analyses={analyses}
                 standings={standings}
                 weeklyMatches={weeklyMatches}
+                customFixturesByWeek={customFixturesByWeek}
                 onNavigate={setActiveSection}
-                onQuickAnalyze={handleQuickAnalyze}
-                onOpenAnalysis={handleOpenSavedAnalysis}
+                onOpenAnalysis={(analysis) =>
+                  handleOpenFormation(analysis.homeTeam, analysis.awayTeam, analysis.matchDate)
+                }
               />
             )}
 
@@ -3918,16 +4073,30 @@ export default function App() {
                     records={records}
                     standings={standings}
                     weeklyMatches={weeklyMatches}
+                    formationSeed={formationSeed}
                     onNavigate={setActiveSection}
                     onSaveStanding={handleSaveStanding}
                     onSaveWeeklyMatch={handleSaveWeeklyMatch}
                     onDeleteWeeklyMatch={handleDeleteWeeklyMatch}
                     onSaveRecord={handleSaveRecord}
+                    onSaveFormationAnalysis={handleSaveFormationAnalysis}
                     onDeleteRecord={handleDeleteRecord}
                   />
                 </div>
               );
             })()}
+
+            {activeSection === 'fixtures' && (
+              <FixturesView
+                records={records}
+                standings={standings}
+                weeklyMatches={weeklyMatches}
+                customFixturesByWeek={customFixturesByWeek}
+                onSaveWeekFixtures={handleSaveWeekFixtures}
+                onResetWeekFixtures={handleResetWeekFixtures}
+                onNavigate={setActiveSection}
+              />
+            )}
 
             {activeSection === 'match-analysis' && (
               <MatchAnalysisView
@@ -3957,7 +4126,9 @@ export default function App() {
                 records={records}
                 standings={standings}
                 weeklyMatches={weeklyMatches}
+                customFixturesByWeek={customFixturesByWeek}
                 onAnalyzeMatch={handleQuickAnalyze}
+                onOpenFormation={handleOpenFormation}
               />
             )}
 

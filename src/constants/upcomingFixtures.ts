@@ -1,6 +1,8 @@
 import type { EplTeam } from './teams';
 import type { UpcomingFixtureEntry, WeeklyMatchEntry } from '../types/epl';
 
+export const CUSTOM_UPCOMING_FIXTURES_KEY = 'epl_custom_upcoming_fixtures_v1';
+
 // Verified Matchweek 15–19 schedules extracted from user's FotMob team fixture screenshots
 export const WEEK_15_UPCOMING_FIXTURES: UpcomingFixtureEntry[] = [
   { id: 'w15_m1', week: 15, homeTeam: 'Fulham', awayTeam: 'Brentford', matchDate: '2026-12-12', kickoffNote: 'Sat, Dec 12 · 9:00 PM' },
@@ -67,10 +69,45 @@ export const PRELOADED_WEEK_FIXTURES: Record<number, UpcomingFixtureEntry[]> = {
   ],
 };
 
+export function loadCustomUpcomingFixtures(): Record<number, UpcomingFixtureEntry[]> {
+  if (typeof window === 'undefined') return {};
+  try {
+    const raw = window.localStorage.getItem(CUSTOM_UPCOMING_FIXTURES_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as Record<string, UpcomingFixtureEntry[]>;
+    const result: Record<number, UpcomingFixtureEntry[]> = {};
+    for (const [k, list] of Object.entries(parsed)) {
+      const wk = Number(k);
+      if (Number.isInteger(wk) && wk >= 1 && wk <= 38 && Array.isArray(list)) {
+        result[wk] = list;
+      }
+    }
+    return result;
+  } catch {
+    return {};
+  }
+}
+
+export function saveCustomUpcomingFixtures(byWeek: Record<number, UpcomingFixtureEntry[]>): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(CUSTOM_UPCOMING_FIXTURES_KEY, JSON.stringify(byWeek));
+  } catch {
+    // Ignore storage quota error
+  }
+}
+
 export function getAutoUpcomingFixtures(
   targetWeek: number,
-  weeklyMatches: WeeklyMatchEntry[]
+  weeklyMatches: WeeklyMatchEntry[],
+  customFixturesByWeek?: Record<number, UpcomingFixtureEntry[]>
 ): UpcomingFixtureEntry[] {
+  const customMap = customFixturesByWeek ?? loadCustomUpcomingFixtures();
+  const customWeek = customMap[targetWeek];
+  if (customWeek && customWeek.length > 0) {
+    return customWeek;
+  }
+
   const preloaded = PRELOADED_WEEK_FIXTURES[targetWeek];
   if (preloaded && preloaded.length > 0) {
     return preloaded;
@@ -79,9 +116,13 @@ export function getAutoUpcomingFixtures(
   // Second half of season (Weeks 20–38): automatically reverse the first-half fixture list
   if (targetWeek >= 20) {
     const mirrorWeek = targetWeek - 19;
-    const preloadedMirror = PRELOADED_WEEK_FIXTURES[mirrorWeek];
-    if (preloadedMirror && preloadedMirror.length > 0) {
-      return preloadedMirror.map((f, idx) => ({
+    const mirrorSource =
+      (customMap[mirrorWeek] && customMap[mirrorWeek].length > 0
+        ? customMap[mirrorWeek]
+        : PRELOADED_WEEK_FIXTURES[mirrorWeek]) ?? [];
+
+    if (mirrorSource.length > 0) {
+      return mirrorSource.map((f, idx) => ({
         id: `w${targetWeek}_rev_${idx + 1}`,
         week: targetWeek,
         homeTeam: f.awayTeam,
