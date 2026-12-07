@@ -45,6 +45,31 @@ function confidenceColor(level: ConfidenceLevel): string {
   return 'text-[#B91C1C]';
 }
 
+interface NormalizedH2HMatch {
+  id: string;
+  label: string;
+  homeTeam: EplTeam | string;
+  awayTeam: EplTeam | string;
+  hg: number;
+  ag: number;
+  sortKey: number;
+}
+
+function parseH2HScore(scoreStr: string): { hg: number; ag: number } | null {
+  const m = scoreStr.trim().match(/^(\d+)\s*[-–:]\s*(\d+)$/);
+  if (!m) return null;
+  const hg = Number(m[1]);
+  const ag = Number(m[2]);
+  if (!Number.isFinite(hg) || !Number.isFinite(ag)) return null;
+  return { hg, ag };
+}
+
+function rateAccentBarColor(pct: number, highCutoff = 65, midCutoff = 45): string {
+  if (pct >= highCutoff) return 'bg-[#16A34A]';
+  if (pct >= midCutoff) return 'bg-[#F59E0B]';
+  return 'bg-[#EF4444]';
+}
+
 interface ComparisonRowProps {
   label: string;
   homeVal: number | null;
@@ -247,6 +272,208 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
       return true;
     });
   }, [analysisBundle]);
+
+  const h2hStats = useMemo(() => {
+    if (!selectedHomeTeam || !selectedAwayTeam || selectedHomeTeam === selectedAwayTeam) {
+      return null;
+    }
+
+    const matches: NormalizedH2HMatch[] = [];
+    const seen = new Set<string>();
+
+    const pushMatch = (m: NormalizedH2HMatch) => {
+      const key = `${m.label.toLowerCase()}|${m.homeTeam}|${m.awayTeam}|${m.hg}-${m.ag}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      matches.push(m);
+    };
+
+    for (const wm of weeklyMatches) {
+      const involvesPair =
+        (wm.team === selectedHomeTeam && wm.opponent === selectedAwayTeam) ||
+        (wm.team === selectedAwayTeam && wm.opponent === selectedHomeTeam);
+      if (!involvesPair) continue;
+
+      const homeTeam = wm.homeAway === 'Home' ? wm.team : wm.opponent;
+      const awayTeam = wm.homeAway === 'Home' ? wm.opponent : wm.team;
+      const hg = wm.homeAway === 'Home' ? wm.teamGoals : wm.opponentGoals;
+      const ag = wm.homeAway === 'Home' ? wm.opponentGoals : wm.teamGoals;
+
+      pushMatch({
+        id: wm.id,
+        label: `Week ${wm.week}`,
+        homeTeam,
+        awayTeam,
+        hg,
+        ag,
+        sortKey: wm.week * 100000 + Date.parse(wm.createdAt || '1970-01-01') / 100000,
+      });
+    }
+
+    for (const rec of records) {
+      if (rec.team !== selectedHomeTeam && rec.team !== selectedAwayTeam) continue;
+      for (const entry of rec.headToHead ?? []) {
+        const involvesPair =
+          (entry.homeTeam === selectedHomeTeam && entry.awayTeam === selectedAwayTeam) ||
+          (entry.homeTeam === selectedAwayTeam && entry.awayTeam === selectedHomeTeam);
+        if (!involvesPair) continue;
+        const parsed = parseH2HScore(entry.score);
+        if (!parsed) continue;
+        const parsedDate = Date.parse(entry.matchDate || '');
+        pushMatch({
+          id: entry.id,
+          label: entry.matchDate || 'Past H2H',
+          homeTeam: entry.homeTeam,
+          awayTeam: entry.awayTeam,
+          hg: parsed.hg,
+          ag: parsed.ag,
+          sortKey: Number.isFinite(parsedDate) ? parsedDate : 0,
+        });
+      }
+    }
+
+    matches.sort((a, b) => b.sortKey - a.sortKey);
+
+    const total = matches.length;
+    let homeWins = 0;
+    let draws = 0;
+    let awayWins = 0;
+    let over15 = 0;
+    let over25 = 0;
+    let over35 = 0;
+    let btts = 0;
+    let homeCleanSheets = 0;
+    let awayCleanSheets = 0;
+
+    for (const m of matches) {
+      if (m.hg === m.ag) {
+        draws += 1;
+      } else {
+        const winner = m.hg > m.ag ? m.homeTeam : m.awayTeam;
+        if (winner === selectedHomeTeam) homeWins += 1;
+        else if (winner === selectedAwayTeam) awayWins += 1;
+      }
+
+      const totalGoals = m.hg + m.ag;
+      if (totalGoals >= 2) over15 += 1;
+      if (totalGoals >= 3) over25 += 1;
+      if (totalGoals >= 4) over35 += 1;
+      if (m.hg > 0 && m.ag > 0) btts += 1;
+
+      if (m.homeTeam === selectedHomeTeam && m.ag === 0) homeCleanSheets += 1;
+      if (m.awayTeam === selectedHomeTeam && m.hg === 0) homeCleanSheets += 1;
+      if (m.homeTeam === selectedAwayTeam && m.ag === 0) awayCleanSheets += 1;
+      if (m.awayTeam === selectedAwayTeam && m.hg === 0) awayCleanSheets += 1;
+    }
+
+    const homeWinPct = total > 0 ? Math.round((homeWins / total) * 100) : 0;
+    const awayWinPct = total > 0 ? Math.round((awayWins / total) * 100) : 0;
+    const drawPct = total > 0 ? Math.max(0, 100 - homeWinPct - awayWinPct) : 0;
+
+    return {
+      matches,
+      total,
+      homeWins,
+      draws,
+      awayWins,
+      homeWinPct,
+      drawPct,
+      awayWinPct,
+      over15,
+      over25,
+      over35,
+      btts,
+      homeCleanSheets,
+      awayCleanSheets,
+      over15Pct: total > 0 ? Math.round((over15 / total) * 100) : 0,
+      over25Pct: total > 0 ? Math.round((over25 / total) * 100) : 0,
+      over35Pct: total > 0 ? Math.round((over35 / total) * 100) : 0,
+      bttsPct: total > 0 ? Math.round((btts / total) * 100) : 0,
+      homeCsPct: total > 0 ? Math.round((homeCleanSheets / total) * 100) : 0,
+      awayCsPct: total > 0 ? Math.round((awayCleanSheets / total) * 100) : 0,
+    };
+  }, [selectedHomeTeam, selectedAwayTeam, weeklyMatches, records]);
+
+  const predictionStats = useMemo(() => {
+    if (!selectedHomeTeam || !selectedAwayTeam || selectedHomeTeam === selectedAwayTeam) {
+      return null;
+    }
+    if (weeklyMatches.length === 0) return null;
+
+    const leagueCount = weeklyMatches.length;
+    let lO15 = 0;
+    let lO25 = 0;
+    let lO35 = 0;
+    let lBtts = 0;
+    let lGoals = 0;
+    let lCsTeamApps = 0;
+
+    for (const wm of weeklyMatches) {
+      const tg = wm.teamGoals + wm.opponentGoals;
+      if (tg >= 2) lO15 += 1;
+      if (tg >= 3) lO25 += 1;
+      if (tg >= 4) lO35 += 1;
+      if (wm.teamGoals > 0 && wm.opponentGoals > 0) lBtts += 1;
+      lGoals += tg;
+      if (wm.opponentGoals === 0) lCsTeamApps += 1;
+      if (wm.teamGoals === 0) lCsTeamApps += 1;
+    }
+
+    const homeTeamMatches = weeklyMatches.filter(
+      (wm) => wm.team === selectedHomeTeam || wm.opponent === selectedHomeTeam
+    );
+    const awayTeamMatches = weeklyMatches.filter(
+      (wm) => wm.team === selectedAwayTeam || wm.opponent === selectedAwayTeam
+    );
+    const combinedCount = homeTeamMatches.length + awayTeamMatches.length;
+
+    if (combinedCount === 0) return null;
+
+    let cO15 = 0;
+    let cO25 = 0;
+    let cO35 = 0;
+    let cBtts = 0;
+    let cGoals = 0;
+    let cCs = 0;
+
+    for (const wm of homeTeamMatches) {
+      const tg = wm.teamGoals + wm.opponentGoals;
+      const conceded = wm.team === selectedHomeTeam ? wm.opponentGoals : wm.teamGoals;
+      if (tg >= 2) cO15 += 1;
+      if (tg >= 3) cO25 += 1;
+      if (tg >= 4) cO35 += 1;
+      if (wm.teamGoals > 0 && wm.opponentGoals > 0) cBtts += 1;
+      cGoals += tg;
+      if (conceded === 0) cCs += 1;
+    }
+
+    for (const wm of awayTeamMatches) {
+      const tg = wm.teamGoals + wm.opponentGoals;
+      const conceded = wm.team === selectedAwayTeam ? wm.opponentGoals : wm.teamGoals;
+      if (tg >= 2) cO15 += 1;
+      if (tg >= 3) cO25 += 1;
+      if (tg >= 4) cO35 += 1;
+      if (wm.teamGoals > 0 && wm.opponentGoals > 0) cBtts += 1;
+      cGoals += tg;
+      if (conceded === 0) cCs += 1;
+    }
+
+    return {
+      sampleMatches: combinedCount,
+      over25Pct: Math.round((cO25 / combinedCount) * 100),
+      leagueOver25Pct: Math.round((lO25 / leagueCount) * 100),
+      over15Pct: Math.round((cO15 / combinedCount) * 100),
+      leagueOver15Pct: Math.round((lO15 / leagueCount) * 100),
+      bttsPct: Math.round((cBtts / combinedCount) * 100),
+      leagueBttsPct: Math.round((lBtts / leagueCount) * 100),
+      goalsPerMatch: Number((cGoals / combinedCount).toFixed(2)),
+      leagueGoalsPerMatch: Number((lGoals / leagueCount).toFixed(2)),
+      over35Pct: Math.round((cO35 / combinedCount) * 100),
+      leagueOver35Pct: Math.round((lO35 / leagueCount) * 100),
+      cleanSheetPct: Math.round((cCs / combinedCount) * 100),
+      leagueCleanSheetPct: Math.round((lCsTeamApps / (leagueCount * 2)) * 100),
+    };
+  }, [selectedHomeTeam, selectedAwayTeam, weeklyMatches]);
 
   return (
     <div className="space-y-6">
@@ -648,6 +875,299 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
                     />
                   </div>
                 </div>
+                </div>
+              </section>
+
+              {/* Head to Head Statistics & Prediction Stats Card */}
+              <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
+                <div className="border-b border-[#E2D0BA] px-5 py-3.5 text-center sm:px-6">
+                  <h2 className="text-base font-bold text-[#181A1F]">
+                    Head to Head Statistics
+                  </h2>
+                </div>
+
+                <div className="p-5 sm:p-6 space-y-6">
+                  {h2hStats && h2hStats.total > 0 ? (
+                    <>
+                      {/* Win / Draw / Win Bar */}
+                      <div className="rounded-xl border border-[#DECBB5] bg-white p-4 sm:p-5">
+                        <div className="text-center">
+                          <div className="font-mono-num text-xl font-bold text-[#181A1F]">
+                            {h2hStats.total}
+                          </div>
+                          <div className="text-xs font-medium text-[#5E564D]">
+                            {h2hStats.total === 1 ? 'Match' : 'Matches'}
+                          </div>
+                        </div>
+
+                        <div className="mt-3 grid grid-cols-1 items-center gap-3 sm:grid-cols-[140px_1fr_140px]">
+                          <div className="text-center sm:text-left">
+                            <div className="text-sm font-bold text-[#181A1F]">
+                              {analysisBundle.homeProfile.team}
+                            </div>
+                            <div className="font-mono-num text-xs text-[#5E564D]">
+                              ({h2hStats.homeWinPct}%) · {h2hStats.homeWins}{' '}
+                              {h2hStats.homeWins === 1 ? 'Win' : 'Wins'}
+                            </div>
+                          </div>
+
+                          <div>
+                            <div className="flex h-7 w-full overflow-hidden rounded-md bg-[#EFE4D6] font-mono-num text-xs font-bold">
+                              {h2hStats.homeWinPct > 0 && (
+                                <div
+                                  className="flex items-center justify-center bg-[#A3E68B] text-[#181A1F]"
+                                  style={{ width: `${h2hStats.homeWinPct}%` }}
+                                >
+                                  {h2hStats.homeWinPct}%
+                                </div>
+                              )}
+                              {h2hStats.drawPct > 0 && (
+                                <div
+                                  className="flex items-center justify-center bg-[#FAD493] text-[#181A1F]"
+                                  style={{ width: `${h2hStats.drawPct}%` }}
+                                >
+                                  {h2hStats.drawPct}%
+                                </div>
+                              )}
+                              {h2hStats.awayWinPct > 0 && (
+                                <div
+                                  className="flex items-center justify-center bg-[#FCA5A5] text-[#181A1F]"
+                                  style={{ width: `${h2hStats.awayWinPct}%` }}
+                                >
+                                  {h2hStats.awayWinPct}%
+                                </div>
+                              )}
+                            </div>
+                            <div className="mt-1.5 text-center font-mono-num text-xs font-medium text-[#4A433B]">
+                              {h2hStats.draws} {h2hStats.draws === 1 ? 'Draw' : 'Draws'} ({h2hStats.drawPct}%)
+                            </div>
+                          </div>
+
+                          <div className="text-center sm:text-right">
+                            <div className="text-sm font-bold text-[#181A1F]">
+                              {analysisBundle.awayProfile.team}
+                            </div>
+                            <div className="font-mono-num text-xs text-[#5E564D]">
+                              ({h2hStats.awayWinPct}%) · {h2hStats.awayWins}{' '}
+                              {h2hStats.awayWins === 1 ? 'Win' : 'Wins'}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* 6 H2H Metric Stat Tiles */}
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                        {(
+                          [
+                            {
+                              pct: h2hStats.over15Pct,
+                              title: 'Over 1.5',
+                              sub: `${h2hStats.over15} / ${h2hStats.total} matches`,
+                              high: 65,
+                              mid: 45,
+                            },
+                            {
+                              pct: h2hStats.over25Pct,
+                              title: 'Over 2.5',
+                              sub: `${h2hStats.over25} / ${h2hStats.total} matches`,
+                              high: 60,
+                              mid: 45,
+                            },
+                            {
+                              pct: h2hStats.over35Pct,
+                              title: 'Over 3.5',
+                              sub: `${h2hStats.over35} / ${h2hStats.total} matches`,
+                              high: 50,
+                              mid: 35,
+                            },
+                            {
+                              pct: h2hStats.bttsPct,
+                              title: 'BTTS',
+                              sub: `${h2hStats.btts} / ${h2hStats.total} matches`,
+                              high: 60,
+                              mid: 45,
+                            },
+                            {
+                              pct: h2hStats.homeCsPct,
+                              title: 'Clean Sheets',
+                              sub: `${analysisBundle.homeProfile.team} (${h2hStats.homeCleanSheets} / ${h2hStats.total})`,
+                              high: 40,
+                              mid: 25,
+                            },
+                            {
+                              pct: h2hStats.awayCsPct,
+                              title: 'Clean Sheets',
+                              sub: `${analysisBundle.awayProfile.team} (${h2hStats.awayCleanSheets} / ${h2hStats.total})`,
+                              high: 40,
+                              mid: 25,
+                            },
+                          ] as const
+                        ).map((card, idx) => (
+                          <div
+                            key={`${card.title}-${idx}`}
+                            className="overflow-hidden rounded-xl border border-[#DECBB5] bg-white"
+                          >
+                            <div className="px-4 py-3">
+                              <div className="flex items-baseline gap-2">
+                                <span className="font-mono-num text-xl font-bold text-[#181A1F]">
+                                  {card.pct}%
+                                </span>
+                                <span className="text-sm font-semibold text-[#181A1F]">
+                                  {card.title}
+                                </span>
+                              </div>
+                              <div className="mt-1 font-mono-num text-xs text-[#5E564D]">
+                                {card.sub}
+                              </div>
+                            </div>
+                            <div
+                              className={`h-1 w-full ${rateAccentBarColor(card.pct, card.high, card.mid)}`}
+                            />
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Past H2H Results Horizontal Strip */}
+                      <div>
+                        <div className="mb-2.5 text-center text-xs font-semibold text-[#5E564D]">
+                          {analysisBundle.homeProfile.team} v {analysisBundle.awayProfile.team} Past H2H Results
+                        </div>
+                        <div className="flex gap-3 overflow-x-auto pb-2">
+                          {h2hStats.matches.map((m) => {
+                            const homeWon = m.hg > m.ag;
+                            const awayWon = m.ag > m.hg;
+                            return (
+                              <div
+                                key={m.id}
+                                className="min-w-[170px] shrink-0 rounded-xl border border-[#DECBB5] bg-white p-3"
+                              >
+                                <div className="text-[11px] font-medium text-[#5E564D]">
+                                  {m.label}
+                                </div>
+                                <div className="mt-2 space-y-1.5 text-xs">
+                                  <div className="flex items-center justify-between gap-2">
+                                    <span
+                                      className={`truncate ${
+                                        homeWon ? 'font-bold text-[#181A1F]' : 'text-[#4A433B]'
+                                      }`}
+                                    >
+                                      {m.homeTeam}
+                                    </span>
+                                    <span className="font-mono-num font-bold text-[#181A1F]">
+                                      {m.hg}
+                                    </span>
+                                  </div>
+                                  <div className="flex items-center justify-between gap-2">
+                                    <span
+                                      className={`truncate ${
+                                        awayWon ? 'font-bold text-[#181A1F]' : 'text-[#4A433B]'
+                                      }`}
+                                    >
+                                      {m.awayTeam}
+                                    </span>
+                                    <span className="font-mono-num font-bold text-[#181A1F]">
+                                      {m.ag}
+                                    </span>
+                                  </div>
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </>
+                  ) : (
+                    <div className="rounded-xl border border-dashed border-[#DECBB5] bg-white px-4 py-5 text-center text-xs text-[#5E564D]">
+                      No Head-to-Head matches recorded yet between{' '}
+                      <strong className="text-[#181A1F]">{analysisBundle.homeProfile.team}</strong> and{' '}
+                      <strong className="text-[#181A1F]">{analysisBundle.awayProfile.team}</strong> in Saved Weeks or Formation H2H.
+                    </div>
+                  )}
+
+                  {/* Prediction Stats vs League Average */}
+                  {predictionStats && (
+                    <div className="border-t border-[#E2D0BA] pt-5">
+                      <div className="mb-4 text-center">
+                        <h3 className="text-base font-bold text-[#1D4ED8]">
+                          Prediction Stats
+                        </h3>
+                        <p className="mt-0.5 text-[11px] text-[#5E564D]">
+                          Combined season rates across {predictionStats.sampleMatches} team matches vs EPL League Average
+                        </p>
+                      </div>
+
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                        {(
+                          [
+                            {
+                              value: `${predictionStats.over25Pct}%`,
+                              label: 'Over 2.5',
+                              leagueAvg: `League Average : ${predictionStats.leagueOver25Pct}%`,
+                              barColor: rateAccentBarColor(predictionStats.over25Pct, 60, 42),
+                            },
+                            {
+                              value: `${predictionStats.over15Pct}%`,
+                              label: 'Over 1.5',
+                              leagueAvg: `League Average : ${predictionStats.leagueOver15Pct}%`,
+                              barColor: rateAccentBarColor(predictionStats.over15Pct, 65, 45),
+                            },
+                            {
+                              value: `${predictionStats.bttsPct}%`,
+                              label: 'BTTS',
+                              leagueAvg: `League Average : ${predictionStats.leagueBttsPct}%`,
+                              barColor: rateAccentBarColor(predictionStats.bttsPct, 60, 45),
+                            },
+                            {
+                              value: `${predictionStats.goalsPerMatch}`,
+                              label: 'Goals / Match',
+                              leagueAvg: `League Average : ${predictionStats.leagueGoalsPerMatch}`,
+                              barColor: rateAccentBarColor(
+                                predictionStats.goalsPerMatch >= 2.8
+                                  ? 70
+                                  : predictionStats.goalsPerMatch >= 2.2
+                                    ? 50
+                                    : 30,
+                                65,
+                                45
+                              ),
+                            },
+                            {
+                              value: `${predictionStats.over35Pct}%`,
+                              label: 'Over 3.5',
+                              leagueAvg: `League Average : ${predictionStats.leagueOver35Pct}%`,
+                              barColor: rateAccentBarColor(predictionStats.over35Pct, 45, 28),
+                            },
+                            {
+                              value: `${predictionStats.cleanSheetPct}%`,
+                              label: 'Clean Sheet',
+                              leagueAvg: `League Average : ${predictionStats.leagueCleanSheetPct}%`,
+                              barColor: rateAccentBarColor(predictionStats.cleanSheetPct, 35, 22),
+                            },
+                          ] as const
+                        ).map((stat) => (
+                          <div
+                            key={stat.label}
+                            className="overflow-hidden rounded-xl border border-[#DECBB5] bg-white"
+                          >
+                            <div className="px-4 py-3">
+                              <div className="flex items-baseline gap-2">
+                                <span className="font-mono-num text-xl font-bold text-[#181A1F]">
+                                  {stat.value}
+                                </span>
+                                <span className="text-sm font-semibold text-[#181A1F]">
+                                  {stat.label}
+                                </span>
+                              </div>
+                              <div className="mt-1 font-mono-num text-xs text-[#5E564D]">
+                                {stat.leagueAvg}
+                              </div>
+                            </div>
+                            <div className={`h-1 w-full ${stat.barColor}`} />
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
               </section>
             </div>

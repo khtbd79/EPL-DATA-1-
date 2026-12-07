@@ -39,10 +39,35 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   const [matchDate, setMatchDate] = useState<string>('');
   const [formError, setFormError] = useState<string>('');
 
-  const upcomingCount = useMemo(
-    () => records.filter((r) => r.matchResult === 'Upcoming').length,
-    [records]
-  );
+  const upcomingWeekInfo = useMemo(() => {
+    const countsByWeek = new Map<number, number>();
+    let maxWeek = 0;
+
+    for (const wm of weeklyMatches) {
+      if (wm.week > maxWeek) maxWeek = wm.week;
+      countsByWeek.set(wm.week, (countsByWeek.get(wm.week) ?? 0) + 1);
+    }
+
+    if (maxWeek === 0) {
+      let maxPlayed = 0;
+      for (const st of standings) {
+        if (typeof st.played === 'number' && st.played > maxPlayed) {
+          maxPlayed = st.played;
+        }
+      }
+      const nextWeek = Math.min(38, maxPlayed + 1);
+      return { week: nextWeek, matches: maxPlayed >= 38 ? 0 : 10 };
+    }
+
+    const savedInMaxWeek = countsByWeek.get(maxWeek) ?? 0;
+    if (savedInMaxWeek < 10) {
+      return { week: maxWeek, matches: Math.max(0, 10 - savedInMaxWeek) };
+    }
+    if (maxWeek >= 38) {
+      return { week: 38, matches: 0 };
+    }
+    return { week: maxWeek + 1, matches: 10 };
+  }, [weeklyMatches, standings]);
 
   const totalSavedMatches = weeklyMatches.length;
 
@@ -100,10 +125,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </div>
         <div className="rounded-2xl border border-[#E6D5C0] bg-[#FBF3E8] p-4 text-center sm:p-5">
           <div className="font-mono-num text-2xl font-bold text-[#181A1F] tabular-nums sm:text-3xl">
-            {upcomingCount}
+            {upcomingWeekInfo.matches}
           </div>
           <div className="mt-1 text-xs font-medium text-[#5E564D] sm:text-sm">
-            Upcoming Matches
+            Upcoming Matches (Week {upcomingWeekInfo.week})
           </div>
         </div>
         <div className="rounded-2xl border border-[#E6D5C0] bg-[#FBF3E8] p-4 text-center sm:p-5">
