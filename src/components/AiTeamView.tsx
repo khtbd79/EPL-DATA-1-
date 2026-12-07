@@ -1,0 +1,191 @@
+import React, { useMemo } from 'react';
+import type { EplTeam } from '../constants/teams';
+import { getAutoUpcomingFixtures } from '../constants/upcomingFixtures';
+import { scanUpcomingWeekForAiTeam, type AiTeamPickCandidate } from '../engine/aiTeam';
+import type { MatchRecord, TeamPointsEntry, WeeklyMatchEntry } from '../types/epl';
+
+interface AiTeamViewProps {
+  records: MatchRecord[];
+  standings: TeamPointsEntry[];
+  weeklyMatches: WeeklyMatchEntry[];
+  onAnalyzeMatch: (homeTeam: EplTeam, awayTeam: EplTeam, matchDate: string) => void;
+}
+
+const MAX_TOP_MATCHES = 5;
+
+const SHORT_CLUB_NAME: Record<EplTeam, string> = {
+  Arsenal: 'Arsenal',
+  Brighton: 'Brighton',
+  'Manchester City': 'Man City',
+  Liverpool: 'Liverpool',
+  Bournemouth: 'Bournemouth',
+  Brentford: 'Brentford',
+  'Leeds United': 'Leeds',
+  Chelsea: 'Chelsea',
+  Everton: 'Everton',
+  'Tottenham Hotspur': 'Tottenham',
+  'Hull City': 'Hull',
+  'Aston Villa': 'Aston Villa',
+  'Newcastle United': 'Newcastle',
+  'Coventry City': 'Coventry',
+  Fulham: 'Fulham',
+  'Ipswich Town': 'Ipswich',
+  'Nottingham Forest': 'Nottm Forest',
+  Sunderland: 'Sunderland',
+  'Manchester United': 'Man Utd',
+  'Crystal Palace': 'C. Palace',
+};
+
+function detectTargetWeek(weeklyMatches: WeeklyMatchEntry[], standings: TeamPointsEntry[]): number {
+  const countsByWeek = new Map<number, number>();
+  let maxWeek = 0;
+
+  for (const wm of weeklyMatches) {
+    if (wm.week > maxWeek) maxWeek = wm.week;
+    countsByWeek.set(wm.week, (countsByWeek.get(wm.week) ?? 0) + 1);
+  }
+
+  if (maxWeek === 0) {
+    let maxPlayed = 0;
+    for (const st of standings) {
+      if (typeof st.played === 'number' && st.played > maxPlayed) {
+        maxPlayed = st.played;
+      }
+    }
+    return Math.min(38, maxPlayed + 1);
+  }
+
+  const savedInMaxWeek = countsByWeek.get(maxWeek) ?? 0;
+  if (savedInMaxWeek < 10) return maxWeek;
+  return Math.min(38, maxWeek + 1);
+}
+
+function marketChipClass(prob: number): string {
+  if (prob >= 72) return 'border-[#86EFAC] bg-[#DCFCE7] text-[#15803D]';
+  if (prob >= 62) return 'border-[#BAE6FD] bg-[#E0F2FE] text-[#0369A1]';
+  return 'border-[#FDE68A] bg-[#FEF3C7] text-[#B45309]';
+}
+
+function formatShortMarketLabel(pick: AiTeamPickCandidate): string {
+  const label = pick.marketLabel;
+  const hShort = SHORT_CLUB_NAME[pick.homeTeam] ?? pick.homeTeam;
+  const aShort = SHORT_CLUB_NAME[pick.awayTeam] ?? pick.awayTeam;
+  if (label.startsWith(`${pick.homeTeam} Win`)) return `${hShort} Win`;
+  if (label.startsWith(`${pick.awayTeam} Win`)) return `${aShort} Win`;
+  if (label.startsWith('1X (')) return `1X (${hShort})`;
+  if (label.startsWith('X2 (')) return `X2 (${aShort})`;
+  if (label === `Draw No Bet — ${pick.homeTeam}`) return `DNB ${hShort}`;
+  if (label === `Draw No Bet — ${pick.awayTeam}`) return `DNB ${aShort}`;
+  return label;
+}
+
+export const AiTeamView: React.FC<AiTeamViewProps> = ({
+  records,
+  standings,
+  weeklyMatches,
+  onAnalyzeMatch,
+}) => {
+  const targetWeek = useMemo(
+    () => detectTargetWeek(weeklyMatches, standings),
+    [weeklyMatches, standings]
+  );
+
+  const topFiveMatches = useMemo(() => {
+    const autoFixtures = getAutoUpcomingFixtures(targetWeek, weeklyMatches);
+    const scan = scanUpcomingWeekForAiTeam(autoFixtures, records, standings, weeklyMatches);
+    return [...scan.fixtureSummaries]
+      .filter((fs) => fs.bestOverallPick !== null && fs.suitableMarkets.length > 0)
+      .sort((a, b) => {
+        const scoreA = a.bestOverallPick?.aiScore ?? 0;
+        const scoreB = b.bestOverallPick?.aiScore ?? 0;
+        if (scoreB !== scoreA) return scoreB - scoreA;
+        return (b.bestOverallPick?.probability ?? 0) - (a.bestOverallPick?.probability ?? 0);
+      })
+      .slice(0, MAX_TOP_MATCHES);
+  }, [targetWeek, records, standings, weeklyMatches]);
+
+  return (
+    <div className="space-y-4">
+      <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
+        <div className="flex items-center justify-between border-b border-[#E2D0BA] px-4 py-3 sm:px-5">
+          <h1 className="text-base font-extrabold text-[#181A1F] sm:text-lg">
+            AI Team — Week {targetWeek} (Top 5)
+          </h1>
+        </div>
+
+        {topFiveMatches.length === 0 ? (
+          <div className="p-8 text-center text-sm font-medium text-[#5E564D]">
+            পর্যাপ্ত ডাটা এন্ট্রি দেওয়ার পর স্বয়ংক্রিয়ভাবে সেরা ৫টি ম্যাচ এখানে প্রদর্শিত হবে।
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[920px] table-fixed text-left text-xs sm:text-sm">
+              <thead>
+                <tr className="border-b border-[#E2D0BA] bg-[#F3E5D3] text-[11px] font-bold uppercase text-[#5E564D]">
+                  <th className="w-12 px-4 py-2.5 text-center">#</th>
+                  <th className="w-[260px] px-4 py-2.5">Team / Match</th>
+                  <th className="px-4 py-2.5 text-center">Suitable Markets</th>
+                  <th className="w-28 px-4 py-2.5 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#EFE2D0] bg-white">
+                {topFiveMatches.map((fs, idx) => (
+                  <tr key={fs.fixture.id} className="hover:bg-[#FDF8F1]">
+                    <td className="px-4 py-3.5 text-center">
+                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#181A1F] font-mono-num text-xs font-extrabold text-[#F6C945]">
+                        {idx + 1}
+                      </span>
+                    </td>
+
+                    <td className="px-4 py-3.5">
+                      <div className="font-extrabold text-[#181A1F]">
+                        {fs.fixture.homeTeam} vs {fs.fixture.awayTeam}
+                      </div>
+                      <div className="mt-0.5 text-xs text-[#5E564D]">
+                        {fs.fixture.kickoffNote ?? fs.fixture.matchDate}
+                      </div>
+                    </td>
+
+                    <td className="px-4 py-3.5">
+                      <div className="grid grid-cols-3 gap-2">
+                        {fs.suitableMarkets.slice(0, 3).map((m) => (
+                          <div
+                            key={m.pickId}
+                            className={`flex h-9 w-full items-center justify-between gap-2 rounded-lg border px-2.5 text-xs font-bold ${marketChipClass(
+                              m.probability
+                            )}`}
+                          >
+                            <span className="truncate">{formatShortMarketLabel(m)}</span>
+                            <span className="shrink-0 font-mono-num font-extrabold">
+                              {m.probability.toFixed(1)}%
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </td>
+
+                    <td className="px-4 py-3.5 text-right">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onAnalyzeMatch(
+                            fs.fixture.homeTeam,
+                            fs.fixture.awayTeam,
+                            fs.fixture.matchDate
+                          )
+                        }
+                        className="rounded-lg bg-[#F6C945] px-3 py-1.5 text-xs font-bold text-[#181A1F] hover:bg-[#E8B832]"
+                      >
+                        Analyze
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    </div>
+  );
+};

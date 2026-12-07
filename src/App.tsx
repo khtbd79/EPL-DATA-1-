@@ -4,10 +4,9 @@
  */
 
 import { useCallback, useEffect, useState } from 'react';
+import { AiTeamView } from './components/AiTeamView';
 import { DashboardView } from './components/DashboardView';
 import { DataEntryView, type WorkspaceSection } from './components/DataEntryView';
-import { InstructionsView } from './components/InstructionsView';
-import { MarketView } from './components/MarketView';
 import { MatchAnalysisView } from './components/MatchAnalysisView';
 import { Navbar } from './components/Navbar';
 import { SettingsView } from './components/SettingsView';
@@ -3930,20 +3929,6 @@ export default function App() {
               );
             })()}
 
-            {activeSection === 'market' && (
-              <MarketView
-                records={records}
-                standings={standings}
-                weeklyMatches={weeklyMatches}
-                selectedHomeTeam={selectedHomeTeam}
-                selectedAwayTeam={selectedAwayTeam}
-                onChangeTeams={(home, away) => {
-                  setSelectedHomeTeam(home);
-                  setSelectedAwayTeam(away);
-                }}
-              />
-            )}
-
             {activeSection === 'match-analysis' && (
               <MatchAnalysisView
                 key={editingAnalysis ? editingAnalysis.id : `${selectedHomeTeam}-${selectedAwayTeam}`}
@@ -3967,8 +3952,13 @@ export default function App() {
               />
             )}
 
-            {activeSection === 'instructions' && (
-              <InstructionsView onNavigate={setActiveSection} />
+            {activeSection === 'ai-team' && (
+              <AiTeamView
+                records={records}
+                standings={standings}
+                weeklyMatches={weeklyMatches}
+                onAnalyzeMatch={handleQuickAnalyze}
+              />
             )}
 
             {activeSection === 'settings' && (

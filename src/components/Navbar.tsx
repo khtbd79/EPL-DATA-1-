@@ -1,5 +1,5 @@
 import React from 'react';
-import { BarChart3, BookOpen, Database, LayoutDashboard, Settings, Shield, TrendingUp, Trophy } from 'lucide-react';
+import { BarChart3, Database, LayoutDashboard, Settings, Shield, Sparkles, Trophy } from 'lucide-react';
 import type { NavSection } from '../types/epl';
 
 interface NavbarProps {
@@ -14,8 +14,7 @@ const NAV_ITEMS: Array<{ id: NavSection; label: string; mobileLabel: string; ico
   { id: 'formation', label: 'Formation', mobileLabel: 'Formation', icon: Shield },
   { id: 'data-entry', label: 'Data Entry', mobileLabel: 'Entry', icon: Database },
   { id: 'match-analysis', label: 'Match Analysis', mobileLabel: 'Analysis', icon: BarChart3 },
-  { id: 'market', label: 'Market', mobileLabel: 'Market', icon: TrendingUp },
-  { id: 'instructions', label: 'Instructions', mobileLabel: 'Guide', icon: BookOpen },
+  { id: 'ai-team', label: 'AI Team', mobileLabel: 'AI Team', icon: Sparkles },
   { id: 'settings', label: 'Settings', mobileLabel: 'Settings', icon: Settings },
 ];
 
@@ -35,7 +34,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate, onNew
           </button>
 
           {/* Zone 2: Nav Links (Desktop) */}
-          <nav className="hidden items-center gap-3.5 lg:gap-5 md:flex" aria-label="Main Navigation">
+          <nav className="hidden items-center gap-3 lg:gap-4 md:flex" aria-label="Main Navigation">
             {NAV_ITEMS.map((item) => {
               const active = activeSection === item.id;
               return (
@@ -74,7 +73,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate, onNew
         className="fixed right-0 bottom-0 left-0 z-40 border-t border-[#2D313A] bg-[#1F2228]/95 backdrop-blur-md md:hidden"
         aria-label="Mobile Navigation"
       >
-        <div className="grid h-14 grid-cols-8 items-center">
+        <div className="grid h-14 grid-cols-7 items-center">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = activeSection === item.id;

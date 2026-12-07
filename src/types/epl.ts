@@ -6,9 +6,17 @@ export type NavSection =
   | 'formation'
   | 'data-entry'
   | 'match-analysis'
-  | 'market'
-  | 'instructions'
+  | 'ai-team'
   | 'settings';
+
+export interface UpcomingFixtureEntry {
+  id: string;
+  week: number;
+  homeTeam: EplTeam;
+  awayTeam: EplTeam;
+  matchDate: string;
+  kickoffNote?: string;
+}
 
 export type HomeAway = 'Home' | 'Away';
 export type MatchResultType = 'Upcoming' | 'Win' | 'Draw' | 'Loss';
