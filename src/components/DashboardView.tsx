@@ -8,6 +8,10 @@ import type {
   UpcomingFixtureEntry,
   WeeklyMatchEntry,
 } from '../types/epl';
+import {
+  getAutoUpcomingFixtures,
+  PRELOADED_WEEK_FIXTURES,
+} from '../constants/upcomingFixtures';
 import { detectUpcomingTargetWeek, getTopFiveAiMatches } from './AiTeamView';
 
 interface DashboardViewProps {
@@ -76,6 +80,32 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       .slice(0, 5)
       .sort((a, b) => (a.createdAt || '').localeCompare(b.createdAt || ''));
   }, [analyses]);
+
+  const fixtureKickoffLookup = useMemo(() => {
+    const byExact = new Map<string, string>();
+    const byPair = new Map<string, string>();
+    const registerList = (list: UpcomingFixtureEntry[]) => {
+      for (const f of list) {
+        if (!f.kickoffNote) continue;
+        byExact.set(`${f.homeTeam}|${f.awayTeam}|${f.matchDate}`, f.kickoffNote);
+        if (!byPair.has(`${f.homeTeam}|${f.awayTeam}`)) {
+          byPair.set(`${f.homeTeam}|${f.awayTeam}`, f.kickoffNote);
+        }
+      }
+    };
+
+    registerList(getAutoUpcomingFixtures(targetWeek, weeklyMatches, customFixturesByWeek));
+    if (customFixturesByWeek) {
+      for (const list of Object.values(customFixturesByWeek)) {
+        registerList(list);
+      }
+    }
+    for (const list of Object.values(PRELOADED_WEEK_FIXTURES)) {
+      registerList(list);
+    }
+
+    return { byExact, byPair };
+  }, [targetWeek, weeklyMatches, customFixturesByWeek]);
 
   return (
     <div className="space-y-6">
@@ -184,12 +214,12 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             ) : (
               <div className="space-y-3">
                 {recentAnalyses.map((item, idx) => {
-                  const homeForm = item.homeProfileSnapshot?.formation?.trim();
-                  const awayForm = item.awayProfileSnapshot?.formation?.trim();
-                  const metaLine =
-                    homeForm && awayForm
-                      ? `${homeForm} vs ${awayForm} · ${item.matchDate || 'No date'}`
-                      : `${item.matchDate || 'No date'} · ${item.prediction.predictedResult}`;
+                  const dateTimeLabel =
+                    fixtureKickoffLookup.byExact.get(
+                      `${item.homeTeam}|${item.awayTeam}|${item.matchDate}`
+                    ) ??
+                    fixtureKickoffLookup.byPair.get(`${item.homeTeam}|${item.awayTeam}`) ??
+                    (item.matchDate || 'No date');
                   return (
                     <button
                       key={item.id}
@@ -206,7 +236,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                             {item.homeTeam} vs {item.awayTeam}
                           </div>
                           <div className="mt-0.5 truncate text-xs font-medium text-[#6B6156]">
-                            {metaLine}
+                            {dateTimeLabel}
                           </div>
                         </div>
                       </div>
