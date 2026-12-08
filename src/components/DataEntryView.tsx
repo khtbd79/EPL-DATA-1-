@@ -1470,7 +1470,13 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
     const existingHomeRec = records.find(
       (r) => r.team === club && !r.opponent.trim() && (r.homeAway === 'Home' || r.homeAway === '')
     );
-    const derivedOverall = deriveVenuePerf(club, 'Home', standings, weeklyMatches, records);
+    const derivedOverall = deriveTeamPerformanceFromStandings(
+      club,
+      '',
+      'Home',
+      standings,
+      weeklyMatches
+    );
 
     const nowIso = new Date().toISOString();
     const todayDate = nowIso.slice(0, 10);
@@ -1484,13 +1490,13 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
       homeAwayPerformance: 'Home',
       matchResult: baseHome.matchResult || 'Upcoming',
       matchDate: baseHome.matchDate || todayDate,
-      last5Matches: baseHome.last5Matches.some((t) => t !== '')
-        ? baseHome.last5Matches
-        : derivedOverall.last5,
-      goalsScored: baseHome.goalsScored ?? derivedOverall.goalsScored,
-      goalsConceded: baseHome.goalsConceded ?? derivedOverall.goalsConceded,
-      pointsPerGame: baseHome.pointsPerGame ?? derivedOverall.pointsPerGame,
-      leaguePosition: baseHome.leaguePosition ?? derivedOverall.leaguePosition,
+      last5Matches: derivedOverall.last5Matches.some((t) => t !== '')
+        ? derivedOverall.last5Matches
+        : baseHome.last5Matches,
+      goalsScored: derivedOverall.goalsScored ?? baseHome.goalsScored,
+      goalsConceded: derivedOverall.goalsConceded ?? baseHome.goalsConceded,
+      pointsPerGame: derivedOverall.pointsPerGame ?? baseHome.pointsPerGame,
+      leaguePosition: derivedOverall.leaguePosition ?? baseHome.leaguePosition,
       xg: parseNum(draft.xg ?? ''),
       xga: parseNum(draft.xga ?? ''),
       npXg: parseNum(draft.npXg ?? ''),

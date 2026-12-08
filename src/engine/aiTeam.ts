@@ -92,6 +92,14 @@ function perMatch(val: number | null | undefined, sampleSize: number): number | 
   return Number(val.toFixed(2));
 }
 
+function perMatchShots(val: number | null | undefined, sampleSize: number): number | null {
+  if (!isNum(val)) return null;
+  if (val > 12 && sampleSize > 1) {
+    return Number((val / sampleSize).toFixed(2));
+  }
+  return Number(val.toFixed(2));
+}
+
 function perMatchXpts(val: number | null | undefined, sampleSize: number): number | null {
   if (!isNum(val)) return null;
   if (val > 3.5 && sampleSize > 1) {
@@ -151,10 +159,10 @@ function scoreMarketCandidate(
   const aNpXg = perMatch(away.npXg, away.sampleSize);
   const hXpts = perMatchXpts(home.xpts, home.sampleSize);
   const aXpts = perMatchXpts(away.xpts, away.sampleSize);
-  const hSot = perMatch(home.shotsOnTarget, home.sampleSize);
-  const aSot = perMatch(away.shotsOnTarget, away.sampleSize);
-  const hSota = perMatch(home.shotsOnTargetAgainst, home.sampleSize);
-  const aSota = perMatch(away.shotsOnTargetAgainst, away.sampleSize);
+  const hSot = perMatchShots(home.shotsOnTarget, home.sampleSize);
+  const aSot = perMatchShots(away.shotsOnTarget, away.sampleSize);
+  const hSota = perMatchShots(home.shotsOnTargetAgainst, home.sampleSize);
+  const aSota = perMatchShots(away.shotsOnTargetAgainst, away.sampleSize);
   const hBcc = perMatch(home.bigChancesCreated, home.sampleSize);
   const aBcc = perMatch(away.bigChancesCreated, away.sampleSize);
   const hForm = formPts(home.last5Matches);

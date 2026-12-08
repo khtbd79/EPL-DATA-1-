@@ -155,12 +155,54 @@ export default function App() {
           ? window.localStorage.getItem('epl_offline_seed_id') === seedId
           : false;
 
+        const HISTORICAL_SEED_FLAGS = [
+          'epl_datagaffer_ppda_v1',
+          'epl_datagaffer_ppda_w12_v1',
+          'epl_datagaffer_ppda_w14_v1',
+          'epl_whoscored_xg_v1',
+          'epl_whoscored_xg_w12_v1',
+          'epl_whoscored_w14_v1',
+          'epl_whoscored_sp_v1',
+          'epl_whoscored_sp_w12_v1',
+          'epl_whoscored_npxg_w14_v1',
+          'epl_statsnext_advanced_v1',
+          'epl_statsnext_shots_v1',
+          'epl_footystats_xpts_v1',
+          'epl_footystats_xpts_w12_v1',
+          'epl_fotmob_bcm_v1',
+          'epl_fotmob_bcm_w12_v1',
+          'epl_fotmob_xg_table_w14_v1',
+          'epl_fotmob_xga_w12_v1',
+          'epl_fotmob_bcc_w12_v1',
+          'epl_fotmob_bcc_w14_v1',
+          'epl_fotmob_corners_for_w14_v1',
+          'epl_statz_bcm_w14_v1',
+          'epl_statz_corners_against_w14_v1',
+          'epl_opta_npxg_w12_v1',
+          'epl_opta_attack_w13_v1',
+          'epl_fbref_w14_v1',
+          'epl_week12_matches_v1',
+          'epl_week13_matches_v1',
+          'epl_week14_matches_v1',
+          'epl_w15_rest_batch1_v1',
+          'epl_w15_rest_batch2_v1',
+          'epl_w15_rest_batch3_v1',
+          'epl_w15_rest_batch4_v1',
+          'epl_w15_ips_new_formation_v1',
+        ];
+
         if (rawBackup && isEmptyDb && !alreadySeeded) {
           try {
             const bundle = validateExportBundle(rawBackup);
             await importDatabaseBundle(bundle, 'merge');
             if (seedId) {
               window.localStorage.setItem('epl_offline_seed_id', seedId);
+            }
+            if ((bundle.weeklyMatches?.length ?? 0) > 0 || bundle.matchRecords.length > 0) {
+              window.localStorage.setItem('epl_default_backup_seed_v1', '1');
+              for (const flag of HISTORICAL_SEED_FLAGS) {
+                window.localStorage.setItem(flag, '1');
+              }
             }
             [loadedRecords, loadedAnalyses, loadedStandings, loadedWeekly] = await Promise.all([
               getAllMatchRecords(),
@@ -185,45 +227,7 @@ export default function App() {
               getAllTeamStandings(),
               getAllWeeklyMatches(),
             ]);
-            const seedFlags = [
-              'epl_datagaffer_ppda_v1',
-              'epl_datagaffer_ppda_w12_v1',
-              'epl_datagaffer_ppda_w14_v1',
-              'epl_whoscored_xg_v1',
-              'epl_whoscored_xg_w12_v1',
-              'epl_whoscored_xg_w14_v1',
-              'epl_whoscored_sp_v1',
-              'epl_whoscored_sp_w12_v1',
-              'epl_whoscored_sp_w14_v1',
-              'epl_whoscored_np_xg_w14_v1',
-              'epl_whoscored_shots_w14_v1',
-              'epl_statsnext_advanced_v1',
-              'epl_footystats_xpts_v1',
-              'epl_footystats_xpts_w12_v1',
-              'epl_fotmob_bcm_v1',
-              'epl_fotmob_bcm_w12_v1',
-              'epl_fotmob_xg_w14_v1',
-              'epl_fotmob_xga_w12_v1',
-              'epl_fotmob_xga_w14_v1',
-              'epl_fotmob_bcc_w12_v1',
-              'epl_fotmob_bcc_w14_v1',
-              'epl_fotmob_xpts_w14_v1',
-              'epl_fotmob_corners_for_w14_v1',
-              'epl_statz_bcm_w14_v1',
-              'epl_statz_corners_against_w14_v1',
-              'epl_opta_np_xg_w12_v1',
-              'epl_opta_attacking_w13_v1',
-              'epl_fbref_w14_v1',
-              'epl_week12_matches_v1',
-              'epl_week13_matches_v1',
-              'epl_week14_matches_v1',
-              'epl_w15_rest_batch1_v1',
-              'epl_w15_rest_batch2_v1',
-              'epl_w15_rest_batch3_v1',
-              'epl_w15_rest_batch4_v1',
-              'epl_w15_ips_new_formation_v1',
-            ];
-            for (const flag of seedFlags) {
+            for (const flag of HISTORICAL_SEED_FLAGS) {
               window.localStorage.setItem(flag, '1');
             }
           } catch {

@@ -129,10 +129,11 @@ export function buildTeamProfile(
   });
 
   const exactMatchRecord =
+    (matchDate && opponent && opponent !== team
+      ? teamRecords.find((r) => r.matchDate === matchDate && r.opponent === opponent)
+      : undefined) ??
     (matchDate
-      ? teamRecords.find(
-          (r) => r.matchDate === matchDate && (r.opponent === opponent || r.opponent === '')
-        )
+      ? teamRecords.find((r) => r.matchDate === matchDate && r.opponent === '')
       : undefined) ??
     (opponent && opponent !== team
       ? teamRecords.find((r) => r.opponent === opponent)
@@ -149,12 +150,12 @@ export function buildTeamProfile(
 
   const last5Record = prioritizedRecords.find((r) => hasAnyFormToken(r.last5Matches));
   const weeklyForm = teamWeeklyMatches.length > 0 ? deriveRecentFormFromWeekly(team, weeklyMatches) : null;
-  const last5Matches = last5Record
-    ? last5Record.last5Matches
-    : hasAnyFormToken(overallSplit.recentForm)
-      ? overallSplit.recentForm
-      : weeklyForm && hasAnyFormToken(weeklyForm)
-        ? weeklyForm
+  const last5Matches = hasAnyFormToken(overallSplit.recentForm)
+    ? overallSplit.recentForm
+    : weeklyForm && hasAnyFormToken(weeklyForm)
+      ? weeklyForm
+      : last5Record
+        ? last5Record.last5Matches
         : null;
 
   const homeAwayPerformance = latestNonNull(prioritizedRecords, (r) => r.homeAwayPerformance || null);
@@ -183,20 +184,90 @@ export function buildTeamProfile(
       ? Number((venueSplit.goalsAgainst / standingVenuePlayed).toFixed(2))
       : null;
 
-  const goalsScored = avgField(teamRecords, (r) => r.goalsScored) ?? standingGoalsScoredAvg;
-  const goalsConceded = avgField(teamRecords, (r) => r.goalsConceded) ?? standingGoalsConcededAvg;
-  const goalsScoredVenue = avgField(venueRecords, (r) => r.goalsScored) ?? standingGoalsScoredVenueAvg;
-  const goalsConcededVenue = avgField(venueRecords, (r) => r.goalsConceded) ?? standingGoalsConcededVenueAvg;
+  const weeklyGoalsScoredAvg =
+    teamWeeklyMatches.length > 0
+      ? Number(
+          (
+            teamWeeklyMatches.reduce(
+              (sum, wm) => sum + (wm.team === team ? wm.teamGoals : wm.opponentGoals),
+              0
+            ) / teamWeeklyMatches.length
+          ).toFixed(2)
+        )
+      : null;
+  const weeklyGoalsConcededAvg =
+    teamWeeklyMatches.length > 0
+      ? Number(
+          (
+            teamWeeklyMatches.reduce(
+              (sum, wm) => sum + (wm.team === team ? wm.opponentGoals : wm.teamGoals),
+              0
+            ) / teamWeeklyMatches.length
+          ).toFixed(2)
+        )
+      : null;
+  const weeklyGoalsScoredVenueAvg =
+    teamWeeklyVenueMatches.length > 0
+      ? Number(
+          (
+            teamWeeklyVenueMatches.reduce(
+              (sum, wm) => sum + (wm.team === team ? wm.teamGoals : wm.opponentGoals),
+              0
+            ) / teamWeeklyVenueMatches.length
+          ).toFixed(2)
+        )
+      : null;
+  const weeklyGoalsConcededVenueAvg =
+    teamWeeklyVenueMatches.length > 0
+      ? Number(
+          (
+            teamWeeklyVenueMatches.reduce(
+              (sum, wm) => sum + (wm.team === team ? wm.opponentGoals : wm.teamGoals),
+              0
+            ) / teamWeeklyVenueMatches.length
+          ).toFixed(2)
+        )
+      : null;
+
+  const specificVenueRecords = venueRecords.filter((r) => r.opponent.trim() !== '');
+  const specificPlayedVenueRecords = specificVenueRecords.filter((r) => r.matchResult !== 'Upcoming');
+  const nonUpcomingStatRecords = teamRecords.filter(
+    (r) => r.opponent.trim() === '' || r.matchResult !== 'Upcoming'
+  );
+  const statRecords = nonUpcomingStatRecords.length > 0 ? nonUpcomingStatRecords : teamRecords;
+  const avgStat = (getter: (r: MatchRecord) => number | null | undefined) =>
+    avgField(statRecords, getter) ?? avgField(teamRecords, getter);
+
+  const goalsScored =
+    standingGoalsScoredAvg ??
+    weeklyGoalsScoredAvg ??
+    avgStat((r) => r.goalsScored);
+  const goalsConceded =
+    standingGoalsConcededAvg ??
+    weeklyGoalsConcededAvg ??
+    avgStat((r) => r.goalsConceded);
+  const goalsScoredVenue =
+    standingGoalsScoredVenueAvg ??
+    weeklyGoalsScoredVenueAvg ??
+    avgField(specificPlayedVenueRecords, (r) => r.goalsScored) ??
+    avgField(specificVenueRecords, (r) => r.goalsScored) ??
+    avgField(venueRecords, (r) => r.goalsScored);
+  const goalsConcededVenue =
+    standingGoalsConcededVenueAvg ??
+    weeklyGoalsConcededVenueAvg ??
+    avgField(specificPlayedVenueRecords, (r) => r.goalsConceded) ??
+    avgField(specificVenueRecords, (r) => r.goalsConceded) ??
+    avgField(venueRecords, (r) => r.goalsConceded);
   const pointsPerGame =
-    exactMatchRecord && isNum(exactMatchRecord.pointsPerGame)
+    standingPpg ??
+    (exactMatchRecord && isNum(exactMatchRecord.pointsPerGame)
       ? exactMatchRecord.pointsPerGame
-      : latestNonNull(prioritizedRecords, (r) => (isNum(r.pointsPerGame) ? r.pointsPerGame : null)) ??
-        standingPpg;
+      : latestNonNull(prioritizedRecords, (r) => (isNum(r.pointsPerGame) ? r.pointsPerGame : null)));
   const leaguePosition =
-    exactMatchRecord && isNum(exactMatchRecord.leaguePosition)
+    standingRank ??
+    (exactMatchRecord && isNum(exactMatchRecord.leaguePosition)
       ? exactMatchRecord.leaguePosition
-      : latestNonNull(prioritizedRecords, (r) => (isNum(r.leaguePosition) ? r.leaguePosition : null)) ??
-        standingRank;
+      : latestNonNull(prioritizedRecords, (r) => (isNum(r.leaguePosition) ? r.leaguePosition : null)));
 
   const derivedOppStrength: OpponentStrength | null =
     opponentStandingRank !== null
@@ -208,30 +279,33 @@ export function buildTeamProfile(
       : null;
 
   const opponentStrength =
+    derivedOppStrength ??
     latestNonNull<OpponentStrength>(prioritizedRecords, (r) =>
       r.opponentStrength ? r.opponentStrength : null
-    ) ?? derivedOppStrength;
+    );
 
   // Attacking
-  const xg = avgField(teamRecords, (r) => r.xg);
-  const npXg = avgField(teamRecords, (r) => r.npXg);
-  const xgVenue = avgField(venueRecords, (r) => r.xg);
-  const xgot = avgField(teamRecords, (r) => r.xgot);
-  const shots = avgField(teamRecords, (r) => r.shots);
-  const shotsOnTarget = avgField(teamRecords, (r) => r.shotsOnTarget);
-  const bigChancesCreated = avgField(teamRecords, (r) => r.bigChancesCreated);
-  const bigChancesMissed = avgField(teamRecords, (r) => r.bigChancesMissed);
-  const cornersFor = avgField(teamRecords, (r) => r.cornersFor);
-  const firstHalfGoals = avgField(teamRecords, (r) => r.firstHalfGoals);
-  const secondHalfGoals = avgField(teamRecords, (r) => r.secondHalfGoals);
+  const xg = avgStat((r) => r.xg);
+  const npXg = avgStat((r) => r.npXg);
+  const xgVenue = avgField(specificPlayedVenueRecords, (r) => r.xg);
+  const xgot = avgStat((r) => r.xgot);
+  const shots = avgStat((r) => r.shots);
+  const shotsOnTarget = avgStat((r) => r.shotsOnTarget);
+  const bigChancesCreated = avgStat((r) => r.bigChancesCreated);
+  const bigChancesMissed = avgStat((r) => r.bigChancesMissed);
+  const cornersFor = avgStat((r) => r.cornersFor);
+  const firstHalfGoals = avgStat((r) => r.firstHalfGoals);
+  const secondHalfGoals = avgStat((r) => r.secondHalfGoals);
 
   // Defensive
-  const xga = avgField(teamRecords, (r) => r.xga);
+  const xga = avgStat((r) => r.xga);
   const xgd = isNum(xg) && isNum(xga) ? Number((xg - xga).toFixed(2)) : null;
-  const xgaVenue = avgField(venueRecords, (r) => r.xga);
-  const xgotAgainst = avgField(teamRecords, (r) => r.xgotAgainst);
-  const shotsAgainst = avgField(teamRecords, (r) => r.shotsAgainst);
-  const shotsOnTargetAgainst = avgField(teamRecords, (r) => r.shotsOnTargetAgainst);
+  const xgaVenue = avgField(specificPlayedVenueRecords, (r) => r.xga);
+  const xgotAgainst = avgStat((r) => r.xgotAgainst);
+  const shotsAgainst = avgStat((r) => r.shotsAgainst);
+  const shotsOnTargetAgainst = avgStat((r) => r.shotsOnTargetAgainst);
+  const hasCompleteWeeklyHistory =
+    teamWeeklyMatches.length > 0 && teamWeeklyMatches.length >= (standingOverallPlayed ?? 1);
   const weeklyCleanSheets =
     teamWeeklyMatches.length > 0
       ? teamWeeklyMatches.filter((wm) => (wm.team === team ? wm.opponentGoals === 0 : wm.teamGoals === 0)).length
@@ -240,19 +314,23 @@ export function buildTeamProfile(
     teamWeeklyMatches.length > 0
       ? teamWeeklyMatches.filter((wm) => (wm.team === team ? wm.teamGoals === 0 : wm.opponentGoals === 0)).length
       : null;
-  const cleanSheets = avgField(teamRecords, (r) => r.cleanSheets) ?? weeklyCleanSheets;
-  const failedToScore = avgField(teamRecords, (r) => r.failedToScore) ?? weeklyFailedToScore;
-  const cornersAgainst = avgField(teamRecords, (r) => r.cornersAgainst);
-  const firstHalfConceded = avgField(teamRecords, (r) => r.firstHalfConceded);
-  const secondHalfConceded = avgField(teamRecords, (r) => r.secondHalfConceded);
-  const gkSavePct = avgField(teamRecords, (r) => r.gkSavePct);
-  const gkPsxgGa = avgField(teamRecords, (r) => r.gkPsxgGa);
-  const defensiveErrors = avgField(teamRecords, (r) => r.defensiveErrors);
+  const cleanSheets = hasCompleteWeeklyHistory
+    ? weeklyCleanSheets
+    : avgStat((r) => r.cleanSheets) ?? weeklyCleanSheets;
+  const failedToScore = hasCompleteWeeklyHistory
+    ? weeklyFailedToScore
+    : avgStat((r) => r.failedToScore) ?? weeklyFailedToScore;
+  const cornersAgainst = avgStat((r) => r.cornersAgainst);
+  const firstHalfConceded = avgStat((r) => r.firstHalfConceded);
+  const secondHalfConceded = avgStat((r) => r.secondHalfConceded);
+  const gkSavePct = avgStat((r) => r.gkSavePct);
+  const gkPsxgGa = avgStat((r) => r.gkPsxgGa);
+  const defensiveErrors = avgStat((r) => r.defensiveErrors);
 
   // Discipline & Betting Rates
-  const xpts = avgField(teamRecords, (r) => r.xpts);
-  const cardsPerMatch = avgField(teamRecords, (r) => r.cardsPerMatch);
-  const cardsAgainstPerMatch = avgField(teamRecords, (r) => r.cardsAgainstPerMatch);
+  const xpts = avgStat((r) => r.xpts);
+  const cardsPerMatch = avgStat((r) => r.cardsPerMatch);
+  const cardsAgainstPerMatch = avgStat((r) => r.cardsAgainstPerMatch);
   const weeklyBttsPct =
     teamWeeklyMatches.length > 0
       ? Number(
@@ -273,14 +351,18 @@ export function buildTeamProfile(
           ).toFixed(1)
         )
       : null;
-  const bttsPct = avgField(teamRecords, (r) => r.bttsPct) ?? weeklyBttsPct;
-  const over25Pct = avgField(teamRecords, (r) => r.over25Pct) ?? weeklyOver25Pct;
+  const bttsPct = hasCompleteWeeklyHistory
+    ? weeklyBttsPct
+    : avgStat((r) => r.bttsPct) ?? weeklyBttsPct;
+  const over25Pct = hasCompleteWeeklyHistory
+    ? weeklyOver25Pct
+    : avgStat((r) => r.over25Pct) ?? weeklyOver25Pct;
 
   // Tactical
-  const ppda = avgField(teamRecords, (r) => r.ppda);
+  const ppda = avgStat((r) => r.ppda);
   const ppdaHigherIsBetter = allRecords.some((r) => isNum(r.ppda) && r.ppda > 25);
-  const opponentPpda = avgField(teamRecords, (r) => r.opponentPpda);
-  const possessionPct = avgField(teamRecords, (r) => r.possessionPct);
+  const opponentPpda = avgStat((r) => r.opponentPpda);
+  const possessionPct = avgStat((r) => r.possessionPct);
   const matchupFormationInfo =
     opponent && opponent !== team
       ? resolveFixtureFormations(
@@ -298,7 +380,7 @@ export function buildTeamProfile(
   const formation =
     (matchupFormation ? matchupFormation : null) ??
     latestNonNull(prioritizedRecords, (r) => (r.formation.trim() ? r.formation.trim() : null));
-  const setPieceGoals = avgField(teamRecords, (r) => r.setPieceGoals);
+  const setPieceGoals = avgStat((r) => r.setPieceGoals);
 
   // Match Information (prioritize exact match record or fixture formation record if present, else latest available relevant info)
   const matchupRecord = matchupFormationInfo?.sourceRecord ?? null;
@@ -314,7 +396,10 @@ export function buildTeamProfile(
     matchupCoachName ??
     latestNonNull(prioritizedRecords, (r) => (r.coachName?.trim() ? r.coachName.trim() : null));
 
-  const headToHeadSource = prioritizedRecords.find((r) => r.headToHead && r.headToHead.length > 0);
+  const headToHeadSource =
+    (exactMatchRecord?.headToHead?.length ? exactMatchRecord : null) ??
+    (matchupRecord?.headToHead?.length ? matchupRecord : null) ??
+    prioritizedRecords.find((r) => r.headToHead && r.headToHead.length > 0);
   const weeklyH2H: HeadToHeadEntry[] = weeklyMatches
     .filter(
       (wm) =>
@@ -394,14 +479,21 @@ export function buildTeamProfile(
     : prioritizedRecords.find((r) => r.fixtureCongestion && r.fixtureCongestion.length > 0);
   const fixtureCongestion: FixtureCongestionEntry[] = congestionSource ? congestionSource.fixtureCongestion : [];
 
-  const referee = latestNonNull(prioritizedRecords, (r) => (r.referee.trim() ? r.referee.trim() : null));
-  const weather = latestNonNull(prioritizedRecords, (r) => (r.weather.trim() ? r.weather.trim() : null));
+  const referee =
+    (exactMatchRecord?.referee?.trim() ? exactMatchRecord.referee.trim() : null) ??
+    (matchupRecord?.referee?.trim() ? matchupRecord.referee.trim() : null) ??
+    latestNonNull(prioritizedRecords, (r) => (r.referee.trim() ? r.referee.trim() : null));
+  const weather =
+    (exactMatchRecord?.weather?.trim() ? exactMatchRecord.weather.trim() : null) ??
+    (matchupRecord?.weather?.trim() ? matchupRecord.weather.trim() : null) ??
+    latestNonNull(prioritizedRecords, (r) => (r.weather.trim() ? r.weather.trim() : null));
   const motivation = latestNonNull<MotivationLevel>(prioritizedRecords, (r) =>
     r.motivation ? r.motivation : null
   );
-  const oddsSource = exactMatchRecord && hasAnyOdds(exactMatchRecord.marketOdds)
-    ? exactMatchRecord
-    : prioritizedRecords.find((r) => hasAnyOdds(r.marketOdds));
+  const oddsSource =
+    (exactMatchRecord && hasAnyOdds(exactMatchRecord.marketOdds) ? exactMatchRecord : null) ??
+    (matchupRecord && hasAnyOdds(matchupRecord.marketOdds) ? matchupRecord : null) ??
+    prioritizedRecords.find((r) => hasAnyOdds(r.marketOdds));
   const marketOdds = oddsSource ? oddsSource.marketOdds : null;
 
   const trackedValues: unknown[] = [
@@ -438,17 +530,30 @@ export function buildTeamProfile(
   const totalTrackedFields = trackedValues.length;
   const completenessPct = Math.round((populatedFieldsCount / totalTrackedFields) * 100);
 
-  const sampleSize = Math.max(teamRecords.length, standingOverallPlayed ?? 0, teamWeeklyMatches.length);
-  const homeSampleSize = Math.max(
-    teamRecords.filter((r) => r.homeAway === 'Home').length,
+  const seasonPlayed = Math.max(standingOverallPlayed ?? 0, teamWeeklyMatches.length);
+  const sampleSize = seasonPlayed > 0 ? seasonPlayed : statRecords.length;
+  const homePlayed = Math.max(
     standingEntry?.home?.played ?? 0,
     venue === 'Home' ? teamWeeklyVenueMatches.length : 0
   );
-  const awaySampleSize = Math.max(
-    teamRecords.filter((r) => r.homeAway === 'Away').length,
+  const awayPlayed = Math.max(
     standingEntry?.away?.played ?? 0,
     venue === 'Away' ? teamWeeklyVenueMatches.length : 0
   );
+  const specificHomeCount = teamRecords.filter(
+    (r) => r.homeAway === 'Home' && r.opponent.trim() !== '' && r.matchResult !== 'Upcoming'
+  ).length;
+  const specificAwayCount = teamRecords.filter(
+    (r) => r.homeAway === 'Away' && r.opponent.trim() !== '' && r.matchResult !== 'Upcoming'
+  ).length;
+  const homeSampleSize =
+    homePlayed > 0
+      ? homePlayed
+      : specificHomeCount || teamRecords.filter((r) => r.homeAway === 'Home').length;
+  const awaySampleSize =
+    awayPlayed > 0
+      ? awayPlayed
+      : specificAwayCount || teamRecords.filter((r) => r.homeAway === 'Away').length;
 
   return {
     team,

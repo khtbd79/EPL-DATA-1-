@@ -31,8 +31,12 @@ function perMatchRate(val: number | null | undefined, sampleSize: number): numbe
   return val;
 }
 
-function blendAttackRate(profile: AggregatedTeamProfile): { rate: number | null; usedVenue: boolean } {
-  const xgV = perMatchRate(profile.xgVenue, profile.homeSampleSize || profile.sampleSize);
+function blendAttackRate(
+  profile: AggregatedTeamProfile,
+  isAway: boolean
+): { rate: number | null; usedVenue: boolean } {
+  const venueSample = (isAway ? profile.awaySampleSize : profile.homeSampleSize) || profile.sampleSize;
+  const xgV = perMatchRate(profile.xgVenue, venueSample);
   const venueRate =
     isNum(xgV) && isNum(profile.goalsScoredVenue)
       ? xgV * 0.6 + profile.goalsScoredVenue * 0.4
@@ -59,7 +63,11 @@ function blendAttackRate(profile: AggregatedTeamProfile): { rate: number | null;
           : null;
 
   if (venueRate !== null && overallRate !== null) {
-    return { rate: venueRate * 0.65 + overallRate * 0.35, usedVenue: true };
+    const venueWeight = isNum(xgV) ? 0.65 : 0.35;
+    return {
+      rate: venueRate * venueWeight + overallRate * (1 - venueWeight),
+      usedVenue: true,
+    };
   }
   if (overallRate !== null) {
     return { rate: overallRate, usedVenue: false };
@@ -67,8 +75,12 @@ function blendAttackRate(profile: AggregatedTeamProfile): { rate: number | null;
   return { rate: null, usedVenue: false };
 }
 
-function blendDefenseRate(profile: AggregatedTeamProfile): { rate: number | null; usedVenue: boolean } {
-  const xgaV = perMatchRate(profile.xgaVenue, profile.awaySampleSize || profile.sampleSize);
+function blendDefenseRate(
+  profile: AggregatedTeamProfile,
+  isAway: boolean
+): { rate: number | null; usedVenue: boolean } {
+  const venueSample = (isAway ? profile.awaySampleSize : profile.homeSampleSize) || profile.sampleSize;
+  const xgaV = perMatchRate(profile.xgaVenue, venueSample);
   const venueRate =
     isNum(xgaV) && isNum(profile.goalsConcededVenue)
       ? xgaV * 0.6 + profile.goalsConcededVenue * 0.4
@@ -89,7 +101,11 @@ function blendDefenseRate(profile: AggregatedTeamProfile): { rate: number | null
           : null;
 
   if (venueRate !== null && overallRate !== null) {
-    return { rate: venueRate * 0.65 + overallRate * 0.35, usedVenue: true };
+    const venueWeight = isNum(xgaV) ? 0.65 : 0.35;
+    return {
+      rate: venueRate * venueWeight + overallRate * (1 - venueWeight),
+      usedVenue: true,
+    };
   }
   if (overallRate !== null) {
     return { rate: overallRate, usedVenue: false };
@@ -167,10 +183,10 @@ export function calculatePoissonPrediction(
 ): PoissonPrediction {
   const limitedReasons: string[] = [];
 
-  const homeAtk = blendAttackRate(home);
-  const homeDef = blendDefenseRate(home);
-  const awayAtk = blendAttackRate(away);
-  const awayDef = blendDefenseRate(away);
+  const homeAtk = blendAttackRate(home, false);
+  const homeDef = blendDefenseRate(home, false);
+  const awayAtk = blendAttackRate(away, true);
+  const awayDef = blendDefenseRate(away, true);
 
   if (home.sampleSize === 0) {
     limitedReasons.push(`No entered match records found for ${home.team}.`);
@@ -647,6 +663,35 @@ export function calculatePoissonPrediction(
     confidence = 'Moderate';
   }
 
+  const rawOver05Prob = roundPct(1 - under05);
+  const rawOver15Prob = roundPct(1 - under15);
+  const rawOver25Poisson = roundPct(1 - under25);
+  const rawOver35Prob = roundPct(1 - under35);
+  const blendedOver25Prob =
+    isNum(home.over25Pct) && isNum(away.over25Pct)
+      ? Number(
+          clamp(
+            rawOver25Poisson * 0.85 + ((home.over25Pct + away.over25Pct) / 2) * 0.15,
+            rawOver35Prob,
+            rawOver15Prob
+          ).toFixed(1)
+        )
+      : rawOver25Poisson;
+  const finalUnder25Prob = Number(clamp(100 - blendedOver25Prob, 0, 100).toFixed(1));
+
+  const rawBttsYesProb = roundPct(bttsYes);
+  const blendedBttsYesProb =
+    isNum(home.bttsPct) && isNum(away.bttsPct)
+      ? Number(
+          clamp(
+            rawBttsYesProb * 0.85 + ((home.bttsPct + away.bttsPct) / 2) * 0.15,
+            0,
+            100
+          ).toFixed(1)
+        )
+      : rawBttsYesProb;
+  const finalBttsNoProb = Number(clamp(100 - blendedBttsYesProb, 0, 100).toFixed(1));
+
   return {
     available: true,
     limitedReasons,
@@ -660,27 +705,15 @@ export function calculatePoissonPrediction(
     doubleChance1X: roundPct(homeWin + draw),
     doubleChanceX2: roundPct(awayWin + draw),
     doubleChance12: roundPct(homeWin + awayWin),
-    over05Prob: roundPct(1 - under05),
-    over15Prob: roundPct(1 - under15),
-    over25Prob:
-      isNum(home.over25Pct) && isNum(away.over25Pct)
-        ? Number((roundPct(1 - under25) * 0.85 + ((home.over25Pct + away.over25Pct) / 2) * 0.15).toFixed(1))
-        : roundPct(1 - under25),
-    over35Prob: roundPct(1 - under35),
+    over05Prob: rawOver05Prob,
+    over15Prob: rawOver15Prob,
+    over25Prob: blendedOver25Prob,
+    over35Prob: rawOver35Prob,
     under15Prob: roundPct(under15),
-    under25Prob:
-      isNum(home.over25Pct) && isNum(away.over25Pct)
-        ? Number((100 - (roundPct(1 - under25) * 0.85 + ((home.over25Pct + away.over25Pct) / 2) * 0.15)).toFixed(1))
-        : roundPct(under25),
+    under25Prob: finalUnder25Prob,
     under35Prob: roundPct(under35),
-    bttsYesProb:
-      isNum(home.bttsPct) && isNum(away.bttsPct)
-        ? Number((roundPct(bttsYes) * 0.85 + ((home.bttsPct + away.bttsPct) / 2) * 0.15).toFixed(1))
-        : roundPct(bttsYes),
-    bttsNoProb:
-      isNum(home.bttsPct) && isNum(away.bttsPct)
-        ? Number((100 - (roundPct(bttsYes) * 0.85 + ((home.bttsPct + away.bttsPct) / 2) * 0.15)).toFixed(1))
-        : roundPct(1 - bttsYes),
+    bttsYesProb: blendedBttsYesProb,
+    bttsNoProb: finalBttsNoProb,
     htAvailable,
     htHomeWinProb,
     htDrawProb,
