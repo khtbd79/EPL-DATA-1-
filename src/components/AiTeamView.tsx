@@ -79,9 +79,25 @@ export function getTopFiveAiMatches(
 ): FixtureScanSummary[] {
   const autoFixtures = getAutoUpcomingFixtures(targetWeek, weeklyMatches, customFixturesByWeek);
   const scan = scanUpcomingWeekForAiTeam(autoFixtures, records, standings, weeklyMatches);
+  const configuredIds = new Set<string>();
+  for (const fs of scan.fixtureSummaries) {
+    if (
+      resolveFixtureFormations(
+        fs.fixture.homeTeam,
+        fs.fixture.awayTeam,
+        fs.fixture.matchDate,
+        records
+      ).isConfigured
+    ) {
+      configuredIds.add(fs.fixture.id);
+    }
+  }
   return [...scan.fixtureSummaries]
     .filter((fs) => fs.bestOverallPick !== null && fs.suitableMarkets.length > 0)
     .sort((a, b) => {
+      const confA = configuredIds.has(a.fixture.id) ? 1 : 0;
+      const confB = configuredIds.has(b.fixture.id) ? 1 : 0;
+      if (confB !== confA) return confB - confA;
       const scoreA = a.bestOverallPick?.aiScore ?? 0;
       const scoreB = b.bestOverallPick?.aiScore ?? 0;
       if (scoreB !== scoreA) return scoreB - scoreA;

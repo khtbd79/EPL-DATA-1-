@@ -45,7 +45,13 @@ import {
   W15_REST_DAYS_BATCH3_SEED,
   W15_REST_DAYS_BATCH4_SEED,
 } from './constants/restSeed';
-import { buildW15IpsNewFormationRecord } from './constants/formationSeed';
+import {
+  buildW15CovAvlFormationRecord,
+  buildW15CryMunFormationRecord,
+  buildW15FulBreFormationRecord,
+  buildW15IpsNewFormationRecord,
+  buildW15MciCheFormationRecord,
+} from './constants/formationSeed';
 import { STATSNEXT_ADVANCED_SEED } from './constants/statsnextSeed';
 import {
   SHEET_COLUMN_EDITS_KEY,
@@ -78,6 +84,7 @@ import { calculatePoissonPrediction } from './engine/poisson';
 import { applyScoreToSplit, applySplitToEntry, readSplitFromEntry } from './engine/standings';
 import {
   clearAllDatabaseData,
+  deleteAnalysis,
   deleteMatchRecord,
   deleteWeeklyMatch,
   getAllMatchRecords,
@@ -3884,6 +3891,221 @@ export default function App() {
           window.localStorage.setItem('epl_w15_ips_new_formation_v1', '1');
         } catch {
           // Ignore W15 Ipswich vs Newcastle formation seed failure
+        }
+      }
+
+      if (typeof window !== 'undefined' && window.localStorage.getItem('epl_w15_mci_che_formation_v1') !== '1') {
+        try {
+          const nowIso = new Date().toISOString();
+          const existingMatchup = loadedRecords.find(
+            (r) =>
+              ((r.team === 'Manchester City' && r.opponent === 'Chelsea') ||
+                (r.team === 'Chelsea' && r.opponent === 'Manchester City')) &&
+              r.matchDate === '2026-12-12'
+          );
+
+          if (
+            !existingMatchup ||
+            (!existingMatchup.formation?.trim() && !existingMatchup.opponentFormation?.trim())
+          ) {
+            const seedRecord = buildW15MciCheFormationRecord(nowIso);
+            if (existingMatchup) {
+              await saveMatchRecord({
+                ...existingMatchup,
+                team: 'Manchester City',
+                opponent: 'Chelsea',
+                homeAway: 'Home',
+                matchDate: '2026-12-12',
+                formation: seedRecord.formation,
+                opponentFormation: seedRecord.opponentFormation,
+                coachName: seedRecord.coachName,
+                opponentCoachName: seedRecord.opponentCoachName,
+                injuriesSuspensions: seedRecord.injuriesSuspensions,
+                suspendedPlayers: seedRecord.suspendedPlayers,
+                substitutions: seedRecord.substitutions,
+                confirmedStartingXI: seedRecord.confirmedStartingXI,
+                updatedAt: nowIso,
+              });
+            } else {
+              await saveMatchRecord(seedRecord);
+            }
+            loadedRecords = await getAllMatchRecords();
+          }
+
+          window.localStorage.setItem('epl_w15_mci_che_formation_v1', '1');
+        } catch {
+          // Ignore W15 Man City vs Chelsea formation seed failure
+        }
+      }
+
+      if (typeof window !== 'undefined' && window.localStorage.getItem('epl_w15_cov_avl_formation_v1') !== '1') {
+        try {
+          const nowIso = new Date().toISOString();
+          const existingMatchup = loadedRecords.find(
+            (r) =>
+              ((r.team === 'Coventry City' && r.opponent === 'Aston Villa') ||
+                (r.team === 'Aston Villa' && r.opponent === 'Coventry City')) &&
+              r.matchDate === '2026-12-13'
+          );
+
+          if (
+            !existingMatchup ||
+            (!existingMatchup.formation?.trim() && !existingMatchup.opponentFormation?.trim())
+          ) {
+            const seedRecord = buildW15CovAvlFormationRecord(nowIso);
+            if (existingMatchup) {
+              await saveMatchRecord({
+                ...existingMatchup,
+                team: 'Coventry City',
+                opponent: 'Aston Villa',
+                homeAway: 'Home',
+                matchDate: '2026-12-13',
+                formation: seedRecord.formation,
+                opponentFormation: seedRecord.opponentFormation,
+                coachName: seedRecord.coachName,
+                opponentCoachName: seedRecord.opponentCoachName,
+                injuriesSuspensions: seedRecord.injuriesSuspensions,
+                suspendedPlayers: seedRecord.suspendedPlayers,
+                substitutions: seedRecord.substitutions,
+                confirmedStartingXI: seedRecord.confirmedStartingXI,
+                updatedAt: nowIso,
+              });
+            } else {
+              await saveMatchRecord(seedRecord);
+            }
+            loadedRecords = await getAllMatchRecords();
+          }
+
+          window.localStorage.setItem('epl_w15_cov_avl_formation_v1', '1');
+        } catch {
+          // Ignore W15 Coventry vs Aston Villa formation seed failure
+        }
+      }
+
+      if (typeof window !== 'undefined' && window.localStorage.getItem('epl_w15_ars_bou_remove_v2') !== '1') {
+        try {
+          const arsBouRecords = loadedRecords.filter(
+            (r) =>
+              r.id === 'formation_w15_ars_bou_20261213' ||
+              (((r.team === 'Arsenal' && r.opponent === 'Bournemouth') ||
+                (r.team === 'Bournemouth' && r.opponent === 'Arsenal')) &&
+                (r.matchResult === 'Upcoming' || !r.matchDate || r.matchDate === '2026-12-13'))
+          );
+          let removedAny = false;
+          for (const rec of arsBouRecords) {
+            await deleteMatchRecord(rec.id);
+            removedAny = true;
+          }
+          if (removedAny) {
+            loadedRecords = await getAllMatchRecords();
+          }
+
+          const arsBouAnalyses = loadedAnalyses.filter(
+            (a) =>
+              (a.homeTeam === 'Arsenal' && a.awayTeam === 'Bournemouth') ||
+              (a.homeTeam === 'Bournemouth' && a.awayTeam === 'Arsenal')
+          );
+          let removedAnalysis = false;
+          for (const an of arsBouAnalyses) {
+            await deleteAnalysis(an.id);
+            removedAnalysis = true;
+          }
+          if (removedAnalysis) {
+            loadedAnalyses = await getAllSavedAnalyses();
+          }
+
+          window.localStorage.removeItem('epl_w15_ars_bou_formation_v1');
+          window.localStorage.setItem('epl_w15_ars_bou_remove_v2', '1');
+        } catch {
+          // Ignore W15 Arsenal vs Bournemouth removal failure
+        }
+      }
+
+      if (typeof window !== 'undefined' && window.localStorage.getItem('epl_w15_ful_bre_formation_v1') !== '1') {
+        try {
+          const nowIso = new Date().toISOString();
+          const existingMatchup = loadedRecords.find(
+            (r) =>
+              ((r.team === 'Fulham' && r.opponent === 'Brentford') ||
+                (r.team === 'Brentford' && r.opponent === 'Fulham')) &&
+              r.matchDate === '2026-12-12'
+          );
+
+          if (
+            !existingMatchup ||
+            (!existingMatchup.formation?.trim() && !existingMatchup.opponentFormation?.trim())
+          ) {
+            const seedRecord = buildW15FulBreFormationRecord(nowIso);
+            if (existingMatchup) {
+              await saveMatchRecord({
+                ...existingMatchup,
+                team: 'Fulham',
+                opponent: 'Brentford',
+                homeAway: 'Home',
+                matchDate: '2026-12-12',
+                formation: seedRecord.formation,
+                opponentFormation: seedRecord.opponentFormation,
+                coachName: seedRecord.coachName,
+                opponentCoachName: seedRecord.opponentCoachName,
+                injuriesSuspensions: seedRecord.injuriesSuspensions,
+                suspendedPlayers: seedRecord.suspendedPlayers,
+                substitutions: seedRecord.substitutions,
+                confirmedStartingXI: seedRecord.confirmedStartingXI,
+                updatedAt: nowIso,
+              });
+            } else {
+              await saveMatchRecord(seedRecord);
+            }
+            loadedRecords = await getAllMatchRecords();
+          }
+
+          window.localStorage.setItem('epl_w15_ful_bre_formation_v1', '1');
+        } catch {
+          // Ignore W15 Fulham vs Brentford formation seed failure
+        }
+      }
+
+      if (typeof window !== 'undefined' && window.localStorage.getItem('epl_w15_cry_mun_formation_v1') !== '1') {
+        try {
+          const nowIso = new Date().toISOString();
+          const existingMatchup = loadedRecords.find(
+            (r) =>
+              ((r.team === 'Crystal Palace' && r.opponent === 'Manchester United') ||
+                (r.team === 'Manchester United' && r.opponent === 'Crystal Palace')) &&
+              r.matchDate === '2026-12-14'
+          );
+
+          if (
+            !existingMatchup ||
+            (!existingMatchup.formation?.trim() && !existingMatchup.opponentFormation?.trim())
+          ) {
+            const seedRecord = buildW15CryMunFormationRecord(nowIso);
+            if (existingMatchup) {
+              await saveMatchRecord({
+                ...existingMatchup,
+                team: 'Crystal Palace',
+                opponent: 'Manchester United',
+                homeAway: 'Home',
+                matchDate: '2026-12-14',
+                formation: seedRecord.formation,
+                opponentFormation: seedRecord.opponentFormation,
+                coachName: seedRecord.coachName,
+                opponentCoachName: seedRecord.opponentCoachName,
+                injuriesSuspensions: seedRecord.injuriesSuspensions,
+                suspendedPlayers: seedRecord.suspendedPlayers,
+                substitutions: seedRecord.substitutions,
+                confirmedStartingXI: seedRecord.confirmedStartingXI,
+                updatedAt: nowIso,
+              });
+            } else {
+              await saveMatchRecord(seedRecord);
+            }
+            loadedRecords = await getAllMatchRecords();
+          }
+
+          window.localStorage.setItem('epl_w15_cry_mun_formation_v1', '1');
+        } catch {
+          // Ignore W15 Crystal Palace vs Manchester United formation seed failure
         }
       }
 
