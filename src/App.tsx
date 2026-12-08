@@ -11,6 +11,7 @@ import { FixturesView } from './components/FixturesView';
 import { MatchAnalysisView } from './components/MatchAnalysisView';
 import { Navbar } from './components/Navbar';
 import { SettingsView } from './components/SettingsView';
+import { DEFAULT_FULL_BACKUP_SEED } from './constants/defaultBackupSeed';
 import {
   DATAGAFFER_PPDA_SEED,
   DATAGAFFER_PPDA_W12_SEED,
@@ -162,6 +163,64 @@ export default function App() {
             ]);
           } catch {
             // Ignore malformed embedded seed
+          }
+        } else if (
+          window.localStorage.getItem('epl_default_backup_seed_v1') !== '1' &&
+          (isEmptyDb || !loadedWeekly.some((w) => w.week <= 11))
+        ) {
+          try {
+            const bundle = validateExportBundle(DEFAULT_FULL_BACKUP_SEED);
+            await importDatabaseBundle(bundle, 'replace');
+            window.localStorage.setItem('epl_default_backup_seed_v1', '1');
+            [loadedRecords, loadedAnalyses, loadedStandings, loadedWeekly] = await Promise.all([
+              getAllMatchRecords(),
+              getAllSavedAnalyses(),
+              getAllTeamStandings(),
+              getAllWeeklyMatches(),
+            ]);
+            const seedFlags = [
+              'epl_datagaffer_ppda_v1',
+              'epl_datagaffer_ppda_w12_v1',
+              'epl_datagaffer_ppda_w14_v1',
+              'epl_whoscored_xg_v1',
+              'epl_whoscored_xg_w12_v1',
+              'epl_whoscored_xg_w14_v1',
+              'epl_whoscored_sp_v1',
+              'epl_whoscored_sp_w12_v1',
+              'epl_whoscored_sp_w14_v1',
+              'epl_whoscored_np_xg_w14_v1',
+              'epl_whoscored_shots_w14_v1',
+              'epl_statsnext_advanced_v1',
+              'epl_footystats_xpts_v1',
+              'epl_footystats_xpts_w12_v1',
+              'epl_fotmob_bcm_v1',
+              'epl_fotmob_bcm_w12_v1',
+              'epl_fotmob_xg_w14_v1',
+              'epl_fotmob_xga_w12_v1',
+              'epl_fotmob_xga_w14_v1',
+              'epl_fotmob_bcc_w12_v1',
+              'epl_fotmob_bcc_w14_v1',
+              'epl_fotmob_xpts_w14_v1',
+              'epl_fotmob_corners_for_w14_v1',
+              'epl_statz_bcm_w14_v1',
+              'epl_statz_corners_against_w14_v1',
+              'epl_opta_np_xg_w12_v1',
+              'epl_opta_attacking_w13_v1',
+              'epl_fbref_w14_v1',
+              'epl_week12_matches_v1',
+              'epl_week13_matches_v1',
+              'epl_week14_matches_v1',
+              'epl_w15_rest_batch1_v1',
+              'epl_w15_rest_batch2_v1',
+              'epl_w15_rest_batch3_v1',
+              'epl_w15_rest_batch4_v1',
+              'epl_w15_ips_new_formation_v1',
+            ];
+            for (const flag of seedFlags) {
+              window.localStorage.setItem(flag, '1');
+            }
+          } catch {
+            // Ignore malformed default backup seed
           }
         }
       }

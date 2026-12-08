@@ -1,0 +1,6918 @@
+{
+  "app": "EPL ANALYSIS",
+  "version": 3,
+  "exportedAt": "2026-12-08T10:47:46.147Z",
+  "matchRecords": [
+    {
+      "id": "faa47cce-7f8f-4d1e-9d79-b9d918f7f574",
+      "season": "2026–2027",
+      "team": "Crystal Palace",
+      "matchDate": "2026-12-14",
+      "opponent": "Manchester United",
+      "homeAway": "Home",
+      "matchResult": "Upcoming",
+      "last5Matches": [
+        "L",
+        "W",
+        "L",
+        "L",
+        "L"
+      ],
+      "homeAwayPerformance": "Home",
+      "goalsScored": 1.5,
+      "goalsConceded": 2.67,
+      "pointsPerGame": 0.5,
+      "leaguePosition": 20,
+      "opponentStrength": "",
+      "xg": 1.5,
+      "npXg": null,
+      "xgot": 1.14,
+      "shots": 10.4,
+      "shotsOnTarget": 3.8,
+      "bigChancesCreated": 3,
+      "bigChancesMissed": 2.21,
+      "cornersFor": 3.2,
+      "firstHalfGoals": null,
+      "secondHalfGoals": null,
+      "xga": 2.07,
+      "xgotAgainst": 2.08,
+      "shotsAgainst": 18.1,
+      "shotsOnTargetAgainst": 6.5,
+      "cleanSheets": 1,
+      "failedToScore": 5,
+      "cornersAgainst": 7.4,
+      "firstHalfConceded": null,
+      "secondHalfConceded": null,
+      "gkSavePct": 61.5,
+      "gkPsxgGa": null,
+      "defensiveErrors": null,
+      "xpts": null,
+      "cardsPerMatch": null,
+      "cardsAgainstPerMatch": null,
+      "bttsPct": 64.3,
+      "over25Pct": 71.4,
+      "ppda": 19,
+      "opponentPpda": null,
+      "possessionPct": 44.1,
+      "formation": "",
+      "opponentFormation": "",
+      "setPieceGoals": 3,
+      "coachName": "Thomas Frank",
+      "opponentCoachName": "Mauricio Pochettino",
+      "headToHead": [],
+      "injuriesSuspensions": [],
+      "suspendedPlayers": [],
+      "substitutions": [],
+      "confirmedStartingXI": {
+        "homePlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "awayPlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "restDays": 3,
+      "fixtureCongestion": [],
+      "referee": "",
+      "weather": "",
+      "motivation": "",
+      "marketOdds": {
+        "homeWin": null,
+        "draw": null,
+        "awayWin": null,
+        "over25": null,
+        "under25": null,
+        "bttsYes": null,
+        "bttsNo": null,
+        "doubleChance1X": null,
+        "doubleChanceX2": null,
+        "doubleChance12": null,
+        "cornersOverUnder": null
+      },
+      "createdAt": "2026-12-07T13:57:34.974Z",
+      "updatedAt": "2026-12-07T13:57:34.974Z"
+    },
+    {
+      "id": "formation_w15_ips_new_20261212",
+      "season": "2026–2027",
+      "team": "Ipswich Town",
+      "matchDate": "2026-12-12",
+      "opponent": "Newcastle United",
+      "homeAway": "Home",
+      "matchResult": "Upcoming",
+      "last5Matches": [
+        "L",
+        "W",
+        "D",
+        "L",
+        "D"
+      ],
+      "homeAwayPerformance": "Home",
+      "goalsScored": 1.33,
+      "goalsConceded": 1.5,
+      "pointsPerGame": 1.33,
+      "leaguePosition": 16,
+      "opponentStrength": "",
+      "xg": null,
+      "npXg": null,
+      "xgot": null,
+      "shots": null,
+      "shotsOnTarget": null,
+      "bigChancesCreated": null,
+      "bigChancesMissed": null,
+      "cornersFor": null,
+      "firstHalfGoals": null,
+      "secondHalfGoals": null,
+      "xga": null,
+      "xgotAgainst": null,
+      "shotsAgainst": null,
+      "shotsOnTargetAgainst": null,
+      "cleanSheets": null,
+      "failedToScore": null,
+      "cornersAgainst": null,
+      "firstHalfConceded": null,
+      "secondHalfConceded": null,
+      "gkSavePct": null,
+      "gkPsxgGa": null,
+      "defensiveErrors": null,
+      "xpts": null,
+      "cardsPerMatch": null,
+      "cardsAgainstPerMatch": null,
+      "bttsPct": null,
+      "over25Pct": null,
+      "ppda": null,
+      "opponentPpda": null,
+      "possessionPct": null,
+      "formation": "3-4-2-1",
+      "opponentFormation": "4-2-3-1",
+      "setPieceGoals": null,
+      "coachName": "Gary O'Neil",
+      "opponentCoachName": "Matthias Jaissle",
+      "headToHead": [],
+      "injuriesSuspensions": [
+        {
+          "id": "abs_w15_ips_palacios",
+          "playerName": "Exequiel Palacios",
+          "team": "Ipswich Town",
+          "status": "Injured",
+          "impactNote": "Hamstring"
+        },
+        {
+          "id": "abs_w15_ips_furlong",
+          "playerName": "Darnell Furlong",
+          "team": "Ipswich Town",
+          "status": "Doubtful",
+          "impactNote": "Knee"
+        },
+        {
+          "id": "abs_w15_new_jaouen",
+          "playerName": "Ewen Jaouen",
+          "team": "Newcastle United",
+          "status": "Injured",
+          "impactNote": "Hamstring"
+        }
+      ],
+      "suspendedPlayers": [
+        {
+          "id": "susp_w15_new_dedic",
+          "team": "Newcastle United",
+          "playerName": "Amar Dedić",
+          "reason": "Red card (2nd yellow)"
+        },
+        {
+          "id": "susp_w15_new_livramento",
+          "team": "Newcastle United",
+          "playerName": "Tino Livramento",
+          "reason": "Red card (2nd yellow)"
+        }
+      ],
+      "substitutions": [
+        {
+          "id": "sub_w15_ipswich_town_0",
+          "team": "Ipswich Town",
+          "playerName": "Alex Palmer",
+          "roleNote": "Bench (GK)"
+        },
+        {
+          "id": "sub_w15_ipswich_town_1",
+          "team": "Ipswich Town",
+          "playerName": "David Button",
+          "roleNote": "Bench (GK)"
+        },
+        {
+          "id": "sub_w15_ipswich_town_2",
+          "team": "Ipswich Town",
+          "playerName": "Kjell Scherpen",
+          "roleNote": "Bench (GK)"
+        },
+        {
+          "id": "sub_w15_ipswich_town_3",
+          "team": "Ipswich Town",
+          "playerName": "Darnell Furlong",
+          "roleNote": "Bench (DEF)"
+        },
+        {
+          "id": "sub_w15_ipswich_town_4",
+          "team": "Ipswich Town",
+          "playerName": "Cédric Kipré",
+          "roleNote": "Bench (DEF)"
+        },
+        {
+          "id": "sub_w15_ipswich_town_5",
+          "team": "Ipswich Town",
+          "playerName": "Azor Matusiwa",
+          "roleNote": "Bench (MID)"
+        },
+        {
+          "id": "sub_w15_ipswich_town_6",
+          "team": "Ipswich Town",
+          "playerName": "Jack Taylor",
+          "roleNote": "Bench (MID)"
+        },
+        {
+          "id": "sub_w15_ipswich_town_7",
+          "team": "Ipswich Town",
+          "playerName": "Kasey McAteer",
+          "roleNote": "Bench (MID)"
+        },
+        {
+          "id": "sub_w15_ipswich_town_8",
+          "team": "Ipswich Town",
+          "playerName": "Marcelino Núñez",
+          "roleNote": "Bench (MID)"
+        },
+        {
+          "id": "sub_w15_ipswich_town_9",
+          "team": "Ipswich Town",
+          "playerName": "Anis Mehmeti",
+          "roleNote": "Bench (MID)"
+        },
+        {
+          "id": "sub_w15_ipswich_town_10",
+          "team": "Ipswich Town",
+          "playerName": "Charlie Compton",
+          "roleNote": "Bench (MID)"
+        },
+        {
+          "id": "sub_w15_ipswich_town_11",
+          "team": "Ipswich Town",
+          "playerName": "Sindre Walle Egeli",
+          "roleNote": "Bench (FWD)"
+        },
+        {
+          "id": "sub_w15_ipswich_town_12",
+          "team": "Ipswich Town",
+          "playerName": "Zian Flemming",
+          "roleNote": "Bench (FWD)"
+        },
+        {
+          "id": "sub_w15_ipswich_town_13",
+          "team": "Ipswich Town",
+          "playerName": "Jaden Philogene",
+          "roleNote": "Bench (FWD)"
+        },
+        {
+          "id": "sub_w15_ipswich_town_14",
+          "team": "Ipswich Town",
+          "playerName": "Chuba Akpom",
+          "roleNote": "Bench (FWD)"
+        },
+        {
+          "id": "sub_w15_ipswich_town_15",
+          "team": "Ipswich Town",
+          "playerName": "Daizen Maeda",
+          "roleNote": "Bench (FWD)"
+        },
+        {
+          "id": "sub_w15_ipswich_town_16",
+          "team": "Ipswich Town",
+          "playerName": "Jack Clarke",
+          "roleNote": "Bench (FWD)"
+        },
+        {
+          "id": "sub_w15_newcastle_united_0",
+          "team": "Newcastle United",
+          "playerName": "Nick Pope",
+          "roleNote": "Bench (GK)"
+        },
+        {
+          "id": "sub_w15_newcastle_united_1",
+          "team": "Newcastle United",
+          "playerName": "Mark Gillespie",
+          "roleNote": "Bench (GK)"
+        },
+        {
+          "id": "sub_w15_newcastle_united_2",
+          "team": "Newcastle United",
+          "playerName": "Sven Botman",
+          "roleNote": "Bench (DEF)"
+        },
+        {
+          "id": "sub_w15_newcastle_united_3",
+          "team": "Newcastle United",
+          "playerName": "Miodrag Pivas",
+          "roleNote": "Bench (DEF)"
+        },
+        {
+          "id": "sub_w15_newcastle_united_4",
+          "team": "Newcastle United",
+          "playerName": "Nico González",
+          "roleNote": "Bench (MID)"
+        },
+        {
+          "id": "sub_w15_newcastle_united_5",
+          "team": "Newcastle United",
+          "playerName": "Aladji Bamba",
+          "roleNote": "Bench (MID)"
+        },
+        {
+          "id": "sub_w15_newcastle_united_6",
+          "team": "Newcastle United",
+          "playerName": "Sean Steur",
+          "roleNote": "Bench (MID)"
+        },
+        {
+          "id": "sub_w15_newcastle_united_7",
+          "team": "Newcastle United",
+          "playerName": "Jacob Murphy",
+          "roleNote": "Bench (MID)"
+        },
+        {
+          "id": "sub_w15_newcastle_united_8",
+          "team": "Newcastle United",
+          "playerName": "Joelinton",
+          "roleNote": "Bench (FWD)"
+        },
+        {
+          "id": "sub_w15_newcastle_united_9",
+          "team": "Newcastle United",
+          "playerName": "Yoane Wissa",
+          "roleNote": "Bench (FWD)"
+        },
+        {
+          "id": "sub_w15_newcastle_united_10",
+          "team": "Newcastle United",
+          "playerName": "Bazoumana Touré",
+          "roleNote": "Bench (FWD)"
+        },
+        {
+          "id": "sub_w15_newcastle_united_11",
+          "team": "Newcastle United",
+          "playerName": "Matias Fernandez-Pardo",
+          "roleNote": "Bench (FWD)"
+        }
+      ],
+      "confirmedStartingXI": {
+        "homePlayers": [
+          "Christian Walton",
+          "Jacob Greaves",
+          "Dara O'Shea",
+          "Issa Diop",
+          "Leif Davis",
+          "Florentino Luís",
+          "Saša Lukić",
+          "Abdoul Ouattara",
+          "Julio Enciso",
+          "Abdul Fatawu Issahaku",
+          "Emersonn Correia da Silva"
+        ],
+        "awayPlayers": [
+          "Lukáš Horníček",
+          "Lewis Hall",
+          "Malick Thiaw",
+          "Fabian Schär",
+          "Dan Burn",
+          "Jacob Ramsey",
+          "Lewis Miley",
+          "Harvey Barnes",
+          "Joe Willock",
+          "Anthony Elanga",
+          "William Osula"
+        ]
+      },
+      "restDays": null,
+      "fixtureCongestion": [],
+      "referee": "",
+      "weather": "",
+      "motivation": "",
+      "marketOdds": {
+        "homeWin": null,
+        "draw": null,
+        "awayWin": null,
+        "over25": null,
+        "under25": null,
+        "bttsYes": null,
+        "bttsNo": null,
+        "doubleChance1X": null,
+        "doubleChanceX2": null,
+        "doubleChance12": null,
+        "cornersOverUnder": null
+      },
+      "createdAt": "2026-12-07T14:08:19.746Z",
+      "updatedAt": "2026-12-07T14:20:25.870Z"
+    },
+    {
+      "id": "35ca983e-05cb-4964-977a-07b0e0db6697",
+      "season": "2026–2027",
+      "team": "Sunderland",
+      "matchDate": "2026-11-29",
+      "opponent": "",
+      "homeAway": "Home",
+      "matchResult": "Upcoming",
+      "last5Matches": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "homeAwayPerformance": "Home",
+      "goalsScored": null,
+      "goalsConceded": null,
+      "pointsPerGame": null,
+      "leaguePosition": null,
+      "opponentStrength": "",
+      "xg": 1.42,
+      "npXg": 1.15,
+      "xgot": 1.08,
+      "shots": 10.8,
+      "shotsOnTarget": 3.1,
+      "bigChancesCreated": 2.14,
+      "bigChancesMissed": 1.57,
+      "cornersFor": 3.2,
+      "firstHalfGoals": null,
+      "secondHalfGoals": null,
+      "xga": 1.63,
+      "xgotAgainst": 1.17,
+      "shotsAgainst": 13.8,
+      "shotsOnTargetAgainst": 4.1,
+      "cleanSheets": null,
+      "failedToScore": null,
+      "cornersAgainst": 5.6,
+      "firstHalfConceded": null,
+      "secondHalfConceded": null,
+      "gkSavePct": 63.8,
+      "gkPsxgGa": -0.38,
+      "defensiveErrors": null,
+      "xpts": 17,
+      "cardsPerMatch": null,
+      "cardsAgainstPerMatch": null,
+      "bttsPct": null,
+      "over25Pct": null,
+      "ppda": 36.6,
+      "opponentPpda": null,
+      "possessionPct": 42.3,
+      "formation": "",
+      "opponentFormation": "",
+      "setPieceGoals": 2,
+      "coachName": "",
+      "opponentCoachName": "",
+      "headToHead": [],
+      "injuriesSuspensions": [],
+      "suspendedPlayers": [],
+      "substitutions": [],
+      "confirmedStartingXI": {
+        "homePlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "awayPlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "restDays": 2,
+      "fixtureCongestion": [],
+      "referee": "",
+      "weather": "",
+      "motivation": "",
+      "marketOdds": {
+        "homeWin": null,
+        "draw": null,
+        "awayWin": null,
+        "over25": null,
+        "under25": null,
+        "bttsYes": null,
+        "bttsNo": null,
+        "doubleChance1X": null,
+        "doubleChanceX2": null,
+        "doubleChance12": null,
+        "cornersOverUnder": null
+      },
+      "createdAt": "2026-11-29T12:46:42.825Z",
+      "updatedAt": "2026-12-07T11:05:01.471Z"
+    },
+    {
+      "id": "5a97051e-aae5-40ed-9c71-327181d0d24e",
+      "season": "2026–2027",
+      "team": "Fulham",
+      "matchDate": "2026-11-29",
+      "opponent": "",
+      "homeAway": "Home",
+      "matchResult": "Upcoming",
+      "last5Matches": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "homeAwayPerformance": "Home",
+      "goalsScored": null,
+      "goalsConceded": null,
+      "pointsPerGame": null,
+      "leaguePosition": null,
+      "opponentStrength": "",
+      "xg": 1.52,
+      "npXg": 1.46,
+      "xgot": 1.02,
+      "shots": 12.6,
+      "shotsOnTarget": 4.5,
+      "bigChancesCreated": 2,
+      "bigChancesMissed": 1.57,
+      "cornersFor": 5.3,
+      "firstHalfGoals": null,
+      "secondHalfGoals": null,
+      "xga": 1.48,
+      "xgotAgainst": 0.99,
+      "shotsAgainst": 13.8,
+      "shotsOnTargetAgainst": 3.9,
+      "cleanSheets": null,
+      "failedToScore": null,
+      "cornersAgainst": 5,
+      "firstHalfConceded": null,
+      "secondHalfConceded": null,
+      "gkSavePct": 67.3,
+      "gkPsxgGa": -0.19,
+      "defensiveErrors": null,
+      "xpts": 18,
+      "cardsPerMatch": null,
+      "cardsAgainstPerMatch": null,
+      "bttsPct": null,
+      "over25Pct": null,
+      "ppda": 29.9,
+      "opponentPpda": null,
+      "possessionPct": 54.6,
+      "formation": "",
+      "opponentFormation": "",
+      "setPieceGoals": 3,
+      "coachName": "",
+      "opponentCoachName": "",
+      "headToHead": [],
+      "injuriesSuspensions": [],
+      "suspendedPlayers": [],
+      "substitutions": [],
+      "confirmedStartingXI": {
+        "homePlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "awayPlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "restDays": 6,
+      "fixtureCongestion": [],
+      "referee": "",
+      "weather": "",
+      "motivation": "",
+      "marketOdds": {
+        "homeWin": null,
+        "draw": null,
+        "awayWin": null,
+        "over25": null,
+        "under25": null,
+        "bttsYes": null,
+        "bttsNo": null,
+        "doubleChance1X": null,
+        "doubleChanceX2": null,
+        "doubleChance12": null,
+        "cornersOverUnder": null
+      },
+      "createdAt": "2026-11-29T12:46:42.825Z",
+      "updatedAt": "2026-12-07T11:05:01.471Z"
+    },
+    {
+      "id": "ad8dc219-3a65-43b1-989a-7ccb69daf005",
+      "season": "2026–2027",
+      "team": "Manchester United",
+      "matchDate": "2026-11-29",
+      "opponent": "",
+      "homeAway": "Home",
+      "matchResult": "Upcoming",
+      "last5Matches": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "homeAwayPerformance": "Home",
+      "goalsScored": null,
+      "goalsConceded": null,
+      "pointsPerGame": null,
+      "leaguePosition": null,
+      "opponentStrength": "",
+      "xg": 1.83,
+      "npXg": 1.72,
+      "xgot": 1.37,
+      "shots": 18.9,
+      "shotsOnTarget": 5.6,
+      "bigChancesCreated": 2.64,
+      "bigChancesMissed": 1.71,
+      "cornersFor": 5.7,
+      "firstHalfGoals": null,
+      "secondHalfGoals": null,
+      "xga": 1.99,
+      "xgotAgainst": 1.88,
+      "shotsAgainst": 13.1,
+      "shotsOnTargetAgainst": 5.6,
+      "cleanSheets": null,
+      "failedToScore": null,
+      "cornersAgainst": 4.8,
+      "firstHalfConceded": null,
+      "secondHalfConceded": null,
+      "gkSavePct": 61.5,
+      "gkPsxgGa": -0.21,
+      "defensiveErrors": null,
+      "xpts": 18,
+      "cardsPerMatch": null,
+      "cardsAgainstPerMatch": null,
+      "bttsPct": null,
+      "over25Pct": null,
+      "ppda": 65,
+      "opponentPpda": null,
+      "possessionPct": 54.5,
+      "formation": "",
+      "opponentFormation": "",
+      "setPieceGoals": 2,
+      "coachName": "",
+      "opponentCoachName": "",
+      "headToHead": [],
+      "injuriesSuspensions": [],
+      "suspendedPlayers": [],
+      "substitutions": [],
+      "confirmedStartingXI": {
+        "homePlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "awayPlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "restDays": 5,
+      "fixtureCongestion": [],
+      "referee": "",
+      "weather": "",
+      "motivation": "",
+      "marketOdds": {
+        "homeWin": null,
+        "draw": null,
+        "awayWin": null,
+        "over25": null,
+        "under25": null,
+        "bttsYes": null,
+        "bttsNo": null,
+        "doubleChance1X": null,
+        "doubleChanceX2": null,
+        "doubleChance12": null,
+        "cornersOverUnder": null
+      },
+      "createdAt": "2026-11-29T12:46:42.825Z",
+      "updatedAt": "2026-12-07T11:05:01.471Z"
+    },
+    {
+      "id": "e4ab54f6-de0f-48e8-ac6c-6bd5d3f92822",
+      "season": "2026–2027",
+      "team": "Crystal Palace",
+      "matchDate": "2026-11-29",
+      "opponent": "",
+      "homeAway": "Home",
+      "matchResult": "Upcoming",
+      "last5Matches": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "homeAwayPerformance": "Home",
+      "goalsScored": null,
+      "goalsConceded": null,
+      "pointsPerGame": null,
+      "leaguePosition": null,
+      "opponentStrength": "",
+      "xg": 1.5,
+      "npXg": 1.44,
+      "xgot": 1.14,
+      "shots": 10.4,
+      "shotsOnTarget": 3.8,
+      "bigChancesCreated": 3,
+      "bigChancesMissed": 2.21,
+      "cornersFor": 3.2,
+      "firstHalfGoals": null,
+      "secondHalfGoals": null,
+      "xga": 2.07,
+      "xgotAgainst": 2.08,
+      "shotsAgainst": 18.1,
+      "shotsOnTargetAgainst": 6.5,
+      "cleanSheets": null,
+      "failedToScore": null,
+      "cornersAgainst": 7.4,
+      "firstHalfConceded": null,
+      "secondHalfConceded": null,
+      "gkSavePct": 61.5,
+      "gkPsxgGa": -0.37,
+      "defensiveErrors": null,
+      "xpts": 13,
+      "cardsPerMatch": null,
+      "cardsAgainstPerMatch": null,
+      "bttsPct": null,
+      "over25Pct": null,
+      "ppda": 19,
+      "opponentPpda": null,
+      "possessionPct": 44.1,
+      "formation": "",
+      "opponentFormation": "",
+      "setPieceGoals": 3,
+      "coachName": "",
+      "opponentCoachName": "",
+      "headToHead": [],
+      "injuriesSuspensions": [],
+      "suspendedPlayers": [],
+      "substitutions": [],
+      "confirmedStartingXI": {
+        "homePlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "awayPlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "restDays": 3,
+      "fixtureCongestion": [],
+      "referee": "",
+      "weather": "",
+      "motivation": "",
+      "marketOdds": {
+        "homeWin": null,
+        "draw": null,
+        "awayWin": null,
+        "over25": null,
+        "under25": null,
+        "bttsYes": null,
+        "bttsNo": null,
+        "doubleChance1X": null,
+        "doubleChanceX2": null,
+        "doubleChance12": null,
+        "cornersOverUnder": null
+      },
+      "createdAt": "2026-11-29T12:46:42.825Z",
+      "updatedAt": "2026-12-07T11:05:01.471Z"
+    },
+    {
+      "id": "ed31437a-3f33-41b0-a3d5-2accefcf724f",
+      "season": "2026–2027",
+      "team": "Ipswich Town",
+      "matchDate": "2026-11-29",
+      "opponent": "",
+      "homeAway": "Home",
+      "matchResult": "Upcoming",
+      "last5Matches": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "homeAwayPerformance": "Home",
+      "goalsScored": null,
+      "goalsConceded": null,
+      "pointsPerGame": null,
+      "leaguePosition": null,
+      "opponentStrength": "",
+      "xg": 1.24,
+      "npXg": 1.13,
+      "xgot": 1.52,
+      "shots": 10.9,
+      "shotsOnTarget": 3.6,
+      "bigChancesCreated": 1.86,
+      "bigChancesMissed": 0.93,
+      "cornersFor": 3.4,
+      "firstHalfGoals": null,
+      "secondHalfGoals": null,
+      "xga": 1.97,
+      "xgotAgainst": 1.75,
+      "shotsAgainst": 16,
+      "shotsOnTargetAgainst": 5.6,
+      "cleanSheets": null,
+      "failedToScore": null,
+      "cornersAgainst": 5.2,
+      "firstHalfConceded": null,
+      "secondHalfConceded": null,
+      "gkSavePct": 64.6,
+      "gkPsxgGa": -0.25,
+      "defensiveErrors": null,
+      "xpts": 13,
+      "cardsPerMatch": null,
+      "cardsAgainstPerMatch": null,
+      "bttsPct": null,
+      "over25Pct": null,
+      "ppda": 19.6,
+      "opponentPpda": null,
+      "possessionPct": 45.5,
+      "formation": "",
+      "opponentFormation": "",
+      "setPieceGoals": 2,
+      "coachName": "",
+      "opponentCoachName": "",
+      "headToHead": [],
+      "injuriesSuspensions": [],
+      "suspendedPlayers": [],
+      "substitutions": [],
+      "confirmedStartingXI": {
+        "homePlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "awayPlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "restDays": 7,
+      "fixtureCongestion": [],
+      "referee": "",
+      "weather": "",
+      "motivation": "",
+      "marketOdds": {
+        "homeWin": null,
+        "draw": null,
+        "awayWin": null,
+        "over25": null,
+        "under25": null,
+        "bttsYes": null,
+        "bttsNo": null,
+        "doubleChance1X": null,
+        "doubleChanceX2": null,
+        "doubleChance12": null,
+        "cornersOverUnder": null
+      },
+      "createdAt": "2026-11-29T12:46:42.825Z",
+      "updatedAt": "2026-12-07T11:05:01.471Z"
+    },
+    {
+      "id": "647e25da-dded-454c-9d68-e61a2007a992",
+      "season": "2026–2027",
+      "team": "Nottingham Forest",
+      "matchDate": "2026-11-29",
+      "opponent": "",
+      "homeAway": "Home",
+      "matchResult": "Upcoming",
+      "last5Matches": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "homeAwayPerformance": "Home",
+      "goalsScored": null,
+      "goalsConceded": null,
+      "pointsPerGame": null,
+      "leaguePosition": null,
+      "opponentStrength": "",
+      "xg": 1.77,
+      "npXg": 1.66,
+      "xgot": 1.02,
+      "shots": 15.5,
+      "shotsOnTarget": 3.6,
+      "bigChancesCreated": 2.57,
+      "bigChancesMissed": 2,
+      "cornersFor": 4.1,
+      "firstHalfGoals": null,
+      "secondHalfGoals": null,
+      "xga": 1.33,
+      "xgotAgainst": 1.19,
+      "shotsAgainst": 10.8,
+      "shotsOnTargetAgainst": 3.5,
+      "cleanSheets": null,
+      "failedToScore": null,
+      "cornersAgainst": 4.6,
+      "firstHalfConceded": null,
+      "secondHalfConceded": null,
+      "gkSavePct": 63.3,
+      "gkPsxgGa": -0.17,
+      "defensiveErrors": null,
+      "xpts": 21,
+      "cardsPerMatch": null,
+      "cardsAgainstPerMatch": null,
+      "bttsPct": null,
+      "over25Pct": null,
+      "ppda": 53.7,
+      "opponentPpda": null,
+      "possessionPct": 45.2,
+      "formation": "",
+      "opponentFormation": "",
+      "setPieceGoals": 0,
+      "coachName": "",
+      "opponentCoachName": "",
+      "headToHead": [],
+      "injuriesSuspensions": [],
+      "suspendedPlayers": [],
+      "substitutions": [],
+      "confirmedStartingXI": {
+        "homePlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "awayPlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "restDays": 8,
+      "fixtureCongestion": [],
+      "referee": "",
+      "weather": "",
+      "motivation": "",
+      "marketOdds": {
+        "homeWin": null,
+        "draw": null,
+        "awayWin": null,
+        "over25": null,
+        "under25": null,
+        "bttsYes": null,
+        "bttsNo": null,
+        "doubleChance1X": null,
+        "doubleChanceX2": null,
+        "doubleChance12": null,
+        "cornersOverUnder": null
+      },
+      "createdAt": "2026-11-29T12:46:42.825Z",
+      "updatedAt": "2026-12-07T11:02:57.178Z"
+    },
+    {
+      "id": "7cda1318-de3b-4ba5-98f3-c03fa06e297b",
+      "season": "2026–2027",
+      "team": "Everton",
+      "matchDate": "2026-11-29",
+      "opponent": "",
+      "homeAway": "Home",
+      "matchResult": "Upcoming",
+      "last5Matches": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "homeAwayPerformance": "Home",
+      "goalsScored": null,
+      "goalsConceded": null,
+      "pointsPerGame": null,
+      "leaguePosition": null,
+      "opponentStrength": "",
+      "xg": 1.64,
+      "npXg": 1.64,
+      "xgot": 1.28,
+      "shots": 13.7,
+      "shotsOnTarget": 4.6,
+      "bigChancesCreated": 3.07,
+      "bigChancesMissed": 2.43,
+      "cornersFor": 5.1,
+      "firstHalfGoals": null,
+      "secondHalfGoals": null,
+      "xga": 1.54,
+      "xgotAgainst": 1.23,
+      "shotsAgainst": 15.4,
+      "shotsOnTargetAgainst": 4.1,
+      "cleanSheets": null,
+      "failedToScore": null,
+      "cornersAgainst": 5.9,
+      "firstHalfConceded": null,
+      "secondHalfConceded": null,
+      "gkSavePct": 66.7,
+      "gkPsxgGa": -0.04,
+      "defensiveErrors": null,
+      "xpts": 18,
+      "cardsPerMatch": null,
+      "cardsAgainstPerMatch": null,
+      "bttsPct": null,
+      "over25Pct": null,
+      "ppda": 2.7,
+      "opponentPpda": null,
+      "possessionPct": 44.9,
+      "formation": "",
+      "opponentFormation": "",
+      "setPieceGoals": 6,
+      "coachName": "",
+      "opponentCoachName": "",
+      "headToHead": [],
+      "injuriesSuspensions": [],
+      "suspendedPlayers": [],
+      "substitutions": [],
+      "confirmedStartingXI": {
+        "homePlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "awayPlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "restDays": 7,
+      "fixtureCongestion": [],
+      "referee": "",
+      "weather": "",
+      "motivation": "",
+      "marketOdds": {
+        "homeWin": null,
+        "draw": null,
+        "awayWin": null,
+        "over25": null,
+        "under25": null,
+        "bttsYes": null,
+        "bttsNo": null,
+        "doubleChance1X": null,
+        "doubleChanceX2": null,
+        "doubleChance12": null,
+        "cornersOverUnder": null
+      },
+      "createdAt": "2026-11-29T12:46:42.825Z",
+      "updatedAt": "2026-12-07T11:02:57.178Z"
+    },
+    {
+      "id": "aeac5de3-80fd-4855-9e12-6143b24e1b93",
+      "season": "2026–2027",
+      "team": "Coventry City",
+      "matchDate": "2026-11-29",
+      "opponent": "",
+      "homeAway": "Home",
+      "matchResult": "Upcoming",
+      "last5Matches": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "homeAwayPerformance": "Home",
+      "goalsScored": null,
+      "goalsConceded": null,
+      "pointsPerGame": null,
+      "leaguePosition": null,
+      "opponentStrength": "",
+      "xg": 1.27,
+      "npXg": 1.16,
+      "xgot": 1.14,
+      "shots": 11.6,
+      "shotsOnTarget": 4.1,
+      "bigChancesCreated": 1.86,
+      "bigChancesMissed": 1.21,
+      "cornersFor": 3.7,
+      "firstHalfGoals": null,
+      "secondHalfGoals": null,
+      "xga": 1.64,
+      "xgotAgainst": 1.32,
+      "shotsAgainst": 16.4,
+      "shotsOnTargetAgainst": 4.6,
+      "cleanSheets": null,
+      "failedToScore": null,
+      "cornersAgainst": 5.1,
+      "firstHalfConceded": null,
+      "secondHalfConceded": null,
+      "gkSavePct": 58.5,
+      "gkPsxgGa": -0.59,
+      "defensiveErrors": null,
+      "xpts": 14,
+      "cardsPerMatch": null,
+      "cardsAgainstPerMatch": null,
+      "bttsPct": null,
+      "over25Pct": null,
+      "ppda": 1.1,
+      "opponentPpda": null,
+      "possessionPct": 40.8,
+      "formation": "",
+      "opponentFormation": "",
+      "setPieceGoals": 1,
+      "coachName": "",
+      "opponentCoachName": "",
+      "headToHead": [],
+      "injuriesSuspensions": [],
+      "suspendedPlayers": [],
+      "substitutions": [],
+      "confirmedStartingXI": {
+        "homePlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "awayPlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "restDays": 8,
+      "fixtureCongestion": [],
+      "referee": "",
+      "weather": "",
+      "motivation": "",
+      "marketOdds": {
+        "homeWin": null,
+        "draw": null,
+        "awayWin": null,
+        "over25": null,
+        "under25": null,
+        "bttsYes": null,
+        "bttsNo": null,
+        "doubleChance1X": null,
+        "doubleChanceX2": null,
+        "doubleChance12": null,
+        "cornersOverUnder": null
+      },
+      "createdAt": "2026-11-29T12:46:42.825Z",
+      "updatedAt": "2026-12-07T11:02:57.178Z"
+    },
+    {
+      "id": "c4e00d29-4113-4d0e-939d-ef8b97830524",
+      "season": "2026–2027",
+      "team": "Newcastle United",
+      "matchDate": "2026-11-29",
+      "opponent": "",
+      "homeAway": "Home",
+      "matchResult": "Upcoming",
+      "last5Matches": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "homeAwayPerformance": "Home",
+      "goalsScored": null,
+      "goalsConceded": null,
+      "pointsPerGame": null,
+      "leaguePosition": null,
+      "opponentStrength": "",
+      "xg": 1.41,
+      "npXg": 1.3,
+      "xgot": 1.03,
+      "shots": 12.3,
+      "shotsOnTarget": 3.4,
+      "bigChancesCreated": 2.14,
+      "bigChancesMissed": 1.5,
+      "cornersFor": 5.3,
+      "firstHalfGoals": null,
+      "secondHalfGoals": null,
+      "xga": 1.6,
+      "xgotAgainst": 1.67,
+      "shotsAgainst": 16.2,
+      "shotsOnTargetAgainst": 5,
+      "cleanSheets": null,
+      "failedToScore": null,
+      "cornersAgainst": 4.4,
+      "firstHalfConceded": null,
+      "secondHalfConceded": null,
+      "gkSavePct": 71.4,
+      "gkPsxgGa": 0.03,
+      "defensiveErrors": null,
+      "xpts": 16,
+      "cardsPerMatch": null,
+      "cardsAgainstPerMatch": null,
+      "bttsPct": null,
+      "over25Pct": null,
+      "ppda": 46.1,
+      "opponentPpda": null,
+      "possessionPct": 48.6,
+      "formation": "",
+      "opponentFormation": "",
+      "setPieceGoals": 3,
+      "coachName": "",
+      "opponentCoachName": "",
+      "headToHead": [],
+      "injuriesSuspensions": [],
+      "suspendedPlayers": [],
+      "substitutions": [],
+      "confirmedStartingXI": {
+        "homePlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "awayPlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "restDays": 6,
+      "fixtureCongestion": [],
+      "referee": "",
+      "weather": "",
+      "motivation": "",
+      "marketOdds": {
+        "homeWin": null,
+        "draw": null,
+        "awayWin": null,
+        "over25": null,
+        "under25": null,
+        "bttsYes": null,
+        "bttsNo": null,
+        "doubleChance1X": null,
+        "doubleChanceX2": null,
+        "doubleChance12": null,
+        "cornersOverUnder": null
+      },
+      "createdAt": "2026-11-29T12:46:42.825Z",
+      "updatedAt": "2026-12-07T11:02:57.178Z"
+    },
+    {
+      "id": "edb39f66-35b9-483d-8759-134c387a6655",
+      "season": "2026–2027",
+      "team": "Aston Villa",
+      "matchDate": "2026-11-29",
+      "opponent": "",
+      "homeAway": "Home",
+      "matchResult": "Upcoming",
+      "last5Matches": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "homeAwayPerformance": "Home",
+      "goalsScored": null,
+      "goalsConceded": null,
+      "pointsPerGame": null,
+      "leaguePosition": null,
+      "opponentStrength": "",
+      "xg": 1.69,
+      "npXg": 1.58,
+      "xgot": 0.92,
+      "shots": 13.9,
+      "shotsOnTarget": 4.2,
+      "bigChancesCreated": 2.36,
+      "bigChancesMissed": 1.36,
+      "cornersFor": 4.9,
+      "firstHalfGoals": null,
+      "secondHalfGoals": null,
+      "xga": 1.6,
+      "xgotAgainst": 1.67,
+      "shotsAgainst": 15.7,
+      "shotsOnTargetAgainst": 4.8,
+      "cleanSheets": null,
+      "failedToScore": null,
+      "cornersAgainst": 4.6,
+      "firstHalfConceded": null,
+      "secondHalfConceded": null,
+      "gkSavePct": 65.7,
+      "gkPsxgGa": 0.12,
+      "defensiveErrors": null,
+      "xpts": 19,
+      "cardsPerMatch": null,
+      "cardsAgainstPerMatch": null,
+      "bttsPct": null,
+      "over25Pct": null,
+      "ppda": 41.3,
+      "opponentPpda": null,
+      "possessionPct": 51.4,
+      "formation": "",
+      "opponentFormation": "",
+      "setPieceGoals": 6,
+      "coachName": "",
+      "opponentCoachName": "",
+      "headToHead": [],
+      "injuriesSuspensions": [],
+      "suspendedPlayers": [],
+      "substitutions": [],
+      "confirmedStartingXI": {
+        "homePlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "awayPlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "restDays": 4,
+      "fixtureCongestion": [],
+      "referee": "",
+      "weather": "",
+      "motivation": "",
+      "marketOdds": {
+        "homeWin": null,
+        "draw": null,
+        "awayWin": null,
+        "over25": null,
+        "under25": null,
+        "bttsYes": null,
+        "bttsNo": null,
+        "doubleChance1X": null,
+        "doubleChanceX2": null,
+        "doubleChance12": null,
+        "cornersOverUnder": null
+      },
+      "createdAt": "2026-11-29T12:46:42.825Z",
+      "updatedAt": "2026-12-07T11:02:57.178Z"
+    },
+    {
+      "id": "00005052-e207-43ab-8099-bffe1f3fbd78",
+      "season": "2026–2027",
+      "team": "Hull City",
+      "matchDate": "2026-11-29",
+      "opponent": "",
+      "homeAway": "Home",
+      "matchResult": "Upcoming",
+      "last5Matches": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "homeAwayPerformance": "Home",
+      "goalsScored": null,
+      "goalsConceded": null,
+      "pointsPerGame": null,
+      "leaguePosition": null,
+      "opponentStrength": "",
+      "xg": 1.24,
+      "npXg": 1.13,
+      "xgot": 0.94,
+      "shots": 10.5,
+      "shotsOnTarget": 3.6,
+      "bigChancesCreated": 1.79,
+      "bigChancesMissed": 1.07,
+      "cornersFor": 4.2,
+      "firstHalfGoals": null,
+      "secondHalfGoals": null,
+      "xga": 1.46,
+      "xgotAgainst": 1.22,
+      "shotsAgainst": 15.2,
+      "shotsOnTargetAgainst": 5.3,
+      "cleanSheets": null,
+      "failedToScore": null,
+      "cornersAgainst": 6.1,
+      "firstHalfConceded": null,
+      "secondHalfConceded": null,
+      "gkSavePct": 81.1,
+      "gkPsxgGa": 0.22,
+      "defensiveErrors": null,
+      "xpts": 15,
+      "cardsPerMatch": null,
+      "cardsAgainstPerMatch": null,
+      "bttsPct": null,
+      "over25Pct": null,
+      "ppda": 0.9,
+      "opponentPpda": null,
+      "possessionPct": 32.9,
+      "formation": "",
+      "opponentFormation": "",
+      "setPieceGoals": 5,
+      "coachName": "",
+      "opponentCoachName": "",
+      "headToHead": [],
+      "injuriesSuspensions": [],
+      "suspendedPlayers": [],
+      "substitutions": [],
+      "confirmedStartingXI": {
+        "homePlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "awayPlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "restDays": 9,
+      "fixtureCongestion": [],
+      "referee": "",
+      "weather": "",
+      "motivation": "",
+      "marketOdds": {
+        "homeWin": null,
+        "draw": null,
+        "awayWin": null,
+        "over25": null,
+        "under25": null,
+        "bttsYes": null,
+        "bttsNo": null,
+        "doubleChance1X": null,
+        "doubleChanceX2": null,
+        "doubleChance12": null,
+        "cornersOverUnder": null
+      },
+      "createdAt": "2026-11-29T12:46:42.825Z",
+      "updatedAt": "2026-12-07T11:00:10.118Z"
+    },
+    {
+      "id": "44264a7b-e787-431a-aea1-88162f9d0cd9",
+      "season": "2026–2027",
+      "team": "Bournemouth",
+      "matchDate": "2026-11-29",
+      "opponent": "",
+      "homeAway": "Home",
+      "matchResult": "Upcoming",
+      "last5Matches": [
+        "D",
+        "L",
+        "W",
+        "W",
+        "W"
+      ],
+      "homeAwayPerformance": "Home",
+      "goalsScored": 1.5,
+      "goalsConceded": 0.67,
+      "pointsPerGame": 1.83,
+      "leaguePosition": 5,
+      "opponentStrength": "",
+      "xg": 2.04,
+      "npXg": 2.04,
+      "xgot": 2.12,
+      "shots": 14.9,
+      "shotsOnTarget": 5.3,
+      "bigChancesCreated": 3.5,
+      "bigChancesMissed": 2.43,
+      "cornersFor": 5,
+      "firstHalfGoals": null,
+      "secondHalfGoals": null,
+      "xga": 1.21,
+      "xgotAgainst": 1.08,
+      "shotsAgainst": 11.1,
+      "shotsOnTargetAgainst": 3,
+      "cleanSheets": 4,
+      "failedToScore": 1,
+      "cornersAgainst": 3.9,
+      "firstHalfConceded": null,
+      "secondHalfConceded": null,
+      "gkSavePct": 59.5,
+      "gkPsxgGa": -0.19,
+      "defensiveErrors": null,
+      "xpts": 25,
+      "cardsPerMatch": null,
+      "cardsAgainstPerMatch": null,
+      "bttsPct": 54.5,
+      "over25Pct": 54.5,
+      "ppda": 72.8,
+      "opponentPpda": null,
+      "possessionPct": 49.7,
+      "formation": "",
+      "opponentFormation": "",
+      "setPieceGoals": 2,
+      "coachName": "",
+      "opponentCoachName": "",
+      "headToHead": [],
+      "injuriesSuspensions": [],
+      "suspendedPlayers": [],
+      "substitutions": [],
+      "confirmedStartingXI": {
+        "homePlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "awayPlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "restDays": 2,
+      "fixtureCongestion": [],
+      "referee": "",
+      "weather": "",
+      "motivation": "",
+      "marketOdds": {
+        "homeWin": null,
+        "draw": null,
+        "awayWin": null,
+        "over25": null,
+        "under25": null,
+        "bttsYes": null,
+        "bttsNo": null,
+        "doubleChance1X": null,
+        "doubleChanceX2": null,
+        "doubleChance12": null,
+        "cornersOverUnder": null
+      },
+      "createdAt": "2026-11-29T12:46:42.825Z",
+      "updatedAt": "2026-12-07T11:00:10.118Z"
+    },
+    {
+      "id": "63aad4bc-8958-473a-b54a-537a86988be7",
+      "season": "2026–2027",
+      "team": "Chelsea",
+      "matchDate": "2026-11-29",
+      "opponent": "",
+      "homeAway": "Home",
+      "matchResult": "Upcoming",
+      "last5Matches": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "homeAwayPerformance": "Home",
+      "goalsScored": null,
+      "goalsConceded": null,
+      "pointsPerGame": null,
+      "leaguePosition": null,
+      "opponentStrength": "",
+      "xg": 1.68,
+      "npXg": 1.62,
+      "xgot": 1.3,
+      "shots": 14.7,
+      "shotsOnTarget": 5.9,
+      "bigChancesCreated": 2.43,
+      "bigChancesMissed": 1.5,
+      "cornersFor": 5.6,
+      "firstHalfGoals": null,
+      "secondHalfGoals": null,
+      "xga": 1.5,
+      "xgotAgainst": 1.77,
+      "shotsAgainst": 12.8,
+      "shotsOnTargetAgainst": 5.1,
+      "cleanSheets": null,
+      "failedToScore": null,
+      "cornersAgainst": 4.3,
+      "firstHalfConceded": null,
+      "secondHalfConceded": null,
+      "gkSavePct": 66.7,
+      "gkPsxgGa": -0.05,
+      "defensiveErrors": null,
+      "xpts": 19,
+      "cardsPerMatch": null,
+      "cardsAgainstPerMatch": null,
+      "bttsPct": null,
+      "over25Pct": null,
+      "ppda": 37.5,
+      "opponentPpda": null,
+      "possessionPct": 53.4,
+      "formation": "",
+      "opponentFormation": "",
+      "setPieceGoals": 7,
+      "coachName": "",
+      "opponentCoachName": "",
+      "headToHead": [],
+      "injuriesSuspensions": [],
+      "suspendedPlayers": [],
+      "substitutions": [],
+      "confirmedStartingXI": {
+        "homePlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "awayPlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "restDays": 7,
+      "fixtureCongestion": [],
+      "referee": "",
+      "weather": "",
+      "motivation": "",
+      "marketOdds": {
+        "homeWin": null,
+        "draw": null,
+        "awayWin": null,
+        "over25": null,
+        "under25": null,
+        "bttsYes": null,
+        "bttsNo": null,
+        "doubleChance1X": null,
+        "doubleChanceX2": null,
+        "doubleChance12": null,
+        "cornersOverUnder": null
+      },
+      "createdAt": "2026-11-29T12:46:42.825Z",
+      "updatedAt": "2026-12-07T11:00:10.118Z"
+    },
+    {
+      "id": "8e9c22d4-1af3-4b79-a5eb-a061cc4b542d",
+      "season": "2026–2027",
+      "team": "Brentford",
+      "matchDate": "2026-11-29",
+      "opponent": "",
+      "homeAway": "Home",
+      "matchResult": "Upcoming",
+      "last5Matches": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "homeAwayPerformance": "Home",
+      "goalsScored": null,
+      "goalsConceded": null,
+      "pointsPerGame": null,
+      "leaguePosition": null,
+      "opponentStrength": "",
+      "xg": 1.7,
+      "npXg": 1.65,
+      "xgot": 1.39,
+      "shots": 13.6,
+      "shotsOnTarget": 3.9,
+      "bigChancesCreated": 2.5,
+      "bigChancesMissed": 1.21,
+      "cornersFor": 4.3,
+      "firstHalfGoals": null,
+      "secondHalfGoals": null,
+      "xga": 1.62,
+      "xgotAgainst": 1.21,
+      "shotsAgainst": 14.6,
+      "shotsOnTargetAgainst": 4.4,
+      "cleanSheets": null,
+      "failedToScore": null,
+      "cornersAgainst": 4.9,
+      "firstHalfConceded": null,
+      "secondHalfConceded": null,
+      "gkSavePct": 78.7,
+      "gkPsxgGa": 0.21,
+      "defensiveErrors": null,
+      "xpts": 19,
+      "cardsPerMatch": null,
+      "cardsAgainstPerMatch": null,
+      "bttsPct": null,
+      "over25Pct": null,
+      "ppda": 41.1,
+      "opponentPpda": null,
+      "possessionPct": 46.9,
+      "formation": "",
+      "opponentFormation": "",
+      "setPieceGoals": 6,
+      "coachName": "",
+      "opponentCoachName": "",
+      "headToHead": [],
+      "injuriesSuspensions": [],
+      "suspendedPlayers": [],
+      "substitutions": [],
+      "confirmedStartingXI": {
+        "homePlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "awayPlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "restDays": 6,
+      "fixtureCongestion": [],
+      "referee": "",
+      "weather": "",
+      "motivation": "",
+      "marketOdds": {
+        "homeWin": null,
+        "draw": null,
+        "awayWin": null,
+        "over25": null,
+        "under25": null,
+        "bttsYes": null,
+        "bttsNo": null,
+        "doubleChance1X": null,
+        "doubleChanceX2": null,
+        "doubleChance12": null,
+        "cornersOverUnder": null
+      },
+      "createdAt": "2026-11-29T12:46:42.825Z",
+      "updatedAt": "2026-12-07T11:00:10.118Z"
+    },
+    {
+      "id": "c9cb4630-673b-4673-90dc-6ed8bf20b409",
+      "season": "2026–2027",
+      "team": "Tottenham Hotspur",
+      "matchDate": "2026-11-29",
+      "opponent": "",
+      "homeAway": "Home",
+      "matchResult": "Upcoming",
+      "last5Matches": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "homeAwayPerformance": "Home",
+      "goalsScored": null,
+      "goalsConceded": null,
+      "pointsPerGame": null,
+      "leaguePosition": null,
+      "opponentStrength": "",
+      "xg": 1.49,
+      "npXg": 1.49,
+      "xgot": 1.44,
+      "shots": 14.9,
+      "shotsOnTarget": 4.4,
+      "bigChancesCreated": 2.21,
+      "bigChancesMissed": 1.57,
+      "cornersFor": 6.9,
+      "firstHalfGoals": null,
+      "secondHalfGoals": null,
+      "xga": 1.07,
+      "xgotAgainst": 0.97,
+      "shotsAgainst": 12.4,
+      "shotsOnTargetAgainst": 3.2,
+      "cleanSheets": null,
+      "failedToScore": null,
+      "cornersAgainst": 3.7,
+      "firstHalfConceded": null,
+      "secondHalfConceded": null,
+      "gkSavePct": 71.1,
+      "gkPsxgGa": -0.03,
+      "defensiveErrors": null,
+      "xpts": 22,
+      "cardsPerMatch": null,
+      "cardsAgainstPerMatch": null,
+      "bttsPct": null,
+      "over25Pct": null,
+      "ppda": 98.2,
+      "opponentPpda": null,
+      "possessionPct": 61.4,
+      "formation": "",
+      "opponentFormation": "",
+      "setPieceGoals": 4,
+      "coachName": "",
+      "opponentCoachName": "",
+      "headToHead": [],
+      "injuriesSuspensions": [],
+      "suspendedPlayers": [],
+      "substitutions": [],
+      "confirmedStartingXI": {
+        "homePlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "awayPlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "restDays": 8,
+      "fixtureCongestion": [],
+      "referee": "",
+      "weather": "",
+      "motivation": "",
+      "marketOdds": {
+        "homeWin": null,
+        "draw": null,
+        "awayWin": null,
+        "over25": null,
+        "under25": null,
+        "bttsYes": null,
+        "bttsNo": null,
+        "doubleChance1X": null,
+        "doubleChanceX2": null,
+        "doubleChance12": null,
+        "cornersOverUnder": null
+      },
+      "createdAt": "2026-11-29T12:46:42.825Z",
+      "updatedAt": "2026-12-07T11:00:10.118Z"
+    },
+    {
+      "id": "1f1a722e-068f-4143-ae68-29956cdf6f52",
+      "season": "2026–2027",
+      "team": "Brighton",
+      "matchDate": "2026-11-29",
+      "opponent": "",
+      "homeAway": "Home",
+      "matchResult": "Upcoming",
+      "last5Matches": [
+        "W",
+        "D",
+        "W",
+        "W",
+        "W"
+      ],
+      "homeAwayPerformance": "Home",
+      "goalsScored": 3,
+      "goalsConceded": 0.2,
+      "pointsPerGame": 2.6,
+      "leaguePosition": 2,
+      "opponentStrength": "",
+      "xg": 2.09,
+      "npXg": 1.98,
+      "xgot": 1.9,
+      "shots": 17.2,
+      "shotsOnTarget": 5.1,
+      "bigChancesCreated": 3.71,
+      "bigChancesMissed": 2.64,
+      "cornersFor": 4.9,
+      "firstHalfGoals": null,
+      "secondHalfGoals": null,
+      "xga": 1.39,
+      "xgotAgainst": 1.23,
+      "shotsAgainst": 11.4,
+      "shotsOnTargetAgainst": 3.4,
+      "cleanSheets": 7,
+      "failedToScore": 2,
+      "cornersAgainst": 4.6,
+      "firstHalfConceded": null,
+      "secondHalfConceded": null,
+      "gkSavePct": 78.7,
+      "gkPsxgGa": 0.41,
+      "defensiveErrors": null,
+      "xpts": 23,
+      "cardsPerMatch": null,
+      "cardsAgainstPerMatch": null,
+      "bttsPct": 18.2,
+      "over25Pct": 45.5,
+      "ppda": 99.1,
+      "opponentPpda": null,
+      "possessionPct": 60.7,
+      "formation": "",
+      "opponentFormation": "",
+      "setPieceGoals": 7,
+      "coachName": "",
+      "opponentCoachName": "",
+      "headToHead": [],
+      "injuriesSuspensions": [],
+      "suspendedPlayers": [],
+      "substitutions": [],
+      "confirmedStartingXI": {
+        "homePlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "awayPlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "restDays": 2,
+      "fixtureCongestion": [],
+      "referee": "",
+      "weather": "",
+      "motivation": "",
+      "marketOdds": {
+        "homeWin": null,
+        "draw": null,
+        "awayWin": null,
+        "over25": null,
+        "under25": null,
+        "bttsYes": null,
+        "bttsNo": null,
+        "doubleChance1X": null,
+        "doubleChanceX2": null,
+        "doubleChance12": null,
+        "cornersOverUnder": null
+      },
+      "createdAt": "2026-11-29T12:46:42.825Z",
+      "updatedAt": "2026-12-07T10:58:10.552Z"
+    },
+    {
+      "id": "73e228d3-b5de-49ee-ab38-4d5ecd06eabe",
+      "season": "2026–2027",
+      "team": "Manchester City",
+      "matchDate": "2026-11-29",
+      "opponent": "",
+      "homeAway": "Home",
+      "matchResult": "Upcoming",
+      "last5Matches": [
+        "W",
+        "W",
+        "W",
+        "L",
+        "D"
+      ],
+      "homeAwayPerformance": "Home",
+      "goalsScored": 2,
+      "goalsConceded": 1.33,
+      "pointsPerGame": 2.17,
+      "leaguePosition": 4,
+      "opponentStrength": "",
+      "xg": 2.01,
+      "npXg": 1.95,
+      "xgot": 1.69,
+      "shots": 14.9,
+      "shotsOnTarget": 5.1,
+      "bigChancesCreated": 3.21,
+      "bigChancesMissed": 2.07,
+      "cornersFor": 5.8,
+      "firstHalfGoals": null,
+      "secondHalfGoals": null,
+      "xga": 1.29,
+      "xgotAgainst": 1.27,
+      "shotsAgainst": 10.1,
+      "shotsOnTargetAgainst": 3.8,
+      "cleanSheets": 3,
+      "failedToScore": 1,
+      "cornersAgainst": 4.4,
+      "firstHalfConceded": null,
+      "secondHalfConceded": null,
+      "gkSavePct": 67.9,
+      "gkPsxgGa": 0,
+      "defensiveErrors": null,
+      "xpts": 25,
+      "cardsPerMatch": null,
+      "cardsAgainstPerMatch": null,
+      "bttsPct": 63.6,
+      "over25Pct": 63.6,
+      "ppda": 75.4,
+      "opponentPpda": null,
+      "possessionPct": 61,
+      "formation": "",
+      "opponentFormation": "",
+      "setPieceGoals": 5,
+      "coachName": "",
+      "opponentCoachName": "",
+      "headToHead": [],
+      "injuriesSuspensions": [],
+      "suspendedPlayers": [],
+      "substitutions": [],
+      "confirmedStartingXI": {
+        "homePlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "awayPlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "restDays": 3,
+      "fixtureCongestion": [],
+      "referee": "",
+      "weather": "",
+      "motivation": "",
+      "marketOdds": {
+        "homeWin": null,
+        "draw": null,
+        "awayWin": null,
+        "over25": null,
+        "under25": null,
+        "bttsYes": null,
+        "bttsNo": null,
+        "doubleChance1X": null,
+        "doubleChanceX2": null,
+        "doubleChance12": null,
+        "cornersOverUnder": null
+      },
+      "createdAt": "2026-11-29T12:46:42.825Z",
+      "updatedAt": "2026-12-07T10:58:10.552Z"
+    },
+    {
+      "id": "993d03b5-b00b-4041-a5fe-dfa84aaf5c15",
+      "season": "2026–2027",
+      "team": "Arsenal",
+      "matchDate": "2026-11-29",
+      "opponent": "",
+      "homeAway": "Home",
+      "matchResult": "Upcoming",
+      "last5Matches": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W"
+      ],
+      "homeAwayPerformance": "Home",
+      "goalsScored": 2,
+      "goalsConceded": 0.4,
+      "pointsPerGame": 3,
+      "leaguePosition": 1,
+      "opponentStrength": "",
+      "xg": 1.81,
+      "npXg": 1.75,
+      "xgot": 1.73,
+      "shots": 13.6,
+      "shotsOnTarget": 4.8,
+      "bigChancesCreated": 2.86,
+      "bigChancesMissed": 2,
+      "cornersFor": 5.1,
+      "firstHalfGoals": null,
+      "secondHalfGoals": null,
+      "xga": 0.95,
+      "xgotAgainst": 0.72,
+      "shotsAgainst": 11.1,
+      "shotsOnTargetAgainst": 2.9,
+      "cleanSheets": 7,
+      "failedToScore": 1,
+      "cornersAgainst": 4.1,
+      "firstHalfConceded": null,
+      "secondHalfConceded": null,
+      "gkSavePct": 72.5,
+      "gkPsxgGa": 0.08,
+      "defensiveErrors": null,
+      "xpts": 27,
+      "cardsPerMatch": null,
+      "cardsAgainstPerMatch": null,
+      "bttsPct": 27.3,
+      "over25Pct": 45.5,
+      "ppda": 72.1,
+      "opponentPpda": null,
+      "possessionPct": 59.5,
+      "formation": "",
+      "opponentFormation": "",
+      "setPieceGoals": 3,
+      "coachName": "",
+      "opponentCoachName": "",
+      "headToHead": [],
+      "injuriesSuspensions": [],
+      "suspendedPlayers": [],
+      "substitutions": [],
+      "confirmedStartingXI": {
+        "homePlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "awayPlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "restDays": 3,
+      "fixtureCongestion": [],
+      "referee": "",
+      "weather": "",
+      "motivation": "",
+      "marketOdds": {
+        "homeWin": null,
+        "draw": null,
+        "awayWin": null,
+        "over25": null,
+        "under25": null,
+        "bttsYes": null,
+        "bttsNo": null,
+        "doubleChance1X": null,
+        "doubleChanceX2": null,
+        "doubleChance12": null,
+        "cornersOverUnder": null
+      },
+      "createdAt": "2026-11-29T12:46:42.825Z",
+      "updatedAt": "2026-12-07T10:58:10.552Z"
+    },
+    {
+      "id": "9c886416-aed1-4087-a3c0-9d349dc6240c",
+      "season": "2026–2027",
+      "team": "Leeds United",
+      "matchDate": "2026-11-29",
+      "opponent": "",
+      "homeAway": "Home",
+      "matchResult": "Upcoming",
+      "last5Matches": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "homeAwayPerformance": "Home",
+      "goalsScored": null,
+      "goalsConceded": null,
+      "pointsPerGame": null,
+      "leaguePosition": null,
+      "opponentStrength": "",
+      "xg": 1.62,
+      "npXg": 1.56,
+      "xgot": 1.32,
+      "shots": 13.1,
+      "shotsOnTarget": 3.9,
+      "bigChancesCreated": 2.79,
+      "bigChancesMissed": 1.86,
+      "cornersFor": 4.4,
+      "firstHalfGoals": null,
+      "secondHalfGoals": null,
+      "xga": 1.09,
+      "xgotAgainst": 1.3,
+      "shotsAgainst": 13.3,
+      "shotsOnTargetAgainst": 3.9,
+      "cleanSheets": null,
+      "failedToScore": null,
+      "cornersAgainst": 3.9,
+      "firstHalfConceded": null,
+      "secondHalfConceded": null,
+      "gkSavePct": 78.2,
+      "gkPsxgGa": 0.48,
+      "defensiveErrors": null,
+      "xpts": 22,
+      "cardsPerMatch": null,
+      "cardsAgainstPerMatch": null,
+      "bttsPct": null,
+      "over25Pct": null,
+      "ppda": 67,
+      "opponentPpda": null,
+      "possessionPct": 48.5,
+      "formation": "",
+      "opponentFormation": "",
+      "setPieceGoals": 8,
+      "coachName": "",
+      "opponentCoachName": "",
+      "headToHead": [],
+      "injuriesSuspensions": [],
+      "suspendedPlayers": [],
+      "substitutions": [],
+      "confirmedStartingXI": {
+        "homePlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "awayPlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "restDays": 7,
+      "fixtureCongestion": [],
+      "referee": "",
+      "weather": "",
+      "motivation": "",
+      "marketOdds": {
+        "homeWin": null,
+        "draw": null,
+        "awayWin": null,
+        "over25": null,
+        "under25": null,
+        "bttsYes": null,
+        "bttsNo": null,
+        "doubleChance1X": null,
+        "doubleChanceX2": null,
+        "doubleChance12": null,
+        "cornersOverUnder": null
+      },
+      "createdAt": "2026-11-29T12:46:42.825Z",
+      "updatedAt": "2026-12-07T10:58:10.552Z"
+    },
+    {
+      "id": "acdbfdba-4bdf-4f76-af6f-22b862b0ff34",
+      "season": "2026–2027",
+      "team": "Liverpool",
+      "matchDate": "2026-11-29",
+      "opponent": "",
+      "homeAway": "Home",
+      "matchResult": "Upcoming",
+      "last5Matches": [
+        "D",
+        "L",
+        "W",
+        "L",
+        "W"
+      ],
+      "homeAwayPerformance": "Home",
+      "goalsScored": 1.33,
+      "goalsConceded": 1,
+      "pointsPerGame": 1.33,
+      "leaguePosition": 12,
+      "opponentStrength": "",
+      "xg": 1.9,
+      "npXg": 1.85,
+      "xgot": 1.53,
+      "shots": 17.5,
+      "shotsOnTarget": 5,
+      "bigChancesCreated": 2.36,
+      "bigChancesMissed": 1.57,
+      "cornersFor": 6.4,
+      "firstHalfGoals": null,
+      "secondHalfGoals": null,
+      "xga": 1.29,
+      "xgotAgainst": 1.11,
+      "shotsAgainst": 12.6,
+      "shotsOnTargetAgainst": 3.9,
+      "cleanSheets": 5,
+      "failedToScore": 3,
+      "cornersAgainst": 4.3,
+      "firstHalfConceded": null,
+      "secondHalfConceded": null,
+      "gkSavePct": 72.7,
+      "gkPsxgGa": 0.2,
+      "defensiveErrors": null,
+      "xpts": 23,
+      "cardsPerMatch": null,
+      "cardsAgainstPerMatch": null,
+      "bttsPct": 36.4,
+      "over25Pct": 54.5,
+      "ppda": 79.7,
+      "opponentPpda": null,
+      "possessionPct": 55.1,
+      "formation": "",
+      "opponentFormation": "",
+      "setPieceGoals": 2,
+      "coachName": "",
+      "opponentCoachName": "",
+      "headToHead": [],
+      "injuriesSuspensions": [],
+      "suspendedPlayers": [],
+      "substitutions": [],
+      "confirmedStartingXI": {
+        "homePlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "awayPlayers": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "restDays": 2,
+      "fixtureCongestion": [],
+      "referee": "",
+      "weather": "",
+      "motivation": "",
+      "marketOdds": {
+        "homeWin": null,
+        "draw": null,
+        "awayWin": null,
+        "over25": null,
+        "under25": null,
+        "bttsYes": null,
+        "bttsNo": null,
+        "doubleChance1X": null,
+        "doubleChanceX2": null,
+        "doubleChance12": null,
+        "cornersOverUnder": null
+      },
+      "createdAt": "2026-11-29T12:46:42.825Z",
+      "updatedAt": "2026-12-07T10:58:10.552Z"
+    }
+  ],
+  "savedAnalyses": [
+    {
+      "id": "aa567794-a5bd-4061-8ffa-3ab026f3125c",
+      "season": "2026–2027",
+      "matchDate": "2026-12-12",
+      "homeTeam": "Ipswich Town",
+      "awayTeam": "Newcastle United",
+      "homeProfileSnapshot": {
+        "team": "Ipswich Town",
+        "sampleSize": 14,
+        "homeSampleSize": 6,
+        "awaySampleSize": 8,
+        "exactMatchRecord": {
+          "id": "formation_w15_ips_new_20261212",
+          "season": "2026–2027",
+          "team": "Ipswich Town",
+          "matchDate": "2026-12-12",
+          "opponent": "Newcastle United",
+          "homeAway": "Home",
+          "matchResult": "Upcoming",
+          "last5Matches": [
+            "L",
+            "W",
+            "D",
+            "L",
+            "D"
+          ],
+          "homeAwayPerformance": "Home",
+          "goalsScored": 1.33,
+          "goalsConceded": 1.5,
+          "pointsPerGame": 1.33,
+          "leaguePosition": 16,
+          "opponentStrength": "",
+          "xg": null,
+          "npXg": null,
+          "xgot": null,
+          "shots": null,
+          "shotsOnTarget": null,
+          "bigChancesCreated": null,
+          "bigChancesMissed": null,
+          "cornersFor": null,
+          "firstHalfGoals": null,
+          "secondHalfGoals": null,
+          "xga": null,
+          "xgotAgainst": null,
+          "shotsAgainst": null,
+          "shotsOnTargetAgainst": null,
+          "cleanSheets": null,
+          "failedToScore": null,
+          "cornersAgainst": null,
+          "firstHalfConceded": null,
+          "secondHalfConceded": null,
+          "gkSavePct": null,
+          "gkPsxgGa": null,
+          "defensiveErrors": null,
+          "xpts": null,
+          "cardsPerMatch": null,
+          "cardsAgainstPerMatch": null,
+          "bttsPct": null,
+          "over25Pct": null,
+          "ppda": null,
+          "opponentPpda": null,
+          "possessionPct": null,
+          "formation": "3-4-2-1",
+          "opponentFormation": "4-2-3-1",
+          "setPieceGoals": null,
+          "coachName": "Gary O'Neil",
+          "opponentCoachName": "Matthias Jaissle",
+          "headToHead": [],
+          "injuriesSuspensions": [
+            {
+              "id": "abs_w15_ips_palacios",
+              "playerName": "Exequiel Palacios",
+              "team": "Ipswich Town",
+              "status": "Injured",
+              "impactNote": "Hamstring"
+            },
+            {
+              "id": "abs_w15_ips_furlong",
+              "playerName": "Darnell Furlong",
+              "team": "Ipswich Town",
+              "status": "Doubtful",
+              "impactNote": "Knee"
+            },
+            {
+              "id": "abs_w15_new_jaouen",
+              "playerName": "Ewen Jaouen",
+              "team": "Newcastle United",
+              "status": "Injured",
+              "impactNote": "Hamstring"
+            }
+          ],
+          "suspendedPlayers": [
+            {
+              "id": "susp_w15_new_dedic",
+              "team": "Newcastle United",
+              "playerName": "Amar Dedić",
+              "reason": "Red card (2nd yellow)"
+            },
+            {
+              "id": "susp_w15_new_livramento",
+              "team": "Newcastle United",
+              "playerName": "Tino Livramento",
+              "reason": "Red card (2nd yellow)"
+            }
+          ],
+          "substitutions": [
+            {
+              "id": "sub_w15_ipswich_town_0",
+              "team": "Ipswich Town",
+              "playerName": "Alex Palmer",
+              "roleNote": "Bench (GK)"
+            },
+            {
+              "id": "sub_w15_ipswich_town_1",
+              "team": "Ipswich Town",
+              "playerName": "David Button",
+              "roleNote": "Bench (GK)"
+            },
+            {
+              "id": "sub_w15_ipswich_town_2",
+              "team": "Ipswich Town",
+              "playerName": "Kjell Scherpen",
+              "roleNote": "Bench (GK)"
+            },
+            {
+              "id": "sub_w15_ipswich_town_3",
+              "team": "Ipswich Town",
+              "playerName": "Darnell Furlong",
+              "roleNote": "Bench (DEF)"
+            },
+            {
+              "id": "sub_w15_ipswich_town_4",
+              "team": "Ipswich Town",
+              "playerName": "Cédric Kipré",
+              "roleNote": "Bench (DEF)"
+            },
+            {
+              "id": "sub_w15_ipswich_town_5",
+              "team": "Ipswich Town",
+              "playerName": "Azor Matusiwa",
+              "roleNote": "Bench (MID)"
+            },
+            {
+              "id": "sub_w15_ipswich_town_6",
+              "team": "Ipswich Town",
+              "playerName": "Jack Taylor",
+              "roleNote": "Bench (MID)"
+            },
+            {
+              "id": "sub_w15_ipswich_town_7",
+              "team": "Ipswich Town",
+              "playerName": "Kasey McAteer",
+              "roleNote": "Bench (MID)"
+            },
+            {
+              "id": "sub_w15_ipswich_town_8",
+              "team": "Ipswich Town",
+              "playerName": "Marcelino Núñez",
+              "roleNote": "Bench (MID)"
+            },
+            {
+              "id": "sub_w15_ipswich_town_9",
+              "team": "Ipswich Town",
+              "playerName": "Anis Mehmeti",
+              "roleNote": "Bench (MID)"
+            },
+            {
+              "id": "sub_w15_ipswich_town_10",
+              "team": "Ipswich Town",
+              "playerName": "Charlie Compton",
+              "roleNote": "Bench (MID)"
+            },
+            {
+              "id": "sub_w15_ipswich_town_11",
+              "team": "Ipswich Town",
+              "playerName": "Sindre Walle Egeli",
+              "roleNote": "Bench (FWD)"
+            },
+            {
+              "id": "sub_w15_ipswich_town_12",
+              "team": "Ipswich Town",
+              "playerName": "Zian Flemming",
+              "roleNote": "Bench (FWD)"
+            },
+            {
+              "id": "sub_w15_ipswich_town_13",
+              "team": "Ipswich Town",
+              "playerName": "Jaden Philogene",
+              "roleNote": "Bench (FWD)"
+            },
+            {
+              "id": "sub_w15_ipswich_town_14",
+              "team": "Ipswich Town",
+              "playerName": "Chuba Akpom",
+              "roleNote": "Bench (FWD)"
+            },
+            {
+              "id": "sub_w15_ipswich_town_15",
+              "team": "Ipswich Town",
+              "playerName": "Daizen Maeda",
+              "roleNote": "Bench (FWD)"
+            },
+            {
+              "id": "sub_w15_ipswich_town_16",
+              "team": "Ipswich Town",
+              "playerName": "Jack Clarke",
+              "roleNote": "Bench (FWD)"
+            },
+            {
+              "id": "sub_w15_newcastle_united_0",
+              "team": "Newcastle United",
+              "playerName": "Nick Pope",
+              "roleNote": "Bench (GK)"
+            },
+            {
+              "id": "sub_w15_newcastle_united_1",
+              "team": "Newcastle United",
+              "playerName": "Mark Gillespie",
+              "roleNote": "Bench (GK)"
+            },
+            {
+              "id": "sub_w15_newcastle_united_2",
+              "team": "Newcastle United",
+              "playerName": "Sven Botman",
+              "roleNote": "Bench (DEF)"
+            },
+            {
+              "id": "sub_w15_newcastle_united_3",
+              "team": "Newcastle United",
+              "playerName": "Miodrag Pivas",
+              "roleNote": "Bench (DEF)"
+            },
+            {
+              "id": "sub_w15_newcastle_united_4",
+              "team": "Newcastle United",
+              "playerName": "Nico González",
+              "roleNote": "Bench (MID)"
+            },
+            {
+              "id": "sub_w15_newcastle_united_5",
+              "team": "Newcastle United",
+              "playerName": "Aladji Bamba",
+              "roleNote": "Bench (MID)"
+            },
+            {
+              "id": "sub_w15_newcastle_united_6",
+              "team": "Newcastle United",
+              "playerName": "Sean Steur",
+              "roleNote": "Bench (MID)"
+            },
+            {
+              "id": "sub_w15_newcastle_united_7",
+              "team": "Newcastle United",
+              "playerName": "Jacob Murphy",
+              "roleNote": "Bench (MID)"
+            },
+            {
+              "id": "sub_w15_newcastle_united_8",
+              "team": "Newcastle United",
+              "playerName": "Joelinton",
+              "roleNote": "Bench (FWD)"
+            },
+            {
+              "id": "sub_w15_newcastle_united_9",
+              "team": "Newcastle United",
+              "playerName": "Yoane Wissa",
+              "roleNote": "Bench (FWD)"
+            },
+            {
+              "id": "sub_w15_newcastle_united_10",
+              "team": "Newcastle United",
+              "playerName": "Bazoumana Touré",
+              "roleNote": "Bench (FWD)"
+            },
+            {
+              "id": "sub_w15_newcastle_united_11",
+              "team": "Newcastle United",
+              "playerName": "Matias Fernandez-Pardo",
+              "roleNote": "Bench (FWD)"
+            }
+          ],
+          "confirmedStartingXI": {
+            "homePlayers": [
+              "Christian Walton",
+              "Jacob Greaves",
+              "Dara O'Shea",
+              "Issa Diop",
+              "Leif Davis",
+              "Florentino Luís",
+              "Saša Lukić",
+              "Abdoul Ouattara",
+              "Julio Enciso",
+              "Abdul Fatawu Issahaku",
+              "Emersonn Correia da Silva"
+            ],
+            "awayPlayers": [
+              "Lukáš Horníček",
+              "Lewis Hall",
+              "Malick Thiaw",
+              "Fabian Schär",
+              "Dan Burn",
+              "Jacob Ramsey",
+              "Lewis Miley",
+              "Harvey Barnes",
+              "Joe Willock",
+              "Anthony Elanga",
+              "William Osula"
+            ]
+          },
+          "restDays": null,
+          "fixtureCongestion": [],
+          "referee": "",
+          "weather": "",
+          "motivation": "",
+          "marketOdds": {
+            "homeWin": null,
+            "draw": null,
+            "awayWin": null,
+            "over25": null,
+            "under25": null,
+            "bttsYes": null,
+            "bttsNo": null,
+            "doubleChance1X": null,
+            "doubleChanceX2": null,
+            "doubleChance12": null,
+            "cornersOverUnder": null
+          },
+          "createdAt": "2026-12-07T14:08:19.746Z",
+          "updatedAt": "2026-12-07T14:20:25.870Z"
+        },
+        "latestRecord": {
+          "id": "formation_w15_ips_new_20261212",
+          "season": "2026–2027",
+          "team": "Ipswich Town",
+          "matchDate": "2026-12-12",
+          "opponent": "Newcastle United",
+          "homeAway": "Home",
+          "matchResult": "Upcoming",
+          "last5Matches": [
+            "L",
+            "W",
+            "D",
+            "L",
+            "D"
+          ],
+          "homeAwayPerformance": "Home",
+          "goalsScored": 1.33,
+          "goalsConceded": 1.5,
+          "pointsPerGame": 1.33,
+          "leaguePosition": 16,
+          "opponentStrength": "",
+          "xg": null,
+          "npXg": null,
+          "xgot": null,
+          "shots": null,
+          "shotsOnTarget": null,
+          "bigChancesCreated": null,
+          "bigChancesMissed": null,
+          "cornersFor": null,
+          "firstHalfGoals": null,
+          "secondHalfGoals": null,
+          "xga": null,
+          "xgotAgainst": null,
+          "shotsAgainst": null,
+          "shotsOnTargetAgainst": null,
+          "cleanSheets": null,
+          "failedToScore": null,
+          "cornersAgainst": null,
+          "firstHalfConceded": null,
+          "secondHalfConceded": null,
+          "gkSavePct": null,
+          "gkPsxgGa": null,
+          "defensiveErrors": null,
+          "xpts": null,
+          "cardsPerMatch": null,
+          "cardsAgainstPerMatch": null,
+          "bttsPct": null,
+          "over25Pct": null,
+          "ppda": null,
+          "opponentPpda": null,
+          "possessionPct": null,
+          "formation": "3-4-2-1",
+          "opponentFormation": "4-2-3-1",
+          "setPieceGoals": null,
+          "coachName": "Gary O'Neil",
+          "opponentCoachName": "Matthias Jaissle",
+          "headToHead": [],
+          "injuriesSuspensions": [
+            {
+              "id": "abs_w15_ips_palacios",
+              "playerName": "Exequiel Palacios",
+              "team": "Ipswich Town",
+              "status": "Injured",
+              "impactNote": "Hamstring"
+            },
+            {
+              "id": "abs_w15_ips_furlong",
+              "playerName": "Darnell Furlong",
+              "team": "Ipswich Town",
+              "status": "Doubtful",
+              "impactNote": "Knee"
+            },
+            {
+              "id": "abs_w15_new_jaouen",
+              "playerName": "Ewen Jaouen",
+              "team": "Newcastle United",
+              "status": "Injured",
+              "impactNote": "Hamstring"
+            }
+          ],
+          "suspendedPlayers": [
+            {
+              "id": "susp_w15_new_dedic",
+              "team": "Newcastle United",
+              "playerName": "Amar Dedić",
+              "reason": "Red card (2nd yellow)"
+            },
+            {
+              "id": "susp_w15_new_livramento",
+              "team": "Newcastle United",
+              "playerName": "Tino Livramento",
+              "reason": "Red card (2nd yellow)"
+            }
+          ],
+          "substitutions": [
+            {
+              "id": "sub_w15_ipswich_town_0",
+              "team": "Ipswich Town",
+              "playerName": "Alex Palmer",
+              "roleNote": "Bench (GK)"
+            },
+            {
+              "id": "sub_w15_ipswich_town_1",
+              "team": "Ipswich Town",
+              "playerName": "David Button",
+              "roleNote": "Bench (GK)"
+            },
+            {
+              "id": "sub_w15_ipswich_town_2",
+              "team": "Ipswich Town",
+              "playerName": "Kjell Scherpen",
+              "roleNote": "Bench (GK)"
+            },
+            {
+              "id": "sub_w15_ipswich_town_3",
+              "team": "Ipswich Town",
+              "playerName": "Darnell Furlong",
+              "roleNote": "Bench (DEF)"
+            },
+            {
+              "id": "sub_w15_ipswich_town_4",
+              "team": "Ipswich Town",
+              "playerName": "Cédric Kipré",
+              "roleNote": "Bench (DEF)"
+            },
+            {
+              "id": "sub_w15_ipswich_town_5",
+              "team": "Ipswich Town",
+              "playerName": "Azor Matusiwa",
+              "roleNote": "Bench (MID)"
+            },
+            {
+              "id": "sub_w15_ipswich_town_6",
+              "team": "Ipswich Town",
+              "playerName": "Jack Taylor",
+              "roleNote": "Bench (MID)"
+            },
+            {
+              "id": "sub_w15_ipswich_town_7",
+              "team": "Ipswich Town",
+              "playerName": "Kasey McAteer",
+              "roleNote": "Bench (MID)"
+            },
+            {
+              "id": "sub_w15_ipswich_town_8",
+              "team": "Ipswich Town",
+              "playerName": "Marcelino Núñez",
+              "roleNote": "Bench (MID)"
+            },
+            {
+              "id": "sub_w15_ipswich_town_9",
+              "team": "Ipswich Town",
+              "playerName": "Anis Mehmeti",
+              "roleNote": "Bench (MID)"
+            },
+            {
+              "id": "sub_w15_ipswich_town_10",
+              "team": "Ipswich Town",
+              "playerName": "Charlie Compton",
+              "roleNote": "Bench (MID)"
+            },
+            {
+              "id": "sub_w15_ipswich_town_11",
+              "team": "Ipswich Town",
+              "playerName": "Sindre Walle Egeli",
+              "roleNote": "Bench (FWD)"
+            },
+            {
+              "id": "sub_w15_ipswich_town_12",
+              "team": "Ipswich Town",
+              "playerName": "Zian Flemming",
+              "roleNote": "Bench (FWD)"
+            },
+            {
+              "id": "sub_w15_ipswich_town_13",
+              "team": "Ipswich Town",
+              "playerName": "Jaden Philogene",
+              "roleNote": "Bench (FWD)"
+            },
+            {
+              "id": "sub_w15_ipswich_town_14",
+              "team": "Ipswich Town",
+              "playerName": "Chuba Akpom",
+              "roleNote": "Bench (FWD)"
+            },
+            {
+              "id": "sub_w15_ipswich_town_15",
+              "team": "Ipswich Town",
+              "playerName": "Daizen Maeda",
+              "roleNote": "Bench (FWD)"
+            },
+            {
+              "id": "sub_w15_ipswich_town_16",
+              "team": "Ipswich Town",
+              "playerName": "Jack Clarke",
+              "roleNote": "Bench (FWD)"
+            },
+            {
+              "id": "sub_w15_newcastle_united_0",
+              "team": "Newcastle United",
+              "playerName": "Nick Pope",
+              "roleNote": "Bench (GK)"
+            },
+            {
+              "id": "sub_w15_newcastle_united_1",
+              "team": "Newcastle United",
+              "playerName": "Mark Gillespie",
+              "roleNote": "Bench (GK)"
+            },
+            {
+              "id": "sub_w15_newcastle_united_2",
+              "team": "Newcastle United",
+              "playerName": "Sven Botman",
+              "roleNote": "Bench (DEF)"
+            },
+            {
+              "id": "sub_w15_newcastle_united_3",
+              "team": "Newcastle United",
+              "playerName": "Miodrag Pivas",
+              "roleNote": "Bench (DEF)"
+            },
+            {
+              "id": "sub_w15_newcastle_united_4",
+              "team": "Newcastle United",
+              "playerName": "Nico González",
+              "roleNote": "Bench (MID)"
+            },
+            {
+              "id": "sub_w15_newcastle_united_5",
+              "team": "Newcastle United",
+              "playerName": "Aladji Bamba",
+              "roleNote": "Bench (MID)"
+            },
+            {
+              "id": "sub_w15_newcastle_united_6",
+              "team": "Newcastle United",
+              "playerName": "Sean Steur",
+              "roleNote": "Bench (MID)"
+            },
+            {
+              "id": "sub_w15_newcastle_united_7",
+              "team": "Newcastle United",
+              "playerName": "Jacob Murphy",
+              "roleNote": "Bench (MID)"
+            },
+            {
+              "id": "sub_w15_newcastle_united_8",
+              "team": "Newcastle United",
+              "playerName": "Joelinton",
+              "roleNote": "Bench (FWD)"
+            },
+            {
+              "id": "sub_w15_newcastle_united_9",
+              "team": "Newcastle United",
+              "playerName": "Yoane Wissa",
+              "roleNote": "Bench (FWD)"
+            },
+            {
+              "id": "sub_w15_newcastle_united_10",
+              "team": "Newcastle United",
+              "playerName": "Bazoumana Touré",
+              "roleNote": "Bench (FWD)"
+            },
+            {
+              "id": "sub_w15_newcastle_united_11",
+              "team": "Newcastle United",
+              "playerName": "Matias Fernandez-Pardo",
+              "roleNote": "Bench (FWD)"
+            }
+          ],
+          "confirmedStartingXI": {
+            "homePlayers": [
+              "Christian Walton",
+              "Jacob Greaves",
+              "Dara O'Shea",
+              "Issa Diop",
+              "Leif Davis",
+              "Florentino Luís",
+              "Saša Lukić",
+              "Abdoul Ouattara",
+              "Julio Enciso",
+              "Abdul Fatawu Issahaku",
+              "Emersonn Correia da Silva"
+            ],
+            "awayPlayers": [
+              "Lukáš Horníček",
+              "Lewis Hall",
+              "Malick Thiaw",
+              "Fabian Schär",
+              "Dan Burn",
+              "Jacob Ramsey",
+              "Lewis Miley",
+              "Harvey Barnes",
+              "Joe Willock",
+              "Anthony Elanga",
+              "William Osula"
+            ]
+          },
+          "restDays": null,
+          "fixtureCongestion": [],
+          "referee": "",
+          "weather": "",
+          "motivation": "",
+          "marketOdds": {
+            "homeWin": null,
+            "draw": null,
+            "awayWin": null,
+            "over25": null,
+            "under25": null,
+            "bttsYes": null,
+            "bttsNo": null,
+            "doubleChance1X": null,
+            "doubleChanceX2": null,
+            "doubleChance12": null,
+            "cornersOverUnder": null
+          },
+          "createdAt": "2026-12-07T14:08:19.746Z",
+          "updatedAt": "2026-12-07T14:20:25.870Z"
+        },
+        "last5Matches": [
+          "L",
+          "W",
+          "D",
+          "L",
+          "D"
+        ],
+        "homeAwayPerformance": "Home",
+        "goalsScored": 1.33,
+        "goalsConceded": 1.5,
+        "goalsScoredVenue": 1.33,
+        "goalsConcededVenue": 1.5,
+        "pointsPerGame": 1.33,
+        "leaguePosition": 16,
+        "opponentStrength": "Average",
+        "xg": 1.24,
+        "npXg": 1.13,
+        "xgVenue": 1.24,
+        "xgot": 1.52,
+        "shots": 10.9,
+        "shotsOnTarget": 3.6,
+        "bigChancesCreated": 1.86,
+        "bigChancesMissed": 0.93,
+        "cornersFor": 3.4,
+        "firstHalfGoals": null,
+        "secondHalfGoals": null,
+        "xga": 1.97,
+        "xgd": -0.73,
+        "xgaVenue": 1.97,
+        "xgotAgainst": 1.75,
+        "shotsAgainst": 16,
+        "shotsOnTargetAgainst": 5.6,
+        "cleanSheets": 0,
+        "failedToScore": 4,
+        "cornersAgainst": 5.2,
+        "firstHalfConceded": null,
+        "secondHalfConceded": null,
+        "gkSavePct": 64.6,
+        "gkPsxgGa": -0.25,
+        "defensiveErrors": null,
+        "xpts": 13,
+        "cardsPerMatch": null,
+        "cardsAgainstPerMatch": null,
+        "bttsPct": 71.4,
+        "over25Pct": 64.3,
+        "ppda": 19.6,
+        "ppdaHigherIsBetter": true,
+        "opponentPpda": null,
+        "possessionPct": 45.5,
+        "formation": "3-4-2-1",
+        "setPieceGoals": 2,
+        "coachName": "Gary O'Neil",
+        "headToHead": [],
+        "injuriesSuspensions": [
+          {
+            "id": "abs_w15_ips_palacios",
+            "playerName": "Exequiel Palacios",
+            "team": "Ipswich Town",
+            "status": "Injured",
+            "impactNote": "Hamstring"
+          },
+          {
+            "id": "abs_w15_ips_furlong",
+            "playerName": "Darnell Furlong",
+            "team": "Ipswich Town",
+            "status": "Doubtful",
+            "impactNote": "Knee"
+          }
+        ],
+        "suspendedPlayers": [],
+        "substitutions": [
+          {
+            "id": "sub_w15_ipswich_town_0",
+            "team": "Ipswich Town",
+            "playerName": "Alex Palmer",
+            "roleNote": "Bench (GK)"
+          },
+          {
+            "id": "sub_w15_ipswich_town_1",
+            "team": "Ipswich Town",
+            "playerName": "David Button",
+            "roleNote": "Bench (GK)"
+          },
+          {
+            "id": "sub_w15_ipswich_town_2",
+            "team": "Ipswich Town",
+            "playerName": "Kjell Scherpen",
+            "roleNote": "Bench (GK)"
+          },
+          {
+            "id": "sub_w15_ipswich_town_3",
+            "team": "Ipswich Town",
+            "playerName": "Darnell Furlong",
+            "roleNote": "Bench (DEF)"
+          },
+          {
+            "id": "sub_w15_ipswich_town_4",
+            "team": "Ipswich Town",
+            "playerName": "Cédric Kipré",
+            "roleNote": "Bench (DEF)"
+          },
+          {
+            "id": "sub_w15_ipswich_town_5",
+            "team": "Ipswich Town",
+            "playerName": "Azor Matusiwa",
+            "roleNote": "Bench (MID)"
+          },
+          {
+            "id": "sub_w15_ipswich_town_6",
+            "team": "Ipswich Town",
+            "playerName": "Jack Taylor",
+            "roleNote": "Bench (MID)"
+          },
+          {
+            "id": "sub_w15_ipswich_town_7",
+            "team": "Ipswich Town",
+            "playerName": "Kasey McAteer",
+            "roleNote": "Bench (MID)"
+          },
+          {
+            "id": "sub_w15_ipswich_town_8",
+            "team": "Ipswich Town",
+            "playerName": "Marcelino Núñez",
+            "roleNote": "Bench (MID)"
+          },
+          {
+            "id": "sub_w15_ipswich_town_9",
+            "team": "Ipswich Town",
+            "playerName": "Anis Mehmeti",
+            "roleNote": "Bench (MID)"
+          },
+          {
+            "id": "sub_w15_ipswich_town_10",
+            "team": "Ipswich Town",
+            "playerName": "Charlie Compton",
+            "roleNote": "Bench (MID)"
+          },
+          {
+            "id": "sub_w15_ipswich_town_11",
+            "team": "Ipswich Town",
+            "playerName": "Sindre Walle Egeli",
+            "roleNote": "Bench (FWD)"
+          },
+          {
+            "id": "sub_w15_ipswich_town_12",
+            "team": "Ipswich Town",
+            "playerName": "Zian Flemming",
+            "roleNote": "Bench (FWD)"
+          },
+          {
+            "id": "sub_w15_ipswich_town_13",
+            "team": "Ipswich Town",
+            "playerName": "Jaden Philogene",
+            "roleNote": "Bench (FWD)"
+          },
+          {
+            "id": "sub_w15_ipswich_town_14",
+            "team": "Ipswich Town",
+            "playerName": "Chuba Akpom",
+            "roleNote": "Bench (FWD)"
+          },
+          {
+            "id": "sub_w15_ipswich_town_15",
+            "team": "Ipswich Town",
+            "playerName": "Daizen Maeda",
+            "roleNote": "Bench (FWD)"
+          },
+          {
+            "id": "sub_w15_ipswich_town_16",
+            "team": "Ipswich Town",
+            "playerName": "Jack Clarke",
+            "roleNote": "Bench (FWD)"
+          }
+        ],
+        "confirmedStartingXI": {
+          "homePlayers": [
+            "Christian Walton",
+            "Jacob Greaves",
+            "Dara O'Shea",
+            "Issa Diop",
+            "Leif Davis",
+            "Florentino Luís",
+            "Saša Lukić",
+            "Abdoul Ouattara",
+            "Julio Enciso",
+            "Abdul Fatawu Issahaku",
+            "Emersonn Correia da Silva"
+          ],
+          "awayPlayers": [
+            "Lukáš Horníček",
+            "Lewis Hall",
+            "Malick Thiaw",
+            "Fabian Schär",
+            "Dan Burn",
+            "Jacob Ramsey",
+            "Lewis Miley",
+            "Harvey Barnes",
+            "Joe Willock",
+            "Anthony Elanga",
+            "William Osula"
+          ]
+        },
+        "restDays": 7,
+        "fixtureCongestion": [],
+        "referee": null,
+        "weather": null,
+        "motivation": null,
+        "marketOdds": null,
+        "completenessPct": 100,
+        "populatedFieldsCount": 27,
+        "totalTrackedFields": 27
+      },
+      "awayProfileSnapshot": {
+        "team": "Newcastle United",
+        "sampleSize": 14,
+        "homeSampleSize": 8,
+        "awaySampleSize": 6,
+        "exactMatchRecord": null,
+        "latestRecord": {
+          "id": "c4e00d29-4113-4d0e-939d-ef8b97830524",
+          "season": "2026–2027",
+          "team": "Newcastle United",
+          "matchDate": "2026-11-29",
+          "opponent": "",
+          "homeAway": "Home",
+          "matchResult": "Upcoming",
+          "last5Matches": [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "homeAwayPerformance": "Home",
+          "goalsScored": null,
+          "goalsConceded": null,
+          "pointsPerGame": null,
+          "leaguePosition": null,
+          "opponentStrength": "",
+          "xg": 1.41,
+          "npXg": 1.3,
+          "xgot": 1.03,
+          "shots": 12.3,
+          "shotsOnTarget": 3.4,
+          "bigChancesCreated": 2.14,
+          "bigChancesMissed": 1.5,
+          "cornersFor": 5.3,
+          "firstHalfGoals": null,
+          "secondHalfGoals": null,
+          "xga": 1.6,
+          "xgotAgainst": 1.67,
+          "shotsAgainst": 16.2,
+          "shotsOnTargetAgainst": 5,
+          "cleanSheets": null,
+          "failedToScore": null,
+          "cornersAgainst": 4.4,
+          "firstHalfConceded": null,
+          "secondHalfConceded": null,
+          "gkSavePct": 71.4,
+          "gkPsxgGa": 0.03,
+          "defensiveErrors": null,
+          "xpts": 16,
+          "cardsPerMatch": null,
+          "cardsAgainstPerMatch": null,
+          "bttsPct": null,
+          "over25Pct": null,
+          "ppda": 46.1,
+          "opponentPpda": null,
+          "possessionPct": 48.6,
+          "formation": "",
+          "opponentFormation": "",
+          "setPieceGoals": 3,
+          "coachName": "",
+          "opponentCoachName": "",
+          "headToHead": [],
+          "injuriesSuspensions": [],
+          "suspendedPlayers": [],
+          "substitutions": [],
+          "confirmedStartingXI": {
+            "homePlayers": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "awayPlayers": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          },
+          "restDays": 6,
+          "fixtureCongestion": [],
+          "referee": "",
+          "weather": "",
+          "motivation": "",
+          "marketOdds": {
+            "homeWin": null,
+            "draw": null,
+            "awayWin": null,
+            "over25": null,
+            "under25": null,
+            "bttsYes": null,
+            "bttsNo": null,
+            "doubleChance1X": null,
+            "doubleChanceX2": null,
+            "doubleChance12": null,
+            "cornersOverUnder": null
+          },
+          "createdAt": "2026-11-29T12:46:42.825Z",
+          "updatedAt": "2026-12-07T11:02:57.178Z"
+        },
+        "last5Matches": [
+          "D",
+          "D",
+          "W",
+          "W",
+          "L"
+        ],
+        "homeAwayPerformance": "Home",
+        "goalsScored": 1.29,
+        "goalsConceded": 1.43,
+        "goalsScoredVenue": 1.33,
+        "goalsConcededVenue": 1.5,
+        "pointsPerGame": 1.36,
+        "leaguePosition": 12,
+        "opponentStrength": "Weak",
+        "xg": 1.41,
+        "npXg": 1.3,
+        "xgVenue": null,
+        "xgot": 1.03,
+        "shots": 12.3,
+        "shotsOnTarget": 3.4,
+        "bigChancesCreated": 2.14,
+        "bigChancesMissed": 1.5,
+        "cornersFor": 5.3,
+        "firstHalfGoals": null,
+        "secondHalfGoals": null,
+        "xga": 1.6,
+        "xgd": -0.19,
+        "xgaVenue": null,
+        "xgotAgainst": 1.67,
+        "shotsAgainst": 16.2,
+        "shotsOnTargetAgainst": 5,
+        "cleanSheets": 3,
+        "failedToScore": 3,
+        "cornersAgainst": 4.4,
+        "firstHalfConceded": null,
+        "secondHalfConceded": null,
+        "gkSavePct": 71.4,
+        "gkPsxgGa": 0.03,
+        "defensiveErrors": null,
+        "xpts": 16,
+        "cardsPerMatch": null,
+        "cardsAgainstPerMatch": null,
+        "bttsPct": 57.1,
+        "over25Pct": 50,
+        "ppda": 46.1,
+        "ppdaHigherIsBetter": true,
+        "opponentPpda": null,
+        "possessionPct": 48.6,
+        "formation": "4-2-3-1",
+        "setPieceGoals": 3,
+        "coachName": "Matthias Jaissle",
+        "headToHead": [],
+        "injuriesSuspensions": [
+          {
+            "id": "abs_w15_new_jaouen",
+            "playerName": "Ewen Jaouen",
+            "team": "Newcastle United",
+            "status": "Injured",
+            "impactNote": "Hamstring"
+          }
+        ],
+        "suspendedPlayers": [
+          {
+            "id": "susp_w15_new_dedic",
+            "team": "Newcastle United",
+            "playerName": "Amar Dedić",
+            "reason": "Red card (2nd yellow)"
+          },
+          {
+            "id": "susp_w15_new_livramento",
+            "team": "Newcastle United",
+            "playerName": "Tino Livramento",
+            "reason": "Red card (2nd yellow)"
+          }
+        ],
+        "substitutions": [
+          {
+            "id": "sub_w15_newcastle_united_0",
+            "team": "Newcastle United",
+            "playerName": "Nick Pope",
+            "roleNote": "Bench (GK)"
+          },
+          {
+            "id": "sub_w15_newcastle_united_1",
+            "team": "Newcastle United",
+            "playerName": "Mark Gillespie",
+            "roleNote": "Bench (GK)"
+          },
+          {
+            "id": "sub_w15_newcastle_united_2",
+            "team": "Newcastle United",
+            "playerName": "Sven Botman",
+            "roleNote": "Bench (DEF)"
+          },
+          {
+            "id": "sub_w15_newcastle_united_3",
+            "team": "Newcastle United",
+            "playerName": "Miodrag Pivas",
+            "roleNote": "Bench (DEF)"
+          },
+          {
+            "id": "sub_w15_newcastle_united_4",
+            "team": "Newcastle United",
+            "playerName": "Nico González",
+            "roleNote": "Bench (MID)"
+          },
+          {
+            "id": "sub_w15_newcastle_united_5",
+            "team": "Newcastle United",
+            "playerName": "Aladji Bamba",
+            "roleNote": "Bench (MID)"
+          },
+          {
+            "id": "sub_w15_newcastle_united_6",
+            "team": "Newcastle United",
+            "playerName": "Sean Steur",
+            "roleNote": "Bench (MID)"
+          },
+          {
+            "id": "sub_w15_newcastle_united_7",
+            "team": "Newcastle United",
+            "playerName": "Jacob Murphy",
+            "roleNote": "Bench (MID)"
+          },
+          {
+            "id": "sub_w15_newcastle_united_8",
+            "team": "Newcastle United",
+            "playerName": "Joelinton",
+            "roleNote": "Bench (FWD)"
+          },
+          {
+            "id": "sub_w15_newcastle_united_9",
+            "team": "Newcastle United",
+            "playerName": "Yoane Wissa",
+            "roleNote": "Bench (FWD)"
+          },
+          {
+            "id": "sub_w15_newcastle_united_10",
+            "team": "Newcastle United",
+            "playerName": "Bazoumana Touré",
+            "roleNote": "Bench (FWD)"
+          },
+          {
+            "id": "sub_w15_newcastle_united_11",
+            "team": "Newcastle United",
+            "playerName": "Matias Fernandez-Pardo",
+            "roleNote": "Bench (FWD)"
+          }
+        ],
+        "confirmedStartingXI": {
+          "homePlayers": [
+            "Christian Walton",
+            "Jacob Greaves",
+            "Dara O'Shea",
+            "Issa Diop",
+            "Leif Davis",
+            "Florentino Luís",
+            "Saša Lukić",
+            "Abdoul Ouattara",
+            "Julio Enciso",
+            "Abdul Fatawu Issahaku",
+            "Emersonn Correia da Silva"
+          ],
+          "awayPlayers": [
+            "Lukáš Horníček",
+            "Lewis Hall",
+            "Malick Thiaw",
+            "Fabian Schär",
+            "Dan Burn",
+            "Jacob Ramsey",
+            "Lewis Miley",
+            "Harvey Barnes",
+            "Joe Willock",
+            "Anthony Elanga",
+            "William Osula"
+          ]
+        },
+        "restDays": 6,
+        "fixtureCongestion": [],
+        "referee": null,
+        "weather": null,
+        "motivation": null,
+        "marketOdds": null,
+        "completenessPct": 100,
+        "populatedFieldsCount": 27,
+        "totalTrackedFields": 27
+      },
+      "prediction": {
+        "available": true,
+        "limitedReasons": [],
+        "smallSampleWarning": false,
+        "homeExpectedGoals": 1.39,
+        "awayExpectedGoals": 1.6,
+        "totalExpectedGoals": 2.99,
+        "homeWinProb": 33.3,
+        "drawProb": 24.2,
+        "awayWinProb": 42.5,
+        "doubleChance1X": 57.5,
+        "doubleChanceX2": 66.7,
+        "doubleChance12": 75.8,
+        "over05Prob": 95,
+        "over15Prob": 79.9,
+        "over25Prob": 57.4,
+        "over35Prob": 35,
+        "under15Prob": 20.1,
+        "under25Prob": 42.6,
+        "under35Prob": 65,
+        "bttsYesProb": 60.6,
+        "bttsNoProb": 39.4,
+        "htAvailable": false,
+        "htHomeWinProb": null,
+        "htDrawProb": null,
+        "htAwayWinProb": null,
+        "htOver05Prob": null,
+        "htOver15Prob": null,
+        "cornersAvailable": true,
+        "expectedHomeCorners": 3.9,
+        "expectedAwayCorners": 5.25,
+        "expectedTotalCorners": 9.15,
+        "cornersOver95Prob": 43.2,
+        "cornersUnder95Prob": 56.8,
+        "cardsAvailable": false,
+        "expectedHomeCards": null,
+        "expectedAwayCards": null,
+        "expectedTotalCards": null,
+        "cardsOver35Prob": null,
+        "cardsUnder45Prob": null,
+        "homeToScoreProb": 75.1,
+        "awayToScoreProb": 79.8,
+        "homeCleanSheetProb": 20.2,
+        "awayCleanSheetProb": 24.9,
+        "dnbHomeProb": 43.9,
+        "dnbAwayProb": 56.1,
+        "topScorelines": [
+          {
+            "homeGoals": 1,
+            "awayGoals": 1,
+            "probability": 11.2
+          },
+          {
+            "homeGoals": 1,
+            "awayGoals": 2,
+            "probability": 8.9
+          },
+          {
+            "homeGoals": 0,
+            "awayGoals": 1,
+            "probability": 8
+          },
+          {
+            "homeGoals": 2,
+            "awayGoals": 1,
+            "probability": 7.8
+          },
+          {
+            "homeGoals": 1,
+            "awayGoals": 0,
+            "probability": 7
+          }
+        ],
+        "predictedResult": "Away Win",
+        "confidence": "High",
+        "confidenceScore": 92,
+        "confidenceBreakdown": {
+          "dataCompleteness": 100,
+          "sampleAdequacy": 100,
+          "statisticalConsistency": 82,
+          "evidenceStrength": 73
+        }
+      },
+      "findings": {
+        "strongerTeam": "Newcastle United projects as the stronger side (42.5% win probability, 1.6 xG projected).",
+        "weakerTeam": "Ipswich Town projects as the underdog (33.3% win probability).",
+        "attackingAdvantage": "Attacking output is similar (Ipswich Town 1.24 vs Newcastle United 1.41 xG). NP-xG: 1.13 vs 1.30. Shots: 10.9 vs 12.3. SOT: 3.6 (33%) vs 3.4 (28%). xGOT: 1.52 vs 1.03. Big chances created: 1.9 vs 2.1. Big chances missed: 0.9 vs 1.5.",
+        "defensiveAdvantage": "Newcastle United is stronger defensively (1.60 vs 1.97 xGA). SOTA: 5.6 vs 5.0. GK Save %: 64.6% vs 71.4%. GK PSxG-GA: Ipswich Town -0.25 vs Newcastle United +0.03. Failed to score: 4 vs 3 matches.",
+        "tacticalAdvantage": "Newcastle United presses more aggressively (PPDA 46.1 vs 19.6). Possession share: Ipswich Town 45.5% vs Newcastle United 48.6%. Formations: 3-4-2-1 vs 4-2-3-1. Set-piece threat: 2 vs 3 goals.",
+        "formAdvantage": "Newcastle United holds the recent form advantage (8 pts vs 5 pts in last 5).",
+        "homeAdvantage": "Venue-adjusted goal differentials are balanced (Home -0.17 vs Away -0.17).",
+        "importantMissingPlayers": [
+          "Ipswich Town: Exequiel Palacios — Injured (Hamstring)",
+          "Ipswich Town: Darnell Furlong — Doubtful (Knee)",
+          "Newcastle United: Ewen Jaouen — Injured (Hamstring)",
+          "Newcastle United: Amar Dedić — Suspended (Red card (2nd yellow))",
+          "Newcastle United: Tino Livramento — Suspended (Red card (2nd yellow))"
+        ],
+        "potentialRisks": [
+          "Key availability concern: Ipswich Town: Exequiel Palacios (Injured).",
+          "Key availability concern: Newcastle United: Ewen Jaouen (Injured).",
+          "Suspended player: Newcastle United: Amar Dedić (Red card (2nd yellow)).",
+          "Suspended player: Newcastle United: Tino Livramento (Red card (2nd yellow))."
+        ],
+        "statisticalContradictions": [
+          "Ipswich Town shows strong shot placement (xGOT 1.52 > xG 1.24), boosting finishing efficiency.",
+          "Ipswich Town is outperforming xPTS (18.6 vs 13.0 xPTS), indicating regression risk.",
+          "Newcastle United generates chances with weak shot quality (xGOT 1.03 vs xG 1.41).",
+          "Newcastle United wastes a high share of big chances (1.5 missed vs 2.1 created)."
+        ],
+        "missingInformation": [],
+        "categorySummaries": [
+          {
+            "category": "Recent Form",
+            "assessment": "Newcastle United holds the recent form advantage (8 pts vs 5 pts in last 5).",
+            "edge": "Away"
+          },
+          {
+            "category": "Home & Away Split",
+            "assessment": "Venue-adjusted goal differentials are balanced (Home -0.17 vs Away -0.17).",
+            "edge": "Balanced"
+          },
+          {
+            "category": "Attack & Shot Quality",
+            "assessment": "Attacking output is similar (Ipswich Town 1.24 vs Newcastle United 1.41 xG). NP-xG: 1.13 vs 1.30. Shots: 10.9 vs 12.3. SOT: 3.6 (33%) vs 3.4 (28%). xGOT: 1.52 vs 1.03. Big chances created: 1.9 vs 2.1. Big chances missed: 0.9 vs 1.5.",
+            "edge": "Balanced"
+          },
+          {
+            "category": "Defense & Goalkeeping",
+            "assessment": "Newcastle United is stronger defensively (1.60 vs 1.97 xGA). SOTA: 5.6 vs 5.0. GK Save %: 64.6% vs 71.4%. GK PSxG-GA: Ipswich Town -0.25 vs Newcastle United +0.03. Failed to score: 4 vs 3 matches.",
+            "edge": "Away"
+          },
+          {
+            "category": "Tactical Matchup",
+            "assessment": "Newcastle United presses more aggressively (PPDA 46.1 vs 19.6). Possession share: Ipswich Town 45.5% vs Newcastle United 48.6%. Formations: 3-4-2-1 vs 4-2-3-1. Set-piece threat: 2 vs 3 goals.",
+            "edge": "Away"
+          }
+        ]
+      },
+      "markets": [
+        {
+          "group": "Match Result",
+          "market": "Ipswich Town Win (Home)",
+          "probability": 33.3,
+          "supportingStats": [
+            "Projected xG: 1.39 vs 1.6",
+            "xG: Ipswich Town 1.24 vs Newcastle United 1.41",
+            "Goals/M: 1.33 vs 1.29"
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged."
+          ],
+          "dataCompleteness": 100,
+          "confidence": "High",
+          "note": "Derived from Poisson score matrix using entered rates."
+        },
+        {
+          "group": "Match Result",
+          "market": "Draw",
+          "probability": 24.2,
+          "supportingStats": [
+            "Projected Total xG: 2.99",
+            "xG: Ipswich Town 1.24 vs Newcastle United 1.41",
+            "Goals/M: 1.33 vs 1.29"
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged.",
+            "Single goal swing strongly impacts draw outcomes."
+          ],
+          "dataCompleteness": 100,
+          "confidence": "High",
+          "note": "Derived from Poisson score matrix equal-goal outcomes."
+        },
+        {
+          "group": "Match Result",
+          "market": "Newcastle United Win (Away)",
+          "probability": 42.5,
+          "supportingStats": [
+            "Projected xG: 1.6 vs 1.39",
+            "xG: Ipswich Town 1.24 vs Newcastle United 1.41",
+            "Goals/M: 1.33 vs 1.29"
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged.",
+            "Away travel and home venue advantage variance."
+          ],
+          "dataCompleteness": 100,
+          "confidence": "High",
+          "note": "Derived from Poisson score matrix using entered rates."
+        },
+        {
+          "group": "Double Chance",
+          "market": "1X (Ipswich Town or Draw)",
+          "probability": 57.5,
+          "supportingStats": [
+            "Home 33.3% + Draw 24.2%"
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged."
+          ],
+          "dataCompleteness": 100,
+          "confidence": "High",
+          "note": "Combined non-loss probability for Home side."
+        },
+        {
+          "group": "Double Chance",
+          "market": "X2 (Draw or Newcastle United)",
+          "probability": 66.7,
+          "supportingStats": [
+            "Away 42.5% + Draw 24.2%"
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged."
+          ],
+          "dataCompleteness": 100,
+          "confidence": "High",
+          "note": "Combined non-loss probability for Away side."
+        },
+        {
+          "group": "Double Chance",
+          "market": "12 (Either Team Wins)",
+          "probability": 75.8,
+          "supportingStats": [
+            "Home 33.3% + Away 42.5%"
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged.",
+            "Low-tempo or tight defensive matches elevate draw risk."
+          ],
+          "dataCompleteness": 100,
+          "confidence": "High",
+          "note": "Excludes draw outcomes."
+        },
+        {
+          "group": "Goals",
+          "market": "Over 0.5 Goals",
+          "probability": 95,
+          "supportingStats": [
+            "Combined Expected Goals: 2.99",
+            "xG: Ipswich Town 1.24 vs Newcastle United 1.41",
+            "Goals/M: 1.33 vs 1.29"
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged.",
+            "Finishing variance and early red cards can alter match tempo."
+          ],
+          "dataCompleteness": 100,
+          "confidence": "High",
+          "note": "Poisson total goals distribution."
+        },
+        {
+          "group": "Goals",
+          "market": "Over 1.5 Goals",
+          "probability": 79.9,
+          "supportingStats": [
+            "Combined Expected Goals: 2.99",
+            "xG: Ipswich Town 1.24 vs Newcastle United 1.41",
+            "Goals/M: 1.33 vs 1.29"
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged.",
+            "Finishing variance and early red cards can alter match tempo."
+          ],
+          "dataCompleteness": 100,
+          "confidence": "High",
+          "note": "Poisson total goals distribution."
+        },
+        {
+          "group": "Goals",
+          "market": "Over 2.5 Goals",
+          "probability": 57.4,
+          "supportingStats": [
+            "Combined Expected Goals: 2.99",
+            "xG: Ipswich Town 1.24 vs Newcastle United 1.41",
+            "Goals/M: 1.33 vs 1.29"
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged.",
+            "Finishing variance and early red cards can alter match tempo."
+          ],
+          "dataCompleteness": 100,
+          "confidence": "High",
+          "note": "Poisson total goals distribution."
+        },
+        {
+          "group": "Goals",
+          "market": "Over 3.5 Goals",
+          "probability": 35,
+          "supportingStats": [
+            "Combined Expected Goals: 2.99",
+            "xG: Ipswich Town 1.24 vs Newcastle United 1.41",
+            "Goals/M: 1.33 vs 1.29"
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged.",
+            "Finishing variance and early red cards can alter match tempo."
+          ],
+          "dataCompleteness": 100,
+          "confidence": "High",
+          "note": "Poisson total goals distribution."
+        },
+        {
+          "group": "Goals",
+          "market": "Under 1.5 Goals",
+          "probability": 20.1,
+          "supportingStats": [
+            "Combined Expected Goals: 2.99",
+            "xG: Ipswich Town 1.24 vs Newcastle United 1.41",
+            "Goals/M: 1.33 vs 1.29"
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged.",
+            "Finishing variance and early red cards can alter match tempo."
+          ],
+          "dataCompleteness": 100,
+          "confidence": "High",
+          "note": "Poisson total goals distribution."
+        },
+        {
+          "group": "Goals",
+          "market": "Under 2.5 Goals",
+          "probability": 42.6,
+          "supportingStats": [
+            "Combined Expected Goals: 2.99",
+            "xG: Ipswich Town 1.24 vs Newcastle United 1.41",
+            "Goals/M: 1.33 vs 1.29"
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged.",
+            "Finishing variance and early red cards can alter match tempo."
+          ],
+          "dataCompleteness": 100,
+          "confidence": "High",
+          "note": "Poisson total goals distribution."
+        },
+        {
+          "group": "Goals",
+          "market": "Under 3.5 Goals",
+          "probability": 65,
+          "supportingStats": [
+            "Combined Expected Goals: 2.99",
+            "xG: Ipswich Town 1.24 vs Newcastle United 1.41",
+            "Goals/M: 1.33 vs 1.29"
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged.",
+            "Finishing variance and early red cards can alter match tempo."
+          ],
+          "dataCompleteness": 100,
+          "confidence": "High",
+          "note": "Poisson total goals distribution."
+        },
+        {
+          "group": "Both Teams to Score",
+          "market": "BTTS Yes",
+          "probability": 60.6,
+          "supportingStats": [
+            "Ipswich Town to score: 75.1% · Newcastle United to score: 79.8%",
+            "Failed to score: 4 vs 3"
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged.",
+            "Dependent on both teams converting chances independently."
+          ],
+          "dataCompleteness": 100,
+          "confidence": "High",
+          "note": "Product of independent scoring probabilities."
+        },
+        {
+          "group": "Both Teams to Score",
+          "market": "BTTS No",
+          "probability": 39.4,
+          "supportingStats": [
+            "Clean sheet probs: Ipswich Town 20.2% · Newcastle United 24.9%",
+            "Clean sheets logged: 0 vs 3"
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged.",
+            "Set-piece or late consolation goal risk."
+          ],
+          "dataCompleteness": 100,
+          "confidence": "High",
+          "note": "At least one team fails to score."
+        },
+        {
+          "group": "Half-Time",
+          "market": "Half-Time Ipswich Town Win",
+          "probability": null,
+          "supportingStats": [
+            "1st Half Goals missing for one or both teams."
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged.",
+            "45-minute sample window has higher randomness than full-time."
+          ],
+          "dataCompleteness": 35,
+          "confidence": "Low",
+          "note": "Withheld: requires 1st Half Goals for both teams."
+        },
+        {
+          "group": "Half-Time",
+          "market": "Half-Time Draw",
+          "probability": null,
+          "supportingStats": [
+            "1st Half Goals missing for one or both teams."
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged.",
+            "45-minute sample window has higher randomness than full-time."
+          ],
+          "dataCompleteness": 35,
+          "confidence": "Low",
+          "note": "Withheld: requires 1st Half Goals for both teams."
+        },
+        {
+          "group": "Half-Time",
+          "market": "Half-Time Newcastle United Win",
+          "probability": null,
+          "supportingStats": [
+            "1st Half Goals missing for one or both teams."
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged.",
+            "45-minute sample window has higher randomness than full-time."
+          ],
+          "dataCompleteness": 35,
+          "confidence": "Low",
+          "note": "Withheld: requires 1st Half Goals for both teams."
+        },
+        {
+          "group": "Half-Time",
+          "market": "First Half Over 0.5 Goals",
+          "probability": null,
+          "supportingStats": [
+            "1st Half Goals missing for one or both teams."
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged.",
+            "45-minute sample window has higher randomness than full-time."
+          ],
+          "dataCompleteness": 35,
+          "confidence": "Low",
+          "note": "Withheld: requires 1st Half Goals for both teams."
+        },
+        {
+          "group": "Half-Time",
+          "market": "First Half Over 1.5 Goals",
+          "probability": null,
+          "supportingStats": [
+            "1st Half Goals missing for one or both teams."
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged.",
+            "45-minute sample window has higher randomness than full-time."
+          ],
+          "dataCompleteness": 35,
+          "confidence": "Low",
+          "note": "Withheld: requires 1st Half Goals for both teams."
+        },
+        {
+          "group": "Corners",
+          "market": "Total Corners Over 9.5",
+          "probability": 43.2,
+          "supportingStats": [
+            "Ipswich Town Corners For/Against: 3.4 / 5.2",
+            "Newcastle United Corners For/Against: 5.3 / 4.4",
+            "Expected Split: 3.9 vs 5.25 (Total 9.15)"
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged.",
+            "Game state heavily influences late corner counts."
+          ],
+          "dataCompleteness": 100,
+          "confidence": "High",
+          "note": "Projected total corners: 9.15"
+        },
+        {
+          "group": "Corners",
+          "market": "Total Corners Under 9.5",
+          "probability": 56.8,
+          "supportingStats": [
+            "Ipswich Town Corners For/Against: 3.4 / 5.2",
+            "Newcastle United Corners For/Against: 5.3 / 4.4",
+            "Expected Split: 3.9 vs 5.25 (Total 9.15)"
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged.",
+            "Sustained pressure or blocked shots can spike corner volume."
+          ],
+          "dataCompleteness": 100,
+          "confidence": "High",
+          "note": "Projected total corners: 9.15"
+        },
+        {
+          "group": "Corners",
+          "market": "Ipswich Town Team Corners (Projected)",
+          "probability": 42.6,
+          "supportingStats": [
+            "Ipswich Town Corners For/Against: 3.4 / 5.2",
+            "Newcastle United Corners For/Against: 5.3 / 4.4",
+            "Expected Split: 3.9 vs 5.25 (Total 9.15)"
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged."
+          ],
+          "dataCompleteness": 100,
+          "confidence": "High",
+          "note": "Projected 3.9 corners (share of match corners)."
+        },
+        {
+          "group": "Corners",
+          "market": "Newcastle United Team Corners (Projected)",
+          "probability": 57.4,
+          "supportingStats": [
+            "Ipswich Town Corners For/Against: 3.4 / 5.2",
+            "Newcastle United Corners For/Against: 5.3 / 4.4",
+            "Expected Split: 3.9 vs 5.25 (Total 9.15)"
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged."
+          ],
+          "dataCompleteness": 100,
+          "confidence": "High",
+          "note": "Projected 5.25 corners (share of match corners)."
+        },
+        {
+          "group": "Cards",
+          "market": "Total Cards Over 3.5",
+          "probability": null,
+          "supportingStats": [
+            "Cards / M missing for one or both teams."
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged.",
+            "Referee strictness and match tempo heavily affect bookings."
+          ],
+          "dataCompleteness": 30,
+          "confidence": "Low",
+          "note": "Withheld: enter Cards / M for both teams."
+        },
+        {
+          "group": "Cards",
+          "market": "Total Cards Under 4.5",
+          "probability": null,
+          "supportingStats": [
+            "Cards / M missing for one or both teams."
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged.",
+            "Derby or high-stakes matches can raise card volume."
+          ],
+          "dataCompleteness": 30,
+          "confidence": "Low",
+          "note": "Withheld: enter Cards / M for both teams."
+        },
+        {
+          "group": "Cards",
+          "market": "Ipswich Town Team Cards (Projected)",
+          "probability": null,
+          "supportingStats": [
+            "Cards / M missing for one or both teams."
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged."
+          ],
+          "dataCompleteness": 30,
+          "confidence": "Low",
+          "note": "Withheld: enter Cards / M for both teams."
+        },
+        {
+          "group": "Cards",
+          "market": "Newcastle United Team Cards (Projected)",
+          "probability": null,
+          "supportingStats": [
+            "Cards / M missing for one or both teams."
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged."
+          ],
+          "dataCompleteness": 30,
+          "confidence": "Low",
+          "note": "Withheld: enter Cards / M for both teams."
+        },
+        {
+          "group": "Other Markets",
+          "market": "Ipswich Town to Score",
+          "probability": 75.1,
+          "supportingStats": [
+            "Ipswich Town projected xG: 1.39"
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged."
+          ],
+          "dataCompleteness": 100,
+          "confidence": "High",
+          "note": "1 minus Away clean sheet probability."
+        },
+        {
+          "group": "Other Markets",
+          "market": "Newcastle United to Score",
+          "probability": 79.8,
+          "supportingStats": [
+            "Newcastle United projected xG: 1.6"
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged."
+          ],
+          "dataCompleteness": 100,
+          "confidence": "High",
+          "note": "1 minus Home clean sheet probability."
+        },
+        {
+          "group": "Other Markets",
+          "market": "Ipswich Town Clean Sheet",
+          "probability": 20.2,
+          "supportingStats": [
+            "Newcastle United projected xG: 1.6"
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged."
+          ],
+          "dataCompleteness": 100,
+          "confidence": "High",
+          "note": "Poisson probability of conceding 0 goals."
+        },
+        {
+          "group": "Other Markets",
+          "market": "Newcastle United Clean Sheet",
+          "probability": 24.9,
+          "supportingStats": [
+            "Ipswich Town projected xG: 1.39"
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged."
+          ],
+          "dataCompleteness": 100,
+          "confidence": "High",
+          "note": "Poisson probability of conceding 0 goals."
+        },
+        {
+          "group": "Other Markets",
+          "market": "Draw No Bet — Ipswich Town",
+          "probability": 43.9,
+          "supportingStats": [
+            "Excludes Draw (24.2%)"
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged."
+          ],
+          "dataCompleteness": 100,
+          "confidence": "High",
+          "note": "Conditional win share excluding draw."
+        },
+        {
+          "group": "Other Markets",
+          "market": "Draw No Bet — Newcastle United",
+          "probability": 56.1,
+          "supportingStats": [
+            "Excludes Draw (24.2%)"
+          ],
+          "riskFactors": [
+            "Active player injuries or suspensions logged."
+          ],
+          "dataCompleteness": 100,
+          "confidence": "High",
+          "note": "Conditional win share excluding draw."
+        }
+      ],
+      "actualResultNote": "",
+      "userNotes": "",
+      "createdAt": "2026-12-07T14:20:25.933Z",
+      "updatedAt": "2026-12-07T14:20:25.933Z"
+    }
+  ],
+  "teamStandings": [
+    {
+      "team": "Arsenal",
+      "points": 31,
+      "played": 14,
+      "goalDifference": 10,
+      "updatedAt": "2026-12-07T05:58:26.046Z",
+      "won": 9,
+      "drawn": 4,
+      "lost": 1,
+      "goalsFor": 21,
+      "goalsAgainst": 11,
+      "recentForm": [
+        "W",
+        "D",
+        "D",
+        "D",
+        "D"
+      ],
+      "home": {
+        "played": 6,
+        "won": 5,
+        "drawn": 1,
+        "lost": 0,
+        "goalsFor": 12,
+        "goalsAgainst": 4,
+        "goalDifference": 8,
+        "points": 16,
+        "recentForm": [
+          "W",
+          "W",
+          "W",
+          "W",
+          "D"
+        ]
+      },
+      "away": {
+        "played": 8,
+        "won": 4,
+        "drawn": 3,
+        "lost": 1,
+        "goalsFor": 9,
+        "goalsAgainst": 7,
+        "goalDifference": 2,
+        "points": 15,
+        "recentForm": [
+          "W",
+          "W",
+          "D",
+          "D",
+          "D"
+        ]
+      }
+    },
+    {
+      "team": "Aston Villa",
+      "points": 19,
+      "played": 14,
+      "goalDifference": -2,
+      "updatedAt": "2026-12-07T05:58:26.046Z",
+      "won": 4,
+      "drawn": 7,
+      "lost": 3,
+      "goalsFor": 21,
+      "goalsAgainst": 23,
+      "recentForm": [
+        "D",
+        "D",
+        "D",
+        "W",
+        "D"
+      ],
+      "away": {
+        "played": 6,
+        "won": 2,
+        "drawn": 3,
+        "lost": 1,
+        "goalsFor": 10,
+        "goalsAgainst": 12,
+        "goalDifference": -2,
+        "points": 9,
+        "recentForm": [
+          "D",
+          "W",
+          "W",
+          "D",
+          "D"
+        ]
+      },
+      "home": {
+        "played": 8,
+        "won": 2,
+        "drawn": 4,
+        "lost": 2,
+        "goalsFor": 11,
+        "goalsAgainst": 11,
+        "goalDifference": 0,
+        "points": 10,
+        "recentForm": [
+          "W",
+          "D",
+          "D",
+          "W",
+          "D"
+        ]
+      }
+    },
+    {
+      "team": "Bournemouth",
+      "points": 22,
+      "played": 14,
+      "goalDifference": 3,
+      "updatedAt": "2026-12-07T05:58:26.046Z",
+      "won": 6,
+      "drawn": 4,
+      "lost": 4,
+      "goalsFor": 20,
+      "goalsAgainst": 17,
+      "recentForm": [
+        "W",
+        "W",
+        "W",
+        "D",
+        "L"
+      ],
+      "away": {
+        "played": 6,
+        "won": 3,
+        "drawn": 1,
+        "lost": 2,
+        "goalsFor": 11,
+        "goalsAgainst": 11,
+        "goalDifference": 0,
+        "points": 10,
+        "recentForm": [
+          "D",
+          "L",
+          "W",
+          "W",
+          "W"
+        ]
+      },
+      "home": {
+        "played": 8,
+        "won": 3,
+        "drawn": 3,
+        "lost": 2,
+        "goalsFor": 9,
+        "goalsAgainst": 6,
+        "goalDifference": 3,
+        "points": 12,
+        "recentForm": [
+          "W",
+          "W",
+          "W",
+          "D",
+          "L"
+        ]
+      }
+    },
+    {
+      "team": "Brentford",
+      "points": 22,
+      "played": 14,
+      "goalDifference": 13,
+      "updatedAt": "2026-12-07T05:58:26.046Z",
+      "won": 5,
+      "drawn": 7,
+      "lost": 2,
+      "goalsFor": 26,
+      "goalsAgainst": 13,
+      "recentForm": [
+        "L",
+        "W",
+        "W",
+        "D",
+        "D"
+      ],
+      "home": {
+        "played": 8,
+        "won": 4,
+        "drawn": 3,
+        "lost": 1,
+        "goalsFor": 16,
+        "goalsAgainst": 5,
+        "goalDifference": 11,
+        "points": 15,
+        "recentForm": [
+          "L",
+          "W",
+          "W",
+          "D",
+          "D"
+        ]
+      },
+      "away": {
+        "played": 6,
+        "won": 1,
+        "drawn": 4,
+        "lost": 1,
+        "goalsFor": 10,
+        "goalsAgainst": 8,
+        "goalDifference": 2,
+        "points": 7,
+        "recentForm": [
+          "D",
+          "D",
+          "D",
+          "L",
+          "W"
+        ]
+      }
+    },
+    {
+      "team": "Brighton",
+      "points": 24,
+      "played": 14,
+      "goalDifference": 16,
+      "updatedAt": "2026-12-07T05:58:26.046Z",
+      "won": 7,
+      "drawn": 3,
+      "lost": 4,
+      "goalsFor": 26,
+      "goalsAgainst": 10,
+      "recentForm": [
+        "W",
+        "L",
+        "L",
+        "D",
+        "D"
+      ],
+      "home": {
+        "played": 6,
+        "won": 4,
+        "drawn": 1,
+        "lost": 1,
+        "goalsFor": 15,
+        "goalsAgainst": 2,
+        "goalDifference": 13,
+        "points": 13,
+        "recentForm": [
+          "D",
+          "W",
+          "W",
+          "W",
+          "L"
+        ]
+      },
+      "away": {
+        "played": 8,
+        "won": 3,
+        "drawn": 2,
+        "lost": 3,
+        "goalsFor": 11,
+        "goalsAgainst": 8,
+        "goalDifference": 3,
+        "points": 11,
+        "recentForm": [
+          "L",
+          "W",
+          "L",
+          "D",
+          "D"
+        ]
+      }
+    },
+    {
+      "team": "Chelsea",
+      "points": 22,
+      "played": 14,
+      "goalDifference": 3,
+      "updatedAt": "2026-12-07T05:58:26.046Z",
+      "won": 7,
+      "drawn": 1,
+      "lost": 6,
+      "goalsFor": 27,
+      "goalsAgainst": 24,
+      "recentForm": [
+        "L",
+        "L",
+        "L",
+        "W",
+        "W"
+      ],
+      "away": {
+        "played": 6,
+        "won": 2,
+        "drawn": 0,
+        "lost": 4,
+        "goalsFor": 8,
+        "goalsAgainst": 11,
+        "goalDifference": -3,
+        "points": 6,
+        "recentForm": [
+          "L",
+          "L",
+          "W",
+          "L",
+          "L"
+        ]
+      },
+      "home": {
+        "played": 8,
+        "won": 5,
+        "drawn": 1,
+        "lost": 2,
+        "goalsFor": 19,
+        "goalsAgainst": 13,
+        "goalDifference": 6,
+        "points": 16,
+        "recentForm": [
+          "L",
+          "W",
+          "L",
+          "W",
+          "W"
+        ]
+      }
+    },
+    {
+      "team": "Coventry City",
+      "points": 15,
+      "played": 14,
+      "goalDifference": -11,
+      "updatedAt": "2026-12-07T05:58:26.046Z",
+      "won": 5,
+      "drawn": 0,
+      "lost": 9,
+      "goalsFor": 16,
+      "goalsAgainst": 27,
+      "recentForm": [
+        "L",
+        "W",
+        "L",
+        "W",
+        "L"
+      ],
+      "away": {
+        "played": 7,
+        "won": 1,
+        "drawn": 0,
+        "lost": 6,
+        "goalsFor": 4,
+        "goalsAgainst": 16,
+        "goalDifference": -12,
+        "points": 3,
+        "recentForm": [
+          "W",
+          "L",
+          "L",
+          "L",
+          "L"
+        ]
+      },
+      "home": {
+        "played": 7,
+        "won": 4,
+        "drawn": 0,
+        "lost": 3,
+        "goalsFor": 12,
+        "goalsAgainst": 11,
+        "goalDifference": 1,
+        "points": 12,
+        "recentForm": [
+          "W",
+          "L",
+          "W",
+          "W",
+          "W"
+        ]
+      }
+    },
+    {
+      "team": "Crystal Palace",
+      "points": 8,
+      "played": 14,
+      "goalDifference": -17,
+      "updatedAt": "2026-12-07T05:58:26.046Z",
+      "won": 2,
+      "drawn": 2,
+      "lost": 10,
+      "goalsFor": 18,
+      "goalsAgainst": 35,
+      "recentForm": [
+        "L",
+        "L",
+        "L",
+        "L",
+        "D"
+      ],
+      "away": {
+        "played": 8,
+        "won": 1,
+        "drawn": 2,
+        "lost": 5,
+        "goalsFor": 9,
+        "goalsAgainst": 19,
+        "goalDifference": -10,
+        "points": 5,
+        "recentForm": [
+          "L",
+          "L",
+          "L",
+          "L",
+          "D"
+        ]
+      },
+      "home": {
+        "played": 6,
+        "won": 1,
+        "drawn": 0,
+        "lost": 5,
+        "goalsFor": 9,
+        "goalsAgainst": 16,
+        "goalDifference": -7,
+        "points": 3,
+        "recentForm": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "L"
+        ]
+      }
+    },
+    {
+      "team": "Everton",
+      "points": 18,
+      "played": 14,
+      "goalDifference": -3,
+      "updatedAt": "2026-12-07T05:58:26.046Z",
+      "won": 4,
+      "drawn": 6,
+      "lost": 4,
+      "goalsFor": 16,
+      "goalsAgainst": 19,
+      "recentForm": [
+        "W",
+        "L",
+        "D",
+        "L",
+        "D"
+      ],
+      "home": {
+        "played": 7,
+        "won": 3,
+        "drawn": 3,
+        "lost": 1,
+        "goalsFor": 11,
+        "goalsAgainst": 8,
+        "goalDifference": 3,
+        "points": 12,
+        "recentForm": [
+          "W",
+          "L",
+          "W",
+          "D",
+          "D"
+        ]
+      },
+      "away": {
+        "played": 7,
+        "won": 1,
+        "drawn": 3,
+        "lost": 3,
+        "goalsFor": 5,
+        "goalsAgainst": 11,
+        "goalDifference": -6,
+        "points": 6,
+        "recentForm": [
+          "D",
+          "L",
+          "W",
+          "L",
+          "L"
+        ]
+      }
+    },
+    {
+      "team": "Fulham",
+      "points": 13,
+      "played": 14,
+      "goalDifference": -3,
+      "updatedAt": "2026-12-07T05:58:26.046Z",
+      "won": 2,
+      "drawn": 7,
+      "lost": 5,
+      "goalsFor": 15,
+      "goalsAgainst": 18,
+      "recentForm": [
+        "D",
+        "D",
+        "L",
+        "D",
+        "D"
+      ],
+      "home": {
+        "played": 6,
+        "won": 1,
+        "drawn": 2,
+        "lost": 3,
+        "goalsFor": 8,
+        "goalsAgainst": 10,
+        "goalDifference": -2,
+        "points": 5,
+        "recentForm": [
+          "L",
+          "D",
+          "W",
+          "D",
+          "L"
+        ]
+      },
+      "away": {
+        "played": 8,
+        "won": 1,
+        "drawn": 5,
+        "lost": 2,
+        "goalsFor": 7,
+        "goalsAgainst": 8,
+        "goalDifference": -1,
+        "points": 8,
+        "recentForm": [
+          "W",
+          "D",
+          "D",
+          "D",
+          "D"
+        ]
+      }
+    },
+    {
+      "team": "Hull City",
+      "points": 21,
+      "played": 14,
+      "goalDifference": 5,
+      "updatedAt": "2026-12-07T05:58:26.046Z",
+      "won": 5,
+      "drawn": 6,
+      "lost": 3,
+      "goalsFor": 19,
+      "goalsAgainst": 14,
+      "recentForm": [
+        "L",
+        "W",
+        "W",
+        "D",
+        "W"
+      ],
+      "home": {
+        "played": 7,
+        "won": 2,
+        "drawn": 5,
+        "lost": 0,
+        "goalsFor": 10,
+        "goalsAgainst": 6,
+        "goalDifference": 4,
+        "points": 11,
+        "recentForm": [
+          "D",
+          "D",
+          "D",
+          "W",
+          "D"
+        ]
+      },
+      "away": {
+        "played": 7,
+        "won": 3,
+        "drawn": 1,
+        "lost": 3,
+        "goalsFor": 9,
+        "goalsAgainst": 8,
+        "goalDifference": 1,
+        "points": 10,
+        "recentForm": [
+          "L",
+          "L",
+          "L",
+          "W",
+          "W"
+        ]
+      }
+    },
+    {
+      "team": "Ipswich Town",
+      "points": 12,
+      "played": 14,
+      "goalDifference": -10,
+      "updatedAt": "2026-12-07T05:58:26.046Z",
+      "won": 3,
+      "drawn": 3,
+      "lost": 8,
+      "goalsFor": 18,
+      "goalsAgainst": 28,
+      "recentForm": [
+        "L",
+        "L",
+        "D",
+        "L",
+        "L"
+      ],
+      "home": {
+        "played": 6,
+        "won": 2,
+        "drawn": 2,
+        "lost": 2,
+        "goalsFor": 8,
+        "goalsAgainst": 9,
+        "goalDifference": -1,
+        "points": 8,
+        "recentForm": [
+          "L",
+          "W",
+          "D",
+          "L",
+          "D"
+        ]
+      },
+      "away": {
+        "played": 8,
+        "won": 1,
+        "drawn": 1,
+        "lost": 6,
+        "goalsFor": 10,
+        "goalsAgainst": 19,
+        "goalDifference": -9,
+        "points": 4,
+        "recentForm": [
+          "L",
+          "D",
+          "L",
+          "L",
+          "L"
+        ]
+      }
+    },
+    {
+      "team": "Leeds United",
+      "points": 23,
+      "played": 14,
+      "goalDifference": 7,
+      "updatedAt": "2026-12-07T05:58:26.046Z",
+      "won": 6,
+      "drawn": 5,
+      "lost": 3,
+      "goalsFor": 19,
+      "goalsAgainst": 12,
+      "recentForm": [
+        "W",
+        "W",
+        "W",
+        "L",
+        "W"
+      ],
+      "away": {
+        "played": 7,
+        "won": 2,
+        "drawn": 2,
+        "lost": 3,
+        "goalsFor": 7,
+        "goalsAgainst": 8,
+        "goalDifference": -1,
+        "points": 8,
+        "recentForm": [
+          "L",
+          "D",
+          "L",
+          "W",
+          "L"
+        ]
+      },
+      "home": {
+        "played": 7,
+        "won": 4,
+        "drawn": 3,
+        "lost": 0,
+        "goalsFor": 12,
+        "goalsAgainst": 4,
+        "goalDifference": 8,
+        "points": 15,
+        "recentForm": [
+          "D",
+          "D",
+          "W",
+          "W",
+          "W"
+        ]
+      }
+    },
+    {
+      "team": "Liverpool",
+      "points": 25,
+      "played": 14,
+      "goalDifference": 6,
+      "updatedAt": "2026-12-07T05:58:26.046Z",
+      "won": 7,
+      "drawn": 4,
+      "lost": 3,
+      "goalsFor": 21,
+      "goalsAgainst": 15,
+      "recentForm": [
+        "W",
+        "W",
+        "D",
+        "W",
+        "L"
+      ],
+      "away": {
+        "played": 7,
+        "won": 4,
+        "drawn": 2,
+        "lost": 1,
+        "goalsFor": 11,
+        "goalsAgainst": 8,
+        "goalDifference": 3,
+        "points": 14,
+        "recentForm": [
+          "W",
+          "W",
+          "W",
+          "D",
+          "L"
+        ]
+      },
+      "home": {
+        "played": 7,
+        "won": 3,
+        "drawn": 2,
+        "lost": 2,
+        "goalsFor": 10,
+        "goalsAgainst": 7,
+        "goalDifference": 3,
+        "points": 11,
+        "recentForm": [
+          "L",
+          "W",
+          "L",
+          "W",
+          "W"
+        ]
+      }
+    },
+    {
+      "team": "Manchester City",
+      "points": 27,
+      "played": 14,
+      "goalDifference": 10,
+      "updatedAt": "2026-12-07T05:58:26.046Z",
+      "won": 8,
+      "drawn": 3,
+      "lost": 3,
+      "goalsFor": 27,
+      "goalsAgainst": 17,
+      "recentForm": [
+        "L",
+        "D",
+        "D",
+        "W",
+        "D"
+      ],
+      "home": {
+        "played": 7,
+        "won": 5,
+        "drawn": 1,
+        "lost": 1,
+        "goalsFor": 14,
+        "goalsAgainst": 8,
+        "goalDifference": 6,
+        "points": 16,
+        "recentForm": [
+          "W",
+          "W",
+          "L",
+          "D",
+          "W"
+        ]
+      },
+      "away": {
+        "played": 7,
+        "won": 3,
+        "drawn": 2,
+        "lost": 2,
+        "goalsFor": 13,
+        "goalsAgainst": 9,
+        "goalDifference": 4,
+        "points": 11,
+        "recentForm": [
+          "W",
+          "L",
+          "L",
+          "D",
+          "D"
+        ]
+      }
+    },
+    {
+      "team": "Manchester United",
+      "points": 11,
+      "played": 14,
+      "goalDifference": -12,
+      "updatedAt": "2026-12-07T05:58:26.046Z",
+      "won": 2,
+      "drawn": 5,
+      "lost": 7,
+      "goalsFor": 18,
+      "goalsAgainst": 30,
+      "recentForm": [
+        "D",
+        "L",
+        "L",
+        "L",
+        "W"
+      ],
+      "away": {
+        "played": 7,
+        "won": 0,
+        "drawn": 3,
+        "lost": 4,
+        "goalsFor": 5,
+        "goalsAgainst": 14,
+        "goalDifference": -9,
+        "points": 3,
+        "recentForm": [
+          "D",
+          "D",
+          "L",
+          "L",
+          "L"
+        ]
+      },
+      "home": {
+        "played": 7,
+        "won": 2,
+        "drawn": 2,
+        "lost": 3,
+        "goalsFor": 13,
+        "goalsAgainst": 16,
+        "goalDifference": -3,
+        "points": 8,
+        "recentForm": [
+          "D",
+          "L",
+          "D",
+          "L",
+          "W"
+        ]
+      }
+    },
+    {
+      "team": "Newcastle United",
+      "points": 19,
+      "played": 14,
+      "goalDifference": -2,
+      "updatedAt": "2026-12-07T05:58:26.046Z",
+      "won": 5,
+      "drawn": 4,
+      "lost": 5,
+      "goalsFor": 18,
+      "goalsAgainst": 20,
+      "recentForm": [
+        "D",
+        "D",
+        "W",
+        "W",
+        "L"
+      ],
+      "home": {
+        "played": 8,
+        "won": 2,
+        "drawn": 3,
+        "lost": 3,
+        "goalsFor": 10,
+        "goalsAgainst": 11,
+        "goalDifference": -1,
+        "points": 9,
+        "recentForm": [
+          "L",
+          "L",
+          "D",
+          "W",
+          "L"
+        ]
+      },
+      "away": {
+        "played": 6,
+        "won": 3,
+        "drawn": 1,
+        "lost": 2,
+        "goalsFor": 8,
+        "goalsAgainst": 9,
+        "goalDifference": -1,
+        "points": 10,
+        "recentForm": [
+          "L",
+          "L",
+          "W",
+          "D",
+          "W"
+        ]
+      }
+    },
+    {
+      "team": "Nottingham Forest",
+      "points": 14,
+      "played": 14,
+      "goalDifference": -5,
+      "updatedAt": "2026-12-07T05:58:26.046Z",
+      "won": 3,
+      "drawn": 5,
+      "lost": 6,
+      "goalsFor": 13,
+      "goalsAgainst": 18,
+      "recentForm": [
+        "W",
+        "L",
+        "W",
+        "D",
+        "D"
+      ],
+      "home": {
+        "played": 7,
+        "won": 2,
+        "drawn": 2,
+        "lost": 3,
+        "goalsFor": 6,
+        "goalsAgainst": 6,
+        "goalDifference": 0,
+        "points": 8,
+        "recentForm": [
+          "L",
+          "L",
+          "W",
+          "W",
+          "D"
+        ]
+      },
+      "away": {
+        "played": 7,
+        "won": 1,
+        "drawn": 3,
+        "lost": 3,
+        "goalsFor": 7,
+        "goalsAgainst": 12,
+        "goalDifference": -5,
+        "points": 6,
+        "recentForm": [
+          "L",
+          "D",
+          "L",
+          "L",
+          "D"
+        ]
+      }
+    },
+    {
+      "team": "Sunderland",
+      "points": 12,
+      "played": 14,
+      "goalDifference": -11,
+      "updatedAt": "2026-12-07T05:58:26.046Z",
+      "won": 3,
+      "drawn": 3,
+      "lost": 8,
+      "goalsFor": 10,
+      "goalsAgainst": 21,
+      "recentForm": [
+        "W",
+        "D",
+        "L",
+        "L",
+        "W"
+      ],
+      "away": {
+        "played": 8,
+        "won": 1,
+        "drawn": 2,
+        "lost": 5,
+        "goalsFor": 8,
+        "goalsAgainst": 15,
+        "goalDifference": -7,
+        "points": 5,
+        "recentForm": [
+          "L",
+          "L",
+          "D",
+          "L",
+          "W"
+        ]
+      },
+      "home": {
+        "played": 6,
+        "won": 2,
+        "drawn": 1,
+        "lost": 3,
+        "goalsFor": 2,
+        "goalsAgainst": 6,
+        "goalDifference": -4,
+        "points": 7,
+        "recentForm": [
+          "L",
+          "L",
+          "D",
+          "W",
+          "L"
+        ]
+      }
+    },
+    {
+      "team": "Tottenham Hotspur",
+      "points": 20,
+      "played": 14,
+      "goalDifference": 3,
+      "updatedAt": "2026-12-07T05:58:26.046Z",
+      "won": 5,
+      "drawn": 5,
+      "lost": 4,
+      "goalsFor": 16,
+      "goalsAgainst": 13,
+      "recentForm": [
+        "L",
+        "W",
+        "W",
+        "D",
+        "D"
+      ],
+      "away": {
+        "played": 6,
+        "won": 2,
+        "drawn": 2,
+        "lost": 2,
+        "goalsFor": 5,
+        "goalsAgainst": 5,
+        "goalDifference": 0,
+        "points": 8,
+        "recentForm": [
+          "D",
+          "D",
+          "W",
+          "L",
+          "W"
+        ]
+      },
+      "home": {
+        "played": 8,
+        "won": 3,
+        "drawn": 3,
+        "lost": 2,
+        "goalsFor": 11,
+        "goalsAgainst": 8,
+        "goalDifference": 3,
+        "points": 12,
+        "recentForm": [
+          "W",
+          "W",
+          "W",
+          "D",
+          "D"
+        ]
+      }
+    }
+  ],
+  "weeklyMatches": [
+    {
+      "id": "week14_tottenham_hotspur_arsenal",
+      "week": 14,
+      "team": "Tottenham Hotspur",
+      "opponent": "Arsenal",
+      "homeAway": "Home",
+      "teamGoals": 1,
+      "opponentGoals": 1,
+      "createdAt": "2026-12-07T05:58:26.094Z"
+    },
+    {
+      "id": "week14_newcastle_united_sunderland",
+      "week": 14,
+      "team": "Newcastle United",
+      "opponent": "Sunderland",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 1,
+      "createdAt": "2026-12-07T05:58:26.085Z"
+    },
+    {
+      "id": "week14_everton_fulham",
+      "week": 14,
+      "team": "Everton",
+      "opponent": "Fulham",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 2,
+      "createdAt": "2026-12-07T05:58:26.078Z"
+    },
+    {
+      "id": "week14_brentford_manchester_city",
+      "week": 14,
+      "team": "Brentford",
+      "opponent": "Manchester City",
+      "homeAway": "Home",
+      "teamGoals": 1,
+      "opponentGoals": 1,
+      "createdAt": "2026-12-07T05:58:26.072Z"
+    },
+    {
+      "id": "week14_nottingham_forest_brighton",
+      "week": 14,
+      "team": "Nottingham Forest",
+      "opponent": "Brighton",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 0,
+      "createdAt": "2026-12-07T05:58:26.065Z"
+    },
+    {
+      "id": "week14_manchester_united_coventry_city",
+      "week": 14,
+      "team": "Manchester United",
+      "opponent": "Coventry City",
+      "homeAway": "Home",
+      "teamGoals": 3,
+      "opponentGoals": 1,
+      "createdAt": "2026-12-07T05:58:26.058Z"
+    },
+    {
+      "id": "week14_leeds_united_ipswich_town",
+      "week": 14,
+      "team": "Leeds United",
+      "opponent": "Ipswich Town",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 1,
+      "createdAt": "2026-12-07T05:58:26.055Z"
+    },
+    {
+      "id": "week14_bournemouth_hull_city",
+      "week": 14,
+      "team": "Bournemouth",
+      "opponent": "Hull City",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 2,
+      "createdAt": "2026-12-07T05:58:26.052Z"
+    },
+    {
+      "id": "week14_aston_villa_crystal_palace",
+      "week": 14,
+      "team": "Aston Villa",
+      "opponent": "Crystal Palace",
+      "homeAway": "Home",
+      "teamGoals": 3,
+      "opponentGoals": 3,
+      "createdAt": "2026-12-07T05:58:26.050Z"
+    },
+    {
+      "id": "week14_chelsea_liverpool",
+      "week": 14,
+      "team": "Chelsea",
+      "opponent": "Liverpool",
+      "homeAway": "Home",
+      "teamGoals": 3,
+      "opponentGoals": 0,
+      "createdAt": "2026-12-07T05:58:26.046Z"
+    },
+    {
+      "id": "week13_tottenham_hotspur_fulham",
+      "week": 13,
+      "team": "Tottenham Hotspur",
+      "opponent": "Fulham",
+      "homeAway": "Home",
+      "teamGoals": 1,
+      "opponentGoals": 1,
+      "createdAt": "2026-12-05T12:04:24.114Z"
+    },
+    {
+      "id": "week13_newcastle_united_manchester_united",
+      "week": 13,
+      "team": "Newcastle United",
+      "opponent": "Manchester United",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 1,
+      "createdAt": "2026-12-05T12:04:24.108Z"
+    },
+    {
+      "id": "week13_brentford_arsenal",
+      "week": 13,
+      "team": "Brentford",
+      "opponent": "Arsenal",
+      "homeAway": "Home",
+      "teamGoals": 1,
+      "opponentGoals": 1,
+      "createdAt": "2026-12-05T12:04:24.105Z"
+    },
+    {
+      "id": "week13_bournemouth_brighton",
+      "week": 13,
+      "team": "Bournemouth",
+      "opponent": "Brighton",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 0,
+      "createdAt": "2026-12-05T12:04:24.102Z"
+    },
+    {
+      "id": "week13_aston_villa_everton",
+      "week": 13,
+      "team": "Aston Villa",
+      "opponent": "Everton",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 1,
+      "createdAt": "2026-12-05T12:04:24.097Z"
+    },
+    {
+      "id": "week13_manchester_city_leeds_united",
+      "week": 13,
+      "team": "Manchester City",
+      "opponent": "Leeds United",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 0,
+      "createdAt": "2026-12-05T12:04:24.088Z"
+    },
+    {
+      "id": "week13_liverpool_sunderland",
+      "week": 13,
+      "team": "Liverpool",
+      "opponent": "Sunderland",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 1,
+      "createdAt": "2026-12-05T12:04:24.085Z"
+    },
+    {
+      "id": "week13_hull_city_nottingham_forest",
+      "week": 13,
+      "team": "Hull City",
+      "opponent": "Nottingham Forest",
+      "homeAway": "Home",
+      "teamGoals": 1,
+      "opponentGoals": 1,
+      "createdAt": "2026-12-05T12:04:24.078Z"
+    },
+    {
+      "id": "week13_chelsea_crystal_palace",
+      "week": 13,
+      "team": "Chelsea",
+      "opponent": "Crystal Palace",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 1,
+      "createdAt": "2026-12-05T12:04:24.066Z"
+    },
+    {
+      "id": "week13_coventry_city_ipswich_town",
+      "week": 13,
+      "team": "Coventry City",
+      "opponent": "Ipswich Town",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 0,
+      "createdAt": "2026-12-05T12:04:24.057Z"
+    },
+    {
+      "id": "week12_arsenal_manchester_city",
+      "week": 12,
+      "team": "Arsenal",
+      "opponent": "Manchester City",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 2,
+      "createdAt": "2026-11-30T14:20:26.131Z"
+    },
+    {
+      "id": "week12_sunderland_tottenham_hotspur",
+      "week": 12,
+      "team": "Sunderland",
+      "opponent": "Tottenham Hotspur",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 2,
+      "createdAt": "2026-11-30T14:20:26.129Z"
+    },
+    {
+      "id": "week12_fulham_bournemouth",
+      "week": 12,
+      "team": "Fulham",
+      "opponent": "Bournemouth",
+      "homeAway": "Home",
+      "teamGoals": 1,
+      "opponentGoals": 2,
+      "createdAt": "2026-11-30T14:20:26.123Z"
+    },
+    {
+      "id": "week12_crystal_palace_hull_city",
+      "week": 12,
+      "team": "Crystal Palace",
+      "opponent": "Hull City",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 3,
+      "createdAt": "2026-11-30T14:20:26.121Z"
+    },
+    {
+      "id": "week12_brighton_newcastle_united",
+      "week": 12,
+      "team": "Brighton",
+      "opponent": "Newcastle United",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-30T14:20:26.118Z"
+    },
+    {
+      "id": "week12_everton_liverpool",
+      "week": 12,
+      "team": "Everton",
+      "opponent": "Liverpool",
+      "homeAway": "Home",
+      "teamGoals": 1,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-30T14:20:26.116Z"
+    },
+    {
+      "id": "week12_ipswich_town_aston_villa",
+      "week": 12,
+      "team": "Ipswich Town",
+      "opponent": "Aston Villa",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 2,
+      "createdAt": "2026-11-30T14:20:26.113Z"
+    },
+    {
+      "id": "week12_manchester_united_brentford",
+      "week": 12,
+      "team": "Manchester United",
+      "opponent": "Brentford",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 4,
+      "createdAt": "2026-11-30T14:20:26.109Z"
+    },
+    {
+      "id": "week12_leeds_united_coventry_city",
+      "week": 12,
+      "team": "Leeds United",
+      "opponent": "Coventry City",
+      "homeAway": "Home",
+      "teamGoals": 3,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-30T14:20:26.104Z"
+    },
+    {
+      "id": "week12_nottingham_forest_chelsea",
+      "week": 12,
+      "team": "Nottingham Forest",
+      "opponent": "Chelsea",
+      "homeAway": "Home",
+      "teamGoals": 3,
+      "opponentGoals": 2,
+      "createdAt": "2026-11-30T14:20:26.092Z"
+    },
+    {
+      "id": "add49c6f-265d-4298-95b5-8dce8a45d2f1",
+      "week": 11,
+      "team": "Brentford",
+      "opponent": "Everton",
+      "homeAway": "Home",
+      "teamGoals": 4,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T12:12:39.223Z"
+    },
+    {
+      "id": "41df31ee-1be6-4459-8af3-62b944aa1c32",
+      "week": 11,
+      "team": "Liverpool",
+      "opponent": "Manchester United",
+      "homeAway": "Home",
+      "teamGoals": 4,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T12:12:25.943Z"
+    },
+    {
+      "id": "4634043a-3e0d-43c3-9e2f-7577f6d3c3e6",
+      "week": 11,
+      "team": "Hull City",
+      "opponent": "Brighton",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T12:12:12.977Z"
+    },
+    {
+      "id": "705448c0-eec2-4192-9174-1d801eaaaea1",
+      "week": 11,
+      "team": "Newcastle United",
+      "opponent": "Arsenal",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 2,
+      "createdAt": "2026-11-27T12:12:00.632Z"
+    },
+    {
+      "id": "dfbb09af-e0c9-43ff-94c8-6b871267e061",
+      "week": 11,
+      "team": "Tottenham Hotspur",
+      "opponent": "Ipswich Town",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T12:11:47.706Z"
+    },
+    {
+      "id": "aee73e5b-61b8-467c-9709-c13fc0d42982",
+      "week": 11,
+      "team": "Coventry City",
+      "opponent": "Crystal Palace",
+      "homeAway": "Home",
+      "teamGoals": 3,
+      "opponentGoals": 2,
+      "createdAt": "2026-11-27T12:11:34.189Z"
+    },
+    {
+      "id": "3b830260-314d-4c9f-a6e2-d629030b3008",
+      "week": 11,
+      "team": "Chelsea",
+      "opponent": "Leeds United",
+      "homeAway": "Home",
+      "teamGoals": 1,
+      "opponentGoals": 4,
+      "createdAt": "2026-11-27T12:11:16.119Z"
+    },
+    {
+      "id": "fd43e52e-8804-4dce-8e06-982ddaf2940d",
+      "week": 11,
+      "team": "Aston Villa",
+      "opponent": "Sunderland",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T12:10:59.030Z"
+    },
+    {
+      "id": "a26b6ff8-5af7-4061-a525-024e5e50ee69",
+      "week": 11,
+      "team": "Bournemouth",
+      "opponent": "Nottingham Forest",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T12:10:47.828Z"
+    },
+    {
+      "id": "f63b17f5-35d5-4b18-b7e2-70e2e72685ce",
+      "week": 11,
+      "team": "Manchester City",
+      "opponent": "Fulham",
+      "homeAway": "Home",
+      "teamGoals": 1,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T12:10:34.523Z"
+    },
+    {
+      "id": "cbe51a01-b251-4115-bc1a-141733ccb311",
+      "week": 10,
+      "team": "Manchester United",
+      "opponent": "Aston Villa",
+      "homeAway": "Home",
+      "teamGoals": 4,
+      "opponentGoals": 4,
+      "createdAt": "2026-11-27T12:10:08.754Z"
+    },
+    {
+      "id": "4b1438c1-5fc2-4983-b4d4-80982c1684a5",
+      "week": 10,
+      "team": "Sunderland",
+      "opponent": "Chelsea",
+      "homeAway": "Home",
+      "teamGoals": 1,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T12:09:54.343Z"
+    },
+    {
+      "id": "9279a2fd-f1ae-4b95-a37e-30d9020f2268",
+      "week": 10,
+      "team": "Ipswich Town",
+      "opponent": "Bournemouth",
+      "homeAway": "Home",
+      "teamGoals": 1,
+      "opponentGoals": 2,
+      "createdAt": "2026-11-27T12:09:41.386Z"
+    },
+    {
+      "id": "4c8d543a-def6-4719-89b9-392b864ffd28",
+      "week": 10,
+      "team": "Crystal Palace",
+      "opponent": "Liverpool",
+      "homeAway": "Home",
+      "teamGoals": 1,
+      "opponentGoals": 3,
+      "createdAt": "2026-11-27T12:09:30.128Z"
+    },
+    {
+      "id": "5138db03-d6c1-4ba5-9e37-758609bb7036",
+      "week": 10,
+      "team": "Brighton",
+      "opponent": "Brentford",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T12:09:17.401Z"
+    },
+    {
+      "id": "a05cf4b0-abb1-4b1d-bf5e-1f3ae6a2127e",
+      "week": 10,
+      "team": "Nottingham Forest",
+      "opponent": "Manchester City",
+      "homeAway": "Home",
+      "teamGoals": 3,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T12:09:02.052Z"
+    },
+    {
+      "id": "a241d934-8535-439a-9365-08bed73763d3",
+      "week": 10,
+      "team": "Fulham",
+      "opponent": "Newcastle United",
+      "homeAway": "Home",
+      "teamGoals": 1,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T12:08:40.322Z"
+    },
+    {
+      "id": "0b55541e-44db-4533-a460-5c65e6f31b56",
+      "week": 10,
+      "team": "Arsenal",
+      "opponent": "Hull City",
+      "homeAway": "Home",
+      "teamGoals": 1,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T12:08:24.902Z"
+    },
+    {
+      "id": "7055ed4f-ccb6-4694-acb3-4f80f8985dc5",
+      "week": 10,
+      "team": "Leeds United",
+      "opponent": "Tottenham Hotspur",
+      "homeAway": "Home",
+      "teamGoals": 1,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T12:08:12.414Z"
+    },
+    {
+      "id": "fc7c1d38-50da-42e3-8cf0-a49f70836174",
+      "week": 10,
+      "team": "Everton",
+      "opponent": "Coventry City",
+      "homeAway": "Home",
+      "teamGoals": 3,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T12:07:57.081Z"
+    },
+    {
+      "id": "a35a1b0a-55c8-4bf5-ad11-951e7b64dd17",
+      "week": 9,
+      "team": "Newcastle United",
+      "opponent": "Everton",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T12:07:23.868Z"
+    },
+    {
+      "id": "3b4cbf06-100e-4ef7-af22-02cbb61335e4",
+      "week": 9,
+      "team": "Liverpool",
+      "opponent": "Arsenal",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T12:07:13.139Z"
+    },
+    {
+      "id": "8e59d63e-27df-45c6-9105-1becc81d18c6",
+      "week": 9,
+      "team": "Aston Villa",
+      "opponent": "Fulham",
+      "homeAway": "Home",
+      "teamGoals": 1,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T12:07:00.546Z"
+    },
+    {
+      "id": "0193dab7-3d11-4ac5-b74b-63bac5bb146f",
+      "week": 9,
+      "team": "Tottenham Hotspur",
+      "opponent": "Crystal Palace",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T12:06:43.076Z"
+    },
+    {
+      "id": "87b2924d-4d7e-4f20-bfc5-6875546d5986",
+      "week": 9,
+      "team": "Manchester City",
+      "opponent": "Brighton",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T12:06:28.474Z"
+    },
+    {
+      "id": "68bfb8b0-cdd2-44d5-b366-8283885abd5a",
+      "week": 9,
+      "team": "Hull City",
+      "opponent": "Ipswich Town",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 2,
+      "createdAt": "2026-11-27T12:06:10.304Z"
+    },
+    {
+      "id": "f7efdbdf-562f-47d2-aec4-6dca83237ebb",
+      "week": 9,
+      "team": "Coventry City",
+      "opponent": "Sunderland",
+      "homeAway": "Home",
+      "teamGoals": 3,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T12:05:53.984Z"
+    },
+    {
+      "id": "15ff020c-3064-42a4-b27c-54f0c8f0fa01",
+      "week": 9,
+      "team": "Brentford",
+      "opponent": "Nottingham Forest",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T12:05:35.694Z"
+    },
+    {
+      "id": "60dd6811-eedf-49aa-8a73-228eda7efc51",
+      "week": 9,
+      "team": "Bournemouth",
+      "opponent": "Leeds United",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T12:05:23.210Z"
+    },
+    {
+      "id": "ccff479e-c016-4368-b75a-957dbabb2fcc",
+      "week": 9,
+      "team": "Chelsea",
+      "opponent": "Manchester United",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T11:50:47.039Z"
+    },
+    {
+      "id": "1d610c02-a5db-441d-8b17-7be758bb8908",
+      "week": 8,
+      "team": "Sunderland",
+      "opponent": "Leeds United",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T11:50:09.301Z"
+    },
+    {
+      "id": "2d826ded-dcc4-4641-9a86-1ab43d8bda4e",
+      "week": 8,
+      "team": "Manchester United",
+      "opponent": "Bournemouth",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 3,
+      "createdAt": "2026-11-27T11:49:57.417Z"
+    },
+    {
+      "id": "8bbb65d6-2ca0-4dc4-b345-9b5390aa2c15",
+      "week": 8,
+      "team": "Liverpool",
+      "opponent": "Brighton",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T11:49:40.373Z"
+    },
+    {
+      "id": "37b364e8-9de0-4213-8b95-eef98b62f28c",
+      "week": 8,
+      "team": "Hull City",
+      "opponent": "Brentford",
+      "homeAway": "Home",
+      "teamGoals": 1,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T11:49:25.516Z"
+    },
+    {
+      "id": "91428de9-443b-4f32-9128-aa412ebb6348",
+      "week": 8,
+      "team": "Crystal Palace",
+      "opponent": "Newcastle United",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 2,
+      "createdAt": "2026-11-27T11:49:16.165Z"
+    },
+    {
+      "id": "77440916-6fe1-43ed-ad46-bf5f5c42fc3d",
+      "week": 8,
+      "team": "Chelsea",
+      "opponent": "Tottenham Hotspur",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 2,
+      "createdAt": "2026-11-27T11:49:02.880Z"
+    },
+    {
+      "id": "fb1e2a52-db6e-43f7-8955-04f534c1fb6d",
+      "week": 8,
+      "team": "Coventry City",
+      "opponent": "Fulham",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T11:48:46.831Z"
+    },
+    {
+      "id": "f7373b2d-465a-4730-ad69-37be7b2055f0",
+      "week": 8,
+      "team": "Arsenal",
+      "opponent": "Everton",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T11:48:26.215Z"
+    },
+    {
+      "id": "578250d3-d0cf-4820-91d1-8545720a6627",
+      "week": 8,
+      "team": "Aston Villa",
+      "opponent": "Manchester City",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T11:47:57.867Z"
+    },
+    {
+      "id": "778c25ec-35ac-4745-a991-0c764e0c2576",
+      "week": 8,
+      "team": "Ipswich Town",
+      "opponent": "Nottingham Forest",
+      "homeAway": "Home",
+      "teamGoals": 1,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T11:47:36.617Z"
+    },
+    {
+      "id": "0bf48e06-d168-4094-a201-50b4b9ef8f99",
+      "week": 7,
+      "team": "Tottenham Hotspur",
+      "opponent": "Coventry City",
+      "homeAway": "Home",
+      "teamGoals": 3,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T11:47:04.849Z"
+    },
+    {
+      "id": "5fe76186-142f-4ad0-97a7-03c8f8d2d3cd",
+      "week": 7,
+      "team": "Nottingham Forest",
+      "opponent": "Arsenal",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T11:46:54.208Z"
+    },
+    {
+      "id": "2b1c6ad4-6561-4fb7-8545-a4149dedb731",
+      "week": 7,
+      "team": "Leeds United",
+      "opponent": "Manchester United",
+      "homeAway": "Home",
+      "teamGoals": 1,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T11:46:37.524Z"
+    },
+    {
+      "id": "39a85ff4-e695-4f78-b869-f1068050092d",
+      "week": 7,
+      "team": "Brighton",
+      "opponent": "Crystal Palace",
+      "homeAway": "Home",
+      "teamGoals": 5,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T11:46:18.155Z"
+    },
+    {
+      "id": "c3fc1f73-2080-4ef1-9aea-3c4a81741fa7",
+      "week": 7,
+      "team": "Bournemouth",
+      "opponent": "Sunderland",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T11:46:05.554Z"
+    },
+    {
+      "id": "c76f1105-c1ba-4ba9-939e-7bed7f50e78c",
+      "week": 7,
+      "team": "Newcastle United",
+      "opponent": "Aston Villa",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T11:45:43.390Z"
+    },
+    {
+      "id": "3011d8bb-3320-4d73-b3bd-56c0aacbd636",
+      "week": 7,
+      "team": "Manchester City",
+      "opponent": "Ipswich Town",
+      "homeAway": "Home",
+      "teamGoals": 3,
+      "opponentGoals": 2,
+      "createdAt": "2026-11-27T11:45:26.469Z"
+    },
+    {
+      "id": "b929507f-1ba0-4fd3-9e7e-4c214fa4116a",
+      "week": 7,
+      "team": "Fulham",
+      "opponent": "Hull City",
+      "homeAway": "Home",
+      "teamGoals": 1,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T11:45:08.846Z"
+    },
+    {
+      "id": "422c9d08-dba7-4d6b-971e-ab73bc53db53",
+      "week": 7,
+      "team": "Brentford",
+      "opponent": "Liverpool",
+      "homeAway": "Home",
+      "teamGoals": 1,
+      "opponentGoals": 2,
+      "createdAt": "2026-11-27T11:44:58.490Z"
+    },
+    {
+      "id": "2e1e84a2-dd27-442b-a559-09f1bc3c090d",
+      "week": 7,
+      "team": "Everton",
+      "opponent": "Chelsea",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 2,
+      "createdAt": "2026-11-27T11:44:26.439Z"
+    },
+    {
+      "id": "9e2f67f8-ba12-489c-a685-472f8acdb7a8",
+      "week": 6,
+      "team": "Coventry City",
+      "opponent": "Newcastle United",
+      "homeAway": "Home",
+      "teamGoals": 4,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T11:43:51.303Z"
+    },
+    {
+      "id": "05b6643b-02ae-4d0b-b5ed-926832c2dd33",
+      "week": 6,
+      "team": "Liverpool",
+      "opponent": "Manchester City",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 3,
+      "createdAt": "2026-11-27T11:43:37.222Z"
+    },
+    {
+      "id": "248fc720-828b-47fd-abc3-84ef348bd64f",
+      "week": 6,
+      "team": "Hull City",
+      "opponent": "Everton",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 2,
+      "createdAt": "2026-11-27T11:29:34.915Z"
+    },
+    {
+      "id": "0bf76eb3-2d3c-4640-8ffd-9bbf930305d4",
+      "week": 6,
+      "team": "Crystal Palace",
+      "opponent": "Nottingham Forest",
+      "homeAway": "Home",
+      "teamGoals": 3,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T11:29:17.031Z"
+    },
+    {
+      "id": "768f2c28-0c09-4806-b25f-b8079d09a30c",
+      "week": 6,
+      "team": "Manchester United",
+      "opponent": "Tottenham Hotspur",
+      "homeAway": "Home",
+      "teamGoals": 1,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T11:28:54.247Z"
+    },
+    {
+      "id": "79074091-ed9e-4ac9-8562-8966c0eeca03",
+      "week": 6,
+      "team": "Sunderland",
+      "opponent": "Brighton",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 2,
+      "createdAt": "2026-11-27T11:28:45.020Z"
+    },
+    {
+      "id": "2ba7f831-c270-4e24-9650-992586cfb953",
+      "week": 6,
+      "team": "Ipswich Town",
+      "opponent": "Fulham",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T11:28:25.220Z"
+    },
+    {
+      "id": "342a69fb-d9cd-4f58-bbf1-e45114e1e6fd",
+      "week": 6,
+      "team": "Chelsea",
+      "opponent": "Bournemouth",
+      "homeAway": "Home",
+      "teamGoals": 5,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T11:28:02.356Z"
+    },
+    {
+      "id": "b7e3b00a-90e4-4700-827f-9c13e60478a7",
+      "week": 6,
+      "team": "Aston Villa",
+      "opponent": "Brentford",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 2,
+      "createdAt": "2026-11-27T11:27:48.114Z"
+    },
+    {
+      "id": "9a09efb0-68c9-4743-8c84-6918b76cb3c4",
+      "week": 6,
+      "team": "Arsenal",
+      "opponent": "Leeds United",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T11:27:23.852Z"
+    },
+    {
+      "id": "f017f690-2f5b-4e2b-8538-853f7795a681",
+      "week": 5,
+      "team": "Fulham",
+      "opponent": "Manchester United",
+      "homeAway": "Home",
+      "teamGoals": 1,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T11:09:00.280Z"
+    },
+    {
+      "id": "84d49ded-f45d-4b76-9eb3-d2d43159f948",
+      "week": 5,
+      "team": "Manchester City",
+      "opponent": "Sunderland",
+      "homeAway": "Home",
+      "teamGoals": 5,
+      "opponentGoals": 3,
+      "createdAt": "2026-11-27T11:08:49.834Z"
+    },
+    {
+      "id": "c3f5dc2e-e3d3-45d3-9095-82599b2d3dde",
+      "week": 5,
+      "team": "Leeds United",
+      "opponent": "Crystal Palace",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T11:08:34.819Z"
+    },
+    {
+      "id": "4927158a-8acd-4384-b866-1fa6333f3f97",
+      "week": 5,
+      "team": "Bournemouth",
+      "opponent": "Liverpool",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T11:08:21.173Z"
+    },
+    {
+      "id": "20630941-9f5b-409a-905d-574187322491",
+      "week": 5,
+      "team": "Nottingham Forest",
+      "opponent": "Coventry City",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T11:08:06.661Z"
+    },
+    {
+      "id": "33d9c543-5581-435e-9887-6627fdd8a46e",
+      "week": 5,
+      "team": "Newcastle United",
+      "opponent": "Hull City",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T11:07:55.043Z"
+    },
+    {
+      "id": "ee4d3d54-494e-4daf-9119-2c34830e65e5",
+      "week": 5,
+      "team": "Everton",
+      "opponent": "Ipswich Town",
+      "homeAway": "Home",
+      "teamGoals": 1,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T11:07:43.832Z"
+    },
+    {
+      "id": "dd836c0d-8414-4370-bbc0-6e38c4d342f2",
+      "week": 5,
+      "team": "Brighton",
+      "opponent": "Arsenal",
+      "homeAway": "Home",
+      "teamGoals": 3,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T11:07:28.247Z"
+    },
+    {
+      "id": "aaebf7f5-0d57-4768-96c8-a325052893a7",
+      "week": 5,
+      "team": "Tottenham Hotspur",
+      "opponent": "Aston Villa",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 3,
+      "createdAt": "2026-11-27T11:07:06.096Z"
+    },
+    {
+      "id": "b33cb722-8529-4b76-be99-0a225baa52ce",
+      "week": 5,
+      "team": "Brentford",
+      "opponent": "Chelsea",
+      "homeAway": "Home",
+      "teamGoals": 3,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T11:06:46.928Z"
+    },
+    {
+      "id": "ae69958a-0d54-4205-837f-a6a0df4be55e",
+      "week": 4,
+      "team": "Leeds United",
+      "opponent": "Newcastle United",
+      "homeAway": "Home",
+      "teamGoals": 4,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T11:05:46.756Z"
+    },
+    {
+      "id": "1f58c7ca-f5dc-4291-9353-4e68c73a37a9",
+      "week": 4,
+      "team": "Manchester United",
+      "opponent": "Manchester City",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T11:05:28.751Z"
+    },
+    {
+      "id": "d707734a-5fb0-4912-9ffe-5b04fc2e50fc",
+      "week": 4,
+      "team": "Coventry City",
+      "opponent": "Brighton",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 5,
+      "createdAt": "2026-11-27T11:05:14.215Z"
+    },
+    {
+      "id": "b43d4d58-8a9c-421c-99ca-e4180c34789c",
+      "week": 4,
+      "team": "Sunderland",
+      "opponent": "Arsenal",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 2,
+      "createdAt": "2026-11-27T11:04:57.971Z"
+    },
+    {
+      "id": "d297ee0b-4a1b-495e-9e6e-dda076821376",
+      "week": 4,
+      "team": "Tottenham Hotspur",
+      "opponent": "Everton",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T11:04:41.420Z"
+    },
+    {
+      "id": "e5bd64c0-9ebc-41c7-bcd3-d7b445fae413",
+      "week": 4,
+      "team": "Liverpool",
+      "opponent": "Fulham",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T11:04:27.393Z"
+    },
+    {
+      "id": "314a971c-59b0-4d44-898b-2510fa716ef1",
+      "week": 4,
+      "team": "Crystal Palace",
+      "opponent": "Ipswich Town",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 3,
+      "createdAt": "2026-11-27T11:04:13.455Z"
+    },
+    {
+      "id": "cbbc7367-03e6-458e-98e9-42543712a107",
+      "week": 4,
+      "team": "Chelsea",
+      "opponent": "Hull City",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 2,
+      "createdAt": "2026-11-27T11:03:46.248Z"
+    },
+    {
+      "id": "5ed83528-b7da-4ccc-a6fb-38a7c282c269",
+      "week": 4,
+      "team": "Aston Villa",
+      "opponent": "Nottingham Forest",
+      "homeAway": "Home",
+      "teamGoals": 1,
+      "opponentGoals": 2,
+      "createdAt": "2026-11-27T11:03:20.792Z"
+    },
+    {
+      "id": "4724568f-869b-4a8c-910c-a2b2c2a3132c",
+      "week": 4,
+      "team": "Bournemouth",
+      "opponent": "Brentford",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 2,
+      "createdAt": "2026-11-27T11:03:03.471Z"
+    },
+    {
+      "id": "2d588f32-b475-4e86-a9dd-2b0ad93a7f62",
+      "week": 3,
+      "team": "Arsenal",
+      "opponent": "Chelsea",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T11:02:11.124Z"
+    },
+    {
+      "id": "08fe91c5-05cf-423e-bf41-8ef0777f159c",
+      "week": 3,
+      "team": "Everton",
+      "opponent": "Manchester United",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 2,
+      "createdAt": "2026-11-27T11:01:48.792Z"
+    },
+    {
+      "id": "3c6d46db-c088-45ed-9424-95972a0ab6da",
+      "week": 3,
+      "team": "Hull City",
+      "opponent": "Aston Villa",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T11:01:31.918Z"
+    },
+    {
+      "id": "e038bf1c-7869-4e4c-bb30-7b7004678c39",
+      "week": 3,
+      "team": "Nottingham Forest",
+      "opponent": "Tottenham Hotspur",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T11:01:18.054Z"
+    },
+    {
+      "id": "3e28185b-09bb-45df-96e1-1e5f52c9fcdd",
+      "week": 3,
+      "team": "Manchester City",
+      "opponent": "Coventry City",
+      "homeAway": "Home",
+      "teamGoals": 1,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T11:00:55.972Z"
+    },
+    {
+      "id": "9a9ec636-64bd-4c02-9940-8b9267c02967",
+      "week": 3,
+      "team": "Fulham",
+      "opponent": "Crystal Palace",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 3,
+      "createdAt": "2026-11-27T11:00:36.749Z"
+    },
+    {
+      "id": "509264fe-c91e-43fc-85f3-b8041e93efba",
+      "week": 3,
+      "team": "Brighton",
+      "opponent": "Leeds United",
+      "homeAway": "Home",
+      "teamGoals": 1,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T11:00:15.804Z"
+    },
+    {
+      "id": "997aee31-382a-4e3e-a42c-68b4c61dbec8",
+      "week": 3,
+      "team": "Brentford",
+      "opponent": "Sunderland",
+      "homeAway": "Home",
+      "teamGoals": 1,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T10:59:32.659Z"
+    },
+    {
+      "id": "1eedecc2-f61a-4391-b30b-07e11e424003",
+      "week": 3,
+      "team": "Newcastle United",
+      "opponent": "Bournemouth",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 2,
+      "createdAt": "2026-11-27T10:59:11.658Z"
+    },
+    {
+      "id": "6b3adb2a-8109-43ab-9a70-a8c4620700e4",
+      "week": 3,
+      "team": "Ipswich Town",
+      "opponent": "Liverpool",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 2,
+      "createdAt": "2026-11-27T10:58:43.743Z"
+    },
+    {
+      "id": "ec738f23-f963-43c2-a867-ce5cc0708ff4",
+      "week": 2,
+      "team": "Aston Villa",
+      "opponent": "Arsenal",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T10:54:53.080Z"
+    },
+    {
+      "id": "74efc703-ccd9-40ec-9dd8-9542d8584fe4",
+      "week": 2,
+      "team": "Manchester United",
+      "opponent": "Ipswich Town",
+      "homeAway": "Home",
+      "teamGoals": 5,
+      "opponentGoals": 2,
+      "createdAt": "2026-11-27T10:54:10.073Z"
+    },
+    {
+      "id": "716c4478-2502-482b-93c2-2a92d652b60e",
+      "week": 2,
+      "team": "Sunderland",
+      "opponent": "Fulham",
+      "homeAway": "Home",
+      "teamGoals": 1,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T10:53:49.354Z"
+    },
+    {
+      "id": "c6cfce23-4fb7-477f-b13f-f98994754927",
+      "week": 2,
+      "team": "Leeds United",
+      "opponent": "Brentford",
+      "homeAway": "Home",
+      "teamGoals": 1,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T10:53:32.006Z"
+    },
+    {
+      "id": "22eafeba-485e-43f9-8a6b-3a9fd97b2ee3",
+      "week": 2,
+      "team": "Chelsea",
+      "opponent": "Brighton",
+      "homeAway": "Home",
+      "teamGoals": 4,
+      "opponentGoals": 3,
+      "createdAt": "2026-11-27T10:53:18.686Z"
+    },
+    {
+      "id": "1dd47c29-c419-4b97-ba6e-cecbdc7d096e",
+      "week": 2,
+      "team": "Tottenham Hotspur",
+      "opponent": "Newcastle United",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 2,
+      "createdAt": "2026-11-27T10:53:04.420Z"
+    },
+    {
+      "id": "0646dfb1-5ec9-48b6-9737-0d76995b3899",
+      "week": 2,
+      "team": "Coventry City",
+      "opponent": "Hull City",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T10:52:15.858Z"
+    },
+    {
+      "id": "470fd5d2-46fe-4db0-bd1d-75bfbce70b0e",
+      "week": 2,
+      "team": "Bournemouth",
+      "opponent": "Everton",
+      "homeAway": "Home",
+      "teamGoals": 1,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T10:51:45.698Z"
+    },
+    {
+      "id": "514fe062-59a5-4c46-b3cc-a1ee8e120703",
+      "week": 2,
+      "team": "Liverpool",
+      "opponent": "Nottingham Forest",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 2,
+      "createdAt": "2026-11-27T10:51:28.801Z"
+    },
+    {
+      "id": "f0d877f9-bd86-42af-8990-3688b23bd94b",
+      "week": 2,
+      "team": "Crystal Palace",
+      "opponent": "Manchester City",
+      "homeAway": "Home",
+      "teamGoals": 1,
+      "opponentGoals": 4,
+      "createdAt": "2026-11-27T10:50:44.220Z"
+    },
+    {
+      "id": "b7488094-5491-4f43-8f21-b9832202c07e",
+      "week": 1,
+      "team": "Fulham",
+      "opponent": "Chelsea",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 3,
+      "createdAt": "2026-11-27T10:43:10.235Z"
+    },
+    {
+      "id": "2881a5b2-2fda-4594-b1f4-766de505ed0c",
+      "week": 1,
+      "team": "Newcastle United",
+      "opponent": "Liverpool",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 2,
+      "createdAt": "2026-11-27T10:42:53.330Z"
+    },
+    {
+      "id": "282d3502-3c8c-43ea-be6c-e2584e5f0229",
+      "week": 1,
+      "team": "Manchester City",
+      "opponent": "Bournemouth",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T10:42:31.722Z"
+    },
+    {
+      "id": "689dd6c5-5d9b-43a0-8d76-18cfd20571cf",
+      "week": 1,
+      "team": "Brighton",
+      "opponent": "Aston Villa",
+      "homeAway": "Home",
+      "teamGoals": 4,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T10:42:16.150Z"
+    },
+    {
+      "id": "918e513e-1639-4518-b36f-2df4fe843424",
+      "week": 1,
+      "team": "Brentford",
+      "opponent": "Tottenham Hotspur",
+      "homeAway": "Home",
+      "teamGoals": 3,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T10:41:52.349Z"
+    },
+    {
+      "id": "854a00be-332c-4ac8-9ebd-b3cb80047025",
+      "week": 1,
+      "team": "Nottingham Forest",
+      "opponent": "Leeds United",
+      "homeAway": "Home",
+      "teamGoals": 0,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T10:41:38.672Z"
+    },
+    {
+      "id": "6e600c3a-9754-4314-bc40-1b1579a61a00",
+      "week": 1,
+      "team": "Ipswich Town",
+      "opponent": "Sunderland",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 1,
+      "createdAt": "2026-11-27T10:41:10.579Z"
+    },
+    {
+      "id": "44663f35-db66-4425-8e04-9ff444efe907",
+      "week": 1,
+      "team": "Everton",
+      "opponent": "Crystal Palace",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T10:40:51.628Z"
+    },
+    {
+      "id": "fb5a7400-c37f-4e15-8a91-45ee17b81375",
+      "week": 1,
+      "team": "Hull City",
+      "opponent": "Manchester United",
+      "homeAway": "Home",
+      "teamGoals": 2,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T10:40:32.371Z"
+    },
+    {
+      "id": "88593ffe-3a83-4d62-a51d-36dc102b5f69",
+      "week": 1,
+      "team": "Arsenal",
+      "opponent": "Coventry City",
+      "homeAway": "Home",
+      "teamGoals": 3,
+      "opponentGoals": 0,
+      "createdAt": "2026-11-27T10:39:59.408Z"
+    }
+  ]
+}
