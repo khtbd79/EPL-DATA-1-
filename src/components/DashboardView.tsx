@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ChevronRight } from 'lucide-react';
 import type {
   MatchRecord,
@@ -12,6 +12,12 @@ import {
   getAutoUpcomingFixtures,
   PRELOADED_WEEK_FIXTURES,
 } from '../constants/upcomingFixtures';
+import {
+  evaluateMarketAccuracy,
+  loadPreMatchAiSnapshots,
+  syncPreMatchAiSnapshots,
+  type PreMatchAiSnapshot,
+} from '../engine/accuracy';
 import { detectUpcomingTargetWeek, getTopFiveAiMatches } from './AiTeamView';
 
 interface DashboardViewProps {
@@ -71,6 +77,23 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   const topFiveMatches = useMemo(
     () => getTopFiveAiMatches(targetWeek, records, standings, weeklyMatches, customFixturesByWeek),
     [targetWeek, records, standings, weeklyMatches, customFixturesByWeek]
+  );
+
+  const [aiSnapshots, setAiSnapshots] = useState<PreMatchAiSnapshot[]>(() =>
+    loadPreMatchAiSnapshots()
+  );
+  const [selectedAccuracyWeek, setSelectedAccuracyWeek] = useState<number | 'all'>('all');
+
+  useEffect(() => {
+    const updated = syncPreMatchAiSnapshots(targetWeek, topFiveMatches, weeklyMatches);
+    setAiSnapshots((prev) =>
+      JSON.stringify(prev) === JSON.stringify(updated) ? prev : updated
+    );
+  }, [targetWeek, topFiveMatches, weeklyMatches]);
+
+  const accuracyReport = useMemo(
+    () => evaluateMarketAccuracy(analyses, weeklyMatches, aiSnapshots, selectedAccuracyWeek),
+    [analyses, weeklyMatches, aiSnapshots, selectedAccuracyWeek]
   );
 
   const totalSavedMatches = weeklyMatches.length;
@@ -133,6 +156,136 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
           <div className="mt-1 text-xs font-medium text-[#5E564D] sm:text-sm">
             Total Saved Matches
+          </div>
+        </div>
+      </section>
+
+      {/* Market & Overall Accuracy Progress Graph */}
+      <section className="overflow-hidden rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2D0BA] px-5 py-3 sm:px-6">
+          <h2 className="text-base font-extrabold text-[#181A1F] sm:text-lg">
+            Market Accuracy Progress
+          </h2>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            {accuracyReport.overallPct !== null ? (
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono-num text-xs font-extrabold ${
+                  accuracyReport.overallPct >= 65
+                    ? 'border-[#86EFAC] bg-[#DCFCE7] text-[#15803D]'
+                    : accuracyReport.overallPct >= 50
+                      ? 'border-[#FDE68A] bg-[#FEF3C7] text-[#B45309]'
+                      : 'border-[#FECACA] bg-[#FEE2E2] text-[#B91C1C]'
+                }`}
+              >
+                Overall: {accuracyReport.overallPct}% · {accuracyReport.evaluatedMatchCount}{' '}
+                {accuracyReport.evaluatedMatchCount === 1 ? 'Match' : 'Matches'}
+              </span>
+            ) : (
+              <span className="inline-flex items-center rounded-full border border-[#DECBB5] bg-white px-3 py-1 text-xs font-bold text-[#5E564D]">
+                Waiting for Week {targetWeek} Results
+              </span>
+            )}
+
+            {accuracyReport.availableWeeks.length > 0 && (
+              <select
+                aria-label="Filter accuracy by week"
+                value={String(selectedAccuracyWeek)}
+                onChange={(e) =>
+                  setSelectedAccuracyWeek(
+                    e.target.value === 'all' ? 'all' : Number(e.target.value)
+                  )
+                }
+                className="h-8 rounded-lg border border-[#DECBB5] bg-white px-2.5 text-xs font-bold text-[#181A1F] focus:border-[#D9A418] focus:outline-none"
+              >
+                <option value="all">All Weeks</option>
+                {accuracyReport.availableWeeks.map((wk) => (
+                  <option key={wk} value={String(wk)}>
+                    Week {wk}
+                  </option>
+                ))}
+              </select>
+            )}
+          </div>
+        </div>
+
+        <div className="p-4 sm:p-5">
+          <div className="relative rounded-xl border border-[#2F3744] bg-gradient-to-b from-[#2A333E] to-[#212730] px-4 pt-6 pb-4 text-white sm:px-6 sm:pt-7 sm:pb-5">
+            <div className="overflow-x-auto pb-1">
+              <div className="flex min-w-[640px] gap-3 sm:gap-4">
+                {/* Y-Axis Scale (0% - 100%) */}
+                <div className="flex h-56 w-10 shrink-0 flex-col justify-between pb-10 text-right font-mono-num text-[11px] font-semibold text-slate-300">
+                  <span>100%</span>
+                  <span>80%</span>
+                  <span>60%</span>
+                  <span>40%</span>
+                  <span>20%</span>
+                  <span>0%</span>
+                </div>
+
+                {/* Bars Grid Area */}
+                <div className="relative flex-1">
+                  {/* Plot Box with Y/X Axis Lines + Horizontal Dashed Grid */}
+                  <div className="relative grid h-[184px] grid-cols-8 items-end gap-3 border-b-2 border-l-2 border-white/60 px-3 pt-6 sm:gap-5 sm:px-5">
+                    {[20, 40, 60, 80, 100].map((tick) => (
+                      <div
+                        key={tick}
+                        aria-hidden="true"
+                        className="pointer-events-none absolute right-0 left-0 border-t border-dashed border-white/15"
+                        style={{ bottom: `${tick}%` }}
+                      />
+                    ))}
+
+                    {accuracyReport.bars.map((bar) => {
+                      const hasData = bar.pct !== null && bar.total > 0;
+                      const heightPct = hasData ? Math.max(4, bar.pct!) : 0;
+                      return (
+                        <div
+                          key={bar.key}
+                          title={
+                            hasData
+                              ? `${bar.label}: ${bar.pct}% (${bar.hits}/${bar.total})`
+                              : `${bar.label}: No finished matches yet`
+                          }
+                          className="relative z-10 flex h-full flex-col items-center justify-end"
+                        >
+                          <span className="mb-1.5 font-mono-num text-xs font-extrabold tracking-tight text-white sm:text-sm">
+                            {hasData ? `${bar.pct}%` : '--'}
+                          </span>
+                          {hasData ? (
+                            <div
+                              className="w-full max-w-[44px] rounded-t-md shadow-[0_4px_12px_rgba(0,0,0,0.35)] transition-all duration-500"
+                              style={{
+                                height: `${heightPct}%`,
+                                background: `linear-gradient(180deg, ${bar.barTopColor} 0%, ${bar.barColor} 100%)`,
+                              }}
+                            />
+                          ) : (
+                            <div className="h-2 w-full max-w-[44px] rounded-t border border-dashed border-white/25 bg-white/5" />
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* X-Axis Market Labels */}
+                  <div className="grid grid-cols-8 gap-3 px-3 pt-2.5 sm:gap-5 sm:px-5">
+                    {accuracyReport.bars.map((bar) => (
+                      <div key={bar.key} className="text-center">
+                        <div className="truncate text-[11px] font-bold text-slate-100 sm:text-xs">
+                          {bar.label}
+                        </div>
+                        {bar.total > 0 && (
+                          <div className="mt-0.5 font-mono-num text-[10px] font-medium text-slate-300">
+                            {bar.hits}/{bar.total}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>

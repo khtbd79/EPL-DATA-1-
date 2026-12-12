@@ -1,7 +1,8 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { FileDown, Printer } from 'lucide-react';
 import type { EplTeam } from '../constants/teams';
 import { getAutoUpcomingFixtures } from '../constants/upcomingFixtures';
+import { syncPreMatchAiSnapshots } from '../engine/accuracy';
 import { resolveFixtureFormations } from '../engine/aggregator';
 import {
   scanUpcomingWeekForAiTeam,
@@ -144,6 +145,10 @@ export const AiTeamView: React.FC<AiTeamViewProps> = ({
     () => getTopFiveAiMatches(targetWeek, records, standings, weeklyMatches, customFixturesByWeek),
     [targetWeek, records, standings, weeklyMatches, customFixturesByWeek]
   );
+
+  useEffect(() => {
+    syncPreMatchAiSnapshots(targetWeek, topFiveMatches, weeklyMatches);
+  }, [targetWeek, topFiveMatches, weeklyMatches]);
 
   const handleDownloadPdf = () => {
     if (topFiveMatches.length === 0) return;

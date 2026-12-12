@@ -11,6 +11,7 @@ import { FixturesView } from './components/FixturesView';
 import { MatchAnalysisView } from './components/MatchAnalysisView';
 import { Navbar } from './components/Navbar';
 import { SettingsView } from './components/SettingsView';
+import { AI_TEAM_SNAPSHOTS_KEY } from './engine/accuracy';
 import { DEFAULT_FULL_BACKUP_SEED } from './constants/defaultBackupSeed';
 import {
   DATAGAFFER_PPDA_SEED,
@@ -4243,6 +4244,7 @@ export default function App() {
       window.localStorage.removeItem(SHEET_COLUMN_WEEKS_KEY);
       window.localStorage.removeItem(SHEET_COLUMN_EDITS_KEY);
       window.localStorage.removeItem(CUSTOM_UPCOMING_FIXTURES_KEY);
+      window.localStorage.removeItem(AI_TEAM_SNAPSHOTS_KEY);
     }
     setRecords([]);
     setAnalyses([]);
