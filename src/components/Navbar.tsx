@@ -23,7 +23,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate, onNew
   return (
     <>
       {/* Desktop & Mobile Top Header */}
-      <header className="border-b border-[#2D313A] bg-[#1F2228]/95 md:sticky md:top-0 md:z-40 md:backdrop-blur-md">
+      <header className="border-b border-[#2D313A] bg-[#1F2228]/95 md:sticky md:top-0 md:z-40 md:backdrop-blur-md print:hidden">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:gap-6">
           {/* Zone 1: Single-line Brand Wordmark */}
           <button
@@ -71,7 +71,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate, onNew
 
       {/* Mobile Fixed Bottom Tab Bar */}
       <nav
-        className="fixed right-0 bottom-0 left-0 z-40 border-t border-[#2D313A] bg-[#1F2228]/95 backdrop-blur-md md:hidden"
+        className="fixed right-0 bottom-0 left-0 z-40 border-t border-[#2D313A] bg-[#1F2228]/95 backdrop-blur-md md:hidden print:hidden"
         aria-label="Mobile Navigation"
       >
         <div className="grid h-14 grid-cols-8 items-center">

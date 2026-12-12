@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { FileDown, Printer } from 'lucide-react';
 import type { EplTeam } from '../constants/teams';
 import { getAutoUpcomingFixtures } from '../constants/upcomingFixtures';
 import { resolveFixtureFormations } from '../engine/aggregator';
@@ -8,6 +9,7 @@ import {
   type FixtureScanSummary,
 } from '../engine/aiTeam';
 import type { MatchRecord, TeamPointsEntry, UpcomingFixtureEntry, WeeklyMatchEntry } from '../types/epl';
+import { downloadAiTeamPdf } from '../utils/aiTeamPdf';
 
 interface AiTeamViewProps {
   records: MatchRecord[];
@@ -143,13 +145,63 @@ export const AiTeamView: React.FC<AiTeamViewProps> = ({
     [targetWeek, records, standings, weeklyMatches, customFixturesByWeek]
   );
 
+  const handleDownloadPdf = () => {
+    if (topFiveMatches.length === 0) return;
+    const pdfRows = topFiveMatches.map((fs, idx) => {
+      const formationStatus = resolveFixtureFormations(
+        fs.fixture.homeTeam,
+        fs.fixture.awayTeam,
+        fs.fixture.matchDate,
+        records
+      );
+      const formationHint =
+        formationStatus.homeFormation || formationStatus.awayFormation
+          ? `Set Formation (${formationStatus.homeFormation || '?'} vs ${formationStatus.awayFormation || '?'})`
+          : 'Set Formation to Unlock Suitable Markets';
+
+      return {
+        rank: idx + 1,
+        matchTitle: `${fs.fixture.homeTeam} vs ${fs.fixture.awayTeam}`,
+        kickoffLabel: fs.fixture.kickoffNote ?? fs.fixture.matchDate,
+        hasBothFormations: formationStatus.isConfigured,
+        formationHint,
+        markets: fs.suitableMarkets.slice(0, 3).map((m) => ({
+          label: formatShortMarketLabel(m),
+          probability: m.probability,
+        })),
+      };
+    });
+    downloadAiTeamPdf(targetWeek, pdfRows);
+  };
+
   return (
     <div className="space-y-4">
-      <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
-        <div className="flex items-center justify-between border-b border-[#E2D0BA] px-4 py-3 sm:px-5">
+      <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F] print:overflow-hidden print:rounded-xl print:shadow-none">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2D0BA] px-4 py-3 sm:px-5">
           <h1 className="text-base font-extrabold text-[#181A1F] sm:text-lg">
             AI Team — Week {targetWeek} (Top 5)
           </h1>
+
+          {topFiveMatches.length > 0 && (
+            <div className="flex items-center gap-2 print:hidden">
+              <button
+                type="button"
+                onClick={handleDownloadPdf}
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg bg-[#F6C945] px-3 py-1.5 text-xs font-bold text-[#181A1F] transition-colors hover:bg-[#E8B832] focus-visible:outline-2 focus-visible:outline-[#181A1F]"
+              >
+                <FileDown className="h-3.5 w-3.5" />
+                <span>Download PDF</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#DECBB5] bg-white px-3 py-1.5 text-xs font-bold text-[#181A1F] transition-colors hover:bg-[#F3E5D3] focus-visible:outline-2 focus-visible:outline-[#181A1F]"
+              >
+                <Printer className="h-3.5 w-3.5" />
+                <span>Print</span>
+              </button>
+            </div>
+          )}
         </div>
 
         {topFiveMatches.length === 0 ? (
@@ -157,14 +209,14 @@ export const AiTeamView: React.FC<AiTeamViewProps> = ({
             পর্যাপ্ত ডাটা এন্ট্রি দেওয়ার পর স্বয়ংক্রিয়ভাবে সেরা ৫টি ম্যাচ এখানে প্রদর্শিত হবে।
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[920px] table-fixed text-left text-xs sm:text-sm">
+          <div className="overflow-x-auto print:overflow-visible">
+            <table className="w-full min-w-[920px] table-fixed text-left text-xs sm:text-sm print:min-w-0 print:w-full">
               <thead>
                 <tr className="border-b border-[#E2D0BA] bg-[#F3E5D3] text-[11px] font-bold uppercase text-[#5E564D]">
                   <th className="w-12 px-4 py-2.5 text-center">#</th>
-                  <th className="w-[260px] px-4 py-2.5">Team / Match</th>
+                  <th className="w-[260px] px-4 py-2.5 print:w-[235px]">Team / Match</th>
                   <th className="px-4 py-2.5 text-center">Suitable Markets</th>
-                  <th className="w-28 px-4 py-2.5 text-right">Action</th>
+                  <th className="w-28 px-4 py-2.5 text-right print:hidden">Action</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#EFE2D0] bg-white">
@@ -178,7 +230,7 @@ export const AiTeamView: React.FC<AiTeamViewProps> = ({
                   const hasBothFormations = formationStatus.isConfigured;
 
                   return (
-                    <tr key={fs.fixture.id} className="hover:bg-[#FDF8F1]">
+                    <tr key={fs.fixture.id} className="hover:bg-[#FDF8F1] print:break-inside-avoid">
                       <td className="px-4 py-3.5 text-center">
                         <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#181A1F] font-mono-num text-xs font-extrabold text-[#F6C945]">
                           {idx + 1}
@@ -242,7 +294,7 @@ export const AiTeamView: React.FC<AiTeamViewProps> = ({
                         )}
                       </td>
 
-                      <td className="px-4 py-3.5 text-right">
+                      <td className="px-4 py-3.5 text-right print:hidden">
                         <button
                           type="button"
                           onClick={() =>
@@ -268,3 +320,4 @@ export const AiTeamView: React.FC<AiTeamViewProps> = ({
     </div>
   );
 };
+
