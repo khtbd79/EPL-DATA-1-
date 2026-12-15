@@ -4,14 +4,22 @@
  */
 
 import { useCallback, useEffect, useState } from 'react';
-import { AiTeamView } from './components/AiTeamView';
+import {
+  AiTeamView,
+  detectUpcomingTargetWeek,
+  getTopFiveAiMatches,
+} from './components/AiTeamView';
 import { DashboardView } from './components/DashboardView';
 import { DataEntryView, type FormationSeedRequest, type WorkspaceSection } from './components/DataEntryView';
 import { FixturesView } from './components/FixturesView';
 import { MatchAnalysisView } from './components/MatchAnalysisView';
 import { Navbar } from './components/Navbar';
 import { SettingsView } from './components/SettingsView';
-import { AI_TEAM_SNAPSHOTS_KEY } from './engine/accuracy';
+import {
+  AI_TEAM_SNAPSHOTS_KEY,
+  loadPreMatchAiSnapshots,
+  syncPreMatchAiSnapshots,
+} from './engine/accuracy';
 import { DEFAULT_FULL_BACKUP_SEED } from './constants/defaultBackupSeed';
 import {
   DATAGAFFER_PPDA_SEED,
@@ -55,6 +63,7 @@ import {
 } from './constants/formationSeed';
 import { STATSNEXT_ADVANCED_SEED } from './constants/statsnextSeed';
 import {
+  getWeekDataEntryReadiness,
   SHEET_COLUMN_EDITS_KEY,
   SHEET_COLUMN_WEEKS_KEY,
   syncSheetColumnWeeksFromSeeds,
@@ -68,6 +77,7 @@ import {
 import { WEEK_12_MATCHES_SEED } from './constants/week12Seed';
 import { WEEK_13_MATCHES_SEED } from './constants/week13Seed';
 import { WEEK_14_MATCHES_SEED } from './constants/week14Seed';
+import { WEEK_15_MATCHES_SEED } from './constants/week15Seed';
 import {
   WHOSCORED_NP_XG_TOTAL_W14_SEED,
   WHOSCORED_SET_PIECE_SEED,
@@ -4114,6 +4124,103 @@ export default function App() {
         }
       }
 
+      if (typeof window !== 'undefined' && window.localStorage.getItem('epl_week15_matches_v1') !== '1') {
+        try {
+          const existingSnapshots = loadPreMatchAiSnapshots();
+          if (!existingSnapshots.some((s) => s.week === 15)) {
+            const preMatchW15Top5 = getTopFiveAiMatches(
+              15,
+              loadedRecords,
+              loadedStandings,
+              loadedWeekly
+            );
+            syncPreMatchAiSnapshots(15, preMatchW15Top5, loadedWeekly);
+          }
+
+          const nowIso = new Date().toISOString();
+          const standingMap = new Map<EplTeam, TeamPointsEntry>();
+          for (const st of loadedStandings) {
+            standingMap.set(st.team, st);
+          }
+
+          const week15Teams = new Set<EplTeam>();
+          for (const wm of loadedWeekly) {
+            if (wm.week === 15) {
+              week15Teams.add(wm.team);
+              week15Teams.add(wm.opponent);
+            }
+          }
+
+          let addedAnyWeek15 = false;
+          for (let idx = 0; idx < WEEK_15_MATCHES_SEED.length; idx += 1) {
+            const match = WEEK_15_MATCHES_SEED[idx];
+            if (week15Teams.has(match.home) || week15Teams.has(match.away)) {
+              continue;
+            }
+
+            const entryId = `week15_${match.home.toLowerCase().replace(/[^a-z0-9]+/g, '_')}_${match.away.toLowerCase().replace(/[^a-z0-9]+/g, '_')}`;
+            await saveWeeklyMatch({
+              id: entryId,
+              week: 15,
+              team: match.home,
+              opponent: match.away,
+              homeAway: 'Home',
+              teamGoals: match.homeGoals,
+              opponentGoals: match.awayGoals,
+              createdAt: new Date(Date.now() + idx).toISOString(),
+            });
+
+            const homeExisting = standingMap.get(match.home);
+            let updatedHome = applySplitToEntry(
+              homeExisting,
+              match.home,
+              'overall',
+              applyScoreToSplit(readSplitFromEntry(homeExisting, 'overall'), match.homeGoals, match.awayGoals)
+            );
+            updatedHome = applySplitToEntry(
+              updatedHome,
+              match.home,
+              'home',
+              applyScoreToSplit(readSplitFromEntry(updatedHome, 'home'), match.homeGoals, match.awayGoals)
+            );
+            updatedHome = { ...updatedHome, updatedAt: nowIso };
+            standingMap.set(match.home, updatedHome);
+            await saveTeamStanding(updatedHome);
+
+            const awayExisting = standingMap.get(match.away);
+            let updatedAway = applySplitToEntry(
+              awayExisting,
+              match.away,
+              'overall',
+              applyScoreToSplit(readSplitFromEntry(awayExisting, 'overall'), match.awayGoals, match.homeGoals)
+            );
+            updatedAway = applySplitToEntry(
+              updatedAway,
+              match.away,
+              'away',
+              applyScoreToSplit(readSplitFromEntry(updatedAway, 'away'), match.awayGoals, match.homeGoals)
+            );
+            updatedAway = { ...updatedAway, updatedAt: nowIso };
+            standingMap.set(match.away, updatedAway);
+            await saveTeamStanding(updatedAway);
+
+            week15Teams.add(match.home);
+            week15Teams.add(match.away);
+            addedAnyWeek15 = true;
+          }
+
+          window.localStorage.setItem('epl_week15_matches_v1', '1');
+          if (addedAnyWeek15) {
+            [loadedStandings, loadedWeekly] = await Promise.all([
+              getAllTeamStandings(),
+              getAllWeeklyMatches(),
+            ]);
+          }
+        } catch {
+          // Ignore Week 15 seed failure
+        }
+      }
+
       syncSheetColumnWeeksFromSeeds();
 
       setRecords(loadedRecords);
@@ -4177,6 +4284,12 @@ export default function App() {
     const matchDate = savedRecord.matchDate || '';
 
     const latestRecords = await getAllMatchRecords();
+    const targetWeek = detectUpcomingTargetWeek(weeklyMatches, standings);
+    const readiness = getWeekDataEntryReadiness(targetWeek, weeklyMatches, latestRecords);
+    if (!readiness.isReady) {
+      return;
+    }
+
     const homeProfile = buildTeamProfile(
       homeTeam,
       'Home',
@@ -4200,9 +4313,7 @@ export default function App() {
     const markets = evaluateBettingMarkets(homeProfile, awayProfile, prediction);
 
     const existing = analyses.find(
-      (a) =>
-        (a.homeTeam === homeTeam && a.awayTeam === awayTeam) ||
-        (a.homeTeam === awayTeam && a.awayTeam === homeTeam)
+      (a) => a.homeTeam === homeTeam && a.awayTeam === awayTeam
     );
     const nowIso = new Date().toISOString();
 
@@ -4416,6 +4527,7 @@ export default function App() {
                 customFixturesByWeek={customFixturesByWeek}
                 onAnalyzeMatch={handleQuickAnalyze}
                 onOpenFormation={handleOpenFormation}
+                onOpenDataEntry={() => setActiveSection('data-entry')}
               />
             )}
 

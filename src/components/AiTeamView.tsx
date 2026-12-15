@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo } from 'react';
 import { FileDown, Printer } from 'lucide-react';
+import { getWeekDataEntryReadiness } from '../constants/sheetStatus';
 import type { EplTeam } from '../constants/teams';
 import { getAutoUpcomingFixtures } from '../constants/upcomingFixtures';
 import { syncPreMatchAiSnapshots } from '../engine/accuracy';
@@ -19,6 +20,7 @@ interface AiTeamViewProps {
   customFixturesByWeek?: Record<number, UpcomingFixtureEntry[]>;
   onAnalyzeMatch: (homeTeam: EplTeam, awayTeam: EplTeam, matchDate: string) => void;
   onOpenFormation: (homeTeam: EplTeam, awayTeam: EplTeam, matchDate: string) => void;
+  onOpenDataEntry?: () => void;
 }
 
 const MAX_TOP_MATCHES = 5;
@@ -80,6 +82,11 @@ export function getTopFiveAiMatches(
   weeklyMatches: WeeklyMatchEntry[],
   customFixturesByWeek?: Record<number, UpcomingFixtureEntry[]>
 ): FixtureScanSummary[] {
+  const readiness = getWeekDataEntryReadiness(targetWeek, weeklyMatches, records);
+  if (!readiness.isReady) {
+    return [];
+  }
+
   const autoFixtures = getAutoUpcomingFixtures(targetWeek, weeklyMatches, customFixturesByWeek);
   const scan = scanUpcomingWeekForAiTeam(autoFixtures, records, standings, weeklyMatches);
   const configuredIds = new Set<string>();
@@ -135,10 +142,16 @@ export const AiTeamView: React.FC<AiTeamViewProps> = ({
   customFixturesByWeek,
   onAnalyzeMatch,
   onOpenFormation,
+  onOpenDataEntry,
 }) => {
   const targetWeek = useMemo(
     () => detectUpcomingTargetWeek(weeklyMatches, standings),
     [weeklyMatches, standings]
+  );
+
+  const dataEntryStatus = useMemo(
+    () => getWeekDataEntryReadiness(targetWeek, weeklyMatches, records),
+    [targetWeek, weeklyMatches, records]
   );
 
   const topFiveMatches = useMemo(
@@ -210,8 +223,21 @@ export const AiTeamView: React.FC<AiTeamViewProps> = ({
         </div>
 
         {topFiveMatches.length === 0 ? (
-          <div className="p-8 text-center text-sm font-medium text-[#5E564D]">
-            পর্যাপ্ত ডাটা এন্ট্রি দেওয়ার পর স্বয়ংক্রিয়ভাবে সেরা ৫টি ম্যাচ এখানে প্রদর্শিত হবে।
+          <div className="space-y-3 p-8 text-center text-sm font-medium text-[#5E564D]">
+            <p>
+              {!dataEntryStatus.isReady
+                ? `Week ${dataEntryStatus.requiredWeek}-এর ডাটা এন্ট্রি এখনও সম্পূর্ণ হয়নি (${dataEntryStatus.updatedCount}/${dataEntryStatus.totalRequired} কলাম আপডেটেড)। Data Entry Sheet-এর সবগুলো কলাম সম্পন্ন করার পর স্বয়ংক্রিয়ভাবে AI Team — Week ${targetWeek}-এর সেরা ৫টি ম্যাচ এখানে প্রদর্শিত হবে।`
+                : 'পর্যাপ্ত ডাটা এন্ট্রি দেওয়ার পর স্বয়ংক্রিয়ভাবে সেরা ৫টি ম্যাচ এখানে প্রদর্শিত হবে।'}
+            </p>
+            {!dataEntryStatus.isReady && onOpenDataEntry && (
+              <button
+                type="button"
+                onClick={onOpenDataEntry}
+                className="inline-flex min-h-[36px] items-center rounded-lg bg-[#F6C945] px-4 py-1.5 text-xs font-bold text-[#181A1F] transition-colors hover:bg-[#E8B832]"
+              >
+                Data Entry সম্পন্ন করুন
+              </button>
+            )}
           </div>
         ) : (
           <div className="overflow-x-auto print:overflow-visible">

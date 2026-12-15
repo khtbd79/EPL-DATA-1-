@@ -8,6 +8,7 @@ import type {
   UpcomingFixtureEntry,
   WeeklyMatchEntry,
 } from '../types/epl';
+import { getWeekDataEntryReadiness } from '../constants/sheetStatus';
 import {
   getAutoUpcomingFixtures,
   PRELOADED_WEEK_FIXTURES,
@@ -48,6 +49,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       countsByWeek.set(wm.week, (countsByWeek.get(wm.week) ?? 0) + 1);
     }
 
+    let nextWeek = 1;
     if (maxWeek === 0) {
       let maxPlayed = 0;
       for (const st of standings) {
@@ -55,23 +57,45 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           maxPlayed = st.played;
         }
       }
-      const nextWeek = Math.min(38, maxPlayed + 1);
-      return { week: nextWeek, matches: maxPlayed >= 38 ? 0 : 10 };
+      if (maxPlayed >= 38) {
+        return { week: 38, matches: 0 };
+      }
+      nextWeek = Math.min(38, maxPlayed + 1);
+    } else {
+      const savedInMaxWeek = countsByWeek.get(maxWeek) ?? 0;
+      if (savedInMaxWeek < 10) {
+        nextWeek = maxWeek;
+      } else if (maxWeek >= 38) {
+        return { week: 38, matches: 0 };
+      } else {
+        nextWeek = maxWeek + 1;
+      }
     }
 
-    const savedInMaxWeek = countsByWeek.get(maxWeek) ?? 0;
-    if (savedInMaxWeek < 10) {
-      return { week: maxWeek, matches: Math.max(0, 10 - savedInMaxWeek) };
+    const weekFixtures = getAutoUpcomingFixtures(nextWeek, weeklyMatches, customFixturesByWeek);
+    const playedPairs = new Set<string>();
+    for (const wm of weeklyMatches) {
+      if (wm.week !== nextWeek) continue;
+      const h = wm.homeAway === 'Home' ? wm.team : wm.opponent;
+      const a = wm.homeAway === 'Home' ? wm.opponent : wm.team;
+      playedPairs.add(`${h}|${a}`);
     }
-    if (maxWeek >= 38) {
-      return { week: 38, matches: 0 };
-    }
-    return { week: maxWeek + 1, matches: 10 };
-  }, [weeklyMatches, standings]);
+    const remaining =
+      weekFixtures.length > 0
+        ? weekFixtures.filter((f) => !playedPairs.has(`${f.homeTeam}|${f.awayTeam}`)).length
+        : Math.max(0, 10 - (countsByWeek.get(nextWeek) ?? 0));
+
+    return { week: nextWeek, matches: remaining };
+  }, [weeklyMatches, standings, customFixturesByWeek]);
 
   const targetWeek = useMemo(
     () => detectUpcomingTargetWeek(weeklyMatches, standings),
     [weeklyMatches, standings]
+  );
+
+  const dataEntryStatus = useMemo(
+    () => getWeekDataEntryReadiness(targetWeek, weeklyMatches, records),
+    [targetWeek, weeklyMatches, records]
   );
 
   const topFiveMatches = useMemo(
@@ -309,8 +333,21 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
           <div className="p-4 sm:p-5">
             {topFiveMatches.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-[#D8C3AA] bg-white/70 px-4 py-10 text-center text-sm font-medium text-[#5E564D]">
-                পর্যাপ্ত ডাটা এন্ট্রি দেওয়ার পর স্বয়ংক্রিয়ভাবে সেরা ৫টি ম্যাচ এখানে প্রদর্শিত হবে।
+              <div className="space-y-3 rounded-xl border border-dashed border-[#D8C3AA] bg-white/70 px-4 py-10 text-center text-sm font-medium text-[#5E564D]">
+                <p>
+                  {!dataEntryStatus.isReady
+                    ? `Week ${dataEntryStatus.requiredWeek}-এর ডাটা এন্ট্রি এখনও সম্পূর্ণ হয়নি (${dataEntryStatus.updatedCount}/${dataEntryStatus.totalRequired} কলাম আপডেটেড)। সবগুলো কলামের ডাটা এন্ট্রি শেষ হওয়ার পর স্বয়ংক্রিয়ভাবে সেরা ৫টি ম্যাচ এখানে প্রদর্শিত হবে।`
+                    : 'পর্যাপ্ত ডাটা এন্ট্রি দেওয়ার পর স্বয়ংক্রিয়ভাবে সেরা ৫টি ম্যাচ এখানে প্রদর্শিত হবে।'}
+                </p>
+                {!dataEntryStatus.isReady && (
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('data-entry')}
+                    className="inline-flex min-h-[34px] items-center rounded-lg bg-[#F6C945] px-4 py-1.5 text-xs font-bold text-[#181A1F] transition-colors hover:bg-[#E8B832]"
+                  >
+                    Data Entry সম্পন্ন করুন
+                  </button>
+                )}
               </div>
             ) : (
               <div className="space-y-3">

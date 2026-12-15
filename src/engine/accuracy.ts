@@ -67,7 +67,7 @@ export function syncPreMatchAiSnapshots(
   weeklyMatches: WeeklyMatchEntry[]
 ): PreMatchAiSnapshot[] {
   const existing = loadPreMatchAiSnapshots();
-  if (typeof window === 'undefined' || topFiveSummaries.length === 0) {
+  if (typeof window === 'undefined') {
     return existing;
   }
 
@@ -78,14 +78,26 @@ export function syncPreMatchAiSnapshots(
     playedPairs.add(makePairKey(h, a));
   }
 
-  const byPair = new Map<string, PreMatchAiSnapshot>();
-  for (const item of existing) {
-    if (item && item.pairKey) {
-      byPair.set(item.pairKey, item);
+  const activePairs = new Set<string>();
+  for (const fs of topFiveSummaries) {
+    if (fs.prediction.available && fs.suitableMarkets.length > 0) {
+      activePairs.add(makePairKey(fs.fixture.homeTeam, fs.fixture.awayTeam));
     }
   }
 
+  const byPair = new Map<string, PreMatchAiSnapshot>();
   let changed = false;
+
+  for (const item of existing) {
+    if (!item || !item.pairKey) continue;
+    // Remove premature unplayed snapshots for targetWeek if Top 5 is gated or changed
+    if (item.week === targetWeek && !playedPairs.has(item.pairKey) && !activePairs.has(item.pairKey)) {
+      changed = true;
+      continue;
+    }
+    byPair.set(item.pairKey, item);
+  }
+
   const nowIso = new Date().toISOString();
 
   for (const fs of topFiveSummaries) {

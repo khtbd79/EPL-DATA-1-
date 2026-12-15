@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ChevronRight, Pencil, Plus, RotateCcw, Save, Trash2, X } from 'lucide-react';
+import { getWeekDataEntryReadiness } from '../constants/sheetStatus';
 import { EPL_TEAMS, type EplTeam } from '../constants/teams';
 import { getAutoUpcomingFixtures } from '../constants/upcomingFixtures';
 import type {
@@ -99,6 +100,17 @@ export const FixturesView: React.FC<FixturesViewProps> = ({
 
   const [selectedWeek, setSelectedWeek] = useState<number>(defaultWeek);
   const [isEditing, setIsEditing] = useState<boolean>(false);
+
+  useEffect(() => {
+    setSelectedWeek(defaultWeek);
+    setIsEditing(false);
+  }, [defaultWeek]);
+
+  const dataEntryStatus = useMemo(
+    () => getWeekDataEntryReadiness(selectedWeek, weeklyMatches, records),
+    [selectedWeek, weeklyMatches, records]
+  );
+
   const [rows, setRows] = useState<EditableFixtureRow[]>(() =>
     toEditableRows(getAutoUpcomingFixtures(defaultWeek, weeklyMatches, customFixturesByWeek))
   );
@@ -379,6 +391,22 @@ export const FixturesView: React.FC<FixturesViewProps> = ({
                 {saveMessage}
               </p>
             )}
+          </div>
+        )}
+
+        {!isEditing && selectedWeek === defaultWeek && !dataEntryStatus.isReady && (
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2D0BA] bg-[#FFFBEB] px-5 py-2.5 text-xs font-semibold text-[#92400E] sm:px-6">
+            <span>
+              Week {dataEntryStatus.requiredWeek}-এর ডাটা এন্ট্রি সম্পূর্ণ হলে (
+              {dataEntryStatus.updatedCount}/{dataEntryStatus.totalRequired}) AI Team নির্বাচিত ম্যাচগুলো এখানে সবুজ রঙে চিহ্নিত হবে।
+            </span>
+            <button
+              type="button"
+              onClick={() => onNavigate('data-entry')}
+              className="rounded-lg bg-[#F6C945] px-3 py-1 text-xs font-bold text-[#181A1F] transition-colors hover:bg-[#E8B832]"
+            >
+              Data Entry
+            </button>
           </div>
         )}
 

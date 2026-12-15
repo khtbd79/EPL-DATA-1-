@@ -69,13 +69,27 @@ export function resolveFixtureFormations(
   matchDate: string,
   allRecords: MatchRecord[]
 ): FixtureFormationStatus {
+  const targetMs = matchDate ? Date.parse(matchDate) : NaN;
   const candidates = allRecords
-    .filter(
-      (r) =>
-        ((r.team === homeTeam && r.opponent === awayTeam) ||
-          (r.team === awayTeam && r.opponent === homeTeam)) &&
-        (Boolean(r.formation?.trim()) || Boolean(r.opponentFormation?.trim()) || hasAnyXI(r.confirmedStartingXI))
-    )
+    .filter((r) => {
+      const samePair =
+        (r.team === homeTeam && r.opponent === awayTeam) ||
+        (r.team === awayTeam && r.opponent === homeTeam);
+      if (!samePair) return false;
+      const hasConfig =
+        Boolean(r.formation?.trim()) ||
+        Boolean(r.opponentFormation?.trim()) ||
+        hasAnyXI(r.confirmedStartingXI);
+      if (!hasConfig) return false;
+
+      if (Number.isFinite(targetMs) && r.matchDate) {
+        const recMs = Date.parse(r.matchDate);
+        if (Number.isFinite(recMs) && Math.abs(targetMs - recMs) > 21 * 86400000) {
+          return false;
+        }
+      }
+      return true;
+    })
     .sort((a, b) => {
       const aDateMatch = matchDate && a.matchDate === matchDate ? 1 : 0;
       const bDateMatch = matchDate && b.matchDate === matchDate ? 1 : 0;
@@ -470,9 +484,16 @@ export function buildTeamProfile(
         }
     : null;
 
+  const restOrderedRecords = [...prioritizedRecords].sort((a, b) => {
+    const aSheet = a.opponent.trim() === '' ? 1 : 0;
+    const bSheet = b.opponent.trim() === '' ? 1 : 0;
+    const updCmp = (b.updatedAt || '').localeCompare(a.updatedAt || '');
+    if (updCmp !== 0) return updCmp;
+    return bSheet - aSheet;
+  });
   const restDays = exactMatchRecord && isNum(exactMatchRecord.restDays)
     ? exactMatchRecord.restDays
-    : latestNonNull(prioritizedRecords, (r) => (isNum(r.restDays) ? r.restDays : null));
+    : latestNonNull(restOrderedRecords, (r) => (isNum(r.restDays) ? r.restDays : null));
 
   const congestionSource = exactMatchRecord?.fixtureCongestion?.length
     ? exactMatchRecord

@@ -1,4 +1,5 @@
-import type { EplTeam } from './teams';
+import type { MatchRecord, WeeklyMatchEntry } from '../types/epl';
+import { EPL_TEAMS, type EplTeam } from './teams';
 
 export const SHEET_COLUMN_WEEKS_KEY = 'epl_sheet_column_weeks_v1';
 export const SHEET_COLUMN_EDITS_KEY = 'epl_sheet_col_manual_edits_v1';
@@ -9,6 +10,35 @@ export const WEEKLY_DERIVED_SHEET_KEYS = new Set<string>([
   'cleanSheets',
   'failedToScore',
 ]);
+
+export const REQUIRED_SHEET_DATA_COLUMNS = [
+  'xg',
+  'xga',
+  'npXg',
+  'xpts',
+  'shots',
+  'shotsOnTarget',
+  'shotsOnTargetAgainst',
+  'bigChancesCreated',
+  'bigChancesMissed',
+  'gkSavePct',
+  'ppda',
+  'possessionPct',
+  'setPieceGoals',
+  'cornersFor',
+  'cornersAgainst',
+  'restDays',
+] as const;
+
+export type RequiredSheetColumnKey = (typeof REQUIRED_SHEET_DATA_COLUMNS)[number];
+
+export interface WeekDataEntryStatus {
+  isReady: boolean;
+  requiredWeek: number;
+  updatedCount: number;
+  totalRequired: number;
+  pendingColumns: RequiredSheetColumnKey[];
+}
 
 export type SheetColumnWeeksMap = Record<string, number>;
 
@@ -135,6 +165,64 @@ export function syncSheetColumnWeeksFromSeeds(): SheetColumnWeeksMap {
   return current;
 }
 
+export function getWeekDataEntryReadiness(
+  targetWeek: number,
+  weeklyMatches: WeeklyMatchEntry[],
+  records: MatchRecord[]
+): WeekDataEntryStatus {
+  const totalRequired = REQUIRED_SHEET_DATA_COLUMNS.length;
+  const requiredWeek = Math.max(0, targetWeek - 1);
+
+  if (requiredWeek === 0 || typeof window === 'undefined') {
+    return {
+      isReady: true,
+      requiredWeek,
+      updatedCount: totalRequired,
+      totalRequired,
+      pendingColumns: [],
+    };
+  }
+
+  let maxPlayedWeek = 0;
+  for (const wm of weeklyMatches) {
+    if (wm.week > maxPlayedWeek) maxPlayedWeek = wm.week;
+  }
+
+  // If no weekly match scores exist at all yet, allow predictions once all sheet values are populated
+  const enforceWeekSync = maxPlayedWeek > 0;
+
+  const columnWeeks = syncSheetColumnWeeksFromSeeds();
+  const recordsByClub = new Map<EplTeam, MatchRecord[]>();
+  for (const rec of records) {
+    if (!rec.team) continue;
+    const list = recordsByClub.get(rec.team) ?? [];
+    list.push(rec);
+    recordsByClub.set(rec.team, list);
+  }
+
+  const pendingColumns: RequiredSheetColumnKey[] = [];
+  for (const col of REQUIRED_SHEET_DATA_COLUMNS) {
+    const colWeek = columnWeeks[col] ?? 0;
+    const allClubsPopulated = EPL_TEAMS.every((club) => {
+      const clubRecs = recordsByClub.get(club);
+      return Boolean(clubRecs && clubRecs.some((r) => typeof r[col] === 'number' && !Number.isNaN(r[col])));
+    });
+
+    if (!allClubsPopulated || (enforceWeekSync && colWeek < requiredWeek)) {
+      pendingColumns.push(col);
+    }
+  }
+
+  const updatedCount = totalRequired - pendingColumns.length;
+  return {
+    isReady: pendingColumns.length === 0,
+    requiredWeek,
+    updatedCount,
+    totalRequired,
+    pendingColumns,
+  };
+}
+
 function readManualEditsState(targetWeek: number): ColumnManualEditsState {
   if (typeof window === 'undefined') {
     return { week: targetWeek, clubsByCol: {} };
@@ -189,7 +277,7 @@ export function recordManualColumnSaves(
     const allFilled = Boolean(allFilledByColumn[col]);
     const savedClubsCount = state.clubsByCol[col].length;
 
-    if (col === 'restDays') {
+    if (col === 'restDays' || col === 'setPieceGoals') {
       if (allFilled) {
         completedCols.push(col);
       }
