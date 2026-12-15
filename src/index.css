@@ -36,6 +36,189 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Broadcast Architectural Card Framing: 18px Angled Bevels + Single Long Crimson Accent Side */
+@layer components {
+  :where(main .rounded-lg, [role="dialog"] .rounded-lg):not([role="alert"]):not(.border-dashed) {
+    position: relative;
+    border-radius: 2px !important;
+    border-color: transparent !important;
+    clip-path: polygon(
+      0 0,
+      calc(100% - 18px) 0,
+      100% 18px,
+      100% 100%,
+      18px 100%,
+      0 calc(100% - 18px)
+    );
+    box-shadow: 0 12px 30px -12px rgba(2, 6, 16, 0.72);
+  }
+
+  :where(main .rounded-lg, [role="dialog"] .rounded-lg):not([role="alert"]):not(.border-dashed)::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: 30;
+    pointer-events: none;
+    background-repeat: no-repeat;
+    background-image:
+      /* Single long sweeping top crimson line (68% width) */
+      linear-gradient(
+        90deg,
+        #ff4d58 0%,
+        #ef2b36 45%,
+        rgba(217, 35, 46, 0.72) 78%,
+        rgba(217, 35, 46, 0) 100%
+      ),
+      /* Single long sweeping left crimson line (62% height) */
+      linear-gradient(
+        180deg,
+        #ff4d58 0%,
+        #ef2b36 40%,
+        rgba(217, 35, 46, 0.68) 76%,
+        rgba(217, 35, 46, 0) 100%
+      ),
+      /* Uniform clean navy-slate frame around remaining bevels and edges */
+      linear-gradient(
+        225deg,
+        transparent 12.2px,
+        rgba(46, 68, 108, 0.78) 12.7px,
+        rgba(46, 68, 108, 0.78) 14.0px,
+        transparent 14.4px
+      ),
+      linear-gradient(
+        45deg,
+        transparent 12.2px,
+        rgba(46, 68, 108, 0.78) 12.7px,
+        rgba(46, 68, 108, 0.78) 14.0px,
+        transparent 14.4px
+      ),
+      linear-gradient(90deg, rgba(46, 68, 108, 0.78), rgba(46, 68, 108, 0.78)),
+      linear-gradient(180deg, rgba(46, 68, 108, 0.78), rgba(46, 68, 108, 0.78)),
+      linear-gradient(90deg, rgba(46, 68, 108, 0.78), rgba(46, 68, 108, 0.78)),
+      linear-gradient(180deg, rgba(46, 68, 108, 0.78), rgba(46, 68, 108, 0.78));
+    background-position:
+      left top,
+      left top,
+      right top,
+      left bottom,
+      left top,
+      right 18px,
+      18px bottom,
+      left top;
+    background-size:
+      68% 2px,
+      2px 62%,
+      24px 24px,
+      24px 24px,
+      calc(100% - 18px) 1px,
+      1px calc(100% - 18px),
+      calc(100% - 18px) 1px,
+      1px calc(100% - 18px);
+  }
+
+  /* Featured crimson-bordered cards keep a uniform subtle crimson perimeter with the long top-left rail */
+  :where(main .rounded-lg.border-\[\#D9232E\], [role="dialog"] .rounded-lg.border-\[\#D9232E\])::before {
+    background-image:
+      linear-gradient(
+        90deg,
+        #ff5b64 0%,
+        #ef2b36 52%,
+        rgba(217, 35, 46, 0.82) 84%,
+        rgba(217, 35, 46, 0) 100%
+      ),
+      linear-gradient(
+        180deg,
+        #ff5b64 0%,
+        #ef2b36 48%,
+        rgba(217, 35, 46, 0.78) 82%,
+        rgba(217, 35, 46, 0) 100%
+      ),
+      linear-gradient(
+        225deg,
+        transparent 12.2px,
+        rgba(217, 35, 46, 0.55) 12.7px,
+        rgba(217, 35, 46, 0.55) 14.0px,
+        transparent 14.4px
+      ),
+      linear-gradient(
+        45deg,
+        transparent 12.2px,
+        rgba(217, 35, 46, 0.55) 12.7px,
+        rgba(217, 35, 46, 0.55) 14.0px,
+        transparent 14.4px
+      ),
+      linear-gradient(90deg, rgba(217, 35, 46, 0.55), rgba(217, 35, 46, 0.55)),
+      linear-gradient(180deg, rgba(217, 35, 46, 0.55), rgba(217, 35, 46, 0.55)),
+      linear-gradient(90deg, rgba(217, 35, 46, 0.55), rgba(217, 35, 46, 0.55)),
+      linear-gradient(180deg, rgba(217, 35, 46, 0.55), rgba(217, 35, 46, 0.55));
+  }
+
+  /* Nested sub-cards keep proportional 12px bevels and a single clean long accent */
+  :where(main .rounded-lg .rounded-lg):not([role="alert"]):not(.border-dashed) {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 12px) 0,
+      100% 12px,
+      100% 100%,
+      12px 100%,
+      0 calc(100% - 12px)
+    );
+    box-shadow: none;
+  }
+
+  :where(main .rounded-lg .rounded-lg):not([role="alert"]):not(.border-dashed)::before {
+    background-image:
+      linear-gradient(
+        90deg,
+        #ef2b36 0%,
+        rgba(217, 35, 46, 0.72) 55%,
+        rgba(217, 35, 46, 0) 100%
+      ),
+      linear-gradient(
+        180deg,
+        #ef2b36 0%,
+        rgba(217, 35, 46, 0.65) 55%,
+        rgba(217, 35, 46, 0) 100%
+      ),
+      linear-gradient(
+        225deg,
+        transparent 8.0px,
+        rgba(46, 68, 108, 0.75) 8.5px,
+        rgba(46, 68, 108, 0.75) 9.8px,
+        transparent 10.2px
+      ),
+      linear-gradient(
+        45deg,
+        transparent 8.0px,
+        rgba(46, 68, 108, 0.75) 8.5px,
+        rgba(46, 68, 108, 0.75) 9.8px,
+        transparent 10.2px
+      ),
+      linear-gradient(90deg, rgba(46, 68, 108, 0.75), rgba(46, 68, 108, 0.75)),
+      linear-gradient(180deg, rgba(46, 68, 108, 0.75), rgba(46, 68, 108, 0.75)),
+      linear-gradient(90deg, rgba(46, 68, 108, 0.75), rgba(46, 68, 108, 0.75)),
+      linear-gradient(180deg, rgba(46, 68, 108, 0.75), rgba(46, 68, 108, 0.75));
+    background-position:
+      left top,
+      left top,
+      right top,
+      left bottom,
+      left top,
+      right 12px,
+      12px bottom,
+      left top;
+    background-size:
+      64% 2px,
+      2px 58%,
+      18px 18px,
+      18px 18px,
+      calc(100% - 12px) 1px,
+      1px calc(100% - 12px),
+      calc(100% - 12px) 1px,
+      1px calc(100% - 12px);
+  }
+}
+
 @page {
   size: A4 landscape;
   margin: 12mm;
@@ -54,5 +237,15 @@
     max-width: none !important;
     padding: 0 !important;
     margin: 0 !important;
+  }
+
+  :where(main .rounded-lg, [role="dialog"] .rounded-lg) {
+    clip-path: none !important;
+    box-shadow: none !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  :where(main .rounded-lg, [role="dialog"] .rounded-lg)::before {
+    display: none !important;
   }
 }
