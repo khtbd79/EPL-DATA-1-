@@ -13,7 +13,8 @@ function buildBenchSubstitutions(
   homeStarters: string[],
   awayStarters: string[],
   injuries: PlayerAbsence[],
-  suspended: SuspendedPlayerEntry[]
+  suspended: SuspendedPlayerEntry[],
+  weekTag = 'w15'
 ): SubstitutionEntry[] {
   const buildForClub = (club: EplTeam, starters: string[]): SubstitutionEntry[] => {
     const starterSet = new Set(starters.filter(Boolean));
@@ -35,7 +36,7 @@ function buildBenchSubstitutions(
     return roster
       .filter((pl) => !starterSet.has(pl.name) && !unavailable.has(pl.name))
       .map((pl, idx) => ({
-        id: `sub_w15_${club.replace(/\s+/g, '_').toLowerCase()}_${idx}`,
+        id: `sub_${weekTag}_${club.replace(/\s+/g, '_').toLowerCase()}_${idx}`,
         team: club,
         playerName: pl.name,
         roleNote: `Bench (${pl.position})`,
@@ -909,6 +910,426 @@ export function buildW15FulBreFormationRecord(timestampIso: string): MatchRecord
     updatedAt: timestampIso,
   };
 }
+
+function buildFormationSeedRecord(params: {
+  id: string;
+  homeTeam: EplTeam;
+  awayTeam: EplTeam;
+  matchDate: string;
+  homeFormation: string;
+  awayFormation: string;
+  homeCoach: string;
+  awayCoach: string;
+  homeStarters: string[];
+  awayStarters: string[];
+  injuries: PlayerAbsence[];
+  suspended: SuspendedPlayerEntry[];
+  weekTag: string;
+  timestampIso: string;
+}): MatchRecord {
+  return {
+    id: params.id,
+    season: SEASONS[0],
+    team: params.homeTeam,
+    matchDate: params.matchDate,
+    opponent: params.awayTeam,
+    homeAway: 'Home',
+    matchResult: 'Upcoming',
+    last5Matches: ['', '', '', '', ''],
+    homeAwayPerformance: 'Home',
+    goalsScored: null,
+    goalsConceded: null,
+    pointsPerGame: null,
+    leaguePosition: null,
+    opponentStrength: '',
+    xg: null,
+    npXg: null,
+    xgot: null,
+    shots: null,
+    shotsOnTarget: null,
+    bigChancesCreated: null,
+    bigChancesMissed: null,
+    cornersFor: null,
+    firstHalfGoals: null,
+    secondHalfGoals: null,
+    xga: null,
+    xgotAgainst: null,
+    shotsAgainst: null,
+    shotsOnTargetAgainst: null,
+    cleanSheets: null,
+    failedToScore: null,
+    cornersAgainst: null,
+    firstHalfConceded: null,
+    secondHalfConceded: null,
+    gkSavePct: null,
+    gkPsxgGa: null,
+    defensiveErrors: null,
+    xpts: null,
+    cardsPerMatch: null,
+    cardsAgainstPerMatch: null,
+    bttsPct: null,
+    over25Pct: null,
+    ppda: null,
+    opponentPpda: null,
+    possessionPct: null,
+    formation: params.homeFormation,
+    opponentFormation: params.awayFormation,
+    setPieceGoals: null,
+    coachName: params.homeCoach,
+    opponentCoachName: params.awayCoach,
+    headToHead: [],
+    injuriesSuspensions: params.injuries,
+    suspendedPlayers: params.suspended,
+    substitutions: buildBenchSubstitutions(
+      params.homeTeam,
+      params.awayTeam,
+      params.homeStarters,
+      params.awayStarters,
+      params.injuries,
+      params.suspended,
+      params.weekTag
+    ),
+    confirmedStartingXI: {
+      homePlayers: params.homeStarters,
+      awayPlayers: params.awayStarters,
+    },
+    restDays: null,
+    fixtureCongestion: [],
+    referee: '',
+    weather: '',
+    motivation: '',
+    marketOdds: {
+      homeWin: null,
+      draw: null,
+      awayWin: null,
+      over25: null,
+      under25: null,
+      bttsYes: null,
+      bttsNo: null,
+      doubleChance1X: null,
+      doubleChanceX2: null,
+      doubleChance12: null,
+      cornersOverUnder: null,
+    },
+    createdAt: params.timestampIso,
+    updatedAt: params.timestampIso,
+  };
+}
+
+// ============================================================================
+// WEEK 16 FORMATIONS, STARTING XI, BENCH & INJURIES / SUSPENSIONS
+// ============================================================================
+
+const W16_ARS_MUN_INJURIES: PlayerAbsence[] = [
+  { id: 'abs_w16_ars_saka', playerName: 'Bukayo Saka', team: 'Arsenal', status: 'Injured', impactNote: 'Muscle' },
+  { id: 'abs_w16_mun_sesko', playerName: 'Benjamin Šeško', team: 'Manchester United', status: 'Injured', impactNote: 'Leg' },
+  { id: 'abs_w16_mun_baleba', playerName: 'Carlos Baleba', team: 'Manchester United', status: 'Injured', impactNote: 'Hamstring' },
+  { id: 'abs_w16_mun_yoro', playerName: 'Leny Yoro', team: 'Manchester United', status: 'Injured', impactNote: 'Hamstring' },
+  { id: 'abs_w16_mun_martinez', playerName: 'Lisandro Martínez', team: 'Manchester United', status: 'Injured', impactNote: 'Knock' },
+  { id: 'abs_w16_mun_ugarte', playerName: 'Manuel Ugarte', team: 'Manchester United', status: 'Injured', impactNote: 'Cruciate ligament' },
+];
+
+// Arsenal (4-2-3-1): GK, LB, LCB, RCB, RB, LDM, RDM, LAM, CAM, RAM, ST
+const W16_ARS_STARTERS = [
+  'David Raya',
+  'Riccardo Calafiori',
+  'Gabriel Magalhães',
+  'William Saliba',
+  'Ben White',
+  'Bruno Guimarães',
+  'Declan Rice',
+  'Christos Tzolis',
+  'Martin Ødegaard',
+  'Noni Madueke',
+  'Kai Havertz',
+];
+
+// Manchester United (4-2-3-1): GK, LB, LCB, RCB, RB, LDM, RDM, LAM, CAM, RAM, ST
+const W16_MUN_STARTERS = [
+  'Senne Lammens',
+  'Luke Shaw',
+  'Ayden Heaven',
+  'Harry Maguire',
+  'Diogo Dalot',
+  'Andrey Santos',
+  'Youri Tielemans',
+  'Mason Mount',
+  'Bruno Fernandes',
+  'Bryan Mbeumo',
+  'Joshua Zirkzee',
+];
+
+export function buildW16ArsMunFormationRecord(timestampIso: string): MatchRecord {
+  return buildFormationSeedRecord({
+    id: 'formation_w16_ars_mun_20261220',
+    homeTeam: 'Arsenal',
+    awayTeam: 'Manchester United',
+    matchDate: '2026-12-20',
+    homeFormation: '4-2-3-1',
+    awayFormation: '4-2-3-1',
+    homeCoach: 'Mikel Arteta',
+    awayCoach: 'Mauricio Pochettino',
+    homeStarters: W16_ARS_STARTERS,
+    awayStarters: W16_MUN_STARTERS,
+    injuries: W16_ARS_MUN_INJURIES,
+    suspended: [],
+    weekTag: 'w16',
+    timestampIso,
+  });
+}
+
+const W16_BHA_IPS_INJURIES: PlayerAbsence[] = [
+  { id: 'abs_w16_bha_mitoma', playerName: 'Kaoru Mitoma', team: 'Brighton', status: 'Injured', impactNote: 'Hamstring' },
+  { id: 'abs_w16_bha_yalcouye', playerName: 'Malick Yalcouyé', team: 'Brighton', status: 'Injured', impactNote: 'Appendicitis' },
+  { id: 'abs_w16_bha_tzimas', playerName: 'Stefanos Tzimas', team: 'Brighton', status: 'Injured', impactNote: 'Cruciate ligament' },
+  { id: 'abs_w16_ips_furlong', playerName: 'Darnell Furlong', team: 'Ipswich Town', status: 'Injured', impactNote: 'Knee' },
+  { id: 'abs_w16_ips_palacios', playerName: 'Exequiel Palacios', team: 'Ipswich Town', status: 'Injured', impactNote: 'Hamstring' },
+];
+
+// Brighton (4-2-3-1): GK, LB, LCB, RCB, RB, LDM, RDM, LAM, CAM, RAM, ST
+const W16_BHA_STARTERS = [
+  'Bart Verbruggen',
+  'Olivier Boscagli',
+  'Pascal Struijk',
+  'Luka Vušković',
+  'Ferdi Kadıoğlu',
+  'Chema Andrés',
+  'Pascal Groß',
+  'Maxim De Cuyper',
+  'Jack Hinshelwood',
+  'Diego Gómez',
+  'Charalampos Kostoulas',
+];
+
+// Ipswich Town (4-2-3-1): GK, LB, LCB, RCB, RB, LDM, RDM, LAM, CAM, RAM, ST
+const W16_IPS_STARTERS = [
+  'Christian Walton',
+  'Leif Davis',
+  'Jacob Greaves',
+  'Issa Diop',
+  "Dara O'Shea",
+  'Florentino Luís',
+  'Saša Lukić',
+  'Abdoul Ouattara',
+  'Julio Enciso',
+  'Abdul Fatawu Issahaku',
+  'Emersonn Correia da Silva',
+];
+
+export function buildW16BhaIpsFormationRecord(timestampIso: string): MatchRecord {
+  return buildFormationSeedRecord({
+    id: 'formation_w16_bha_ips_20261220',
+    homeTeam: 'Brighton',
+    awayTeam: 'Ipswich Town',
+    matchDate: '2026-12-20',
+    homeFormation: '4-2-3-1',
+    awayFormation: '4-2-3-1',
+    homeCoach: 'Fabian Hürzeler',
+    awayCoach: "Gary O'Neil",
+    homeStarters: W16_BHA_STARTERS,
+    awayStarters: W16_IPS_STARTERS,
+    injuries: W16_BHA_IPS_INJURIES,
+    suspended: [],
+    weekTag: 'w16',
+    timestampIso,
+  });
+}
+
+const W16_CHE_AVL_INJURIES: PlayerAbsence[] = [
+  { id: 'abs_w16_che_anselmino', playerName: 'Aaron Anselmino', team: 'Chelsea', status: 'Injured', impactNote: 'Knock' },
+  { id: 'abs_w16_che_emegha', playerName: 'Emanuel Emegha', team: 'Chelsea', status: 'Injured', impactNote: 'Hamstring' },
+  { id: 'abs_w16_che_hato', playerName: 'Jorrel Hato', team: 'Chelsea', status: 'Injured', impactNote: 'Back' },
+  { id: 'abs_w16_che_joao_pedro', playerName: 'João Pedro', team: 'Chelsea', status: 'Injured', impactNote: 'Muscle' },
+  { id: 'abs_w16_che_james', playerName: 'Reece James', team: 'Chelsea', status: 'Injured', impactNote: 'Knee' },
+  { id: 'abs_w16_avl_onana', playerName: 'Amadou Onana', team: 'Aston Villa', status: 'Injured', impactNote: 'Cruciate ligament' },
+  { id: 'abs_w16_avl_goretzka', playerName: 'Leon Goretzka', team: 'Aston Villa', status: 'Injured', impactNote: 'Knock' },
+  { id: 'abs_w16_avl_lindelof', playerName: 'Victor Lindelöf', team: 'Aston Villa', status: 'Injured', impactNote: 'Hamstring' },
+];
+
+const W16_CHE_AVL_SUSPENDED: SuspendedPlayerEntry[] = [
+  {
+    id: 'susp_w16_avl_garnacho',
+    team: 'Aston Villa',
+    playerName: 'Alejandro Garnacho',
+    reason: "Club's decision",
+  },
+];
+
+// Chelsea (4-2-3-1): GK, LB, LCB, RCB, RB, LDM, RDM, LAM, CAM, RAM, ST
+const W16_CHE_STARTERS = [
+  'Emiliano Martínez',
+  'Pep Chavarría',
+  'Levi Colwill',
+  'Josh Acheampong',
+  'Marco Palestra',
+  'Roméo Lavia',
+  'Moisés Caicedo',
+  'Pedro Neto',
+  'Morgan Rogers',
+  'Cole Palmer',
+  'Danny Welbeck',
+];
+
+// Aston Villa (4-2-3-1): GK, LB, LCB, RCB, RB, LDM, RDM, LAM, CAM, RAM, ST
+const W16_AVL_STARTERS = [
+  'Zion Suzuki',
+  'Ian Maatsen',
+  'Tyrone Mings',
+  'Taylor Harwood-Bellis',
+  'Matty Cash',
+  'João Gomes',
+  'Boubacar Kamara',
+  'Ibrahim Mbaye',
+  'Johan Manzambi',
+  'John McGinn',
+  'Nicolas Jackson',
+];
+
+export function buildW16CheAvlFormationRecord(timestampIso: string): MatchRecord {
+  return buildFormationSeedRecord({
+    id: 'formation_w16_che_avl_20261222',
+    homeTeam: 'Chelsea',
+    awayTeam: 'Aston Villa',
+    matchDate: '2026-12-22',
+    homeFormation: '4-2-3-1',
+    awayFormation: '4-2-3-1',
+    homeCoach: 'Xabi Alonso',
+    awayCoach: 'Unai Emery',
+    homeStarters: W16_CHE_STARTERS,
+    awayStarters: W16_AVL_STARTERS,
+    injuries: W16_CHE_AVL_INJURIES,
+    suspended: W16_CHE_AVL_SUSPENDED,
+    weekTag: 'w16',
+    timestampIso,
+  });
+}
+
+const W16_BOU_COV_INJURIES: PlayerAbsence[] = [
+  { id: 'abs_w16_bou_toth', playerName: 'Alex Tóth', team: 'Bournemouth', status: 'Injured', impactNote: 'Hamstring' },
+  { id: 'abs_w16_bou_juanlu', playerName: 'Juanlu Sánchez', team: 'Bournemouth', status: 'Injured', impactNote: 'Ankle' },
+  { id: 'abs_w16_bou_araujo', playerName: 'Julián Araujo', team: 'Bournemouth', status: 'Injured', impactNote: 'Thigh' },
+  { id: 'abs_w16_cov_wright', playerName: 'Haji Wright', team: 'Coventry City', status: 'Injured', impactNote: 'Muscle' },
+  { id: 'abs_w16_cov_eccles', playerName: 'Josh Eccles', team: 'Coventry City', status: 'Injured', impactNote: 'Knock' },
+  { id: 'abs_w16_cov_awoniyi', playerName: 'Taiwo Awoniyi', team: 'Coventry City', status: 'Injured', impactNote: 'Ankle' },
+];
+
+// Bournemouth (4-2-3-1): GK, LB, LCB, RCB, RB, LDM, RDM, LAM, CAM, RAM, ST
+const W16_BOU_STARTERS = [
+  'Djordje Petrović',
+  'Adrien Truffert',
+  'António Silva',
+  'James Hill',
+  'Adam Smith',
+  'Alex Scott',
+  'Tyler Adams',
+  'Marcus Tavernier',
+  'Justin Kluivert',
+  'Rayan',
+  'Francisco Evanilson',
+];
+
+// Coventry City (3-4-2-1): GK, LCB, CB, RCB, LM, LCM, RCM, RM, LAM, RAM, ST
+const W16_COV_STARTERS = [
+  'Carl Rushworth',
+  'Stephen Mfuni',
+  'Ethan Pinnock',
+  'Bobby Thomas',
+  'Jay Dasilva',
+  'Jack Rudoni',
+  'Victor Torp',
+  'Milan van Ewijk',
+  'Gustavo Hamer',
+  'Tatsuhiro Sakamoto',
+  'Brandon Thomas-Asante',
+];
+
+export function buildW16BouCovFormationRecord(timestampIso: string): MatchRecord {
+  return buildFormationSeedRecord({
+    id: 'formation_w16_bou_cov_20261219',
+    homeTeam: 'Bournemouth',
+    awayTeam: 'Coventry City',
+    matchDate: '2026-12-19',
+    homeFormation: '4-2-3-1',
+    awayFormation: '3-4-2-1',
+    homeCoach: 'Marco Rose',
+    awayCoach: 'Frank Lampard',
+    homeStarters: W16_BOU_STARTERS,
+    awayStarters: W16_COV_STARTERS,
+    injuries: W16_BOU_COV_INJURIES,
+    suspended: [],
+    weekTag: 'w16',
+    timestampIso,
+  });
+}
+
+const W16_LEE_FUL_INJURIES: PlayerAbsence[] = [
+  { id: 'abs_w16_lee_aaronson', playerName: 'Brenden Aaronson', team: 'Leeds United', status: 'Injured', impactNote: 'Foot' },
+  { id: 'abs_w16_lee_joseph', playerName: 'Mateo Joseph', team: 'Leeds United', status: 'Injured', impactNote: 'Knee' },
+  { id: 'abs_w16_lee_okafor', playerName: 'Noah Okafor', team: 'Leeds United', status: 'Injured', impactNote: 'Calf' },
+  { id: 'abs_w16_ful_lecomte', playerName: 'Benjamin Lecomte', team: 'Fulham', status: 'Injured', impactNote: 'Achilles tendon' },
+  { id: 'abs_w16_ful_smith_rowe', playerName: 'Emile Smith Rowe', team: 'Fulham', status: 'Injured', impactNote: 'Hip' },
+  { id: 'abs_w16_ful_larsson', playerName: 'Hugo Larsson', team: 'Fulham', status: 'Injured', impactNote: 'Muscle' },
+  { id: 'abs_w16_ful_king', playerName: 'Josh King', team: 'Fulham', status: 'Injured', impactNote: 'Ankle' },
+  { id: 'abs_w16_ful_bobb', playerName: 'Oscar Bobb', team: 'Fulham', status: 'Injured', impactNote: 'Groin' },
+  { id: 'abs_w16_ful_sessegnon', playerName: 'Ryan Sessegnon', team: 'Fulham', status: 'Injured', impactNote: 'Hamstring' },
+];
+
+// Leeds United (3-4-2-1): GK, LCB, CB, RCB, LM, LCM, RCM, RM, LAM, RAM, ST
+const W16_LEE_STARTERS = [
+  'James Trafford',
+  'Tarik Muharemović',
+  'Nico Elvedi',
+  'James Justin',
+  'Gabriel Gudmundsson',
+  'Ao Tanaka',
+  'Ethan Ampadu',
+  'Jayden Bogle',
+  'Harry Wilson',
+  'Sean Longstaff',
+  'Dominic Calvert-Lewin',
+];
+
+// Fulham (4-2-3-1): GK, LB, LCB, RCB, RB, LDM, RDM, LAM, CAM, RAM, ST
+const W16_FUL_STARTERS = [
+  'Bernd Leno',
+  'Antonee Robinson',
+  'Jorge Cuenca',
+  'David Affengruber',
+  'Kenny Tete',
+  'Shea Charles',
+  'Sander Berge',
+  'César Palacios',
+  'Alex Iwobi',
+  'Kevin',
+  'Rodrigo Muniz',
+];
+
+export function buildW16LeeFulFormationRecord(timestampIso: string): MatchRecord {
+  return buildFormationSeedRecord({
+    id: 'formation_w16_lee_ful_20261219',
+    homeTeam: 'Leeds United',
+    awayTeam: 'Fulham',
+    matchDate: '2026-12-19',
+    homeFormation: '3-4-2-1',
+    awayFormation: '4-2-3-1',
+    homeCoach: 'Daniel Farke',
+    awayCoach: 'Álvaro Arbeloa',
+    homeStarters: W16_LEE_STARTERS,
+    awayStarters: W16_FUL_STARTERS,
+    injuries: W16_LEE_FUL_INJURIES,
+    suspended: [],
+    weekTag: 'w16',
+    timestampIso,
+  });
+}
+
+export const W16_FORMATION_BUILDERS: Array<(timestampIso: string) => MatchRecord> = [
+  buildW16BouCovFormationRecord,
+  buildW16LeeFulFormationRecord,
+  buildW16BhaIpsFormationRecord,
+  buildW16ArsMunFormationRecord,
+  buildW16CheAvlFormationRecord,
+];
 
 
 

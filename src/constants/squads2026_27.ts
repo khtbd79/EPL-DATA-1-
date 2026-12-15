@@ -240,6 +240,7 @@ export const EPL_2026_27_ROSTERS: Record<EplTeam, TeamRoster2026_27> = {
       p('Lukas Nmecha', 'FWD'),
       p('Noah Okafor', 'FWD'),
       p('Jean-Mattéo Bahoya', 'FWD'),
+      p('Mateo Joseph', 'FWD'),
     ],
   },
   Chelsea: {

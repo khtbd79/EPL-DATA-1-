@@ -119,3 +119,28 @@ export const FBREF_SHOTS_TOTAL_W14_SEED: Record<EplTeam, number> = {
   Sunderland: 151,
   'Tottenham Hotspur': 208,
 };
+
+// Average Possession % from FBref Squad Standard Stats (2026-2027 EPL, MP = 15)
+export const FBREF_POSSESSION_W15_SEED: Record<EplTeam, number> = {
+  Arsenal: 59.1,
+  'Aston Villa': 51.0,
+  Bournemouth: 49.5,
+  Brentford: 46.9,
+  Brighton: 59.7,
+  Chelsea: 52.0,
+  'Coventry City': 41.7,
+  'Crystal Palace': 43.6,
+  Everton: 45.5,
+  Fulham: 54.5,
+  'Hull City': 32.1,
+  'Ipswich Town': 45.7,
+  'Leeds United': 48.5,
+  Liverpool: 54.9,
+  'Manchester City': 61.5,
+  'Manchester United': 55.1,
+  'Newcastle United': 48.8,
+  'Nottingham Forest': 46.0,
+  Sunderland: 42.4,
+  'Tottenham Hotspur': 62.7,
+};
+

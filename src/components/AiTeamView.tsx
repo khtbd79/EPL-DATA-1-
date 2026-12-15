@@ -149,11 +149,6 @@ export const AiTeamView: React.FC<AiTeamViewProps> = ({
     [weeklyMatches, standings]
   );
 
-  const dataEntryStatus = useMemo(
-    () => getWeekDataEntryReadiness(targetWeek, weeklyMatches, records),
-    [targetWeek, weeklyMatches, records]
-  );
-
   const topFiveMatches = useMemo(
     () => getTopFiveAiMatches(targetWeek, records, standings, weeklyMatches, customFixturesByWeek),
     [targetWeek, records, standings, weeklyMatches, customFixturesByWeek]
@@ -224,12 +219,8 @@ export const AiTeamView: React.FC<AiTeamViewProps> = ({
 
         {topFiveMatches.length === 0 ? (
           <div className="space-y-3 p-8 text-center text-sm font-medium text-[#5E564D]">
-            <p>
-              {!dataEntryStatus.isReady
-                ? `Week ${dataEntryStatus.requiredWeek}-এর ডাটা এন্ট্রি এখনও সম্পূর্ণ হয়নি (${dataEntryStatus.updatedCount}/${dataEntryStatus.totalRequired} কলাম আপডেটেড)। Data Entry Sheet-এর সবগুলো কলাম সম্পন্ন করার পর স্বয়ংক্রিয়ভাবে AI Team — Week ${targetWeek}-এর সেরা ৫টি ম্যাচ এখানে প্রদর্শিত হবে।`
-                : 'পর্যাপ্ত ডাটা এন্ট্রি দেওয়ার পর স্বয়ংক্রিয়ভাবে সেরা ৫টি ম্যাচ এখানে প্রদর্শিত হবে।'}
-            </p>
-            {!dataEntryStatus.isReady && onOpenDataEntry && (
+            <p>পর্যাপ্ত ডাটা এন্ট্রি দেওয়ার পর স্বয়ংক্রিয়ভাবে সেরা ৫টি ম্যাচ এখানে প্রদর্শিত হবে।</p>
+            {onOpenDataEntry && (
               <button
                 type="button"
                 onClick={onOpenDataEntry}

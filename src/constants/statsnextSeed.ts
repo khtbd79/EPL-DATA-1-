@@ -298,3 +298,123 @@ export const STATSNEXT_ADVANCED_SEED: Record<EplTeam, StatsNextTeamSeed> = {
     shotsOnTargetAgainst: 6.3,
   },
 };
+
+export interface StatsNextAttackW15Seed {
+  shots: number;
+  shotsOnTarget: number;
+  bigChancesCreated: number;
+  npXg: number;
+  xgot: number;
+}
+
+// 2026-27 Premier League Attack per match (Week 15) from StatsNext
+export const STATSNEXT_ATTACK_W15_SEED: Record<EplTeam, StatsNextAttackW15Seed> = {
+  'Manchester United': { shots: 19.3, shotsOnTarget: 5.7, bigChancesCreated: 2.53, npXg: 1.71, xgot: 1.44 },
+  Liverpool: { shots: 17.5, shotsOnTarget: 5.1, bigChancesCreated: 2.64, npXg: 1.72, xgot: 1.43 },
+  Brighton: { shots: 17.2, shotsOnTarget: 5.2, bigChancesCreated: 3.47, npXg: 1.73, xgot: 1.81 },
+  'Nottingham Forest': { shots: 15.3, shotsOnTarget: 3.7, bigChancesCreated: 2.43, npXg: 1.41, xgot: 1.03 },
+  Bournemouth: { shots: 15.1, shotsOnTarget: 5.1, bigChancesCreated: 3.07, npXg: 1.85, xgot: 2.0 },
+  'Tottenham Hotspur': { shots: 14.9, shotsOnTarget: 4.4, bigChancesCreated: 2.0, npXg: 1.34, xgot: 1.41 },
+  'Manchester City': { shots: 14.9, shotsOnTarget: 5.2, bigChancesCreated: 3.27, npXg: 1.93, xgot: 1.73 },
+  Chelsea: { shots: 14.1, shotsOnTarget: 5.7, bigChancesCreated: 2.47, npXg: 1.38, xgot: 1.53 },
+  'Aston Villa': { shots: 14.1, shotsOnTarget: 4.5, bigChancesCreated: 2.53, npXg: 1.43, xgot: 1.33 },
+  Everton: { shots: 13.7, shotsOnTarget: 4.5, bigChancesCreated: 2.8, npXg: 1.4, xgot: 1.19 },
+  Arsenal: { shots: 13.6, shotsOnTarget: 5.0, bigChancesCreated: 2.73, npXg: 1.68, xgot: 1.87 },
+  Brentford: { shots: 13.6, shotsOnTarget: 3.9, bigChancesCreated: 2.53, npXg: 1.64, xgot: 1.37 },
+  Fulham: { shots: 13.1, shotsOnTarget: 4.7, bigChancesCreated: 2.14, npXg: 1.37, xgot: 1.06 },
+  'Leeds United': { shots: 13.1, shotsOnTarget: 3.7, bigChancesCreated: 2.93, npXg: 1.38, xgot: 1.19 },
+  'Newcastle United': { shots: 12.3, shotsOnTarget: 3.4, bigChancesCreated: 1.93, npXg: 1.15, xgot: 1.12 },
+  'Coventry City': { shots: 11.7, shotsOnTarget: 3.8, bigChancesCreated: 1.93, npXg: 1.0, xgot: 1.19 },
+  'Ipswich Town': { shots: 11.0, shotsOnTarget: 3.5, bigChancesCreated: 1.86, npXg: 1.0, xgot: 1.24 },
+  Sunderland: { shots: 10.9, shotsOnTarget: 3.1, bigChancesCreated: 2.13, npXg: 1.13, xgot: 1.04 },
+  'Hull City': { shots: 10.4, shotsOnTarget: 3.6, bigChancesCreated: 1.71, npXg: 1.01, xgot: 1.17 },
+  'Crystal Palace': { shots: 10.3, shotsOnTarget: 3.8, bigChancesCreated: 2.87, npXg: 1.3, xgot: 1.21 },
+};
+
+export interface StatsNextChanceQualityW15Seed {
+  xgot: number;
+  xgotAgainst: number;
+}
+
+// 2026-27 Premier League Chance Quality per match (Week 15) from StatsNext
+export const STATSNEXT_CHANCE_QUALITY_W15_SEED: Record<EplTeam, StatsNextChanceQualityW15Seed> = {
+  'Manchester City': { xgot: 1.73, xgotAgainst: 1.31 },
+  Bournemouth: { xgot: 2.0, xgotAgainst: 1.34 },
+  'Manchester United': { xgot: 1.44, xgotAgainst: 1.93 },
+  Liverpool: { xgot: 1.43, xgotAgainst: 1.04 },
+  Arsenal: { xgot: 1.87, xgotAgainst: 0.8 },
+  Brighton: { xgot: 1.81, xgotAgainst: 1.15 },
+  Fulham: { xgot: 1.06, xgotAgainst: 1.12 },
+  Chelsea: { xgot: 1.53, xgotAgainst: 1.71 },
+  'Aston Villa': { xgot: 1.33, xgotAgainst: 1.5 },
+  Brentford: { xgot: 1.37, xgotAgainst: 1.24 },
+  'Nottingham Forest': { xgot: 1.03, xgotAgainst: 1.18 },
+  'Tottenham Hotspur': { xgot: 1.41, xgotAgainst: 0.95 },
+  'Crystal Palace': { xgot: 1.21, xgotAgainst: 2.14 },
+  Everton: { xgot: 1.19, xgotAgainst: 1.28 },
+  'Newcastle United': { xgot: 1.12, xgotAgainst: 1.57 },
+  'Ipswich Town': { xgot: 1.24, xgotAgainst: 1.81 },
+  'Leeds United': { xgot: 1.19, xgotAgainst: 1.25 },
+  Sunderland: { xgot: 1.04, xgotAgainst: 1.36 },
+  'Coventry City': { xgot: 1.19, xgotAgainst: 1.51 },
+  'Hull City': { xgot: 1.17, xgotAgainst: 1.12 },
+};
+
+export interface StatsNextResultsXgW15Seed {
+  xg: number;
+  xga: number;
+}
+
+// 2026-27 Premier League Results & Chance Difference per match (Week 15) from StatsNext
+export const STATSNEXT_RESULTS_XG_W15_SEED: Record<EplTeam, StatsNextResultsXgW15Seed> = {
+  Arsenal: { xg: 1.82, xga: 0.98 },
+  'Manchester City': { xg: 1.94, xga: 1.28 },
+  Brighton: { xg: 1.8, xga: 1.36 },
+  Liverpool: { xg: 1.73, xga: 1.25 },
+  Brentford: { xg: 1.67, xga: 1.69 },
+  'Leeds United': { xg: 1.42, xga: 1.14 },
+  Chelsea: { xg: 1.39, xga: 1.63 },
+  'Hull City': { xg: 1.11, xga: 1.39 },
+  'Aston Villa': { xg: 1.53, xga: 1.55 },
+  'Newcastle United': { xg: 1.23, xga: 1.44 },
+  Bournemouth: { xg: 1.85, xga: 1.38 },
+  'Tottenham Hotspur': { xg: 1.32, xga: 1.05 },
+  Everton: { xg: 1.38, xga: 1.58 },
+  'Nottingham Forest': { xg: 1.51, xga: 1.37 },
+  'Coventry City': { xg: 1.09, xga: 1.79 },
+  Fulham: { xg: 1.4, xga: 1.4 },
+  Sunderland: { xg: 1.38, xga: 1.62 },
+  'Ipswich Town': { xg: 1.11, xga: 1.9 },
+  'Manchester United': { xg: 1.79, xga: 1.93 },
+  'Crystal Palace': { xg: 1.31, xga: 2.02 },
+};
+
+export interface StatsNextDefenceW15Seed {
+  shotsAgainst: number;
+  shotsOnTargetAgainst: number;
+  gkSavePct: number;
+}
+
+// 2026-27 Premier League Defence per match (Week 15) from StatsNext
+export const STATSNEXT_DEFENCE_W15_SEED: Record<EplTeam, StatsNextDefenceW15Seed> = {
+  'Manchester City': { shotsAgainst: 10.3, shotsOnTargetAgainst: 3.7, gkSavePct: 64.3 },
+  Bournemouth: { shotsAgainst: 10.9, shotsOnTargetAgainst: 3.5, gkSavePct: 54.7 },
+  Brighton: { shotsAgainst: 11.4, shotsOnTargetAgainst: 3.3, gkSavePct: 77.5 },
+  'Tottenham Hotspur': { shotsAgainst: 11.6, shotsOnTargetAgainst: 3.4, gkSavePct: 68.1 },
+  'Nottingham Forest': { shotsAgainst: 11.7, shotsOnTargetAgainst: 3.4, gkSavePct: 62.8 },
+  Arsenal: { shotsAgainst: 12.1, shotsOnTargetAgainst: 3.0, gkSavePct: 73.3 },
+  Chelsea: { shotsAgainst: 12.4, shotsOnTargetAgainst: 5.1, gkSavePct: 67.5 },
+  'Manchester United': { shotsAgainst: 12.5, shotsOnTargetAgainst: 5.3, gkSavePct: 62.0 },
+  'Leeds United': { shotsAgainst: 12.6, shotsOnTargetAgainst: 4.0, gkSavePct: 81.7 },
+  Liverpool: { shotsAgainst: 13.1, shotsOnTargetAgainst: 3.7, gkSavePct: 74.5 },
+  Fulham: { shotsAgainst: 13.9, shotsOnTargetAgainst: 3.9, gkSavePct: 64.4 },
+  'Aston Villa': { shotsAgainst: 14.7, shotsOnTargetAgainst: 4.3, gkSavePct: 67.7 },
+  Sunderland: { shotsAgainst: 14.8, shotsOnTargetAgainst: 4.3, gkSavePct: 60.0 },
+  'Hull City': { shotsAgainst: 15.1, shotsOnTargetAgainst: 5.5, gkSavePct: 79.2 },
+  'Newcastle United': { shotsAgainst: 15.6, shotsOnTargetAgainst: 4.7, gkSavePct: 73.2 },
+  Everton: { shotsAgainst: 15.8, shotsOnTargetAgainst: 4.4, gkSavePct: 63.6 },
+  'Ipswich Town': { shotsAgainst: 16.0, shotsOnTargetAgainst: 5.5, gkSavePct: 65.8 },
+  Brentford: { shotsAgainst: 16.1, shotsOnTargetAgainst: 4.9, gkSavePct: 74.3 },
+  'Coventry City': { shotsAgainst: 17.1, shotsOnTargetAgainst: 5.1, gkSavePct: 52.6 },
+  'Crystal Palace': { shotsAgainst: 18.7, shotsOnTargetAgainst: 6.6, gkSavePct: 63.6 },
+};

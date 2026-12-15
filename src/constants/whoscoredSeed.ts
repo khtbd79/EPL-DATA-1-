@@ -192,4 +192,54 @@ export const WHOSCORED_NP_XG_TOTAL_W14_SEED: Record<EplTeam, number> = {
   'Ipswich Town': 15.79,
 };
 
+// Season total Shots Against (Overall · Against · All) from WhoScored EPL 2026-2027 (Week 15, 15 matches played)
+export const WHOSCORED_SHOTS_AGAINST_TOTAL_W15_SEED: Record<EplTeam, number> = {
+  'Crystal Palace': 282,
+  'Ipswich Town': 240,
+  'Manchester United': 189,
+  'Coventry City': 257,
+  Everton: 237,
+  Chelsea: 187,
+  'Aston Villa': 220,
+  Brentford: 240,
+  Sunderland: 224,
+  Fulham: 208,
+  'Hull City': 233,
+  'Newcastle United': 235,
+  'Nottingham Forest': 174,
+  Bournemouth: 164,
+  Brighton: 171,
+  'Manchester City': 154,
+  Liverpool: 198,
+  'Leeds United': 189,
+  'Tottenham Hotspur': 173,
+  Arsenal: 181,
+};
+
+// Season total Set-Piece Goals (Overall · For) from WhoScored Situational Statistics (Week 15)
+export const WHOSCORED_SET_PIECE_W15_SEED: Record<EplTeam, number> = {
+  'Manchester City': 6,
+  'Aston Villa': 7,
+  Brentford: 7,
+  Arsenal: 4,
+  Chelsea: 9,
+  Liverpool: 2,
+  Bournemouth: 3,
+  'Crystal Palace': 3,
+  'Ipswich Town': 2,
+  'Newcastle United': 3,
+  'Tottenham Hotspur': 4,
+  'Nottingham Forest': 0,
+  Brighton: 8,
+  'Manchester United': 2,
+  'Coventry City': 1,
+  Everton: 6,
+  'Leeds United': 8,
+  Fulham: 3,
+  'Hull City': 5,
+  Sunderland: 3,
+};
+
+
+
 

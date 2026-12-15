@@ -1,12 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, BookmarkCheck } from 'lucide-react';
-import { getWeekDataEntryReadiness } from '../constants/sheetStatus';
 import { EPL_TEAMS, SEASONS, type EplTeam } from '../constants/teams';
 import { buildTeamProfile } from '../engine/aggregator';
 import { runFootballAnalysisEngine } from '../engine/analyzer';
 import { evaluateBettingMarkets } from '../engine/markets';
 import { calculatePoissonPrediction } from '../engine/poisson';
-import { detectUpcomingTargetWeek } from './AiTeamView';
 import type {
   AggregatedTeamProfile,
   ConfidenceLevel,
@@ -172,16 +170,6 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
     setUserNotes(editingAnalysis?.userNotes ?? '');
     setActualResultNote(editingAnalysis?.actualResultNote ?? '');
   }, [editingAnalysis]);
-
-  const targetWeek = useMemo(
-    () => detectUpcomingTargetWeek(weeklyMatches, standings),
-    [weeklyMatches, standings]
-  );
-
-  const dataEntryStatus = useMemo(
-    () => getWeekDataEntryReadiness(targetWeek, weeklyMatches, records),
-    [targetWeek, weeklyMatches, records]
-  );
 
   const validMatchup =
     Boolean(selectedHomeTeam) &&
@@ -574,25 +562,6 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
           <p className="mt-3 text-xs font-semibold text-[#15803D]" role="status">
             {saveFeedback}
           </p>
-        )}
-
-        {!dataEntryStatus.isReady && (
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#F59E0B] bg-[#FFFBEB] px-4 py-2.5 text-xs text-[#92400E]">
-            <div className="flex items-center gap-2 font-semibold">
-              <AlertTriangle className="h-4 w-4 shrink-0 text-[#D97706]" />
-              <span>
-                Week {dataEntryStatus.requiredWeek}-এর ডাটা এন্ট্রি এখনও সম্পূর্ণ হয়নি (
-                {dataEntryStatus.updatedCount}/{dataEntryStatus.totalRequired} কলাম আপডেটেড)। সঠিক প্রেডিকশনের জন্য আগে Data Entry সম্পন্ন করুন।
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('data-entry')}
-              className="rounded-lg bg-[#F6C945] px-3 py-1.5 text-xs font-bold text-[#181A1F] transition-colors hover:bg-[#E8B832]"
-            >
-              Data Entry সম্পন্ন করুন
-            </button>
-          </div>
         )}
         </div>
       </section>

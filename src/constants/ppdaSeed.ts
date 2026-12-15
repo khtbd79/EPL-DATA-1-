@@ -72,3 +72,28 @@ export const DATAGAFFER_PPDA_W14_SEED: Record<EplTeam, number> = {
   'Crystal Palace': 19.0,
 };
 
+// Week 15 PPDA Index values (0–100 scale, Higher = Stronger Press) from DataGaffer Indexes (Dec 15, 2026)
+export const DATAGAFFER_PPDA_W15_SEED: Record<EplTeam, number> = {
+  Arsenal: 67.9,
+  'Manchester City': 78.3,
+  Brighton: 98.4,
+  Liverpool: 83.9,
+  Brentford: 41.1,
+  'Aston Villa': 37.7,
+  'Hull City': 0.9,
+  Bournemouth: 74.8,
+  Chelsea: 29.7,
+  'Newcastle United': 45.3,
+  'Leeds United': 65.0,
+  'Tottenham Hotspur': 98.2,
+  Everton: 3.6,
+  'Nottingham Forest': 56.5,
+  Fulham: 31.7,
+  'Manchester United': 68.8,
+  Sunderland: 35.0,
+  'Crystal Palace': 19.0,
+  'Ipswich Town': 17.4,
+  'Coventry City': 1.3,
+};
+
+

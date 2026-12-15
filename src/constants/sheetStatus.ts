@@ -98,6 +98,56 @@ const SEED_FLAG_COLUMN_WEEKS: Array<{
   { flag: 'epl_fotmob_corners_for_w14_v1', week: 14, columns: ['cornersFor'] },
   { flag: 'epl_statz_corners_against_w14_v1', week: 14, columns: ['cornersAgainst'] },
   { flag: 'epl_w15_rest_batch4_v1', week: 14, columns: ['restDays'] },
+  {
+    flag: 'epl_statsnext_attack_w15_v1',
+    week: 15,
+    columns: ['shots', 'shotsOnTarget', 'bigChancesCreated', 'npXg'],
+  },
+  {
+    flag: 'epl_statsnext_xg_w15_v1',
+    week: 15,
+    columns: ['xg', 'xga'],
+  },
+  {
+    flag: 'epl_datagaffer_ppda_w15_v1',
+    week: 15,
+    columns: ['ppda'],
+  },
+  {
+    flag: 'epl_whoscored_sp_w15_v1',
+    week: 15,
+    columns: ['setPieceGoals'],
+  },
+  {
+    flag: 'epl_statz_corners_w15_v1',
+    week: 15,
+    columns: ['cornersFor', 'cornersAgainst'],
+  },
+  {
+    flag: 'epl_fotmob_big_chances_w15_v1',
+    week: 15,
+    columns: ['bigChancesCreated', 'bigChancesMissed'],
+  },
+  {
+    flag: 'epl_statsnext_defence_w15_v1',
+    week: 15,
+    columns: ['shotsOnTargetAgainst', 'gkSavePct'],
+  },
+  {
+    flag: 'epl_w16_rest_batch2_v1',
+    week: 15,
+    columns: ['restDays'],
+  },
+  {
+    flag: 'epl_footystats_xpts_w15_v1',
+    week: 15,
+    columns: ['xpts'],
+  },
+  {
+    flag: 'epl_fbref_possession_w15_v1',
+    week: 15,
+    columns: ['possessionPct'],
+  },
 ];
 
 export function readSheetColumnWeeks(): SheetColumnWeeksMap {
