@@ -6,9 +6,9 @@
   }
 
   body {
-    font-family: "Plus Jakarta Sans", "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    background-color: #16181D;
-    color: #F8FAFC;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: #0B111E;
+    color: #F1F5F9;
   }
 
   input[type="number"]::-webkit-inner-spin-button,
@@ -20,6 +20,11 @@
   input[type="number"] {
     -moz-appearance: textfield;
   }
+}
+
+.font-display {
+  font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+  letter-spacing: -0.01em;
 }
 
 .tabular-nums {

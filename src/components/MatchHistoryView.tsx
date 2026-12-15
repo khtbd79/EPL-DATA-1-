@@ -66,10 +66,18 @@ export const MatchHistoryView: React.FC<MatchHistoryViewProps> = ({
 
   return (
     <div className="space-y-6">
-      <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2D0BA] px-4 py-3.5 sm:px-6">
-          <h1 className="text-lg font-bold text-[#EAB308]">Match History</h1>
-          <span className="font-mono-num text-xs font-medium text-[#5E564D]">
+      <section className="overflow-hidden rounded-lg border border-[#1E2B44] bg-[#111A2B] text-slate-100">
+        <div
+          className="flex flex-wrap items-center justify-between gap-3 border-b border-[#253552] px-5 py-3.5 sm:px-6"
+          style={{
+            background:
+              'linear-gradient(90deg, rgba(185, 28, 38, 0.25) 0%, rgba(17, 26, 43, 0.96) 55%)',
+          }}
+        >
+          <h1 className="font-display text-xl font-bold uppercase tracking-wide text-white sm:text-2xl">
+            MATCH <span className="text-[#FF4D58]">HISTORY</span>
+          </h1>
+          <span className="font-mono-num text-xs font-medium text-slate-300">
             {filtered.length} saved analyses
           </span>
         </div>
@@ -77,13 +85,13 @@ export const MatchHistoryView: React.FC<MatchHistoryViewProps> = ({
         <div className="p-4 sm:p-6">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div className="relative">
-              <Search className="pointer-events-none absolute top-3 left-3 h-4 w-4 text-[#786F65]" />
+              <Search className="pointer-events-none absolute top-3 left-3 h-4 w-4 text-slate-500" />
               <input
                 type="text"
                 placeholder="Search teams, notes, outcomes..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="min-h-[42px] w-full rounded-xl border border-[#DECBB5] bg-white pr-3 pl-9 text-sm text-[#181A1F] placeholder:text-[#8A8075] focus:border-[#D9A418] focus:outline-none"
+                className="min-h-[42px] w-full rounded-sm border border-[#253552] bg-[#0B111E] pr-3 pl-9 text-sm text-slate-100 placeholder:text-slate-500 focus:border-[#D9232E] focus:outline-none"
               />
             </div>
 
@@ -91,7 +99,7 @@ export const MatchHistoryView: React.FC<MatchHistoryViewProps> = ({
               aria-label="Filter by Team"
               value={filterTeam}
               onChange={(e) => setFilterTeam(e.target.value)}
-              className="min-h-[42px] w-full rounded-xl border border-[#DECBB5] bg-white px-3 text-sm text-[#181A1F] focus:border-[#D9A418] focus:outline-none"
+              className="min-h-[42px] w-full rounded-sm border border-[#253552] bg-[#0B111E] px-3 text-sm text-slate-100 focus:border-[#D9232E] focus:outline-none"
             >
               <option value="">All Teams</option>
               {EPL_TEAMS.map((t) => (
@@ -106,169 +114,175 @@ export const MatchHistoryView: React.FC<MatchHistoryViewProps> = ({
               aria-label="Filter by Date"
               value={filterDate}
               onChange={(e) => setFilterDate(e.target.value)}
-              className="min-h-[42px] w-full rounded-xl border border-[#DECBB5] bg-white px-3 text-sm text-[#181A1F] focus:border-[#D9A418] focus:outline-none font-mono-num"
+              className="min-h-[42px] w-full rounded-sm border border-[#253552] bg-[#0B111E] px-3 font-mono-num text-sm text-slate-100 focus:border-[#D9232E] focus:outline-none"
             />
           </div>
 
           {filtered.length === 0 ? (
-            <div className="mt-6 rounded-xl border border-dashed border-[#D8C3AA] bg-white/70 px-4 py-10 text-center text-sm font-medium text-[#5E564D]">
+            <div className="mt-6 rounded-sm border border-dashed border-[#253552] bg-[#0D1524] px-4 py-10 text-center text-sm font-medium text-slate-400">
               {analyses.length === 0 ? 'No saved match analyses yet.' : 'No saved analyses match your filters.'}
             </div>
           ) : (
             <div className="mt-4 overflow-x-auto">
               <table className="w-full min-w-[780px] text-left text-sm">
-              <thead>
-                <tr className="border-b border-[#E2D0BA] text-xs font-semibold text-[#5E564D]">
-                  <th className="py-2.5 pr-2">Compare</th>
-                  <th className="px-2 py-2.5">Date</th>
-                  <th className="px-2 py-2.5">Fixture</th>
-                  <th className="px-2 py-2.5">Predicted Result</th>
-                  <th className="px-2 py-2.5 text-right">1 / X / 2 %</th>
-                  <th className="px-2 py-2.5 text-right">Exp Goals</th>
-                  <th className="px-2 py-2.5">Confidence</th>
-                  <th className="pl-2 py-2.5 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#E8D8C5]">
-                {filtered.map((item) => {
-                  const selectedForCompare = compareIds.includes(item.id);
-                  return (
-                    <tr key={item.id} className="transition-colors hover:bg-[#F4E6D4]">
-                      <td className="py-3 pr-2">
-                        <button
-                          type="button"
-                          onClick={() => toggleCompare(item.id)}
-                          aria-pressed={selectedForCompare}
-                          className={`min-h-[32px] rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
-                            selectedForCompare
-                              ? 'bg-[#F6C945] text-[#181A1F]'
-                              : 'border border-[#DECBB5] bg-white text-[#4A433B] hover:bg-[#F3E5D3]'
-                          }`}
-                        >
-                          {selectedForCompare ? 'Selected' : 'Select'}
-                        </button>
-                      </td>
-                      <td className="px-2 py-3 font-mono-num text-[#4A433B]">
-                        {item.matchDate || 'N/A'}
-                      </td>
-                      <td className="px-2 py-3">
-                        <div className="font-semibold text-[#181A1F]">
-                          {item.homeTeam} vs {item.awayTeam}
-                        </div>
-                        {item.actualResultNote && (
-                          <div className="text-xs text-[#5E564D]">Actual: {item.actualResultNote}</div>
-                        )}
-                      </td>
-                      <td className="px-2 py-3 font-medium text-[#181A1F]">{item.prediction.predictedResult}</td>
-                      <td className="px-2 py-3 text-right font-mono-num text-[#181A1F]">
-                        {item.prediction.available
-                          ? `${item.prediction.homeWinProb} / ${item.prediction.drawProb} / ${item.prediction.awayWinProb}`
-                          : 'N/A'}
-                      </td>
-                      <td className="px-2 py-3 text-right font-mono-num font-semibold text-[#15803D]">
-                        {item.prediction.available
-                          ? `${item.prediction.homeExpectedGoals} – ${item.prediction.awayExpectedGoals}`
-                          : 'N/A'}
-                      </td>
-                      <td className="px-2 py-3">
-                        <span
-                          className={`text-xs font-bold ${
-                            item.prediction.confidence === 'High'
-                              ? 'text-[#15803D]'
-                              : item.prediction.confidence === 'Moderate'
-                                ? 'text-[#B45309]'
-                                : 'text-[#B91C1C]'
-                          }`}
-                        >
-                          {item.prediction.confidence}
-                        </span>
-                      </td>
-                      <td className="pl-2 py-3 text-right">
-                        <div className="inline-flex items-center gap-1.5">
+                <thead>
+                  <tr className="border-b border-[#253552] text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    <th className="py-2.5 pr-2">Compare</th>
+                    <th className="px-2 py-2.5">Date</th>
+                    <th className="px-2 py-2.5">Fixture</th>
+                    <th className="px-2 py-2.5">Predicted Result</th>
+                    <th className="px-2 py-2.5 text-right">1 / X / 2 %</th>
+                    <th className="px-2 py-2.5 text-right">Exp Goals</th>
+                    <th className="px-2 py-2.5">Confidence</th>
+                    <th className="pl-2 py-2.5 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#1C2942]">
+                  {filtered.map((item) => {
+                    const selectedForCompare = compareIds.includes(item.id);
+                    return (
+                      <tr key={item.id} className="transition-colors hover:bg-[#162238]">
+                        <td className="py-3 pr-2">
                           <button
                             type="button"
-                            onClick={() => setInspectingAnalysis(item)}
-                            className="min-h-[32px] rounded-lg border border-[#DECBB5] bg-white px-2.5 py-1 text-xs font-semibold text-[#181A1F] hover:bg-[#F3E5D3]"
+                            onClick={() => toggleCompare(item.id)}
+                            aria-pressed={selectedForCompare}
+                            className={`min-h-[32px] rounded-sm px-2.5 py-1 text-xs font-semibold transition-colors ${
+                              selectedForCompare
+                                ? 'bg-[#D9232E] text-white'
+                                : 'border border-[#253552] bg-[#162136] text-slate-300 hover:border-[#D9232E] hover:text-white'
+                            }`}
                           >
-                            Stats
+                            {selectedForCompare ? 'Selected' : 'Select'}
                           </button>
-                          <button
-                            type="button"
-                            onClick={() => onOpenAnalysis(item)}
-                            className="min-h-[32px] rounded-lg bg-[#F6C945] px-2.5 py-1 text-xs font-bold text-[#181A1F] hover:bg-[#E8B832]"
+                        </td>
+                        <td className="px-2 py-3 font-mono-num text-slate-400">
+                          {item.matchDate || 'N/A'}
+                        </td>
+                        <td className="px-2 py-3">
+                          <div className="font-semibold text-white">
+                            {item.homeTeam} vs {item.awayTeam}
+                          </div>
+                          {item.actualResultNote && (
+                            <div className="text-xs text-slate-400">Actual: {item.actualResultNote}</div>
+                          )}
+                        </td>
+                        <td className="px-2 py-3 font-medium text-slate-200">{item.prediction.predictedResult}</td>
+                        <td className="px-2 py-3 text-right font-mono-num text-slate-200">
+                          {item.prediction.available
+                            ? `${item.prediction.homeWinProb} / ${item.prediction.drawProb} / ${item.prediction.awayWinProb}`
+                            : 'N/A'}
+                        </td>
+                        <td className="px-2 py-3 text-right font-mono-num font-semibold text-emerald-400">
+                          {item.prediction.available
+                            ? `${item.prediction.homeExpectedGoals} – ${item.prediction.awayExpectedGoals}`
+                            : 'N/A'}
+                        </td>
+                        <td className="px-2 py-3">
+                          <span
+                            className={`text-xs font-bold ${
+                              item.prediction.confidence === 'High'
+                                ? 'text-emerald-400'
+                                : item.prediction.confidence === 'Moderate'
+                                  ? 'text-amber-300'
+                                  : 'text-[#FF5B64]'
+                            }`}
                           >
-                            Open / Edit
-                          </button>
-                          <button
-                            type="button"
-                            aria-label="Delete saved analysis"
-                            onClick={() => setDeleteTarget(item)}
-                            className="flex min-h-[32px] min-w-[32px] items-center justify-center rounded-lg border border-red-200 bg-white text-[#DC2626] hover:bg-red-50"
-                          >
-                            <Trash2 className="h-3.5 w-3.5" />
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        )}
+                            {item.prediction.confidence}
+                          </span>
+                        </td>
+                        <td className="pl-2 py-3 text-right">
+                          <div className="inline-flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => setInspectingAnalysis(item)}
+                              className="min-h-[32px] rounded-sm border border-[#253552] bg-[#162136] px-2.5 py-1 text-xs font-semibold text-slate-200 hover:border-[#D9232E] hover:text-white"
+                            >
+                              Stats
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => onOpenAnalysis(item)}
+                              className="min-h-[32px] rounded-sm bg-[#D9232E] px-2.5 py-1 text-xs font-bold text-white hover:bg-[#EF2B36]"
+                            >
+                              Open / Edit
+                            </button>
+                            <button
+                              type="button"
+                              aria-label="Delete saved analysis"
+                              onClick={() => setDeleteTarget(item)}
+                              className="flex min-h-[32px] min-w-[32px] items-center justify-center rounded-sm border border-[#253552] bg-[#162136] text-slate-400 hover:border-[#D9232E] hover:bg-[#D9232E]/15 hover:text-[#FF5B64]"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
         </div>
       </section>
 
       {/* Compare Two Previous Predictions */}
       {comparedAnalyses && (
-        <section className="rounded-2xl border border-[#E6D1BA] bg-[#FCEAD7] text-[#181A1F]">
-          <div className="flex items-center justify-between gap-3 border-b border-[#E2CBB2] px-5 py-3.5">
-            <div className="flex items-center gap-2 text-sm font-bold text-[#EAB308]">
-              <GitCompare className="h-4 w-4 text-[#EAB308]" />
+        <section className="overflow-hidden rounded-lg border border-[#D9232E] bg-[#111A2B] text-slate-100">
+          <div
+            className="flex items-center justify-between gap-3 border-b border-[#253552] px-5 py-3.5"
+            style={{
+              background:
+                'linear-gradient(90deg, rgba(185, 28, 38, 0.25) 0%, rgba(17, 26, 43, 0.96) 55%)',
+            }}
+          >
+            <div className="flex items-center gap-2 text-sm font-bold text-white">
+              <GitCompare className="h-4 w-4 text-[#FF4D58]" />
               <span>Prediction Comparison</span>
             </div>
             <button
               type="button"
               onClick={() => setCompareIds([])}
-              className="rounded-full border border-[#DECBB5] bg-white px-3 py-1 text-xs font-semibold text-[#5E564D] hover:text-[#181A1F]"
+              className="rounded-sm border border-[#253552] bg-[#162136] px-3 py-1 text-xs font-semibold text-slate-200 hover:border-[#D9232E] hover:text-white"
             >
               Clear Selection
             </button>
           </div>
 
-          <div className="p-5 grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 p-5 md:grid-cols-2">
             {comparedAnalyses.map((a) => (
-              <div key={a.id} className="rounded-xl border border-[#DECBB5] bg-white text-sm">
-                <div className="border-b border-[#EFE4D6] px-4 py-2.5">
-                  <div className="font-bold text-[#EAB308]">
+              <div key={a.id} className="rounded-sm border border-[#1E2B44] bg-[#0D1524] text-sm">
+                <div className="border-b border-[#1E2B44] px-4 py-2.5">
+                  <div className="font-bold text-[#FF4D58]">
                     {a.homeTeam} vs {a.awayTeam}
                   </div>
-                  <div className="text-xs text-[#5E564D] font-mono-num">
+                  <div className="font-mono-num text-xs text-slate-400">
                     {a.matchDate || 'No date'} · {a.prediction.confidence} Confidence
                   </div>
                 </div>
-                <div className="p-4 grid grid-cols-2 gap-2 text-xs">
-                  <div className="text-[#5E564D]">Predicted Result</div>
-                  <div className="text-right font-semibold text-[#181A1F]">{a.prediction.predictedResult}</div>
-                  <div className="text-[#5E564D]">1 / X / 2 %</div>
-                  <div className="text-right font-mono-num font-semibold text-[#15803D]">
+                <div className="grid grid-cols-2 gap-2 p-4 text-xs">
+                  <div className="text-slate-400">Predicted Result</div>
+                  <div className="text-right font-semibold text-white">{a.prediction.predictedResult}</div>
+                  <div className="text-slate-400">1 / X / 2 %</div>
+                  <div className="text-right font-mono-num font-semibold text-emerald-400">
                     {a.prediction.available
                       ? `${a.prediction.homeWinProb}% / ${a.prediction.drawProb}% / ${a.prediction.awayWinProb}%`
                       : 'N/A'}
                   </div>
-                  <div className="text-[#5E564D]">Expected Goals</div>
-                  <div className="text-right font-mono-num text-[#181A1F]">
+                  <div className="text-slate-400">Expected Goals</div>
+                  <div className="text-right font-mono-num text-white">
                     {a.prediction.available
                       ? `${a.prediction.homeExpectedGoals} – ${a.prediction.awayExpectedGoals}`
                       : 'N/A'}
                   </div>
-                  <div className="text-[#5E564D]">Over 2.5 / BTTS Yes</div>
-                  <div className="text-right font-mono-num text-[#181A1F]">
+                  <div className="text-slate-400">Over 2.5 / BTTS Yes</div>
+                  <div className="text-right font-mono-num text-white">
                     {a.prediction.over25Prob !== null ? `${a.prediction.over25Prob}%` : 'N/A'} /{' '}
                     {a.prediction.bttsYesProb !== null ? `${a.prediction.bttsYesProb}%` : 'N/A'}
                   </div>
-                  <div className="text-[#5E564D]">Actual Result</div>
-                  <div className="text-right text-[#181A1F]">{a.actualResultNote || 'N/A'}</div>
+                  <div className="text-slate-400">Actual Result</div>
+                  <div className="text-right text-slate-200">{a.actualResultNote || 'N/A'}</div>
                 </div>
               </div>
             ))}
@@ -278,30 +292,36 @@ export const MatchHistoryView: React.FC<MatchHistoryViewProps> = ({
 
       {/* Entered Statistics Snapshot Viewer */}
       {inspectingAnalysis && (
-        <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
-          <div className="flex items-center justify-between gap-3 border-b border-[#E2D0BA] px-5 py-3.5">
-            <h2 className="text-sm font-bold text-[#EAB308]">
+        <section className="overflow-hidden rounded-lg border border-[#1E2B44] bg-[#111A2B] text-slate-100">
+          <div
+            className="flex items-center justify-between gap-3 border-b border-[#253552] px-5 py-3.5"
+            style={{
+              background:
+                'linear-gradient(90deg, rgba(185, 28, 38, 0.25) 0%, rgba(17, 26, 43, 0.96) 55%)',
+            }}
+          >
+            <h2 className="text-sm font-bold text-[#FF4D58]">
               Entered Statistics Snapshot: {inspectingAnalysis.homeTeam} vs {inspectingAnalysis.awayTeam}
             </h2>
             <button
               type="button"
               onClick={() => setInspectingAnalysis(null)}
-              className="rounded-full border border-[#DECBB5] bg-white px-3 py-1 text-xs font-semibold text-[#5E564D] hover:text-[#181A1F]"
+              className="rounded-sm border border-[#253552] bg-[#162136] px-3 py-1 text-xs font-semibold text-slate-200 hover:border-[#D9232E] hover:text-white"
             >
               Close
             </button>
           </div>
 
-          <div className="p-5 overflow-x-auto">
+          <div className="overflow-x-auto p-5">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead>
-                <tr className="border-b border-[#E2D0BA] text-[#5E564D]">
+                <tr className="border-b border-[#253552] text-slate-400">
                   <th className="py-2 pr-3">Metric</th>
                   <th className="px-3 py-2 text-right">{inspectingAnalysis.homeTeam}</th>
                   <th className="pl-3 py-2 text-right">{inspectingAnalysis.awayTeam}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E8D8C5] font-mono-num">
+              <tbody className="divide-y divide-[#1C2942] font-mono-num">
                 {(
                   [
                     ['Sample Matches', inspectingAnalysis.homeProfileSnapshot.sampleSize, inspectingAnalysis.awayProfileSnapshot.sampleSize],
@@ -319,9 +339,9 @@ export const MatchHistoryView: React.FC<MatchHistoryViewProps> = ({
                   ] as Array<[string, string | number, string | number]>
                 ).map(([label, hVal, aVal]) => (
                   <tr key={label}>
-                    <td className="py-2 pr-3 font-sans font-medium text-[#4A433B]">{label}</td>
-                    <td className="px-3 py-2 text-right text-[#181A1F]">{hVal}</td>
-                    <td className="pl-3 py-2 text-right text-[#181A1F]">{aVal}</td>
+                    <td className="py-2 pr-3 font-sans font-medium text-slate-300">{label}</td>
+                    <td className="px-3 py-2 text-right text-white">{hVal}</td>
+                    <td className="pl-3 py-2 text-right text-white">{aVal}</td>
                   </tr>
                 ))}
               </tbody>

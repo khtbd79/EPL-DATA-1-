@@ -282,16 +282,22 @@ export const FixturesView: React.FC<FixturesViewProps> = ({
 
   return (
     <div className="space-y-4">
-      <section className="overflow-hidden rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
+      <section className="overflow-hidden rounded-lg border border-[#1E2B44] bg-[#111A2B] text-slate-100">
         {/* Header Bar */}
-        <div className="flex flex-col items-center gap-3 border-b border-[#E2D0BA] px-5 py-4 sm:px-6 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center">
+        <div
+          className="flex flex-col items-center gap-3 border-b border-[#253552] px-5 py-4 sm:px-6 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center"
+          style={{
+            background:
+              'linear-gradient(90deg, rgba(185, 28, 38, 0.25) 0%, rgba(17, 26, 43, 0.96) 55%)',
+          }}
+        >
           <div className="hidden md:block" aria-hidden="true" />
 
           <div className="text-center">
-            <h1 className="text-base font-extrabold text-[#181A1F] sm:text-lg">
-              Matchweek {selectedWeek} Fixtures
+            <h1 className="font-display text-xl font-bold text-white sm:text-2xl">
+              Matchweek {selectedWeek} <span className="text-[#FF4D58]">Fixtures</span>
             </h1>
-            <p className="mt-0.5 text-xs font-medium text-[#6B6156]">
+            <p className="mt-0.5 text-xs font-medium text-slate-300">
               {dateRangeLabel}
             </p>
           </div>
@@ -306,7 +312,7 @@ export const FixturesView: React.FC<FixturesViewProps> = ({
                 setErrorMessage('');
                 setIsEditing(false);
               }}
-              className="min-h-[38px] rounded-xl border border-[#DECBB5] bg-white px-3 text-xs font-bold text-[#181A1F] focus:border-[#D9A418] focus:outline-none sm:text-sm"
+              className="min-h-[38px] rounded-sm border border-[#253552] bg-[#0D1524] px-3 text-xs font-bold text-slate-100 focus:border-[#D9232E] focus:outline-none sm:text-sm"
             >
               {Array.from({ length: 38 }, (_, i) => i + 1).map((wk) => (
                 <option key={wk} value={wk}>
@@ -322,7 +328,7 @@ export const FixturesView: React.FC<FixturesViewProps> = ({
                   setSaveMessage('');
                   setIsEditing(true);
                 }}
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#DECBB5] bg-white px-3.5 text-xs font-bold text-[#181A1F] transition-colors hover:bg-[#F3E5D3]"
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-sm border border-[#2A3B5B] bg-[#162136] px-3.5 text-xs font-bold text-slate-100 transition-colors hover:border-[#D9232E] hover:text-white"
               >
                 <Pencil className="h-3.5 w-3.5" />
                 <span>Edit</span>
@@ -333,7 +339,7 @@ export const FixturesView: React.FC<FixturesViewProps> = ({
                   <button
                     type="button"
                     onClick={handleAddRow}
-                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#DECBB5] bg-white px-3 text-xs font-bold text-[#181A1F] transition-colors hover:bg-[#F3E5D3]"
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-sm border border-[#2A3B5B] bg-[#162136] px-3 text-xs font-bold text-slate-100 transition-colors hover:border-slate-400"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Add Match</span>
@@ -344,7 +350,7 @@ export const FixturesView: React.FC<FixturesViewProps> = ({
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#DECBB5] bg-white px-3 text-xs font-bold text-[#5E564D] transition-colors hover:bg-[#F3E5D3]"
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-sm border border-[#2A3B5B] bg-[#162136] px-3 text-xs font-bold text-slate-300 transition-colors hover:border-slate-400 hover:text-white"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                     <span>Reset</span>
@@ -354,7 +360,7 @@ export const FixturesView: React.FC<FixturesViewProps> = ({
                 <button
                   type="button"
                   onClick={handleCancelEdit}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#DECBB5] bg-white px-3 text-xs font-bold text-[#5E564D] transition-colors hover:bg-[#F3E5D3]"
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-sm border border-[#2A3B5B] bg-[#162136] px-3 text-xs font-bold text-slate-300 transition-colors hover:border-slate-400 hover:text-white"
                 >
                   <X className="h-3.5 w-3.5" />
                   <span>Cancel</span>
@@ -363,7 +369,7 @@ export const FixturesView: React.FC<FixturesViewProps> = ({
                 <button
                   type="button"
                   onClick={handleSave}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#F6C945] px-4 text-xs font-bold text-[#181A1F] transition-colors hover:bg-[#E8B832]"
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-sm bg-[#D9232E] px-4 text-xs font-bold text-white transition-colors hover:bg-[#EF2B36]"
                 >
                   <Save className="h-3.5 w-3.5" />
                   <span>Save</span>
@@ -374,14 +380,14 @@ export const FixturesView: React.FC<FixturesViewProps> = ({
         </div>
 
         {(errorMessage || saveMessage) && (
-          <div className="border-b border-[#E2D0BA] bg-white/60 px-5 py-2.5 sm:px-6">
+          <div className="border-b border-[#1E2B44] bg-[#0D1524] px-5 py-2.5 sm:px-6">
             {errorMessage && (
-              <p className="text-xs font-bold text-[#B91C1C]" role="alert">
+              <p className="text-xs font-bold text-[#FF5B64]" role="alert">
                 {errorMessage}
               </p>
             )}
             {saveMessage && (
-              <p className="text-xs font-bold text-[#15803D]">
+              <p className="text-xs font-bold text-emerald-400">
                 {saveMessage}
               </p>
             )}
@@ -392,25 +398,25 @@ export const FixturesView: React.FC<FixturesViewProps> = ({
           /* Clean Premier League Style Date-Grouped View */
           <div className="space-y-4 p-4 sm:p-6">
             {groupedByDate.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-[#D8C3AA] bg-white/70 px-4 py-10 text-center text-sm font-medium text-[#5E564D]">
+              <div className="rounded-md border border-dashed border-[#253552] bg-[#0D1524] px-4 py-10 text-center text-sm font-medium text-slate-400">
                 এই সপ্তাহের কোনো ফিকচার এন্ট্রি করা হয়নি। Edit বাটনে ক্লিক করে ম্যাচ যোগ করুন।
               </div>
             ) : (
               groupedByDate.map((group) => (
                 <div
                   key={group.key}
-                  className="overflow-hidden rounded-xl border border-[#E2CFB8] bg-white shadow-[0_1px_2px_rgba(24,26,31,0.03)]"
+                  className="overflow-hidden rounded-md border border-[#1E2B44] bg-[#0D1524]"
                 >
-                  <div className="flex items-center justify-between border-b border-[#EDE0CF] bg-[#F6EBDC] px-4 py-2.5 sm:px-5">
-                    <span className="text-xs font-extrabold tracking-wide text-[#181A1F] sm:text-sm">
+                  <div className="flex items-center justify-between border-b border-[#1E2B44] bg-[#162136] px-4 py-2.5 sm:px-5">
+                    <span className="text-xs font-bold tracking-wide text-white sm:text-sm">
                       {group.label}
                     </span>
-                    <span className="text-[11px] font-bold text-[#6B6156]">
+                    <span className="text-[11px] font-medium text-slate-400">
                       {group.matches.length} {group.matches.length === 1 ? 'Match' : 'Matches'}
                     </span>
                   </div>
 
-                  <div className="divide-y divide-[#F1E6D7]">
+                  <div className="divide-y divide-[#1A263D]">
                     {group.matches.map((match) => {
                       const isAiSelected = aiSelectedMatchSet.has(
                         `${match.homeTeam}|${match.awayTeam}`
@@ -419,17 +425,17 @@ export const FixturesView: React.FC<FixturesViewProps> = ({
                         <>
                           <div
                             className={`truncate text-right text-sm font-bold sm:text-base ${
-                              isAiSelected ? 'text-[#14532D]' : 'text-[#181A1F]'
+                              isAiSelected ? 'text-white' : 'text-slate-200'
                             }`}
                           >
                             {match.homeTeam}
                           </div>
 
                           <div
-                            className={`min-w-[82px] rounded-lg border px-3 py-1.5 text-center font-mono-num text-xs font-extrabold sm:min-w-[92px] ${
+                            className={`min-w-[82px] rounded-sm border px-3 py-1.5 text-center font-mono-num text-xs font-extrabold sm:min-w-[92px] ${
                               isAiSelected
-                                ? 'border-[#86EFAC] bg-[#DCFCE7] text-[#15803D]'
-                                : 'border-[#E2CFB8] bg-[#FBF2E6] text-[#181A1F]'
+                                ? 'border-[#D9232E] bg-[#D9232E] text-white'
+                                : 'border-[#253552] bg-[#152036] text-slate-200'
                             }`}
                           >
                             {extractKickoffTime(match.kickoffNote)}
@@ -437,7 +443,7 @@ export const FixturesView: React.FC<FixturesViewProps> = ({
 
                           <div
                             className={`truncate text-left text-sm font-bold sm:text-base ${
-                              isAiSelected ? 'text-[#14532D]' : 'text-[#181A1F]'
+                              isAiSelected ? 'text-white' : 'text-slate-200'
                             }`}
                           >
                             {match.awayTeam}
@@ -448,18 +454,18 @@ export const FixturesView: React.FC<FixturesViewProps> = ({
                       return (
                         <div
                           key={match.id}
-                          className="bg-white px-3 py-2 transition-colors hover:bg-[#FDF8F1] sm:px-6"
+                          className="bg-[#0D1524] px-3 py-2 transition-colors hover:bg-[#131E33] sm:px-6"
                         >
                           {isAiSelected ? (
                             <button
                               type="button"
                               onClick={() => onNavigate('ai-team')}
-                              className="mx-auto grid w-full max-w-[520px] cursor-pointer grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-xl border border-[#86EFAC] bg-[#ECFDF5] px-4 py-2 transition-colors hover:border-[#16A34A] hover:bg-[#DCFCE7] focus-visible:outline-2 focus-visible:outline-[#16A34A] sm:gap-5"
+                              className="mx-auto grid w-full max-w-[540px] cursor-pointer grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-sm border border-[#D9232E]/75 bg-[#D9232E]/12 px-4 py-2 transition-colors hover:border-[#D9232E] hover:bg-[#D9232E]/20 focus-visible:outline-2 focus-visible:outline-[#D9232E] sm:gap-5"
                             >
                               {innerContent}
                             </button>
                           ) : (
-                            <div className="mx-auto grid w-full max-w-[520px] grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-xl px-4 py-2 sm:gap-5">
+                            <div className="mx-auto grid w-full max-w-[540px] grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-sm px-4 py-2 sm:gap-5">
                               {innerContent}
                             </div>
                           )}
@@ -476,7 +482,7 @@ export const FixturesView: React.FC<FixturesViewProps> = ({
           <div className="overflow-x-auto">
             <table className="w-full min-w-[820px] table-fixed text-left text-xs sm:text-sm">
               <thead>
-                <tr className="border-b border-[#E2D0BA] bg-[#F3E5D3] text-[11px] font-bold uppercase text-[#5E564D]">
+                <tr className="border-b border-[#1E2B44] bg-[#0D1524] text-[11px] font-bold uppercase tracking-wider text-slate-400">
                   <th className="w-12 px-4 py-2.5 text-center">#</th>
                   <th className="w-[220px] px-3 py-2.5">Home Team</th>
                   <th className="w-[220px] px-3 py-2.5">Away Team</th>
@@ -485,11 +491,11 @@ export const FixturesView: React.FC<FixturesViewProps> = ({
                   <th className="w-16 px-3 py-2.5 text-center">Del</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EFE2D0] bg-white">
+              <tbody className="divide-y divide-[#1C2942] bg-[#0F1727]">
                 {rows.map((row, idx) => (
-                  <tr key={row.id} className="hover:bg-[#FDF8F1]">
+                  <tr key={row.id} className="hover:bg-[#162238]">
                     <td className="px-4 py-2.5 text-center">
-                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#181A1F] font-mono-num text-xs font-extrabold text-[#F6C945]">
+                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-sm bg-[#D9232E] font-mono-num text-xs font-extrabold text-white">
                         {idx + 1}
                       </span>
                     </td>
@@ -501,7 +507,7 @@ export const FixturesView: React.FC<FixturesViewProps> = ({
                         onChange={(e) =>
                           handleRowChange(idx, { homeTeam: e.target.value as EplTeam | '' })
                         }
-                        className="min-h-[38px] w-full rounded-lg border border-[#DECBB5] bg-white px-2.5 text-xs font-bold text-[#181A1F] focus:border-[#D9A418] focus:outline-none sm:text-sm"
+                        className="min-h-[38px] w-full rounded-sm border border-[#253552] bg-[#0B111E] px-2.5 text-xs font-semibold text-slate-100 focus:border-[#D9232E] focus:outline-none sm:text-sm"
                       >
                         <option value="">Select Home Team</option>
                         {EPL_TEAMS.map((team) => (
@@ -519,7 +525,7 @@ export const FixturesView: React.FC<FixturesViewProps> = ({
                         onChange={(e) =>
                           handleRowChange(idx, { awayTeam: e.target.value as EplTeam | '' })
                         }
-                        className="min-h-[38px] w-full rounded-lg border border-[#DECBB5] bg-white px-2.5 text-xs font-bold text-[#181A1F] focus:border-[#D9A418] focus:outline-none sm:text-sm"
+                        className="min-h-[38px] w-full rounded-sm border border-[#253552] bg-[#0B111E] px-2.5 text-xs font-semibold text-slate-100 focus:border-[#D9232E] focus:outline-none sm:text-sm"
                       >
                         <option value="">Select Away Team</option>
                         {EPL_TEAMS.map((team) => (
@@ -536,7 +542,7 @@ export const FixturesView: React.FC<FixturesViewProps> = ({
                         aria-label={`Match ${idx + 1} Date`}
                         value={row.matchDate}
                         onChange={(e) => handleRowChange(idx, { matchDate: e.target.value })}
-                        className="min-h-[38px] w-full rounded-lg border border-[#DECBB5] bg-white px-2.5 font-mono-num text-xs font-medium text-[#181A1F] focus:border-[#D9A418] focus:outline-none"
+                        className="min-h-[38px] w-full rounded-sm border border-[#253552] bg-[#0B111E] px-2.5 font-mono-num text-xs font-medium text-slate-100 focus:border-[#D9232E] focus:outline-none"
                       />
                     </td>
 
@@ -547,7 +553,7 @@ export const FixturesView: React.FC<FixturesViewProps> = ({
                         placeholder="e.g. Sat, Dec 12 · 9:00 PM"
                         value={row.kickoffNote}
                         onChange={(e) => handleRowChange(idx, { kickoffNote: e.target.value })}
-                        className="min-h-[38px] w-full rounded-lg border border-[#DECBB5] bg-white px-2.5 text-xs font-medium text-[#181A1F] focus:border-[#D9A418] focus:outline-none"
+                        className="min-h-[38px] w-full rounded-sm border border-[#253552] bg-[#0B111E] px-2.5 text-xs font-medium text-slate-100 placeholder:text-slate-500 focus:border-[#D9232E] focus:outline-none"
                       />
                     </td>
 
@@ -556,7 +562,7 @@ export const FixturesView: React.FC<FixturesViewProps> = ({
                         type="button"
                         onClick={() => handleRemoveRow(idx)}
                         aria-label={`Remove match ${idx + 1}`}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5D3BD] bg-white text-[#8E6A58] transition-colors hover:border-[#FCA5A5] hover:bg-[#FEF2F2] hover:text-[#B91C1C]"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-[#253552] bg-[#162136] text-slate-400 transition-colors hover:border-[#D9232E] hover:bg-[#D9232E]/15 hover:text-[#FF5B64]"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -568,11 +574,11 @@ export const FixturesView: React.FC<FixturesViewProps> = ({
           </div>
         )}
 
-        <div className="flex items-center justify-end border-t border-[#E2D0BA] px-5 py-3 sm:px-6">
+        <div className="flex items-center justify-end border-t border-[#1E2B44] px-5 py-3 sm:px-6">
           <button
             type="button"
             onClick={() => onNavigate('ai-team')}
-            className="inline-flex min-h-[36px] items-center gap-1 rounded-xl bg-[#181A1F] px-3.5 text-xs font-bold text-[#F6C945] transition-colors hover:bg-[#2A2E37]"
+            className="inline-flex min-h-[36px] items-center gap-1 rounded-sm bg-[#D9232E] px-4 text-xs font-bold text-white transition-colors hover:bg-[#EF2B36]"
           >
             <span>Open AI Team</span>
             <ChevronRight className="h-3.5 w-3.5" />

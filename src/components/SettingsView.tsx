@@ -302,10 +302,18 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
   return (
     <div className="space-y-6">
-      <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2D0BA] px-5 py-3.5 sm:px-6">
-          <h1 className="text-lg font-bold text-[#EAB308]">Settings & Data Management</h1>
-          <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-[#5E564D]">
+      <section className="overflow-hidden rounded-lg border border-[#1E2B44] bg-[#111A2B] text-slate-100">
+        <div
+          className="flex flex-wrap items-center justify-between gap-3 border-b border-[#253552] px-5 py-3.5 sm:px-6"
+          style={{
+            background:
+              'linear-gradient(90deg, rgba(185, 28, 38, 0.25) 0%, rgba(17, 26, 43, 0.96) 55%)',
+          }}
+        >
+          <h1 className="font-display text-xl font-bold text-white sm:text-2xl">
+            Settings &amp; <span className="text-[#FF4D58]">Data Management</span>
+          </h1>
+          <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-slate-300">
             <span className="font-mono-num">{records.length} match records stored locally</span>
             <span aria-hidden="true">·</span>
             <span className="font-mono-num">{analyses.length} saved analyses stored locally</span>
@@ -316,10 +324,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           {status && (
             <div
               role="status"
-              className={`mb-5 rounded-xl border px-4 py-2.5 text-sm font-semibold ${
+              className={`mb-5 rounded-md border px-4 py-2.5 text-sm font-semibold ${
                 status.type === 'success'
-                  ? 'border-emerald-300 bg-emerald-50 text-[#15803D]'
-                  : 'border-red-300 bg-red-50 text-[#B91C1C]'
+                  ? 'border-emerald-500/35 bg-emerald-500/15 text-emerald-300'
+                  : 'border-red-500/35 bg-red-500/15 text-red-300'
               }`}
             >
               {status.text}
@@ -328,19 +336,19 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {/* Offline Windows Desktop Launcher (.bat) */}
-            <div className="flex flex-col justify-between rounded-xl border-2 border-[#D9A418] bg-white">
-              <div className="border-b border-[#EFE4D6] px-4 py-2.5">
-                <h2 className="text-sm font-bold text-[#EAB308]">Offline Desktop Launcher (.bat)</h2>
+            <div className="flex flex-col justify-between rounded-lg border border-[#D9232E] bg-[#0D1524]">
+              <div className="border-b border-[#1E2B44] px-4 py-2.5">
+                <h2 className="text-sm font-bold text-[#FF4D58]">Offline Desktop Launcher (.bat)</h2>
               </div>
               <div className="flex flex-1 flex-col justify-between gap-4 p-4">
-                <p className="text-xs text-[#5E564D]">
+                <p className="text-xs leading-relaxed text-slate-400">
                   Download a self-contained Windows .bat launcher with the full app and your current standings &amp; match data packed inside. Double-click to open instantly offline in a standalone app window.
                 </p>
                 <button
                   type="button"
                   disabled={buildingBat}
                   onClick={handleDownloadOfflineBat}
-                  className="flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-[#181A1F] px-4 py-2 text-xs font-bold text-[#F6C945] transition-colors hover:bg-[#2A2D35] disabled:opacity-60 sm:text-sm"
+                  className="flex min-h-[42px] items-center justify-center gap-2 rounded-sm bg-[#D9232E] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#EF2B36] disabled:opacity-60 sm:text-xs"
                 >
                   <Monitor className="h-4 w-4" />
                   <span>{buildingBat ? 'Building .bat...' : 'Download .bat Launcher'}</span>
@@ -349,18 +357,18 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             </div>
 
             {/* Export JSON */}
-            <div className="flex flex-col justify-between rounded-xl border border-[#DECBB5] bg-white">
-              <div className="border-b border-[#EFE4D6] px-4 py-2.5">
-                <h2 className="text-sm font-bold text-[#EAB308]">Export All Data (JSON)</h2>
+            <div className="flex flex-col justify-between rounded-lg border border-[#1E2B44] bg-[#0D1524]">
+              <div className="border-b border-[#1E2B44] px-4 py-2.5">
+                <h2 className="text-sm font-bold text-white">Export All Data (JSON)</h2>
               </div>
               <div className="flex flex-1 flex-col justify-between gap-4 p-4">
-                <p className="text-xs text-[#5E564D]">
+                <p className="text-xs leading-relaxed text-slate-400">
                   Download complete device backup including match records and saved analyses.
                 </p>
                 <button
                   type="button"
                   onClick={handleExportJson}
-                  className="flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-[#F6C945] px-4 py-2 text-xs font-bold text-[#181A1F] transition-colors hover:bg-[#E8B832] sm:text-sm"
+                  className="flex min-h-[42px] items-center justify-center gap-2 rounded-sm border border-[#253552] bg-[#162136] px-4 py-2 text-xs font-bold text-slate-100 transition-colors hover:border-[#D9232E] hover:text-white sm:text-sm"
                 >
                   <Download className="h-4 w-4" />
                   <span>Export JSON</span>
@@ -369,12 +377,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             </div>
 
             {/* Import JSON */}
-            <div className="flex flex-col justify-between rounded-xl border border-[#DECBB5] bg-white">
-              <div className="border-b border-[#EFE4D6] px-4 py-2.5">
-                <h2 className="text-sm font-bold text-[#EAB308]">Import Data (JSON)</h2>
+            <div className="flex flex-col justify-between rounded-lg border border-[#1E2B44] bg-[#0D1524]">
+              <div className="border-b border-[#1E2B44] px-4 py-2.5">
+                <h2 className="text-sm font-bold text-white">Import Data (JSON)</h2>
               </div>
               <div className="flex flex-1 flex-col justify-between gap-4 p-4">
-                <p className="text-xs text-[#5E564D]">
+                <p className="text-xs leading-relaxed text-slate-400">
                   Merge records and analyses from a JSON export without overwriting existing entries.
                 </p>
                 <input
@@ -387,7 +395,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 <button
                   type="button"
                   onClick={() => importInputRef.current?.click()}
-                  className="flex min-h-[42px] items-center justify-center gap-2 rounded-full border border-[#DECBB5] bg-[#FBF2E6] px-4 py-2 text-xs font-bold text-[#181A1F] transition-colors hover:bg-[#F3E5D3] sm:text-sm"
+                  className="flex min-h-[42px] items-center justify-center gap-2 rounded-sm border border-[#253552] bg-[#162136] px-4 py-2 text-xs font-bold text-slate-100 transition-colors hover:border-[#D9232E] hover:text-white sm:text-sm"
                 >
                   <Upload className="h-4 w-4" />
                   <span>Import JSON</span>
@@ -396,18 +404,18 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             </div>
 
             {/* Export CSV */}
-            <div className="flex flex-col justify-between rounded-xl border border-[#DECBB5] bg-white">
-              <div className="border-b border-[#EFE4D6] px-4 py-2.5">
-                <h2 className="text-sm font-bold text-[#EAB308]">Export Match Records (CSV)</h2>
+            <div className="flex flex-col justify-between rounded-lg border border-[#1E2B44] bg-[#0D1524]">
+              <div className="border-b border-[#1E2B44] px-4 py-2.5">
+                <h2 className="text-sm font-bold text-white">Export Match Records (CSV)</h2>
               </div>
               <div className="flex flex-1 flex-col justify-between gap-4 p-4">
-                <p className="text-xs text-[#5E564D]">
+                <p className="text-xs leading-relaxed text-slate-400">
                   Export all manually entered team and match statistics in spreadsheet CSV format.
                 </p>
                 <button
                   type="button"
                   onClick={handleExportCsv}
-                  className="flex min-h-[42px] items-center justify-center gap-2 rounded-full border border-[#DECBB5] bg-[#FBF2E6] px-4 py-2 text-xs font-bold text-[#181A1F] transition-colors hover:bg-[#F3E5D3] sm:text-sm"
+                  className="flex min-h-[42px] items-center justify-center gap-2 rounded-sm border border-[#253552] bg-[#162136] px-4 py-2 text-xs font-bold text-slate-100 transition-colors hover:border-[#D9232E] hover:text-white sm:text-sm"
                 >
                   <Download className="h-4 w-4" />
                   <span>Export CSV</span>
@@ -416,12 +424,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             </div>
 
             {/* Restore Backup */}
-            <div className="flex flex-col justify-between rounded-xl border border-[#DECBB5] bg-white">
-              <div className="border-b border-[#EFE4D6] px-4 py-2.5">
-                <h2 className="text-sm font-bold text-[#EAB308]">Restore Backup</h2>
+            <div className="flex flex-col justify-between rounded-lg border border-[#1E2B44] bg-[#0D1524]">
+              <div className="border-b border-[#1E2B44] px-4 py-2.5">
+                <h2 className="text-sm font-bold text-white">Restore Backup</h2>
               </div>
               <div className="flex flex-1 flex-col justify-between gap-4 p-4">
-                <p className="text-xs text-[#5E564D]">
+                <p className="text-xs leading-relaxed text-slate-400">
                   Replace current local storage with a previously exported JSON backup file.
                 </p>
                 <input
@@ -434,7 +442,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 <button
                   type="button"
                   onClick={() => restoreInputRef.current?.click()}
-                  className="flex min-h-[42px] items-center justify-center gap-2 rounded-full border border-amber-300 bg-amber-50 px-4 py-2 text-xs font-bold text-[#9A6E04] transition-colors hover:bg-amber-100 sm:text-sm"
+                  className="flex min-h-[42px] items-center justify-center gap-2 rounded-sm border border-amber-500/35 bg-amber-500/15 px-4 py-2 text-xs font-bold text-amber-300 transition-colors hover:bg-amber-500/25 sm:text-sm"
                 >
                   <RotateCcw className="h-4 w-4" />
                   <span>Restore Backup</span>
@@ -443,18 +451,18 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             </div>
 
             {/* Clear All Data */}
-            <div className="flex flex-col justify-between rounded-xl border border-red-200 bg-white">
-              <div className="border-b border-red-100 px-4 py-2.5">
-                <h2 className="text-sm font-bold text-[#EAB308]">Clear All Data</h2>
+            <div className="flex flex-col justify-between rounded-lg border border-[#D9232E]/40 bg-[#0D1524]">
+              <div className="border-b border-[#D9232E]/25 px-4 py-2.5">
+                <h2 className="text-sm font-bold text-[#FF4D58]">Clear All Data</h2>
               </div>
               <div className="flex flex-1 flex-col justify-between gap-4 p-4">
-                <p className="text-xs text-[#5E564D]">
+                <p className="text-xs leading-relaxed text-slate-400">
                   Permanently remove all match records and saved analyses from this device.
                 </p>
                 <button
                   type="button"
                   onClick={() => setClearDialogOpen(true)}
-                  className="flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-[#DC2626] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#B91C1C] sm:text-sm"
+                  className="flex min-h-[42px] items-center justify-center gap-2 rounded-sm bg-[#D9232E] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#EF2B36] sm:text-sm"
                 >
                   <Trash2 className="h-4 w-4" />
                   <span>Clear All Data</span>

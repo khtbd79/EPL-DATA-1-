@@ -1878,27 +1878,34 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
   };
 
   const inputCls =
-    'min-h-[42px] w-full rounded-xl border border-[#DECBB5] bg-white px-3 text-sm text-[#181A1F] placeholder:text-[#8A8075] focus:border-[#D9A418] focus:outline-none font-mono-num';
+    'min-h-[42px] w-full rounded-sm border border-[#253552] bg-[#0B111E] px-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-[#D9232E] focus:outline-none font-mono-num';
   const compactInputCls =
-    'h-[22px] w-full rounded border border-[#DECBB5] bg-white px-1 text-center text-[11px] font-semibold text-[#181A1F] placeholder:text-[#A3988C] focus:border-[#D9A418] focus:outline-none font-mono-num [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none';
+    'h-[24px] w-full rounded-sm border border-[#253552] bg-[#0B111E]/85 px-1 text-center text-[11px] font-semibold text-slate-100 placeholder:text-slate-600 focus:border-[#D9232E] focus:outline-none font-mono-num [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none';
   const selectCls =
-    'min-h-[42px] w-full rounded-xl border border-[#DECBB5] bg-white px-3 text-sm text-[#181A1F] focus:border-[#D9A418] focus:outline-none';
+    'min-h-[42px] w-full rounded-sm border border-[#253552] bg-[#0B111E] px-3 text-sm text-slate-100 focus:border-[#D9232E] focus:outline-none';
   const miniSelectCls =
-    'h-[34px] w-full rounded-lg border border-[#DECBB5] bg-white px-2 text-xs text-[#181A1F] focus:border-[#D9A418] focus:outline-none disabled:opacity-60';
+    'h-[34px] w-full rounded-sm border border-[#253552] bg-[#0B111E] px-2 text-xs text-slate-100 focus:border-[#D9232E] focus:outline-none disabled:opacity-50';
   const miniInputCls =
-    'h-[34px] w-full rounded-lg border border-[#DECBB5] bg-white px-2 text-xs text-[#181A1F] placeholder:text-[#8A8075] focus:border-[#D9A418] focus:outline-none font-mono-num';
-  const labelCls = 'mb-1.5 block text-xs font-semibold text-[#4A433B]';
+    'h-[34px] w-full rounded-sm border border-[#253552] bg-[#0B111E] px-2 text-xs text-slate-100 placeholder:text-slate-500 focus:border-[#D9232E] focus:outline-none font-mono-num';
+  const labelCls = 'mb-1.5 block text-xs font-semibold text-slate-300';
 
   return (
     <div className="space-y-5">
       {/* STEP 1: PREMIER LEAGUE STANDING (Standing Tab) */}
       {activeSection === 'standing' && (
-      <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2D0BA] px-4 py-2 sm:px-5">
+      <section className="overflow-hidden rounded-lg border border-[#1E2B44] bg-[#111A2B]/72 text-slate-100">
+        <div
+          className="flex flex-wrap items-center justify-between gap-2 border-b border-[#253552] px-4 py-3 sm:px-5"
+          style={{
+            background:
+              'linear-gradient(90deg, rgba(185, 28, 38, 0.24) 0%, rgba(17, 26, 43, 0.80) 55%)',
+          }}
+        >
           <div className="flex items-center gap-2">
-            <Trophy className="h-4 w-4 text-[#EAB308]" />
-            <h1 className="text-sm font-bold text-[#EAB308] sm:text-base">
-              Premier League Standing
+            <Trophy className="h-4 w-4 text-[#FF4D58]" />
+            <h1 className="font-display text-lg font-extrabold uppercase tracking-wide sm:text-xl">
+              <span className="text-white">Premier League </span>
+              <span className="text-[#FF4D58]">Standing</span>
             </h1>
           </div>
 
@@ -1910,17 +1917,17 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                 setScoreFeedback(null);
               }}
               aria-expanded={showEnterScores}
-              className={`inline-flex h-[28px] items-center gap-1 rounded-full px-3 text-[11px] font-bold transition-colors ${
+              className={`inline-flex h-[30px] items-center gap-1.5 rounded-sm px-3 text-xs font-bold transition-colors ${
                 showEnterScores
-                  ? 'bg-[#181A1F] text-[#F6C945]'
-                  : 'border border-[#DECBB5] bg-white text-[#181A1F] hover:bg-[#F3E5D3]'
+                  ? 'bg-[#D9232E] text-white'
+                  : 'border border-[#253552] bg-[#162136] text-slate-200 hover:border-[#D9232E] hover:text-white'
               }`}
             >
-              <ArrowDownUp className="h-3 w-3" />
+              <ArrowDownUp className="h-3.5 w-3.5" />
               <span>Enter Scores</span>
             </button>
 
-            <div className="inline-flex rounded-full border border-[#DECBB5] bg-white p-0.5" role="group" aria-label="Standings Split">
+            <div className="inline-flex rounded-sm border border-[#253552] bg-[#0B111E] p-0.5" role="group" aria-label="Standings Split">
               {(
                 [
                   ['overall', 'Overall'],
@@ -1933,10 +1940,10 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                   type="button"
                   onClick={() => setStandingSplit(key)}
                   aria-pressed={standingSplit === key}
-                  className={`h-[24px] rounded-full px-2.5 text-[11px] font-bold transition-colors ${
+                  className={`h-[26px] rounded-sm px-3 text-[11px] font-bold transition-colors ${
                     standingSplit === key
-                      ? 'bg-[#F6C945] text-[#181A1F]'
-                      : 'text-[#5E564D] hover:text-[#181A1F]'
+                      ? 'bg-[#D9232E] text-white'
+                      : 'text-slate-400 hover:text-white'
                   }`}
                 >
                   {label}
@@ -1950,16 +1957,16 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
         {showEnterScores && (
           <form
             onSubmit={handleApplyMatchScore}
-            className="border-b border-[#E2D0BA] bg-[#FCEAD7] px-4 py-4 sm:px-6"
+            className="border-b border-[#253552] bg-[#0D1524] px-4 py-4 sm:px-6"
           >
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <div className="text-xs font-bold text-[#EAB308]">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#FF4D58]">
                 Record Match Result (Updates Overall &amp; Home/Away Standings)
               </div>
               <button
                 type="button"
                 onClick={() => setShowEnterScores(false)}
-                className="text-xs font-semibold text-[#5E564D] hover:text-[#181A1F]"
+                className="text-xs font-semibold text-slate-400 hover:text-white"
               >
                 Close
               </button>
@@ -2039,7 +2046,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
               <div className="flex items-end">
                 <button
                   type="submit"
-                  className="min-h-[42px] w-full rounded-full bg-[#F6C945] px-4 py-2 text-xs font-bold text-[#181A1F] transition-colors hover:bg-[#E8B832] sm:text-sm"
+                  className="min-h-[42px] w-full rounded-sm bg-[#D9232E] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#EF2B36] sm:text-sm"
                 >
                   Apply Score
                 </button>
@@ -2050,7 +2057,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
               <p
                 role="status"
                 className={`mt-3 text-xs font-semibold ${
-                  scoreFeedback.type === 'success' ? 'text-[#15803D]' : 'text-[#B91C1C]'
+                  scoreFeedback.type === 'success' ? 'text-emerald-400' : 'text-[#FF5B64]'
                 }`}
               >
                 {scoreFeedback.text}
@@ -2059,25 +2066,25 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
           </form>
         )}
 
-        <div className="px-3 py-1.5 sm:px-5 sm:py-2 overflow-x-auto">
+        <div className="overflow-x-auto px-3 py-2 sm:px-5 sm:py-2.5">
           <table className="w-full min-w-[820px] text-left text-xs">
             <thead>
-              <tr className="border-b border-[#E2D0BA] text-[11px] font-semibold uppercase tracking-wide text-[#5E564D]">
-                <th className="w-9 py-1.5 pr-1.5 text-center">#</th>
-                <th className="min-w-[140px] px-1.5 py-1.5">Club</th>
-                <th className="w-11 px-0.5 py-1.5 text-center">MP</th>
-                <th className="w-11 px-0.5 py-1.5 text-center">W</th>
-                <th className="w-11 px-0.5 py-1.5 text-center">D</th>
-                <th className="w-11 px-0.5 py-1.5 text-center">L</th>
-                <th className="w-11 px-0.5 py-1.5 text-center">GF</th>
-                <th className="w-11 px-0.5 py-1.5 text-center">GA</th>
-                <th className="w-11 px-0.5 py-1.5 text-center">GD</th>
-                <th className="w-12 px-0.5 py-1.5 text-center">PTS</th>
-                <th className="w-32 px-1.5 py-1.5 text-center">Recent Form</th>
-                <th className="w-24 pl-1.5 py-1.5 text-right">Select</th>
+              <tr className="border-b border-[#253552] text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                <th className="w-9 py-2 pr-1.5 text-center">#</th>
+                <th className="min-w-[140px] px-1.5 py-2">Club</th>
+                <th className="w-11 px-0.5 py-2 text-center">MP</th>
+                <th className="w-11 px-0.5 py-2 text-center">W</th>
+                <th className="w-11 px-0.5 py-2 text-center">D</th>
+                <th className="w-11 px-0.5 py-2 text-center">L</th>
+                <th className="w-11 px-0.5 py-2 text-center">GF</th>
+                <th className="w-11 px-0.5 py-2 text-center">GA</th>
+                <th className="w-11 px-0.5 py-2 text-center">GD</th>
+                <th className="w-12 px-0.5 py-2 text-center">PTS</th>
+                <th className="w-32 px-1.5 py-2 text-center">Recent Form</th>
+                <th className="w-24 pl-1.5 py-2 text-right">Select</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E8D8C5]">
+            <tbody className="divide-y divide-[#1C2942]">
               {rankedTeams.map((row) => {
                 const isSelected = form.team === row.team;
                 const draftKey = `${standingSplit}:${row.team}`;
@@ -2085,14 +2092,14 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
 
                 const rankBadgeClass =
                   row.rank === null
-                    ? 'text-[#786F65]'
+                    ? 'text-slate-500'
                     : row.rank <= 4
-                      ? 'bg-emerald-100 text-[#15803D] border border-emerald-300'
+                      ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/35'
                       : row.rank <= 6
-                        ? 'bg-amber-100 text-[#B45309] border border-amber-300'
+                        ? 'bg-amber-500/15 text-amber-300 border border-amber-500/35'
                         : row.rank >= 18
-                          ? 'bg-red-100 text-[#B91C1C] border border-red-300'
-                          : 'bg-[#F3E5D3] text-[#181A1F] border border-[#DECBB5]';
+                          ? 'bg-red-500/15 text-[#FF5B64] border border-red-500/35'
+                          : 'bg-[#162136] text-slate-300 border border-[#253552]';
 
                 const renderCellInput = (
                   field: StandingNumericField,
@@ -2124,43 +2131,43 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                   gdNum === null
                     ? ''
                     : gdNum > 0
-                      ? 'text-[#15803D]'
+                      ? 'text-emerald-400'
                       : gdNum < 0
-                        ? 'text-[#B91C1C]'
+                        ? 'text-[#FF5B64]'
                         : '';
 
                 return (
                   <tr
                     key={row.team}
                     className={`transition-colors ${
-                      isSelected ? 'bg-[#FCEAD7]' : 'hover:bg-[#F4E6D4]'
+                      isSelected ? 'bg-[#231424]/80' : 'hover:bg-[#162238]/75'
                     }`}
                   >
-                    <td className="py-[2px] pr-1.5 text-center">
+                    <td className="py-[3px] pr-1.5 text-center">
                       <span
-                        className={`inline-flex h-5 w-5 items-center justify-center rounded font-mono-num text-[11px] font-bold ${rankBadgeClass}`}
+                        className={`inline-flex h-5 w-5 items-center justify-center rounded-sm font-mono-num text-[11px] font-bold ${rankBadgeClass}`}
                       >
                         {row.rank !== null ? row.rank : '—'}
                       </span>
                     </td>
-                    <td className="px-1.5 py-[2px]">
+                    <td className="px-1.5 py-[3px]">
                       <button
                         type="button"
                         onClick={() => handleSelectTeamFromTable(row.team, row.rank)}
-                        className="text-left text-xs font-bold leading-tight text-[#181A1F] hover:text-[#EAB308]"
+                        className="text-left text-xs font-bold leading-tight text-white hover:text-[#FF4D58]"
                       >
                         {row.team}
                       </button>
                     </td>
-                    <td className="px-0.5 py-[2px]">{renderCellInput('played', 'MP')}</td>
-                    <td className="px-0.5 py-[2px]">{renderCellInput('won', 'W', true, 'text-[#15803D]')}</td>
-                    <td className="px-0.5 py-[2px]">{renderCellInput('drawn', 'D', true, 'text-[#B45309]')}</td>
-                    <td className="px-0.5 py-[2px]">{renderCellInput('lost', 'L', true, 'text-[#B91C1C]')}</td>
-                    <td className="px-0.5 py-[2px]">{renderCellInput('goalsFor', 'GF')}</td>
-                    <td className="px-0.5 py-[2px]">{renderCellInput('goalsAgainst', 'GA')}</td>
-                    <td className="px-0.5 py-[2px]">{renderCellInput('gd', 'GD', false, gdColorClass)}</td>
-                    <td className="px-0.5 py-[2px]">{renderCellInput('points', 'PTS', true, 'font-bold')}</td>
-                    <td className="px-1.5 py-[2px]">
+                    <td className="px-0.5 py-[3px]">{renderCellInput('played', 'MP')}</td>
+                    <td className="px-0.5 py-[3px]">{renderCellInput('won', 'W', true, 'text-emerald-400')}</td>
+                    <td className="px-0.5 py-[3px]">{renderCellInput('drawn', 'D', true, 'text-amber-300')}</td>
+                    <td className="px-0.5 py-[3px]">{renderCellInput('lost', 'L', true, 'text-[#FF5B64]')}</td>
+                    <td className="px-0.5 py-[3px]">{renderCellInput('goalsFor', 'GF')}</td>
+                    <td className="px-0.5 py-[3px]">{renderCellInput('goalsAgainst', 'GA')}</td>
+                    <td className="px-0.5 py-[3px]">{renderCellInput('gd', 'GD', false, gdColorClass)}</td>
+                    <td className="px-0.5 py-[3px]">{renderCellInput('points', 'PTS', true, 'font-bold text-white')}</td>
+                    <td className="px-1.5 py-[3px]">
                       <div className="flex items-center justify-center gap-0.5" title="Click badge to set W / D / L">
                         {row.recentForm.map((token, idx) => (
                           <button
@@ -2168,14 +2175,14 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                             type="button"
                             aria-label={`${row.team} ${standingSplit} form ${idx + 1}: ${token || 'Empty'}`}
                             onClick={() => handleCycleFormBadge(row.team, idx)}
-                            className={`flex h-5 w-5 items-center justify-center rounded text-[10px] font-bold transition-colors ${
+                            className={`flex h-5 w-5 items-center justify-center rounded-sm text-[10px] font-bold transition-colors ${
                               token === 'W'
-                                ? 'bg-[#16A34A] text-white'
+                                ? 'bg-emerald-600 text-white'
                                 : token === 'D'
-                                  ? 'bg-[#F59E0B] text-[#181A1F]'
+                                  ? 'bg-amber-500 text-slate-950'
                                   : token === 'L'
-                                    ? 'bg-[#DC2626] text-white'
-                                    : 'border border-[#DECBB5] bg-white text-[#8A8075] hover:bg-[#F3E5D3]'
+                                    ? 'bg-[#D9232E] text-white'
+                                    : 'border border-[#253552] bg-[#0B111E] text-slate-500 hover:bg-[#162136]'
                             }`}
                           >
                             {token || '—'}
@@ -2183,14 +2190,14 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                         ))}
                       </div>
                     </td>
-                    <td className="pl-1.5 py-[2px] text-right">
+                    <td className="pl-1.5 py-[3px] text-right">
                       <button
                         type="button"
                         onClick={() => handleSelectTeamFromTable(row.team, row.rank)}
-                        className={`inline-flex h-[24px] items-center gap-1 rounded-full px-2.5 text-[11px] font-bold transition-colors ${
+                        className={`inline-flex h-[24px] items-center gap-1 rounded-sm px-2.5 text-[11px] font-bold transition-colors ${
                           isSelected
-                            ? 'bg-[#181A1F] text-[#F6C945]'
-                            : 'bg-[#F6C945] text-[#181A1F] hover:bg-[#E8B832]'
+                            ? 'border border-[#D9232E] bg-[#D9232E]/15 text-[#FF4D58]'
+                            : 'bg-[#D9232E] text-white hover:bg-[#EF2B36]'
                         }`}
                       >
                         {isSelected && <Check className="h-3 w-3" />}
@@ -2208,17 +2215,24 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
 
       {/* STEP 2: EXCEL-SHEET TEAM DATA ENTRY (Essential Betting Only) */}
       {activeSection === 'data-entry' && (
-      <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
-        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#E2D0BA] px-4 py-2.5 sm:px-5">
+      <section className="overflow-hidden rounded-lg border border-[#1E2B44] bg-[#111A2B] text-slate-100">
+        <div
+          className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#253552] px-4 py-3 sm:px-5"
+          style={{
+            background:
+              'linear-gradient(90deg, rgba(185, 28, 38, 0.25) 0%, rgba(17, 26, 43, 0.96) 55%)',
+          }}
+        >
           <div className="flex flex-wrap items-center gap-2.5">
-            <h2 className="text-sm font-bold text-[#EAB308] sm:text-base">
-              Data Entry Sheet
+            <h2 className="font-display text-lg font-extrabold uppercase tracking-wide sm:text-xl">
+              <span className="text-white">Data Entry </span>
+              <span className="text-[#FF4D58]">Sheet</span>
             </h2>
             {sheetStatus && (
               <span
                 role="status"
                 className={`text-xs font-semibold ${
-                  sheetStatus.type === 'success' ? 'text-[#15803D]' : 'text-[#B91C1C]'
+                  sheetStatus.type === 'success' ? 'text-emerald-400' : 'text-[#FF5B64]'
                 }`}
               >
                 · {sheetStatus.text}
@@ -2227,21 +2241,21 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#5E564D]">
-              <span className="h-3 w-3 rounded border border-[#DECBB5] bg-white" />
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-300">
+              <span className="h-3 w-3 rounded-sm border border-[#253552] bg-[#0B111E]" />
               Auto-Filled
             </span>
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#2563EB]">
-              <span className="h-3 w-3 rounded border-2 border-[#2563EB] bg-white" />
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-blue-400">
+              <span className="h-3 w-3 rounded-sm border-2 border-blue-500 bg-[#0B111E]" />
               Manual Input
             </span>
             <button
               type="button"
               disabled={savingSheet}
               onClick={commitAllDirtySheetRows}
-              className="inline-flex h-[28px] items-center gap-1 rounded-full bg-[#F6C945] px-4 text-[11px] font-bold text-[#181A1F] transition-colors hover:bg-[#E8B832] disabled:opacity-60"
+              className="inline-flex h-[30px] items-center gap-1.5 rounded-sm bg-[#D9232E] px-4 text-xs font-bold text-white transition-colors hover:bg-[#EF2B36] disabled:opacity-60"
             >
-              <Check className="h-3 w-3" />
+              <Check className="h-3.5 w-3.5" />
               <span>
                 {savingSheet
                   ? 'Saving...'
@@ -2256,19 +2270,19 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
         <div className="px-3 py-2 sm:px-4 overflow-x-auto">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-[#E2D0BA] text-[11px] font-semibold uppercase tracking-wide text-[#181A1F]">
-                <th className="sticky left-0 z-20 w-9 min-w-[36px] bg-[#FBF2E6] py-1.5 pr-1 text-center align-top">
+              <tr className="border-b border-[#253552] text-[11px] font-semibold uppercase tracking-wide text-slate-200">
+                <th className="sticky left-0 z-20 w-9 min-w-[36px] bg-[#111A2B] py-1.5 pr-1 text-center align-top">
                   <div className="flex flex-col items-center justify-start leading-tight">
                     <span>#</span>
-                    <span className="mt-0.5 text-[9px] font-medium normal-case tracking-normal text-[#3F3A34]">
+                    <span className="mt-0.5 text-[9px] font-medium normal-case tracking-normal text-slate-400">
                       ক্রম
                     </span>
                   </div>
                 </th>
-                <th className="sticky left-[36px] z-20 min-w-[148px] border-r border-[#E2D0BA] bg-[#FBF2E6] px-2 py-1.5 align-top">
+                <th className="sticky left-[36px] z-20 min-w-[148px] border-r border-[#253552] bg-[#111A2B] px-2 py-1.5 align-top">
                   <div className="flex flex-col items-start justify-start leading-tight">
                     <span>Team</span>
-                    <span className="mt-0.5 text-[9px] font-medium normal-case tracking-normal text-[#3F3A34]">
+                    <span className="mt-0.5 text-[9px] font-medium normal-case tracking-normal text-slate-400">
                       দল
                     </span>
                   </div>
@@ -2284,14 +2298,14 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                       key={col.key}
                       title={headingTitle}
                       className={`${col.widthClass} px-1 py-1.5 text-center align-top ${
-                        isPending ? 'text-[#DC2626]' : 'text-[#181A1F]'
+                        isPending ? 'text-[#FF4D58]' : 'text-slate-200'
                       }`}
                     >
                       <div className="flex flex-col items-center justify-start leading-tight">
                         <span className="whitespace-nowrap">{col.label}</span>
                         <span
                           className={`mt-0.5 text-[9px] font-medium normal-case tracking-normal leading-[1.15] ${
-                            isPending ? 'text-[#DC2626]' : 'text-[#181A1F]'
+                            isPending ? 'text-[#FF4D58]' : 'text-slate-400'
                           }`}
                         >
                           {col.bnLabel}
@@ -2302,7 +2316,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                 })}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E8D8C5]">
+            <tbody className="divide-y divide-[#1C2942]">
               {rankedTeams.map((row) => {
                 const club = row.team;
                 const baseline = sheetBaselineMap[club];
@@ -2319,44 +2333,44 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                     : '';
 
                 const stickyBgCls = isSelected
-                  ? 'bg-[#FCEAD7]'
-                  : 'bg-[#FBF2E6] group-hover:bg-[#F4E6D4]';
+                  ? 'bg-[#231424]'
+                  : 'bg-[#111A2B] group-hover:bg-[#162238]';
 
                 const rankBadgeClass =
                   row.rank === null
-                    ? 'text-[#786F65]'
+                    ? 'text-slate-500'
                     : row.rank <= 4
-                      ? 'bg-emerald-100 text-[#15803D] border border-emerald-300'
+                      ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/35'
                       : row.rank <= 6
-                        ? 'bg-amber-100 text-[#B45309] border border-amber-300'
+                        ? 'bg-amber-500/15 text-amber-300 border border-amber-500/35'
                         : row.rank >= 18
-                          ? 'bg-red-100 text-[#B91C1C] border border-red-300'
-                          : 'bg-[#F3E5D3] text-[#181A1F] border border-[#DECBB5]';
+                          ? 'bg-red-500/15 text-[#FF5B64] border border-red-500/35'
+                          : 'bg-[#162136] text-slate-300 border border-[#253552]';
 
                 return (
                   <tr
                     key={club}
                     className={`group transition-colors ${
-                      isSelected ? 'bg-[#FCEAD7]' : 'hover:bg-[#F4E6D4]'
+                      isSelected ? 'bg-[#231424]' : 'hover:bg-[#162238]'
                     }`}
                   >
                     <td className={`sticky left-0 z-10 py-[3px] pr-1 text-center transition-colors ${stickyBgCls}`}>
                       <span
-                        className={`inline-flex h-5 w-5 items-center justify-center rounded font-mono-num text-[11px] font-bold ${rankBadgeClass}`}
+                        className={`inline-flex h-5 w-5 items-center justify-center rounded-sm font-mono-num text-[11px] font-bold ${rankBadgeClass}`}
                       >
                         {row.rank !== null ? row.rank : '—'}
                       </span>
                     </td>
-                    <td className={`sticky left-[36px] z-10 border-r border-[#E2D0BA] px-2 py-[3px] transition-colors ${stickyBgCls}`}>
+                    <td className={`sticky left-[36px] z-10 border-r border-[#253552] px-2 py-[3px] transition-colors ${stickyBgCls}`}>
                       <div className="flex items-center justify-between gap-1">
                         <button
                           type="button"
                           onClick={() => setForm((p) => ({ ...p, team: club }))}
-                          className="flex min-w-0 flex-1 items-center gap-1 text-left text-xs font-bold leading-tight text-[#181A1F] hover:text-[#B45309]"
+                          className="flex min-w-0 flex-1 items-center gap-1 text-left text-xs font-bold leading-tight text-white hover:text-[#FF4D58]"
                         >
                           <span className="truncate">{club}</span>
                           {isDirty && (
-                            <span className="text-[10px] font-bold text-[#2563EB]" title="Unsaved changes">
+                            <span className="text-[10px] font-bold text-blue-400" title="Unsaved changes">
                               *
                             </span>
                           )}
@@ -2366,10 +2380,10 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                           onClick={() => void handleCopyTeamName(club)}
                           title={`${club} কপি করুন`}
                           aria-label={`Copy ${club}`}
-                          className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded transition-colors ${
+                          className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-sm transition-colors ${
                             copiedTeam === club
-                              ? 'bg-emerald-100 text-[#15803D]'
-                              : 'text-[#8A8075] hover:bg-[#E8D8C5]/70 hover:text-[#181A1F]'
+                              ? 'bg-emerald-500/15 text-emerald-400'
+                              : 'text-slate-400 hover:bg-[#1C2A45] hover:text-white'
                           }`}
                         >
                           {copiedTeam === club ? (
@@ -2387,17 +2401,17 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                           xgNum !== null && xgaNum !== null ? xgNum - xgaNum : null;
                         const xgdColor =
                           xgdNum === null
-                            ? 'text-[#8A8075]'
+                            ? 'text-slate-500'
                             : xgdNum > 0
-                              ? 'text-[#15803D]'
+                              ? 'text-emerald-400'
                               : xgdNum < 0
-                                ? 'text-[#B91C1C]'
-                                : 'text-[#181A1F]';
+                                ? 'text-[#FF5B64]'
+                                : 'text-slate-200';
                         return (
                           <td key={col.key} className="px-0.5 py-[3px]">
                             <div
                               title={col.tooltip}
-                              className={`flex h-[28px] w-full items-center justify-center rounded border border-[#DECBB5] bg-[#FDF9F3] px-1 text-[11px] font-bold font-mono-num ${xgdColor}`}
+                              className={`flex h-[28px] w-full items-center justify-center rounded-sm border border-[#1E2B44] bg-[#0D1524] px-1 text-[11px] font-bold font-mono-num ${xgdColor}`}
                             >
                               {liveXgd || '—'}
                             </div>
@@ -2412,10 +2426,10 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                         val.trim() === '';
 
                       const cellBorderCls = isManualCell
-                        ? '!border-2 !border-[#2563EB]'
-                        : 'border border-[#DECBB5]';
+                        ? '!border-2 !border-blue-500'
+                        : 'border border-[#253552]';
 
-                      const baseCellCls = `h-[28px] w-full rounded bg-white px-1 text-[11px] font-semibold text-[#181A1F] placeholder:text-[#A3988C] focus:border-[#D9A418] focus:outline-none ${cellBorderCls}`;
+                      const baseCellCls = `h-[28px] w-full rounded-sm bg-[#0B111E] px-1 text-[11px] font-semibold text-slate-100 placeholder:text-slate-600 focus:border-[#D9232E] focus:outline-none ${cellBorderCls}`;
 
                       return (
                         <td key={col.key} className="px-0.5 py-[3px]">
@@ -2463,10 +2477,10 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
         {statusMessage && (
           <div
             role="status"
-            className={`rounded-xl border px-4 py-2.5 text-sm font-semibold ${
+            className={`rounded-sm border px-4 py-2.5 text-sm font-semibold ${
               statusMessage.type === 'success'
-                ? 'border-emerald-300 bg-emerald-50 text-[#15803D]'
-                : 'border-red-300 bg-red-50 text-[#B91C1C]'
+                ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+                : 'border-red-500/40 bg-red-500/10 text-red-300'
             }`}
           >
             {statusMessage.text}
@@ -2474,9 +2488,18 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
         )}
 
         {/* Confirmed Starting XI (Formation-driven 2026-2027 Squad Dropdowns) */}
-        <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
-          <div className="border-b border-[#E2D0BA] px-4 py-2.5 sm:px-5">
-            <h4 className="text-sm font-bold text-[#EAB308]">Confirmed Starting XI</h4>
+        <section className="overflow-hidden rounded-lg border border-[#1E2B44] bg-[#111A2B] text-slate-100">
+          <div
+            className="border-b border-[#253552] px-4 py-3 sm:px-5"
+            style={{
+              background:
+                'linear-gradient(90deg, rgba(185, 28, 38, 0.25) 0%, rgba(17, 26, 43, 0.96) 55%)',
+            }}
+          >
+            <h4 className="font-display text-lg font-extrabold uppercase tracking-wide">
+              <span className="text-white">Confirmed </span>
+              <span className="text-[#FF4D58]">Starting XI</span>
+            </h4>
           </div>
           <div className="p-4 sm:p-5 grid grid-cols-1 gap-4 lg:grid-cols-2">
               {(() => {
@@ -2497,9 +2520,9 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                 return (
                   <>
                     {/* HOME Starting XI */}
-                    <div className="rounded-xl border border-[#E2D0BA] bg-[#F4E6D4]/70 p-2.5 space-y-2">
+                    <div className="rounded-sm border border-[#1E2B44] bg-[#0D1524] p-2.5 space-y-2">
                       <div className="relative flex min-h-[28px] items-center justify-center gap-2">
-                        <span className="rounded-lg bg-[#16A34A] px-3 py-1 text-sm font-extrabold tracking-wide text-white">
+                        <span className="rounded-sm bg-[#D9232E] px-3 py-1 text-sm font-extrabold tracking-wide text-white">
                           {homeClub || 'Home Team'}
                         </span>
                         {homeSelectedCount > 0 && (
@@ -2519,7 +2542,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                                 };
                               })
                             }
-                            className="absolute right-0 text-[11px] font-semibold text-[#DC2626] hover:underline"
+                            className="absolute right-0 text-[11px] font-semibold text-[#FF5B64] hover:underline"
                           >
                             Clear XI
                           </button>
@@ -2528,7 +2551,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
 
                       <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
                         <div>
-                          <label htmlFor="xi-home-club" className="mb-1 block text-[11px] font-semibold text-[#4A433B]">
+                          <label htmlFor="xi-home-club" className="mb-1 block text-[11px] font-semibold text-slate-300">
                             Home Team
                           </label>
                           <select
@@ -2580,7 +2603,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                         </div>
 
                         <div>
-                          <label htmlFor="xi-home-formation" className="mb-1 block text-[11px] font-semibold text-[#4A433B]">
+                          <label htmlFor="xi-home-formation" className="mb-1 block text-[11px] font-semibold text-slate-300">
                             Home Formation
                           </label>
                           <select
@@ -2610,13 +2633,13 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                         </div>
                       </div>
 
-                      <div className="space-y-2.5 rounded-xl border border-[#DFCCB5] bg-[#EFE1CE]/60 p-2.5">
+                      <div className="space-y-2.5 rounded-sm border border-[#24344F] bg-[#141F35] p-2.5">
                         {[...homeLines].reverse().map((line) => {
                           const isThree = line.slots.length === 3;
                           const isSingle = line.slots.length === 1;
                           return (
                             <div key={line.lineTitle} className="space-y-1">
-                              <div className="text-center text-[10px] font-bold uppercase tracking-wide text-[#9A6E04]">
+                              <div className="text-center text-[10px] font-bold uppercase tracking-wider text-[#FF4D58]">
                                 {line.lineTitle}
                               </div>
                               <div
@@ -2640,7 +2663,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                                       }`}
                                     >
                                       <span
-                                        className={`inline-flex h-[34px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-[#DECBB5] bg-[#FBF2E6] text-[10px] font-bold text-[#181A1F] ${
+                                        className={`inline-flex h-[34px] shrink-0 items-center justify-center whitespace-nowrap rounded-sm border border-[#2A3B5B] bg-[#192742] text-[10px] font-bold text-slate-200 ${
                                           isThree ? 'min-w-[34px] px-1' : 'min-w-[42px] px-1.5'
                                         }`}
                                       >
@@ -2698,9 +2721,9 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                     </div>
 
                     {/* AWAY Starting XI */}
-                    <div className="rounded-xl border border-[#E2D0BA] bg-[#F4E6D4]/70 p-2.5 space-y-2">
+                    <div className="rounded-sm border border-[#1E2B44] bg-[#0D1524] p-2.5 space-y-2">
                       <div className="relative flex min-h-[28px] items-center justify-center gap-2">
-                        <span className="rounded-lg bg-[#181A1F] px-3 py-1 text-sm font-extrabold tracking-wide text-white">
+                        <span className="rounded-sm border border-[#2E4166] bg-[#1A2742] px-3 py-1 text-sm font-extrabold tracking-wide text-white">
                           {awayClub || 'Away Team'}
                         </span>
                         {awaySelectedCount > 0 && (
@@ -2720,7 +2743,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                                 };
                               })
                             }
-                            className="absolute right-0 text-[11px] font-semibold text-[#DC2626] hover:underline"
+                            className="absolute right-0 text-[11px] font-semibold text-[#FF5B64] hover:underline"
                           >
                             Clear XI
                           </button>
@@ -2729,7 +2752,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
 
                       <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
                         <div>
-                          <label htmlFor="xi-away-club" className="mb-1 block text-[11px] font-semibold text-[#4A433B]">
+                          <label htmlFor="xi-away-club" className="mb-1 block text-[11px] font-semibold text-slate-300">
                             Away Team
                           </label>
                           <select
@@ -2780,7 +2803,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                         </div>
 
                         <div>
-                          <label htmlFor="xi-away-formation" className="mb-1 block text-[11px] font-semibold text-[#4A433B]">
+                          <label htmlFor="xi-away-formation" className="mb-1 block text-[11px] font-semibold text-slate-300">
                             Away Formation
                           </label>
                           <select
@@ -2810,13 +2833,13 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                         </div>
                       </div>
 
-                      <div className="space-y-2.5 rounded-xl border border-[#DFCCB5] bg-[#EFE1CE]/60 p-2.5">
+                      <div className="space-y-2.5 rounded-sm border border-[#24344F] bg-[#141F35] p-2.5">
                         {[...awayLines].reverse().map((line) => {
                           const isThree = line.slots.length === 3;
                           const isSingle = line.slots.length === 1;
                           return (
                             <div key={line.lineTitle} className="space-y-1">
-                              <div className="text-center text-[10px] font-bold uppercase tracking-wide text-[#9A6E04]">
+                              <div className="text-center text-[10px] font-bold uppercase tracking-wider text-[#FF4D58]">
                                 {line.lineTitle}
                               </div>
                               <div
@@ -2840,7 +2863,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                                       }`}
                                     >
                                       <span
-                                        className={`inline-flex h-[34px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-[#DECBB5] bg-[#FBF2E6] text-[10px] font-bold text-[#181A1F] ${
+                                        className={`inline-flex h-[34px] shrink-0 items-center justify-center whitespace-nowrap rounded-sm border border-[#2A3B5B] bg-[#192742] text-[10px] font-bold text-slate-200 ${
                                           isThree ? 'min-w-[34px] px-1' : 'min-w-[42px] px-1.5'
                                         }`}
                                       >
@@ -3011,11 +3034,11 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
               const roster = club ? EPL_2026_27_ROSTERS[club]?.players ?? [] : [];
 
               return (
-                <div className="rounded-xl border border-[#E2D0BA] bg-[#F4E6D4]/70 p-2.5 space-y-2">
+                <div className="rounded-sm border border-[#1E2B44] bg-[#0D1524] p-2.5 space-y-2">
                   <div className="relative flex min-h-[28px] items-center justify-center gap-2">
                     <span
-                      className={`rounded-lg px-3 py-1 text-sm font-extrabold tracking-wide text-white ${
-                        side === 'home' ? 'bg-[#16A34A]' : 'bg-[#181A1F]'
+                      className={`rounded-sm px-3 py-1 text-sm font-extrabold tracking-wide text-white ${
+                        side === 'home' ? 'bg-[#D9232E]' : 'border border-[#2E4166] bg-[#1A2742]'
                       }`}
                     >
                       {club || (side === 'home' ? 'Home Team' : 'Away Team')}
@@ -3029,7 +3052,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                             substitutions: syncTeamSubstitutions(p, club, xiPlayers, xiPlayers, true),
                           }))
                         }
-                        className="absolute right-0 text-[11px] font-semibold text-[#9A6E04] hover:text-[#181A1F] hover:underline"
+                        className="absolute right-0 text-[11px] font-semibold text-[#FF4D58] hover:text-white hover:underline"
                       >
                         Auto Fill
                       </button>
@@ -3055,7 +3078,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                         substitutions: [...(p.substitutions ?? []), entry],
                       }));
                     }}
-                    className="h-[32px] w-full rounded-lg border border-[#DECBB5] bg-white px-2 text-[11px] text-[#181A1F] focus:border-[#D9A418] focus:outline-none disabled:opacity-60"
+                    className="h-[32px] w-full rounded-sm border border-[#253552] bg-[#0B111E] px-2 text-[11px] text-slate-100 focus:border-[#D9232E] focus:outline-none disabled:opacity-50"
                   >
                     <option value="">
                       {club ? `+ Add ${club} Bench Player` : `Select ${side === 'home' ? 'Home' : 'Away'} Team First`}
@@ -3064,7 +3087,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                   </select>
 
                   {benchList.length === 0 ? (
-                    <p className="rounded-lg border border-dashed border-[#D8C3AA] bg-white/60 px-2 py-1.5 text-center text-[11px] text-[#5E564D]">
+                    <p className="rounded-sm border border-dashed border-[#253552] bg-[#111A2B] px-2 py-1.5 text-center text-[11px] text-slate-400">
                       {club
                         ? 'Remaining squad players appear here automatically when XI is picked.'
                         : `Select ${side === 'home' ? 'Home' : 'Away'} Team above.`}
@@ -3077,13 +3100,13 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                         return (
                           <div
                             key={sub.id}
-                            className="rounded-lg border border-[#DECBB5] bg-white px-2 py-1 text-[11px]"
+                            className="rounded-sm border border-[#24344F] bg-[#111A2B] px-2 py-1 text-[11px]"
                           >
                             <div className="flex items-center justify-between gap-1">
-                              <div className="min-w-0 flex-1 truncate font-semibold leading-tight text-[#181A1F]">
+                              <div className="min-w-0 flex-1 truncate font-semibold leading-tight text-slate-100">
                                 {sub.playerName}
                                 {pos && (
-                                  <span className="ml-1 text-[9px] font-bold text-[#786F65]">
+                                  <span className="ml-1 text-[9px] font-bold text-slate-400">
                                     ({pos})
                                   </span>
                                 )}
@@ -3093,7 +3116,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                                   type="button"
                                   title="Move to Starting XI"
                                   onClick={() => moveBenchPlayerToXI(side, sub)}
-                                  className="inline-flex items-center gap-0.5 rounded bg-[#FEF3C7] px-1 py-0.5 text-[9px] font-bold text-[#9A6E04] transition-colors hover:bg-[#F6C945] hover:text-[#181A1F]"
+                                  className="inline-flex items-center gap-0.5 rounded-sm bg-amber-500/15 px-1 py-0.5 text-[9px] font-bold text-amber-300 transition-colors hover:bg-[#D9232E] hover:text-white"
                                 >
                                   <ArrowUp className="h-2.5 w-2.5" />
                                   <span>XI</span>
@@ -3110,7 +3133,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                                       ),
                                     }));
                                   }}
-                                  className="rounded p-0.5 text-[#DC2626] hover:bg-red-50"
+                                  className="rounded-sm p-0.5 text-[#FF5B64] hover:bg-red-500/15"
                                 >
                                   <X className="h-3 w-3" />
                                 </button>
@@ -3127,7 +3150,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                                     moveBenchPlayerToXI(side, sub, idx);
                                   }
                                 }}
-                                className="mt-1 h-[26px] w-full rounded border border-[#D9A418] bg-[#FFFBEB] px-1 text-[10px] font-semibold text-[#181A1F] focus:outline-none"
+                                className="mt-1 h-[26px] w-full rounded-sm border border-[#D9232E] bg-[#231424] px-1 text-[10px] font-semibold text-slate-100 focus:outline-none"
                               >
                                 <option value="">Swap with XI slot...</option>
                                 {slots.map((sl) => (
@@ -3156,11 +3179,11 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
               );
 
               return (
-                <div className="rounded-xl border border-[#E2D0BA] bg-[#F4E6D4]/70 p-2.5 space-y-2">
+                <div className="rounded-sm border border-[#1E2B44] bg-[#0D1524] p-2.5 space-y-2">
                   <div className="flex min-h-[28px] items-center justify-center gap-2">
                     <span
-                      className={`rounded-lg px-3 py-1 text-sm font-extrabold tracking-wide text-white ${
-                        side === 'home' ? 'bg-[#16A34A]' : 'bg-[#181A1F]'
+                      className={`rounded-sm px-3 py-1 text-sm font-extrabold tracking-wide text-white ${
+                        side === 'home' ? 'bg-[#D9232E]' : 'border border-[#2E4166] bg-[#1A2742]'
                       }`}
                     >
                       {club || (side === 'home' ? 'Home Team' : 'Away Team')}
@@ -3188,7 +3211,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                         ),
                       }));
                     }}
-                    className="h-[32px] w-full rounded-lg border border-[#DECBB5] bg-white px-2 text-[11px] text-[#181A1F] focus:border-[#D9A418] focus:outline-none disabled:opacity-60"
+                    className="h-[32px] w-full rounded-sm border border-[#253552] bg-[#0B111E] px-2 text-[11px] text-slate-100 focus:border-[#D9232E] focus:outline-none disabled:opacity-50"
                   >
                     <option value="">
                       {club
@@ -3199,7 +3222,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                   </select>
 
                   {suspendedList.length === 0 ? (
-                    <p className="rounded-lg border border-dashed border-[#D8C3AA] bg-white/60 px-2 py-1.5 text-center text-[11px] text-[#5E564D]">
+                    <p className="rounded-sm border border-dashed border-[#253552] bg-[#111A2B] px-2 py-1.5 text-center text-[11px] text-slate-400">
                       No suspended players added.
                     </p>
                   ) : (
@@ -3207,9 +3230,9 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                       {suspendedList.map((susp) => (
                         <div
                           key={susp.id}
-                          className="flex items-center gap-1.5 rounded-lg border border-[#DECBB5] bg-white px-2 py-1 text-[11px]"
+                          className="flex items-center gap-1.5 rounded-sm border border-[#24344F] bg-[#111A2B] px-2 py-1 text-[11px]"
                         >
-                          <span className="min-w-0 flex-1 truncate font-semibold text-[#181A1F]">
+                          <span className="min-w-0 flex-1 truncate font-semibold text-slate-100">
                             {susp.playerName}
                           </span>
                           <input
@@ -3224,7 +3247,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                                 ),
                               }))
                             }
-                            className="h-[24px] w-28 sm:w-32 rounded border border-[#DECBB5] bg-[#FBF2E6] px-1.5 text-[10px] text-[#181A1F] placeholder:text-[#8A8075] focus:border-[#D9A418] focus:outline-none"
+                            className="h-[24px] w-28 sm:w-32 rounded-sm border border-[#253552] bg-[#0B111E] px-1.5 text-[10px] text-slate-100 placeholder:text-slate-500 focus:border-[#D9232E] focus:outline-none"
                           />
                           <button
                             type="button"
@@ -3237,7 +3260,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                                 ),
                               }))
                             }
-                            className="shrink-0 rounded p-0.5 text-[#DC2626] hover:bg-red-50"
+                            className="shrink-0 rounded-sm p-0.5 text-[#FF5B64] hover:bg-red-500/15"
                           >
                             <X className="h-3 w-3" />
                           </button>
@@ -3252,10 +3275,19 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
             return (
               <>
                 {/* Substitutions (Bench) */}
-                <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2D0BA] px-4 py-2.5 sm:px-5">
-                    <h4 className="text-sm font-bold text-[#EAB308]">Substitutions (Bench)</h4>
-                    <span className="font-mono-num text-xs font-semibold text-[#5E564D]">
+                <section className="overflow-hidden rounded-lg border border-[#1E2B44] bg-[#111A2B] text-slate-100">
+                  <div
+                    className="flex flex-wrap items-center justify-between gap-2 border-b border-[#253552] px-4 py-2.5 sm:px-5"
+                    style={{
+                      background:
+                        'linear-gradient(90deg, rgba(185, 28, 38, 0.25) 0%, rgba(17, 26, 43, 0.96) 55%)',
+                    }}
+                  >
+                    <h4 className="font-display text-lg font-extrabold uppercase tracking-wide">
+                      <span className="text-white">Substitutions </span>
+                      <span className="text-[#FF4D58]">(Bench)</span>
+                    </h4>
+                    <span className="font-mono-num text-xs font-semibold text-slate-300">
                       {homeBench.length + awayBench.length} players
                     </span>
                   </div>
@@ -3282,10 +3314,19 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                 </section>
 
                 {/* Suspended Players */}
-                <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2D0BA] px-4 py-2.5 sm:px-5">
-                    <h4 className="text-sm font-bold text-[#EAB308]">Suspended Players</h4>
-                    <span className="font-mono-num text-xs font-semibold text-[#5E564D]">
+                <section className="overflow-hidden rounded-lg border border-[#1E2B44] bg-[#111A2B] text-slate-100">
+                  <div
+                    className="flex flex-wrap items-center justify-between gap-2 border-b border-[#253552] px-4 py-2.5 sm:px-5"
+                    style={{
+                      background:
+                        'linear-gradient(90deg, rgba(185, 28, 38, 0.25) 0%, rgba(17, 26, 43, 0.96) 55%)',
+                    }}
+                  >
+                    <h4 className="font-display text-lg font-extrabold uppercase tracking-wide">
+                      <span className="text-white">Suspended </span>
+                      <span className="text-[#FF4D58]">Players</span>
+                    </h4>
+                    <span className="font-mono-num text-xs font-semibold text-slate-300">
                       {homeSuspended.length + awaySuspended.length} players
                     </span>
                   </div>
@@ -3299,13 +3340,22 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
           })()}
 
         {/* Injuries & Availability */}
-        <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2D0BA] px-4 py-2.5 sm:px-5">
-            <h4 className="text-sm font-bold text-[#EAB308]">Injuries & Availability</h4>
+        <section className="overflow-hidden rounded-lg border border-[#1E2B44] bg-[#111A2B] text-slate-100">
+          <div
+            className="flex flex-wrap items-center justify-between gap-2 border-b border-[#253552] px-4 py-2.5 sm:px-5"
+            style={{
+              background:
+                'linear-gradient(90deg, rgba(185, 28, 38, 0.25) 0%, rgba(17, 26, 43, 0.96) 55%)',
+            }}
+          >
+            <h4 className="font-display text-lg font-extrabold uppercase tracking-wide">
+              <span className="text-white">Injuries &amp; </span>
+              <span className="text-[#FF4D58]">Availability</span>
+            </h4>
             <button
               type="button"
               onClick={addAbsence}
-              className="flex min-h-[30px] items-center gap-1 rounded-full bg-[#F6C945] px-3 py-1 text-xs font-bold text-[#181A1F] transition-colors hover:bg-[#E8B832]"
+              className="flex min-h-[30px] items-center gap-1 rounded-sm bg-[#D9232E] px-3 py-1 text-xs font-bold text-white transition-colors hover:bg-[#EF2B36]"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Add Injury</span>
@@ -3316,7 +3366,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
               {form.injuriesSuspensions.map((abs) => (
                 <div
                   key={abs.id}
-                  className="grid grid-cols-1 gap-1.5 rounded-xl border border-[#DECBB5] bg-[#F4E6D4] p-2 sm:grid-cols-5"
+                  className="grid grid-cols-1 gap-1.5 rounded-sm border border-[#1E2B44] bg-[#0D1524] p-2 sm:grid-cols-5"
                 >
                   <select
                     aria-label="Injured Player Team"
@@ -3400,7 +3450,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                         injuriesSuspensions: p.injuriesSuspensions.filter((a) => a.id !== abs.id),
                       }))
                     }
-                    className="flex h-[34px] items-center justify-center rounded-lg border border-red-200 bg-white text-[#DC2626] hover:bg-red-50"
+                    className="flex h-[34px] items-center justify-center rounded-sm border border-red-500/30 bg-[#0B111E] text-[#FF5B64] hover:bg-red-500/15"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -3411,14 +3461,14 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
         </section>
 
         {/* Bottom Save / Update Action Card */}
-        <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] px-4 py-3 sm:px-5 space-y-2.5">
+        <section className="rounded-lg border border-[#1E2B44] bg-[#111A2B] px-4 py-3 sm:px-5 space-y-2.5">
           {statusMessage && (
             <div
               role="status"
-              className={`rounded-xl border px-3.5 py-2 text-xs font-semibold sm:text-sm ${
+              className={`rounded-sm border px-3.5 py-2 text-xs font-semibold sm:text-sm ${
                 statusMessage.type === 'success'
-                  ? 'border-emerald-300 bg-emerald-50 text-[#15803D]'
-                  : 'border-red-300 bg-red-50 text-[#B91C1C]'
+                  ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+                  : 'border-red-500/40 bg-red-500/10 text-red-300'
               }`}
             >
               {statusMessage.text}
@@ -3428,7 +3478,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
             <button
               type="button"
               onClick={handleClear}
-              className="min-h-[40px] rounded-full border border-[#DECBB5] bg-white px-5 py-1.5 text-sm font-semibold text-[#181A1F] transition-colors hover:bg-[#F3E5D3]"
+              className="min-h-[40px] rounded-sm border border-[#253552] bg-[#162136] px-5 py-1.5 text-sm font-semibold text-slate-200 transition-colors hover:border-[#D9232E] hover:text-white"
             >
               Clear
             </button>
@@ -3436,14 +3486,14 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
               <button
                 type="button"
                 onClick={() => setDeleteDialogOpen(true)}
-                className="min-h-[40px] rounded-full bg-[#DC2626] px-5 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-[#B91C1C]"
+                className="min-h-[40px] rounded-sm bg-red-600 px-5 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-red-700"
               >
                 Delete
               </button>
             )}
             <button
               type="submit"
-              className="min-h-[40px] rounded-full bg-[#F6C945] px-7 py-1.5 text-sm font-bold text-[#181A1F] transition-colors hover:bg-[#E8B832]"
+              className="min-h-[40px] rounded-sm bg-[#D9232E] px-7 py-1.5 text-sm font-bold text-white transition-colors hover:bg-[#EF2B36]"
             >
               {isEditing ? 'Update Record' : 'Save Record'}
             </button>
@@ -3453,7 +3503,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                 const ok = await submitFormRecord();
                 if (ok) onNavigate('ai-team');
               }}
-              className="min-h-[40px] rounded-full bg-[#181A1F] px-5 py-1.5 text-sm font-bold text-[#F6C945] transition-colors hover:bg-[#2A2E37]"
+              className="min-h-[40px] rounded-sm border border-[#D9232E] bg-[#162136] px-5 py-1.5 text-sm font-bold text-white transition-colors hover:bg-[#D9232E]"
             >
               Save & Open AI Team
             </button>
@@ -3466,18 +3516,27 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
       {activeSection === 'standing' && (
       <section
         ref={weeklySectionRef}
-        className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]"
+        className="overflow-hidden rounded-lg border border-[#1E2B44] bg-[#111A2B] text-slate-100"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2D0BA] px-4 py-3.5 sm:px-6">
+        <div
+          className="flex flex-wrap items-center justify-between gap-2 border-b border-[#253552] px-4 py-3.5 sm:px-6"
+          style={{
+            background:
+              'linear-gradient(90deg, rgba(185, 28, 38, 0.25) 0%, rgba(17, 26, 43, 0.96) 55%)',
+          }}
+        >
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-base font-bold text-[#EAB308]">Saved Match Records</h2>
+            <h2 className="font-display text-lg font-extrabold uppercase tracking-wide sm:text-xl">
+              <span className="text-white">Saved Match </span>
+              <span className="text-[#FF4D58]">Records</span>
+            </h2>
             {editingWeeklyMatch && (
-              <span className="rounded bg-[#FEF3C7] px-2 py-0.5 text-xs font-bold text-[#B45309]">
+              <span className="rounded-sm border border-amber-500/35 bg-amber-500/15 px-2 py-0.5 text-xs font-bold text-amber-300">
                 Editing Week {editingWeeklyMatch.week}
               </span>
             )}
           </div>
-          <span className="font-mono-num text-xs font-medium text-[#5E564D]">
+          <span className="font-mono-num text-xs font-medium text-slate-300">
             {weeklyMatches.length} {weeklyMatches.length === 1 ? 'match' : 'matches'}
           </span>
         </div>
@@ -3513,7 +3572,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                 className={`${inputCls} text-center font-bold`}
               />
 
-              <div className="hidden lg:flex items-center justify-center font-bold text-[#5E564D]">
+              <div className="hidden lg:flex items-center justify-center font-bold text-slate-500">
                 –
               </div>
 
@@ -3565,14 +3624,14 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
               <div className="flex items-center gap-2 sm:col-span-2 lg:col-span-1">
                 <button
                   type="submit"
-                  className="min-h-[42px] flex-1 rounded-full bg-[#F6C945] px-5 py-2 text-xs font-bold text-[#181A1F] transition-colors hover:bg-[#E8B832] sm:text-sm"
+                  className="min-h-[42px] flex-1 rounded-sm bg-[#D9232E] px-5 py-2 text-xs font-bold text-white transition-colors hover:bg-[#EF2B36] sm:text-sm"
                 >
                   {editingWeeklyMatch ? 'Update' : 'Save'}
                 </button>
                 <button
                   type="button"
                   onClick={handleClearWeeklyMatch}
-                  className="min-h-[42px] rounded-full border border-[#DECBB5] bg-white px-4 py-2 text-xs font-semibold text-[#181A1F] transition-colors hover:bg-[#F3E5D3] sm:text-sm"
+                  className="min-h-[42px] rounded-sm border border-[#253552] bg-[#162136] px-4 py-2 text-xs font-semibold text-slate-200 transition-colors hover:border-[#D9232E] hover:text-white sm:text-sm"
                 >
                   {editingWeeklyMatch ? 'Cancel' : 'Clear'}
                 </button>
@@ -3583,7 +3642,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
               <p
                 role="status"
                 className={`text-xs font-semibold ${
-                  weeklyFeedback.type === 'success' ? 'text-[#15803D]' : 'text-[#B91C1C]'
+                  weeklyFeedback.type === 'success' ? 'text-emerald-400' : 'text-[#FF5B64]'
                 }`}
               >
                 {weeklyFeedback.text}
@@ -3593,40 +3652,40 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
 
           {/* Saved Weekly Matches Collapsible Arrow-Down */}
           {weeklyMatches.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[#D8C3AA] bg-white/70 px-4 py-6 text-center text-sm font-medium text-[#5E564D]">
+            <div className="rounded-sm border border-dashed border-[#253552] bg-[#0D1524] px-4 py-6 text-center text-sm font-medium text-slate-400">
               No weekly match records saved yet.
             </div>
           ) : (
             <div className="space-y-4">
-              <div className="rounded-xl border border-[#DECBB5] bg-white/80 overflow-hidden">
+              <div className="rounded-sm border border-[#1E2B44] bg-[#0D1524] overflow-hidden">
                   <button
                     type="button"
                     aria-expanded={showWeeklyList}
                     onClick={() => setShowWeeklyList((v) => !v)}
-                    className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-[#F4E6D4]"
+                    className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-[#162238]"
                   >
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-sm font-bold text-[#181A1F]">
+                      <span className="text-sm font-bold text-white">
                         Saved Weeks
                       </span>
-                      <span className="font-mono-num text-xs font-semibold text-[#5E564D]">
+                      <span className="font-mono-num text-xs font-semibold text-slate-400">
                         ({groupedWeeklyMatches.length}{' '}
                         {groupedWeeklyMatches.length === 1 ? 'Week' : 'Weeks'} · {weeklyMatches.length}{' '}
                         {weeklyMatches.length === 1 ? 'Match' : 'Matches'})
                       </span>
                     </div>
                     <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-[#181A1F] transition-transform duration-200 ${
+                      className={`h-5 w-5 shrink-0 text-slate-300 transition-transform duration-200 ${
                         showWeeklyList ? 'rotate-180' : ''
                       }`}
                     />
                   </button>
 
                   {showWeeklyList && (
-                    <div className="max-h-[440px] overflow-auto border-t border-[#E2D0BA] px-3 py-2 sm:px-4">
+                    <div className="max-h-[440px] overflow-auto border-t border-[#1E2B44] px-3 py-2 sm:px-4">
                       <table className="w-full min-w-[540px] text-left text-sm">
                         <thead>
-                          <tr className="border-b border-[#E2D0BA] text-xs font-semibold text-[#5E564D]">
+                          <tr className="border-b border-[#253552] text-xs font-semibold uppercase tracking-wider text-slate-400">
                             <th className="w-24 py-2 pr-2">Week</th>
                             <th className="px-2 py-2">Home</th>
                             <th className="w-24 px-2 py-2 text-center">Score</th>
@@ -3634,7 +3693,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                             <th className="w-24 pl-2 py-2 text-right">Action</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#E8D8C5]">
+                        <tbody className="divide-y divide-[#1C2942]">
                           {groupedWeeklyMatches.map(([weekNum, weekRows]) => (
                             <React.Fragment key={weekNum}>
                               {weekRows.map((wm) => {
@@ -3647,21 +3706,21 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                                   <tr
                                     key={wm.id}
                                     className={`transition-colors ${
-                                      isEditingRow ? 'bg-[#FCEAD7]' : 'hover:bg-[#F4E6D4]'
+                                      isEditingRow ? 'bg-[#231424]' : 'hover:bg-[#162238]'
                                     }`}
                                   >
-                                    <td className="py-2 pr-2 font-mono-num text-xs font-bold text-[#5E564D]">
+                                    <td className="py-2 pr-2 font-mono-num text-xs font-bold text-slate-400">
                                       Week {wm.week}
                                     </td>
-                                    <td className="px-2 py-2 font-semibold text-[#181A1F]">
+                                    <td className="px-2 py-2 font-semibold text-slate-100">
                                       {displayHome}
                                     </td>
                                     <td className="px-2 py-2 text-center">
-                                      <span className="inline-block rounded border border-[#DECBB5] bg-white px-2.5 py-0.5 font-mono-num text-xs font-bold text-[#15803D]">
+                                      <span className="inline-block rounded-sm border border-[#253552] bg-[#162136] px-2.5 py-0.5 font-mono-num text-xs font-bold text-emerald-400">
                                         {displayHg} - {displayAg}
                                       </span>
                                     </td>
-                                    <td className="px-2 py-2 font-semibold text-[#181A1F]">
+                                    <td className="px-2 py-2 font-semibold text-slate-100">
                                       {displayAway}
                                     </td>
                                     <td className="pl-2 py-2 text-right">
@@ -3671,10 +3730,10 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                                           aria-label="Edit weekly match"
                                           title="Edit match"
                                           onClick={() => handleEditWeeklyMatch(wm)}
-                                          className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors ${
+                                          className={`inline-flex h-8 w-8 items-center justify-center rounded-sm border transition-colors ${
                                             isEditingRow
-                                              ? 'border-[#D9A418] bg-[#F6C945] text-[#181A1F]'
-                                              : 'border-[#DECBB5] bg-white text-[#181A1F] hover:bg-[#F3E5D3]'
+                                              ? 'border-[#D9232E] bg-[#D9232E] text-white'
+                                              : 'border-[#253552] bg-[#162136] text-slate-200 hover:border-[#D9232E] hover:text-white'
                                           }`}
                                         >
                                           <Pencil className="h-3.5 w-3.5" />
@@ -3684,7 +3743,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                                           aria-label="Delete weekly match"
                                           title="Delete match"
                                           onClick={() => void handleDeleteWeeklyScore(wm)}
-                                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-red-200 bg-white text-[#DC2626] hover:bg-red-50"
+                                          className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-red-500/30 bg-[#0B111E] text-[#FF5B64] hover:bg-red-500/15"
                                         >
                                           <Trash2 className="h-3.5 w-3.5" />
                                         </button>
@@ -3694,10 +3753,10 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                                 );
                               })}
                               {weekRows.length >= 10 && (
-                                <tr className="border-t-2 border-b-2 border-[#16A34A] bg-[#ECFDF5]">
+                                <tr className="border-t-2 border-b-2 border-emerald-500/50 bg-emerald-500/10">
                                   <td
                                     colSpan={5}
-                                    className="px-3 py-2 text-center text-xs font-bold text-[#15803D]"
+                                    className="px-3 py-2 text-center text-xs font-bold text-emerald-300"
                                   >
                                     ✓ Week {weekNum} — {weekRows.length} / 10 Matches Completed
                                   </td>

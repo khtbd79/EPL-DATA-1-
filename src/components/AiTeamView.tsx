@@ -117,9 +117,9 @@ export function getTopFiveAiMatches(
 }
 
 function marketChipClass(prob: number): string {
-  if (prob >= 72) return 'border-[#86EFAC] bg-[#DCFCE7] text-[#15803D]';
-  if (prob >= 62) return 'border-[#BAE6FD] bg-[#E0F2FE] text-[#0369A1]';
-  return 'border-[#FDE68A] bg-[#FEF3C7] text-[#B45309]';
+  if (prob >= 72) return 'border-emerald-500/35 bg-emerald-500/15 text-emerald-300';
+  if (prob >= 62) return 'border-sky-500/35 bg-sky-500/15 text-sky-300';
+  return 'border-amber-500/35 bg-amber-500/15 text-amber-300';
 }
 
 function formatShortMarketLabel(pick: AiTeamPickCandidate): string {
@@ -189,10 +189,16 @@ export const AiTeamView: React.FC<AiTeamViewProps> = ({
 
   return (
     <div className="space-y-4">
-      <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F] print:overflow-hidden print:rounded-xl print:shadow-none">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2D0BA] px-4 py-3 sm:px-5">
-          <h1 className="text-base font-extrabold text-[#181A1F] sm:text-lg">
-            AI Team — Week {targetWeek} (Top 5)
+      <section className="overflow-hidden rounded-lg border border-[#1E2B44] bg-[#111A2B] text-slate-100 print:overflow-hidden print:border-slate-300 print:bg-white print:text-slate-900">
+        <div
+          className="flex flex-wrap items-center justify-between gap-3 border-b border-[#253552] px-5 py-3.5 sm:px-6 print:border-slate-200 print:!bg-none"
+          style={{
+            background:
+              'linear-gradient(90deg, rgba(185, 28, 38, 0.28) 0%, rgba(17, 26, 43, 0.95) 60%)',
+          }}
+        >
+          <h1 className="font-display text-xl font-bold text-white sm:text-2xl print:text-slate-900">
+            AI Team — <span className="text-[#FF4D58]">Week {targetWeek} (Top 5)</span>
           </h1>
 
           {topFiveMatches.length > 0 && (
@@ -200,7 +206,7 @@ export const AiTeamView: React.FC<AiTeamViewProps> = ({
               <button
                 type="button"
                 onClick={handleDownloadPdf}
-                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg bg-[#F6C945] px-3 py-1.5 text-xs font-bold text-[#181A1F] transition-colors hover:bg-[#E8B832] focus-visible:outline-2 focus-visible:outline-[#181A1F]"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-sm bg-[#D9232E] px-3.5 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#EF2B36] focus-visible:outline-2 focus-visible:outline-white"
               >
                 <FileDown className="h-3.5 w-3.5" />
                 <span>Download PDF</span>
@@ -208,7 +214,7 @@ export const AiTeamView: React.FC<AiTeamViewProps> = ({
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#DECBB5] bg-white px-3 py-1.5 text-xs font-bold text-[#181A1F] transition-colors hover:bg-[#F3E5D3] focus-visible:outline-2 focus-visible:outline-[#181A1F]"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-sm border border-[#2A3B5B] bg-[#162136] px-3.5 py-1.5 text-xs font-bold text-slate-200 transition-colors hover:border-slate-400 hover:text-white focus-visible:outline-2 focus-visible:outline-[#D9232E]"
               >
                 <Printer className="h-3.5 w-3.5" />
                 <span>Print</span>
@@ -218,13 +224,13 @@ export const AiTeamView: React.FC<AiTeamViewProps> = ({
         </div>
 
         {topFiveMatches.length === 0 ? (
-          <div className="space-y-3 p-8 text-center text-sm font-medium text-[#5E564D]">
+          <div className="space-y-3 p-8 text-center text-sm font-medium text-slate-400">
             <p>পর্যাপ্ত ডাটা এন্ট্রি দেওয়ার পর স্বয়ংক্রিয়ভাবে সেরা ৫টি ম্যাচ এখানে প্রদর্শিত হবে।</p>
             {onOpenDataEntry && (
               <button
                 type="button"
                 onClick={onOpenDataEntry}
-                className="inline-flex min-h-[36px] items-center rounded-lg bg-[#F6C945] px-4 py-1.5 text-xs font-bold text-[#181A1F] transition-colors hover:bg-[#E8B832]"
+                className="inline-flex min-h-[38px] items-center rounded-sm bg-[#D9232E] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#EF2B36]"
               >
                 Data Entry সম্পন্ন করুন
               </button>
@@ -234,14 +240,14 @@ export const AiTeamView: React.FC<AiTeamViewProps> = ({
           <div className="overflow-x-auto print:overflow-visible">
             <table className="w-full min-w-[920px] table-fixed text-left text-xs sm:text-sm print:min-w-0 print:w-full">
               <thead>
-                <tr className="border-b border-[#E2D0BA] bg-[#F3E5D3] text-[11px] font-bold uppercase text-[#5E564D]">
+                <tr className="border-b border-[#1E2B44] bg-[#0D1524] text-[11px] font-bold uppercase tracking-wider text-slate-400 print:border-slate-200 print:bg-slate-100 print:text-slate-700">
                   <th className="w-12 px-4 py-2.5 text-center">#</th>
                   <th className="w-[260px] px-4 py-2.5 print:w-[235px]">Team / Match</th>
                   <th className="px-4 py-2.5 text-center">Suitable Markets</th>
                   <th className="w-28 px-4 py-2.5 text-right print:hidden">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EFE2D0] bg-white">
+              <tbody className="divide-y divide-[#1C2942] bg-[#0F1727] print:divide-slate-200 print:bg-white">
                 {topFiveMatches.map((fs, idx) => {
                   const formationStatus = resolveFixtureFormations(
                     fs.fixture.homeTeam,
@@ -252,9 +258,9 @@ export const AiTeamView: React.FC<AiTeamViewProps> = ({
                   const hasBothFormations = formationStatus.isConfigured;
 
                   return (
-                    <tr key={fs.fixture.id} className="hover:bg-[#FDF8F1] print:break-inside-avoid">
+                    <tr key={fs.fixture.id} className="transition-colors hover:bg-[#162238] print:break-inside-avoid print:hover:bg-white">
                       <td className="px-4 py-3.5 text-center">
-                        <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#181A1F] font-mono-num text-xs font-extrabold text-[#F6C945]">
+                        <span className="inline-flex h-7 w-7 items-center justify-center rounded-sm bg-[#D9232E] font-mono-num text-xs font-extrabold text-white">
                           {idx + 1}
                         </span>
                       </td>
@@ -269,12 +275,12 @@ export const AiTeamView: React.FC<AiTeamViewProps> = ({
                               fs.fixture.matchDate
                             )
                           }
-                          className="group text-left focus-visible:outline-2 focus-visible:outline-[#D9A418]"
+                          className="group text-left focus-visible:outline-2 focus-visible:outline-[#D9232E]"
                         >
-                          <div className="font-extrabold text-[#181A1F] transition-colors group-hover:text-[#B45309] group-hover:underline">
+                          <div className="font-bold text-white transition-colors group-hover:text-[#FF4D58] group-hover:underline print:text-slate-900">
                             {fs.fixture.homeTeam} vs {fs.fixture.awayTeam}
                           </div>
-                          <div className="mt-0.5 text-xs text-[#5E564D]">
+                          <div className="mt-0.5 text-xs text-slate-400 print:text-slate-600">
                             {fs.fixture.kickoffNote ?? fs.fixture.matchDate}
                           </div>
                         </button>
@@ -286,7 +292,7 @@ export const AiTeamView: React.FC<AiTeamViewProps> = ({
                             {fs.suitableMarkets.slice(0, 3).map((m) => (
                               <div
                                 key={m.pickId}
-                                className={`flex h-9 w-full items-center justify-between gap-2 rounded-lg border px-2.5 text-xs font-bold ${marketChipClass(
+                                className={`flex h-9 w-full items-center justify-between gap-2 rounded-sm border px-2.5 text-xs font-bold ${marketChipClass(
                                   m.probability
                                 )}`}
                               >
@@ -307,7 +313,7 @@ export const AiTeamView: React.FC<AiTeamViewProps> = ({
                                 fs.fixture.matchDate
                               )
                             }
-                            className="flex h-9 w-full items-center justify-center rounded-lg border border-dashed border-[#D9A418] bg-[#FFFBEB] px-3 text-xs font-bold text-[#92400E] transition-colors hover:bg-[#FEF3C7]"
+                            className="flex h-9 w-full items-center justify-center rounded-sm border border-dashed border-[#D9232E]/60 bg-[#D9232E]/10 px-3 text-xs font-semibold text-red-300 transition-colors hover:bg-[#D9232E]/20"
                           >
                             {formationStatus.homeFormation || formationStatus.awayFormation
                               ? `Set Formation (${formationStatus.homeFormation || '?'} vs ${formationStatus.awayFormation || '?'})`
@@ -326,7 +332,7 @@ export const AiTeamView: React.FC<AiTeamViewProps> = ({
                               fs.fixture.matchDate
                             )
                           }
-                          className="rounded-lg bg-[#F6C945] px-3 py-1.5 text-xs font-bold text-[#181A1F] hover:bg-[#E8B832]"
+                          className="rounded-sm bg-[#D9232E] px-3.5 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#EF2B36]"
                         >
                           Analyze
                         </button>
@@ -342,4 +348,3 @@ export const AiTeamView: React.FC<AiTeamViewProps> = ({
     </div>
   );
 };
-

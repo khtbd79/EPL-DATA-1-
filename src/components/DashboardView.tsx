@@ -19,6 +19,7 @@ import {
   type PreMatchAiSnapshot,
 } from '../engine/accuracy';
 import { detectUpcomingTargetWeek, getTopFiveAiMatches } from './AiTeamView';
+import { HeroFootballGraphic } from './FootballGraphic';
 
 interface DashboardViewProps {
   records: MatchRecord[];
@@ -150,57 +151,136 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* KPI Summary Strip */}
-      <section aria-label="Overview Metrics" className="grid grid-cols-3 gap-3 sm:gap-4">
-        <div className="rounded-2xl border border-[#E6D5C0] bg-[#FBF3E8] p-4 text-center sm:p-5">
-          <div className="font-mono-num text-2xl font-bold text-[#181A1F] tabular-nums sm:text-3xl">
-            {analyses.length}
+      {/* Hero Banner: Deep Crimson-to-Navy Gradient + Crisp Geometric Football Frame */}
+      <section className="overflow-hidden rounded-lg border border-[#24324B] shadow-xl">
+        <div
+          className="relative overflow-hidden px-6 py-8 sm:px-9 sm:py-12"
+          style={{
+            background:
+              'linear-gradient(125deg, #B91C26 0%, #6A0F1D 52%, #0E1626 100%)',
+          }}
+        >
+          {/* Right-side incoming red hexagonal football watermark */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 w-[68%] opacity-25 sm:w-[58%] sm:opacity-45 lg:w-[52%] lg:opacity-50"
+          >
+            <HeroFootballGraphic className="h-full w-full" />
           </div>
-          <div className="mt-1 text-xs font-medium text-[#5E564D] sm:text-sm">
-            Total Matches Analyzed
+
+          <div className="relative z-10 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+            <div className="max-w-xl space-y-5">
+              <h1 className="font-display text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">
+                Matchweek {targetWeek} Overview
+              </h1>
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('ai-team')}
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-sm bg-[#D9232E] px-5 py-2 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#EF2B36] focus-visible:outline-2 focus-visible:outline-white"
+                >
+                  <span>View AI Team</span>
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('data-entry')}
+                  className="inline-flex min-h-[40px] items-center rounded-sm border border-white/30 bg-[#0B111E]/55 px-5 py-2 text-xs font-bold text-white transition-colors hover:border-white/60 hover:bg-[#0B111E]/80 focus-visible:outline-2 focus-visible:outline-white"
+                >
+                  Data Entry
+                </button>
+              </div>
+            </div>
           </div>
         </div>
-        <div className="rounded-2xl border border-[#E6D5C0] bg-[#FBF3E8] p-4 text-center sm:p-5">
-          <div className="font-mono-num text-2xl font-bold text-[#181A1F] tabular-nums sm:text-3xl">
-            {upcomingWeekInfo.matches}
+
+        {/* Diagonal White Ribbon KPI Bar (Inspired by the Dribbble Club Strip) */}
+        <div
+          aria-label="Overview Metrics"
+          className="flex flex-col border-t border-[#1E2B44] bg-[#0D1524] md:flex-row md:items-stretch"
+        >
+          <div className="flex items-center justify-between px-6 py-3.5 md:w-56 md:shrink-0 md:justify-center">
+            <span className="font-display text-xs font-extrabold tracking-widest text-white uppercase">
+              CLUB STATS
+            </span>
+            <span className="text-xs font-semibold text-[#FF5B64] md:hidden">
+              Week {upcomingWeekInfo.week}
+            </span>
           </div>
-          <div className="mt-1 text-xs font-medium text-[#5E564D] sm:text-sm">
-            Upcoming Matches (Week {upcomingWeekInfo.week})
-          </div>
-        </div>
-        <div className="rounded-2xl border border-[#E6D5C0] bg-[#FBF3E8] p-4 text-center sm:p-5">
-          <div className="font-mono-num text-2xl font-bold text-[#181A1F] tabular-nums sm:text-3xl">
-            {totalSavedMatches}
-          </div>
-          <div className="mt-1 text-xs font-medium text-[#5E564D] sm:text-sm">
-            Total Saved Matches
+
+          <div className="relative flex-1 bg-white text-[#0B111E]">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 bottom-0 -left-5 hidden w-10 -skew-x-12 bg-white md:block"
+            />
+            <div className="relative z-10 grid grid-cols-1 divide-y divide-slate-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+              <div className="px-5 py-3.5 text-center">
+                <div className="font-mono-num text-2xl font-extrabold text-[#0B111E] tabular-nums">
+                  {analyses.length}
+                </div>
+                <div className="mt-0.5 text-xs font-semibold text-slate-600">
+                  Total Matches Analyzed
+                </div>
+              </div>
+
+              <div className="px-5 py-3.5 text-center">
+                <div className="font-mono-num text-2xl font-extrabold text-[#D9232E] tabular-nums">
+                  {upcomingWeekInfo.matches}
+                </div>
+                <div className="mt-0.5 text-xs font-semibold text-slate-700">
+                  Upcoming Matches (Week {upcomingWeekInfo.week})
+                </div>
+              </div>
+
+              <div className="px-5 py-3.5 text-center">
+                <div className="font-mono-num text-2xl font-extrabold text-[#0B111E] tabular-nums">
+                  {totalSavedMatches}
+                </div>
+                <div className="mt-0.5 text-xs font-semibold text-slate-600">
+                  Total Saved Matches
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Market & Overall Accuracy Progress Graph */}
-      <section className="overflow-hidden rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2D0BA] px-5 py-3 sm:px-6">
-          <h2 className="text-base font-extrabold text-[#181A1F] sm:text-lg">
-            Market Accuracy Progress
-          </h2>
+      <section className="overflow-hidden rounded-lg border border-[#1E2B44] bg-[#111A2B] text-slate-100">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1E2B44] px-5 py-3.5 sm:px-6">
+          <div className="flex items-center gap-3">
+            <span className="inline-block rounded-sm border border-[#D9232E]/40 bg-[#D9232E]/15 px-2 py-0.5 text-[11px] font-semibold text-[#FF5B64]">
+              Performance
+            </span>
+            <h2 className="font-display text-lg font-bold text-white sm:text-xl">
+              Market Accuracy <span className="text-[#FF4D58]">Progress</span>
+            </h2>
+          </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-3">
             {accuracyReport.overallPct !== null ? (
-              <span
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono-num text-xs font-extrabold ${
-                  accuracyReport.overallPct >= 65
-                    ? 'border-[#86EFAC] bg-[#DCFCE7] text-[#15803D]'
-                    : accuracyReport.overallPct >= 50
-                      ? 'border-[#FDE68A] bg-[#FEF3C7] text-[#B45309]'
-                      : 'border-[#FECACA] bg-[#FEE2E2] text-[#B91C1C]'
-                }`}
-              >
-                Overall: {accuracyReport.overallPct}% · {accuracyReport.evaluatedMatchCount}{' '}
-                {accuracyReport.evaluatedMatchCount === 1 ? 'Match' : 'Matches'}
-              </span>
+              <div className="flex items-center gap-2 font-mono-num text-xs font-semibold text-slate-300">
+                <span
+                  className={
+                    accuracyReport.overallPct >= 65
+                      ? 'text-emerald-400'
+                      : accuracyReport.overallPct >= 50
+                        ? 'text-amber-300'
+                        : 'text-[#FF5B64]'
+                  }
+                >
+                  Overall: {accuracyReport.overallPct}%
+                </span>
+                <span aria-hidden="true" className="text-slate-600">
+                  ·
+                </span>
+                <span>
+                  {accuracyReport.evaluatedMatchCount}{' '}
+                  {accuracyReport.evaluatedMatchCount === 1 ? 'Match' : 'Matches'}
+                </span>
+              </div>
             ) : (
-              <span className="inline-flex items-center rounded-full border border-[#DECBB5] bg-white px-3 py-1 text-xs font-bold text-[#5E564D]">
+              <span className="text-xs font-medium text-slate-400">
                 Waiting for Week {targetWeek} Results
               </span>
             )}
@@ -214,7 +294,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     e.target.value === 'all' ? 'all' : Number(e.target.value)
                   )
                 }
-                className="h-8 rounded-lg border border-[#DECBB5] bg-white px-2.5 text-xs font-bold text-[#181A1F] focus:border-[#D9A418] focus:outline-none"
+                className="h-9 rounded-sm border border-[#253552] bg-[#0D1524] px-3 text-xs font-semibold text-slate-100 focus:border-[#D9232E] focus:outline-none"
               >
                 <option value="all">All Weeks</option>
                 {accuracyReport.availableWeeks.map((wk) => (
@@ -228,11 +308,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </div>
 
         <div className="p-4 sm:p-5">
-          <div className="relative rounded-xl border border-[#2F3744] bg-gradient-to-b from-[#2A333E] to-[#212730] px-4 pt-6 pb-4 text-white sm:px-6 sm:pt-7 sm:pb-5">
+          <div className="relative rounded-md border border-[#1E2B44] bg-[#0B111E] px-4 pt-6 pb-4 text-white sm:px-6 sm:pt-7 sm:pb-5">
             <div className="overflow-x-auto pb-1">
               <div className="flex min-w-[640px] gap-3 sm:gap-4">
                 {/* Y-Axis Scale (0% - 100%) */}
-                <div className="flex h-56 w-10 shrink-0 flex-col justify-between pb-10 text-right font-mono-num text-[11px] font-semibold text-slate-300">
+                <div className="flex h-56 w-10 shrink-0 flex-col justify-between pb-10 text-right font-mono-num text-[11px] font-semibold text-slate-400">
                   <span>100%</span>
                   <span>80%</span>
                   <span>60%</span>
@@ -244,12 +324,12 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 {/* Bars Grid Area */}
                 <div className="relative flex-1">
                   {/* Plot Box with Y/X Axis Lines + Horizontal Dashed Grid */}
-                  <div className="relative grid h-[184px] grid-cols-8 items-end gap-3 border-b-2 border-l-2 border-white/60 px-3 pt-6 sm:gap-5 sm:px-5">
+                  <div className="relative grid h-[184px] grid-cols-8 items-end gap-3 border-b border-l border-[#2A3B5B] px-3 pt-6 sm:gap-5 sm:px-5">
                     {[20, 40, 60, 80, 100].map((tick) => (
                       <div
                         key={tick}
                         aria-hidden="true"
-                        className="pointer-events-none absolute right-0 left-0 border-t border-dashed border-white/15"
+                        className="pointer-events-none absolute right-0 left-0 border-t border-dashed border-[#1D2B44]"
                         style={{ bottom: `${tick}%` }}
                       />
                     ))}
@@ -267,19 +347,19 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                           }
                           className="relative z-10 flex h-full flex-col items-center justify-end"
                         >
-                          <span className="mb-1.5 font-mono-num text-xs font-extrabold tracking-tight text-white sm:text-sm">
+                          <span className="mb-1.5 font-mono-num text-xs font-bold tracking-tight text-white sm:text-sm">
                             {hasData ? `${bar.pct}%` : '--'}
                           </span>
                           {hasData ? (
                             <div
-                              className="w-full max-w-[44px] rounded-t-md shadow-[0_4px_12px_rgba(0,0,0,0.35)] transition-all duration-500"
+                              className="w-full max-w-[44px] rounded-t transition-all duration-500"
                               style={{
                                 height: `${heightPct}%`,
                                 background: `linear-gradient(180deg, ${bar.barTopColor} 0%, ${bar.barColor} 100%)`,
                               }}
                             />
                           ) : (
-                            <div className="h-2 w-full max-w-[44px] rounded-t border border-dashed border-white/25 bg-white/5" />
+                            <div className="h-2 w-full max-w-[44px] rounded-t border border-dashed border-[#2C3E5E] bg-[#111A2B]" />
                           )}
                         </div>
                       );
@@ -290,11 +370,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   <div className="grid grid-cols-8 gap-3 px-3 pt-2.5 sm:gap-5 sm:px-5">
                     {accuracyReport.bars.map((bar) => (
                       <div key={bar.key} className="text-center">
-                        <div className="truncate text-[11px] font-bold text-slate-100 sm:text-xs">
+                        <div className="truncate text-[11px] font-bold text-slate-200 sm:text-xs">
                           {bar.label}
                         </div>
                         {bar.total > 0 && (
-                          <div className="mt-0.5 font-mono-num text-[10px] font-medium text-slate-300">
+                          <div className="mt-0.5 font-mono-num text-[10px] font-medium text-slate-400">
                             {bar.hits}/{bar.total}
                           </div>
                         )}
@@ -310,15 +390,21 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
       {/* Main Content Grid: AI Team (Top 5 Matches Preview) + Recent Analyses */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <section className="overflow-hidden rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F] lg:col-span-2">
-          <div className="flex min-h-[60px] items-center justify-between gap-4 border-b border-[#E2D0BA] px-5 py-3 sm:px-6">
-            <h2 className="text-base font-extrabold text-[#181A1F] sm:text-lg">
-              AI Team — Week {targetWeek}
+        <section className="overflow-hidden rounded-lg border border-[#1E2B44] bg-[#111A2B] text-slate-100 lg:col-span-2">
+          <div
+            className="flex min-h-[60px] items-center justify-between gap-4 border-b border-[#253552] px-5 py-3 sm:px-6"
+            style={{
+              background:
+                'linear-gradient(90deg, rgba(185, 28, 38, 0.25) 0%, rgba(17, 26, 43, 0.95) 65%)',
+            }}
+          >
+            <h2 className="font-display text-lg font-bold text-white sm:text-xl">
+              AI Team — <span className="text-[#FF4D58]">Week {targetWeek}</span>
             </h2>
             <button
               type="button"
               onClick={() => onNavigate('ai-team')}
-              className="inline-flex min-h-[34px] items-center gap-1 rounded-full bg-[#F6C945] px-3.5 py-1 text-xs font-bold text-[#181A1F] transition-colors hover:bg-[#E8B832]"
+              className="inline-flex min-h-[34px] items-center gap-1 rounded-sm bg-[#D9232E] px-3.5 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#EF2B36]"
             >
               <span>AI Team</span>
               <ChevronRight className="h-3.5 w-3.5" />
@@ -327,39 +413,39 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
           <div className="p-4 sm:p-5">
             {topFiveMatches.length === 0 ? (
-              <div className="space-y-3 rounded-xl border border-dashed border-[#D8C3AA] bg-white/70 px-4 py-10 text-center text-sm font-medium text-[#5E564D]">
+              <div className="space-y-3 rounded-md border border-dashed border-[#253552] bg-[#0D1524] px-4 py-10 text-center text-sm font-medium text-slate-400">
                 <p>পর্যাপ্ত ডাটা এন্ট্রি দেওয়ার পর স্বয়ংক্রিয়ভাবে সেরা ৫টি ম্যাচ এখানে প্রদর্শিত হবে।</p>
                 <button
                   type="button"
                   onClick={() => onNavigate('data-entry')}
-                  className="inline-flex min-h-[34px] items-center rounded-lg bg-[#F6C945] px-4 py-1.5 text-xs font-bold text-[#181A1F] transition-colors hover:bg-[#E8B832]"
+                  className="inline-flex min-h-[36px] items-center rounded-sm bg-[#D9232E] px-4 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#EF2B36]"
                 >
                   Data Entry সম্পন্ন করুন
                 </button>
               </div>
             ) : (
-              <div className="space-y-3">
+              <div className="space-y-2.5">
                 {topFiveMatches.map((fs, idx) => (
                   <button
                     key={fs.fixture.id}
                     type="button"
                     onClick={() => onNavigate('ai-team')}
-                    className="group flex w-full items-center justify-between gap-4 rounded-xl border border-[#DFCBB3] bg-gradient-to-r from-[#FFFDF9] via-[#FDF7EE] to-[#F7EAD8] px-4 py-3.5 text-left shadow-[0_1px_2px_rgba(24,26,31,0.04)] transition-all hover:border-[#D9A418] hover:from-[#FFFDF9] hover:to-[#F4E3CB] hover:shadow-sm focus-visible:outline-2 focus-visible:outline-[#D9A418] sm:px-5"
+                    className="group flex w-full items-center justify-between gap-4 rounded-md border border-[#1E2B44] bg-[#0D1524] px-4 py-3 text-left transition-colors hover:border-[#D9232E] hover:bg-[#162136] focus-visible:outline-2 focus-visible:outline-[#D9232E] sm:px-5"
                   >
                     <div className="flex min-w-0 items-center gap-4">
-                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#181A1F] font-mono-num text-sm font-extrabold text-[#F6C945] shadow-xs">
+                      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-[#D9232E] font-mono-num text-sm font-extrabold text-white">
                         {idx + 1}
                       </span>
                       <div className="min-w-0">
-                        <div className="truncate text-base font-extrabold text-[#181A1F] sm:text-[17px]">
+                        <div className="truncate text-sm font-bold text-white sm:text-base">
                           {fs.fixture.homeTeam} vs {fs.fixture.awayTeam}
                         </div>
-                        <div className="mt-0.5 text-xs font-medium text-[#6B6156] sm:text-sm">
+                        <div className="mt-0.5 text-xs font-medium text-slate-400">
                           {fs.fixture.kickoffNote ?? fs.fixture.matchDate}
                         </div>
                       </div>
                     </div>
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E2CFB8] bg-white/85 text-[#6B6156] transition-colors group-hover:border-[#D9A418] group-hover:bg-[#F6C945] group-hover:text-[#181A1F]">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-[#253552] bg-[#111A2B] text-slate-400 transition-colors group-hover:border-[#D9232E] group-hover:bg-[#D9232E] group-hover:text-white">
                       <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                     </span>
                   </button>
@@ -370,27 +456,29 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </section>
 
         {/* Recent Analyses */}
-        <section className="flex flex-col overflow-hidden rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
-          <div className="flex min-h-[60px] items-center justify-between gap-4 border-b border-[#E2D0BA] px-5 py-3 sm:px-6">
-            <h2 className="text-base font-extrabold text-[#181A1F] sm:text-lg">Recent Analyses</h2>
+        <section className="flex flex-col overflow-hidden rounded-lg border border-[#1E2B44] bg-[#111A2B] text-slate-100">
+          <div className="flex min-h-[60px] items-center justify-between gap-4 border-b border-[#1E2B44] px-5 py-3 sm:px-6">
+            <h2 className="font-display text-lg font-bold text-white sm:text-xl">
+              Recent <span className="text-[#FF4D58]">Analyses</span>
+            </h2>
             {analyses.length > 0 && (
               <button
                 type="button"
                 onClick={() => onNavigate('match-analysis')}
-                className="inline-flex min-h-[34px] items-center gap-1 rounded-full border border-[#DFCBB3] bg-white px-3.5 py-1 text-xs font-bold text-[#181A1F] transition-colors hover:border-[#D9A418] hover:bg-[#F6C945]"
+                className="inline-flex min-h-[34px] items-center rounded-sm border border-[#253552] bg-[#162136] px-3 py-1 text-xs font-bold text-slate-200 transition-colors hover:border-[#D9232E] hover:text-white"
               >
-                <span>View All</span>
+                View All
               </button>
             )}
           </div>
 
           <div className="flex-1 p-4 sm:p-5">
             {recentAnalyses.length === 0 ? (
-              <div className="flex h-full min-h-[220px] items-center justify-center rounded-xl border border-dashed border-[#D8C3AA] bg-white/70 px-4 py-10 text-center">
-                <p className="text-sm font-medium text-[#5E564D]">No saved match analyses yet.</p>
+              <div className="flex h-full min-h-[220px] items-center justify-center rounded-md border border-dashed border-[#253552] bg-[#0D1524] px-4 py-10 text-center">
+                <p className="text-sm font-medium text-slate-400">No saved match analyses yet.</p>
               </div>
             ) : (
-              <div className="space-y-3">
+              <div className="space-y-2.5">
                 {recentAnalyses.map((item, idx) => {
                   const dateTimeLabel =
                     fixtureKickoffLookup.byExact.get(
@@ -403,22 +491,22 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                       key={item.id}
                       type="button"
                       onClick={() => onOpenAnalysis(item)}
-                      className="group flex w-full items-center justify-between gap-3 rounded-xl border border-[#DFCBB3] bg-gradient-to-r from-[#FFFDF9] via-[#FDF7EE] to-[#F7EAD8] px-4 py-3.5 text-left shadow-[0_1px_2px_rgba(24,26,31,0.04)] transition-all hover:border-[#D9A418] hover:from-[#FFFDF9] hover:to-[#F4E3CB] hover:shadow-sm focus-visible:outline-2 focus-visible:outline-[#D9A418]"
+                      className="group flex w-full items-center justify-between gap-3 rounded-md border border-[#1E2B44] bg-[#0D1524] px-4 py-3 text-left transition-colors hover:border-[#D9232E] hover:bg-[#162136] focus-visible:outline-2 focus-visible:outline-[#D9232E]"
                     >
                       <div className="flex min-w-0 items-center gap-3.5">
-                        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#181A1F] font-mono-num text-sm font-extrabold text-[#F6C945] shadow-xs">
+                        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-[#162238] font-mono-num text-sm font-bold text-[#FF5B64]">
                           {idx + 1}
                         </span>
                         <div className="min-w-0">
-                          <div className="truncate text-sm font-extrabold text-[#181A1F] sm:text-[15px]">
+                          <div className="truncate text-sm font-bold text-white">
                             {item.homeTeam} vs {item.awayTeam}
                           </div>
-                          <div className="mt-0.5 truncate text-xs font-medium text-[#6B6156]">
+                          <div className="mt-0.5 truncate text-xs font-medium text-slate-400">
                             {dateTimeLabel}
                           </div>
                         </div>
                       </div>
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E2CFB8] bg-white/85 text-[#6B6156] transition-colors group-hover:border-[#D9A418] group-hover:bg-[#F6C945] group-hover:text-[#181A1F]">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-[#253552] bg-[#111A2B] text-slate-400 transition-colors group-hover:border-[#D9232E] group-hover:bg-[#D9232E] group-hover:text-white">
                         <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                       </span>
                     </button>

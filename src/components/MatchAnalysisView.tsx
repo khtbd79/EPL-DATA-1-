@@ -40,9 +40,9 @@ function fmt(val: number | null | undefined, suffix = ''): string {
 }
 
 function confidenceColor(level: ConfidenceLevel): string {
-  if (level === 'High') return 'text-[#15803D]';
-  if (level === 'Moderate') return 'text-[#B45309]';
-  return 'text-[#B91C1C]';
+  if (level === 'High') return 'text-emerald-400';
+  if (level === 'Moderate') return 'text-amber-300';
+  return 'text-[#FF5B64]';
 }
 
 interface NormalizedH2HMatch {
@@ -65,9 +65,9 @@ function parseH2HScore(scoreStr: string): { hg: number; ag: number } | null {
 }
 
 function rateAccentBarColor(pct: number, highCutoff = 65, midCutoff = 45): string {
-  if (pct >= highCutoff) return 'bg-[#16A34A]';
-  if (pct >= midCutoff) return 'bg-[#F59E0B]';
-  return 'bg-[#EF4444]';
+  if (pct >= highCutoff) return 'bg-emerald-500';
+  if (pct >= midCutoff) return 'bg-amber-400';
+  return 'bg-[#D9232E]';
 }
 
 interface ComparisonRowProps {
@@ -109,19 +109,19 @@ const ComparisonRow: React.FC<ComparisonRowProps> = ({
   const awayPct = bothNumeric ? Math.min(100, Math.round((Math.abs(awayVal) / maxVal) * 100)) : 0;
 
   return (
-    <div className="border-b border-[#E8D8C5] py-3 last:border-b-0">
+    <div className="border-b border-[#1C2942] py-3 last:border-b-0">
       <div className="grid grid-cols-3 items-center gap-2 text-sm">
         <div
           className={`font-mono-num font-bold ${
-            advantage === 'home' ? 'text-[#15803D]' : 'text-[#181A1F]'
+            advantage === 'home' ? 'text-emerald-400' : 'text-white'
           }`}
         >
           {homeText ?? fmt(homeVal, suffix)}
         </div>
-        <div className="text-center text-xs font-semibold text-[#5E564D]">{label}</div>
+        <div className="text-center text-xs font-semibold text-slate-400">{label}</div>
         <div
           className={`text-right font-mono-num font-bold ${
-            advantage === 'away' ? 'text-[#15803D]' : 'text-[#181A1F]'
+            advantage === 'away' ? 'text-emerald-400' : 'text-white'
           }`}
         >
           {awayText ?? fmt(awayVal, suffix)}
@@ -130,15 +130,15 @@ const ComparisonRow: React.FC<ComparisonRowProps> = ({
 
       {!noBar && bothNumeric && (
         <div className="mt-1.5 grid grid-cols-2 gap-2">
-          <div className="flex h-2 justify-end overflow-hidden rounded-full bg-white">
+          <div className="flex h-2 justify-end overflow-hidden rounded-sm bg-[#1B2842]">
             <div
-              className={`h-full rounded-full ${advantage === 'home' ? 'bg-[#16A34A]' : 'bg-[#B9AFA2]'}`}
+              className={`h-full rounded-sm ${advantage === 'home' ? 'bg-emerald-500' : 'bg-slate-600'}`}
               style={{ width: `${homePct}%` }}
             />
           </div>
-          <div className="flex h-2 justify-start overflow-hidden rounded-full bg-white">
+          <div className="flex h-2 justify-start overflow-hidden rounded-sm bg-[#1B2842]">
             <div
-              className={`h-full rounded-full ${advantage === 'away' ? 'bg-[#16A34A]' : 'bg-[#B9AFA2]'}`}
+              className={`h-full rounded-sm ${advantage === 'away' ? 'bg-emerald-500' : 'bg-slate-600'}`}
               style={{ width: `${awayPct}%` }}
             />
           </div>
@@ -482,15 +482,23 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Match Selector Bar (Warm Cream Card) */}
-      <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2D0BA] px-4 py-3.5 sm:px-6">
-          <h1 className="text-lg font-bold text-[#EAB308]">Match Analysis</h1>
+      {/* Match Selector Bar */}
+      <section className="overflow-hidden rounded-lg border border-[#1E2B44] bg-[#111A2B] text-slate-100">
+        <div
+          className="flex flex-wrap items-center justify-between gap-3 border-b border-[#253552] px-5 py-3.5 sm:px-6"
+          style={{
+            background:
+              'linear-gradient(90deg, rgba(185, 28, 38, 0.25) 0%, rgba(17, 26, 43, 0.96) 55%)',
+          }}
+        >
+          <h1 className="font-display text-xl font-bold uppercase tracking-wide text-white sm:text-2xl">
+            MATCH <span className="text-[#FF4D58]">ANALYSIS</span>
+          </h1>
           {analysisBundle && (
             <button
               type="button"
               onClick={handleSaveToHistory}
-              className="flex min-h-[38px] items-center gap-2 rounded-full bg-[#F6C945] px-5 py-1.5 text-xs font-bold text-[#181A1F] transition-colors hover:bg-[#E8B832] sm:text-sm"
+              className="flex min-h-[38px] items-center gap-2 rounded-sm bg-[#D9232E] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#EF2B36]"
             >
               <BookmarkCheck className="h-4 w-4" />
               <span>{editingAnalysis ? 'Update Saved Analysis' : 'Save Analysis'}</span>
@@ -500,94 +508,94 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
 
         <div className="p-4 sm:p-6">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div>
-            <label htmlFor="ma-home" className="mb-1.5 block text-xs font-semibold text-[#4A433B]">
-              Home Team
-            </label>
-            <select
-              id="ma-home"
-              value={selectedHomeTeam}
-              onChange={(e) => onChangeSelection(e.target.value as EplTeam | '', selectedAwayTeam, selectedMatchDate)}
-              className="min-h-[44px] w-full rounded-xl border border-[#DECBB5] bg-white px-3 text-sm font-medium text-[#181A1F] focus:border-[#D9A418] focus:outline-none"
-            >
-              <option value="">Select Home Team</option>
-              {EPL_TEAMS.map((t) => (
-                <option key={t} value={t}>
-                  {t}
-                </option>
-              ))}
-            </select>
+            <div>
+              <label htmlFor="ma-home" className="mb-1.5 block text-xs font-semibold text-slate-400">
+                Home Team
+              </label>
+              <select
+                id="ma-home"
+                value={selectedHomeTeam}
+                onChange={(e) => onChangeSelection(e.target.value as EplTeam | '', selectedAwayTeam, selectedMatchDate)}
+                className="min-h-[44px] w-full rounded-sm border border-[#253552] bg-[#0B111E] px-3 text-sm font-medium text-slate-100 focus:border-[#D9232E] focus:outline-none"
+              >
+                <option value="">Select Home Team</option>
+                {EPL_TEAMS.map((t) => (
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label htmlFor="ma-away" className="mb-1.5 block text-xs font-semibold text-slate-400">
+                Away Team
+              </label>
+              <select
+                id="ma-away"
+                value={selectedAwayTeam}
+                onChange={(e) => onChangeSelection(selectedHomeTeam, e.target.value as EplTeam | '', selectedMatchDate)}
+                className="min-h-[44px] w-full rounded-sm border border-[#253552] bg-[#0B111E] px-3 text-sm font-medium text-slate-100 focus:border-[#D9232E] focus:outline-none"
+              >
+                <option value="">Select Away Team</option>
+                {EPL_TEAMS.map((t) => (
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label htmlFor="ma-date" className="mb-1.5 block text-xs font-semibold text-slate-400">
+                Match Date
+              </label>
+              <input
+                id="ma-date"
+                type="date"
+                value={selectedMatchDate}
+                onChange={(e) => onChangeSelection(selectedHomeTeam, selectedAwayTeam, e.target.value)}
+                className="min-h-[44px] w-full rounded-sm border border-[#253552] bg-[#0B111E] px-3 font-mono-num text-sm font-medium text-slate-100 focus:border-[#D9232E] focus:outline-none"
+              />
+            </div>
           </div>
 
-          <div>
-            <label htmlFor="ma-away" className="mb-1.5 block text-xs font-semibold text-[#4A433B]">
-              Away Team
-            </label>
-            <select
-              id="ma-away"
-              value={selectedAwayTeam}
-              onChange={(e) => onChangeSelection(selectedHomeTeam, e.target.value as EplTeam | '', selectedMatchDate)}
-              className="min-h-[44px] w-full rounded-xl border border-[#DECBB5] bg-white px-3 text-sm font-medium text-[#181A1F] focus:border-[#D9A418] focus:outline-none"
-            >
-              <option value="">Select Away Team</option>
-              {EPL_TEAMS.map((t) => (
-                <option key={t} value={t}>
-                  {t}
-                </option>
-              ))}
-            </select>
-          </div>
+          {selectedHomeTeam && selectedAwayTeam && selectedHomeTeam === selectedAwayTeam && (
+            <p className="mt-3 text-xs font-semibold text-[#FF5B64]">
+              Home Team and Away Team must be different.
+            </p>
+          )}
 
-          <div>
-            <label htmlFor="ma-date" className="mb-1.5 block text-xs font-semibold text-[#4A433B]">
-              Match Date
-            </label>
-            <input
-              id="ma-date"
-              type="date"
-              value={selectedMatchDate}
-              onChange={(e) => onChangeSelection(selectedHomeTeam, selectedAwayTeam, e.target.value)}
-              className="min-h-[44px] w-full rounded-xl border border-[#DECBB5] bg-white px-3 text-sm font-medium text-[#181A1F] focus:border-[#D9A418] focus:outline-none font-mono-num"
-            />
-          </div>
-        </div>
-
-        {selectedHomeTeam && selectedAwayTeam && selectedHomeTeam === selectedAwayTeam && (
-          <p className="mt-3 text-xs font-semibold text-[#B91C1C]">
-            Home Team and Away Team must be different.
-          </p>
-        )}
-
-        {saveFeedback && (
-          <p className="mt-3 text-xs font-semibold text-[#15803D]" role="status">
-            {saveFeedback}
-          </p>
-        )}
+          {saveFeedback && (
+            <p className="mt-3 text-xs font-semibold text-emerald-400" role="status">
+              {saveFeedback}
+            </p>
+          )}
         </div>
       </section>
 
       {!analysisBundle ? (
-        <section className="rounded-2xl border border-dashed border-[#E6D5C0]/40 bg-[#1F2228] p-8 text-center">
-          <p className="text-sm text-[#D1D5DB]">
+        <section className="rounded-lg border border-dashed border-[#253552] bg-[#111A2B] p-8 text-center">
+          <p className="text-sm text-slate-400">
             Select a Home Team and Away Team above to retrieve local data and run offline match analysis.
           </p>
         </section>
       ) : (
         <>
           {/* Retrieved Local Sample Summary */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#2D313A] bg-[#1F2228] px-4 py-3 text-xs text-slate-200">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#1E2B44] bg-[#111A2B] px-4 py-3 text-xs text-slate-300">
             <div className="flex flex-wrap items-center gap-3">
               <span>
                 <strong className="text-white">{analysisBundle.homeProfile.team}</strong>:{' '}
-                <span className="font-mono-num text-[#F6C945]">{analysisBundle.homeProfile.sampleSize}</span> records (
+                <span className="font-mono-num text-[#FF5B64]">{analysisBundle.homeProfile.sampleSize}</span> records (
                 {analysisBundle.homeProfile.completenessPct}% data completeness)
               </span>
-              <span aria-hidden="true" className="text-slate-500">
+              <span aria-hidden="true" className="text-slate-600">
                 ·
               </span>
               <span>
                 <strong className="text-white">{analysisBundle.awayProfile.team}</strong>:{' '}
-                <span className="font-mono-num text-[#F6C945]">{analysisBundle.awayProfile.sampleSize}</span> records (
+                <span className="font-mono-num text-[#FF5B64]">{analysisBundle.awayProfile.sampleSize}</span> records (
                 {analysisBundle.awayProfile.completenessPct}% data completeness)
               </span>
             </div>
@@ -595,7 +603,7 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('data-entry')}
-                className="font-semibold text-[#F6C945] hover:underline"
+                className="font-semibold text-[#FF5B64] hover:underline"
               >
                 Enter Missing Team Data
               </button>
@@ -618,10 +626,10 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
                 role="tab"
                 aria-selected={activeTab === tabId}
                 onClick={() => setActiveTab(tabId)}
-                className={`min-h-[42px] shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold transition-colors sm:text-sm ${
+                className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-sm px-4 py-2 text-xs font-bold uppercase tracking-wider transition-colors ${
                   activeTab === tabId
-                    ? 'bg-[#F6C945] text-[#181A1F]'
-                    : 'border border-[#2D313A] bg-[#1F2228] text-slate-200 hover:bg-[#2A2E37] hover:text-white'
+                    ? 'bg-[#D9232E] text-white'
+                    : 'border border-[#1E2B44] bg-[#111A2B] text-slate-300 hover:border-[#D9232E] hover:text-white'
                 }`}
               >
                 {label}
@@ -633,16 +641,16 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
           {activeTab === 'prediction' && (
             <div className="space-y-6">
               {(analysisBundle.prediction.smallSampleWarning || !analysisBundle.prediction.available) && (
-                <div className="rounded-2xl border border-[#F6C945]/50 bg-[#FBF2E6] p-4 text-[#181A1F]">
+                <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-4 text-slate-100">
                   <div className="flex items-start gap-3">
-                    <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#B45309]" />
+                    <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" />
                     <div className="space-y-1 text-sm">
-                      <div className="font-bold text-[#9A3412]">
+                      <div className="font-bold text-amber-300">
                         {!analysisBundle.prediction.available
                           ? 'Prediction Limited — Missing Required Statistics'
                           : 'Small Sample Size Warning'}
                       </div>
-                      <ul className="list-disc space-y-0.5 pl-4 text-xs text-[#5E564D]">
+                      <ul className="list-disc space-y-0.5 pl-4 text-xs text-slate-300">
                         {analysisBundle.prediction.smallSampleWarning && (
                           <li>
                             At least one team has fewer than 3 entered match records. Probability estimates carry elevated variance.
@@ -657,20 +665,26 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
                 </div>
               )}
 
-              {/* Primary Prediction Card (Warm Peach-Cream like screenshot centerpiece) */}
-              <section className="rounded-2xl border border-[#E6D1BA] bg-[#FCEAD7] text-[#181A1F]">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2CBB2] px-5 py-3.5 sm:px-6">
+              {/* Primary Prediction Card */}
+              <section className="overflow-hidden rounded-lg border border-[#D9232E] bg-[#111A2B] text-slate-100">
+                <div
+                  className="flex flex-wrap items-center justify-between gap-4 border-b border-[#253552] px-5 py-4 sm:px-6"
+                  style={{
+                    background:
+                      'linear-gradient(90deg, rgba(185, 28, 38, 0.25) 0%, rgba(17, 26, 43, 0.96) 55%)',
+                  }}
+                >
                   <div>
-                    <div className="text-xs font-medium text-[#5E564D]">
+                    <div className="text-xs font-medium text-slate-300">
                       {selectedMatchDate || 'Date not set'}
                     </div>
-                    <h2 className="mt-0.5 text-xl font-bold text-[#EAB308]">
-                      {analysisBundle.homeProfile.team} vs {analysisBundle.awayProfile.team}
+                    <h2 className="mt-0.5 font-display text-2xl font-bold uppercase tracking-wide text-white">
+                      {analysisBundle.homeProfile.team} <span className="text-[#FF4D58]">vs</span> {analysisBundle.awayProfile.team}
                     </h2>
                   </div>
 
-                  <div className="rounded-full border border-[#DECBB5] bg-white px-4 py-1.5 text-right">
-                    <div className="text-[11px] font-medium text-[#5E564D]">Data Reliability</div>
+                  <div className="text-right">
+                    <div className="text-[11px] font-medium text-slate-400">Data Reliability</div>
                     <div className={`text-sm font-bold ${confidenceColor(analysisBundle.prediction.confidence)}`}>
                       {analysisBundle.prediction.confidence} Confidence
                     </div>
@@ -678,249 +692,255 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
                 </div>
 
                 <div className="p-5 sm:p-6">
-                {/* Key Prediction Grid */}
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                  <div className="rounded-xl border border-[#DECBB5] bg-white p-4">
-                    <div className="text-xs font-medium text-[#5E564D]">Predicted Match Result</div>
-                    <div className="mt-1.5 text-lg font-bold text-[#181A1F]">
-                      {analysisBundle.prediction.predictedResult}
-                    </div>
-                  </div>
-
-                  <div className="rounded-xl border border-[#DECBB5] bg-white p-4">
-                    <div className="text-xs font-medium text-[#5E564D]">Expected Goals (xG)</div>
-                    <div className="mt-1.5 font-mono-num text-lg font-bold text-[#15803D]">
-                      {analysisBundle.prediction.available
-                        ? `${analysisBundle.prediction.homeExpectedGoals} – ${analysisBundle.prediction.awayExpectedGoals}`
-                        : 'N/A'}
-                    </div>
-                    <div className="mt-0.5 font-mono-num text-xs text-[#5E564D]">
-                      Total: {fmt(analysisBundle.prediction.totalExpectedGoals)}
-                    </div>
-                  </div>
-
-                  <div className="rounded-xl border border-[#DECBB5] bg-white p-4">
-                    <div className="text-xs font-medium text-[#5E564D]">Over / Under 2.5</div>
-                    <div className="mt-1.5 font-mono-num text-lg font-bold text-[#181A1F]">
-                      {analysisBundle.prediction.over25Prob !== null
-                        ? `${analysisBundle.prediction.over25Prob}% / ${analysisBundle.prediction.under25Prob}%`
-                        : 'N/A'}
-                    </div>
-                  </div>
-
-                  <div className="rounded-xl border border-[#DECBB5] bg-white p-4">
-                    <div className="text-xs font-medium text-[#5E564D]">BTTS (Yes / No)</div>
-                    <div className="mt-1.5 font-mono-num text-lg font-bold text-[#181A1F]">
-                      {analysisBundle.prediction.bttsYesProb !== null
-                        ? `${analysisBundle.prediction.bttsYesProb}% / ${analysisBundle.prediction.bttsNoProb}%`
-                        : 'N/A'}
-                    </div>
-                  </div>
-                </div>
-
-                {/* 1X2 Probability Bars */}
-                {analysisBundle.prediction.available && (
-                  <div className="mt-6 space-y-3 rounded-xl border border-[#DECBB5] bg-white p-4">
-                    <div className="grid grid-cols-3 gap-3 text-sm">
-                      <div>
-                        <div className="text-xs font-medium text-[#5E564D]">{analysisBundle.homeProfile.team} Win</div>
-                        <div className="font-mono-num text-xl font-bold text-[#15803D]">
-                          {analysisBundle.prediction.homeWinProb}%
-                        </div>
-                      </div>
-                      <div className="text-center">
-                        <div className="text-xs font-medium text-[#5E564D]">Draw</div>
-                        <div className="font-mono-num text-xl font-bold text-[#B45309]">
-                          {analysisBundle.prediction.drawProb}%
-                        </div>
-                      </div>
-                      <div className="text-right">
-                        <div className="text-xs font-medium text-[#5E564D]">{analysisBundle.awayProfile.team} Win</div>
-                        <div className="font-mono-num text-xl font-bold text-[#181A1F]">
-                          {analysisBundle.prediction.awayWinProb}%
-                        </div>
+                  {/* Key Prediction Grid */}
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    <div className="rounded-sm border border-[#1E2B44] bg-[#0D1524] p-4">
+                      <div className="text-xs font-medium text-slate-400">Predicted Match Result</div>
+                      <div className="mt-1.5 text-lg font-bold text-white">
+                        {analysisBundle.prediction.predictedResult}
                       </div>
                     </div>
 
-                    <div className="flex h-3 w-full overflow-hidden rounded-full bg-[#EFE4D6]">
-                      <div
-                        className="bg-[#16A34A]"
-                        style={{ width: `${analysisBundle.prediction.homeWinProb ?? 0}%` }}
-                      />
-                      <div
-                        className="bg-[#F6C945]"
-                        style={{ width: `${analysisBundle.prediction.drawProb ?? 0}%` }}
-                      />
-                      <div
-                        className="bg-[#181A1F]"
-                        style={{ width: `${analysisBundle.prediction.awayWinProb ?? 0}%` }}
-                      />
+                    <div className="rounded-sm border border-[#1E2B44] bg-[#0D1524] p-4">
+                      <div className="text-xs font-medium text-slate-400">Expected Goals (xG)</div>
+                      <div className="mt-1.5 font-mono-num text-lg font-bold text-emerald-400">
+                        {analysisBundle.prediction.available
+                          ? `${analysisBundle.prediction.homeExpectedGoals} – ${analysisBundle.prediction.awayExpectedGoals}`
+                          : 'N/A'}
+                      </div>
+                      <div className="mt-0.5 font-mono-num text-xs text-slate-400">
+                        Total: {fmt(analysisBundle.prediction.totalExpectedGoals)}
+                      </div>
+                    </div>
+
+                    <div className="rounded-sm border border-[#1E2B44] bg-[#0D1524] p-4">
+                      <div className="text-xs font-medium text-slate-400">Over / Under 2.5</div>
+                      <div className="mt-1.5 font-mono-num text-lg font-bold text-white">
+                        {analysisBundle.prediction.over25Prob !== null
+                          ? `${analysisBundle.prediction.over25Prob}% / ${analysisBundle.prediction.under25Prob}%`
+                          : 'N/A'}
+                      </div>
+                    </div>
+
+                    <div className="rounded-sm border border-[#1E2B44] bg-[#0D1524] p-4">
+                      <div className="text-xs font-medium text-slate-400">BTTS (Yes / No)</div>
+                      <div className="mt-1.5 font-mono-num text-lg font-bold text-white">
+                        {analysisBundle.prediction.bttsYesProb !== null
+                          ? `${analysisBundle.prediction.bttsYesProb}% / ${analysisBundle.prediction.bttsNoProb}%`
+                          : 'N/A'}
+                      </div>
                     </div>
                   </div>
-                )}
 
-                {/* Most Likely Scorelines + Confidence Breakdown */}
-                <div className="mt-6 grid grid-cols-1 gap-6 border-t border-[#E2CBB2] pt-5 md:grid-cols-2">
-                  <div>
-                    <h3 className="text-sm font-bold text-[#EAB308]">
-                      Most Likely Scorelines
-                    </h3>
-                    {analysisBundle.prediction.topScorelines.length === 0 ? (
-                      <p className="mt-2.5 text-xs text-[#5E564D]">
-                        N/A — Enter attacking and defensive rates for both teams.
-                      </p>
-                    ) : (
-                      <div className="mt-3 space-y-2">
-                        {analysisBundle.prediction.topScorelines.map((s, idx) => (
-                          <div
-                            key={`${s.homeGoals}-${s.awayGoals}`}
-                            className="flex items-center justify-between rounded-xl border border-[#DECBB5] bg-white px-3.5 py-2 text-sm"
-                          >
-                            <span className="font-mono-num font-bold text-[#181A1F]">
-                              {idx === 0 ? 'Primary: ' : ''}
-                              {s.homeGoals} – {s.awayGoals}
-                            </span>
-                            <span className="font-mono-num font-bold text-[#15803D]">{s.probability}%</span>
+                  {/* 1X2 Probability Bars */}
+                  {analysisBundle.prediction.available && (
+                    <div className="mt-6 space-y-3 rounded-sm border border-[#1E2B44] bg-[#0D1524] p-4">
+                      <div className="grid grid-cols-3 gap-3 text-sm">
+                        <div>
+                          <div className="text-xs font-medium text-slate-400">{analysisBundle.homeProfile.team} Win</div>
+                          <div className="font-mono-num text-xl font-bold text-emerald-400">
+                            {analysisBundle.prediction.homeWinProb}%
                           </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                  <div>
-                    <h3 className="text-sm font-bold text-[#EAB308]">
-                      Confidence Factors
-                    </h3>
-                    <div className="mt-3 space-y-2.5 rounded-xl border border-[#DECBB5] bg-white p-4 text-xs">
-                      {(
-                        [
-                          ['Data Completeness', analysisBundle.prediction.confidenceBreakdown.dataCompleteness],
-                          ['Sample Size Adequacy', analysisBundle.prediction.confidenceBreakdown.sampleAdequacy],
-                          ['Statistical Consistency', analysisBundle.prediction.confidenceBreakdown.statisticalConsistency],
-                          ['Evidence Alignment', analysisBundle.prediction.confidenceBreakdown.evidenceStrength],
-                        ] as Array<[string, number]>
-                      ).map(([factor, score]) => (
-                        <div key={factor}>
-                          <div className="flex justify-between font-medium text-[#4A433B]">
-                            <span>{factor}</span>
-                            <span className="font-mono-num font-bold text-[#181A1F]">{score}%</span>
+                        </div>
+                        <div className="text-center">
+                          <div className="text-xs font-medium text-slate-400">Draw</div>
+                          <div className="font-mono-num text-xl font-bold text-amber-300">
+                            {analysisBundle.prediction.drawProb}%
                           </div>
-                          <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-[#EFE4D6]">
+                        </div>
+                        <div className="text-right">
+                          <div className="text-xs font-medium text-slate-400">{analysisBundle.awayProfile.team} Win</div>
+                          <div className="font-mono-num text-xl font-bold text-[#FF5B64]">
+                            {analysisBundle.prediction.awayWinProb}%
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="flex h-3 w-full overflow-hidden rounded-sm bg-[#1B2842]">
+                        <div
+                          className="bg-emerald-500"
+                          style={{ width: `${analysisBundle.prediction.homeWinProb ?? 0}%` }}
+                        />
+                        <div
+                          className="bg-amber-400"
+                          style={{ width: `${analysisBundle.prediction.drawProb ?? 0}%` }}
+                        />
+                        <div
+                          className="bg-[#D9232E]"
+                          style={{ width: `${analysisBundle.prediction.awayWinProb ?? 0}%` }}
+                        />
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Most Likely Scorelines + Confidence Breakdown */}
+                  <div className="mt-6 grid grid-cols-1 gap-6 border-t border-[#1E2B44] pt-5 md:grid-cols-2">
+                    <div>
+                      <h3 className="text-sm font-bold text-[#FF4D58]">
+                        Most Likely Scorelines
+                      </h3>
+                      {analysisBundle.prediction.topScorelines.length === 0 ? (
+                        <p className="mt-2.5 text-xs text-slate-400">
+                          N/A — Enter attacking and defensive rates for both teams.
+                        </p>
+                      ) : (
+                        <div className="mt-3 space-y-2">
+                          {analysisBundle.prediction.topScorelines.map((s, idx) => (
                             <div
-                              className={`h-full rounded-full ${
-                                score >= 70 ? 'bg-[#16A34A]' : score >= 45 ? 'bg-[#F6C945]' : 'bg-[#DC2626]'
-                              }`}
-                              style={{ width: `${score}%` }}
-                            />
-                          </div>
+                              key={`${s.homeGoals}-${s.awayGoals}`}
+                              className="flex items-center justify-between rounded-sm border border-[#1E2B44] bg-[#0D1524] px-3.5 py-2 text-sm"
+                            >
+                              <span className="font-mono-num font-bold text-white">
+                                {idx === 0 ? 'Primary: ' : ''}
+                                {s.homeGoals} – {s.awayGoals}
+                              </span>
+                              <span className="font-mono-num font-bold text-emerald-400">{s.probability}%</span>
+                            </div>
+                          ))}
                         </div>
-                      ))}
+                      )}
+                    </div>
+
+                    <div>
+                      <h3 className="text-sm font-bold text-[#FF4D58]">
+                        Confidence Factors
+                      </h3>
+                      <div className="mt-3 space-y-2.5 rounded-sm border border-[#1E2B44] bg-[#0D1524] p-4 text-xs">
+                        {(
+                          [
+                            ['Data Completeness', analysisBundle.prediction.confidenceBreakdown.dataCompleteness],
+                            ['Sample Size Adequacy', analysisBundle.prediction.confidenceBreakdown.sampleAdequacy],
+                            ['Statistical Consistency', analysisBundle.prediction.confidenceBreakdown.statisticalConsistency],
+                            ['Evidence Alignment', analysisBundle.prediction.confidenceBreakdown.evidenceStrength],
+                          ] as Array<[string, number]>
+                        ).map(([factor, score]) => (
+                          <div key={factor}>
+                            <div className="flex justify-between font-medium text-slate-300">
+                              <span>{factor}</span>
+                              <span className="font-mono-num font-bold text-white">{score}%</span>
+                            </div>
+                            <div className="mt-1 h-2 w-full overflow-hidden rounded-sm bg-[#1B2842]">
+                              <div
+                                className={`h-full rounded-sm ${
+                                  score >= 70 ? 'bg-emerald-500' : score >= 45 ? 'bg-amber-400' : 'bg-[#D9232E]'
+                                }`}
+                                style={{ width: `${score}%` }}
+                              />
+                            </div>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                {/* Strongest Advantage & Main Risk Factors */}
-                <div className="mt-6 grid grid-cols-1 gap-6 border-t border-[#E2CBB2] pt-5 md:grid-cols-2">
-                  <div>
-                    <h3 className="text-sm font-bold text-[#EAB308]">
-                      Strongest Statistical Advantage
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#3B352F]">
-                      {analysisBundle.findings.strongerTeam}
-                    </p>
-                    <p className="mt-2 text-xs text-[#5E564D]">
-                      {analysisBundle.findings.attackingAdvantage}
-                    </p>
-                  </div>
-
-                  <div>
-                    <h3 className="text-sm font-bold text-[#EAB308]">
-                      Main Risk Factors
-                    </h3>
-                    {analysisBundle.findings.potentialRisks.length === 0 ? (
-                      <p className="mt-2.5 text-sm text-[#5E564D]">
-                        No elevated risk flags triggered from current inputs.
+                  {/* Strongest Advantage & Main Risk Factors */}
+                  <div className="mt-6 grid grid-cols-1 gap-6 border-t border-[#1E2B44] pt-5 md:grid-cols-2">
+                    <div>
+                      <h3 className="text-sm font-bold text-[#FF4D58]">
+                        Strongest Statistical Advantage
+                      </h3>
+                      <p className="mt-2.5 text-sm leading-relaxed text-slate-200">
+                        {analysisBundle.findings.strongerTeam}
                       </p>
-                    ) : (
-                      <ul className="mt-2 list-disc space-y-1 pl-4 text-sm font-medium text-[#9A3412]">
-                        {analysisBundle.findings.potentialRisks.slice(0, 5).map((r, idx) => (
-                          <li key={idx}>{r}</li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                </div>
+                      <p className="mt-2 text-xs text-slate-400">
+                        {analysisBundle.findings.attackingAdvantage}
+                      </p>
+                    </div>
 
-                {/* Analysis Notes for Saving */}
-                <div className="mt-6 grid grid-cols-1 gap-4 border-t border-[#E2CBB2] pt-5 sm:grid-cols-2">
-                  <div>
-                    <label htmlFor="analysis-notes" className="mb-1.5 block text-xs font-semibold text-[#4A433B]">
-                      Analyst Notes (Saved to History)
-                    </label>
-                    <input
-                      id="analysis-notes"
-                      type="text"
-                      placeholder="Optional tactical or selection notes"
-                      value={userNotes}
-                      onChange={(e) => setUserNotes(e.target.value)}
-                      className="min-h-[40px] w-full rounded-xl border border-[#DECBB5] bg-white px-3 text-sm text-[#181A1F] placeholder:text-[#8A8075] focus:border-[#D9A418] focus:outline-none"
-                    />
+                    <div>
+                      <h3 className="text-sm font-bold text-[#FF4D58]">
+                        Main Risk Factors
+                      </h3>
+                      {analysisBundle.findings.potentialRisks.length === 0 ? (
+                        <p className="mt-2.5 text-sm text-slate-400">
+                          No elevated risk flags triggered from current inputs.
+                        </p>
+                      ) : (
+                        <ul className="mt-2 list-disc space-y-1 pl-4 text-sm font-medium text-amber-300">
+                          {analysisBundle.findings.potentialRisks.slice(0, 5).map((r, idx) => (
+                            <li key={idx}>{r}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
                   </div>
-                  <div>
-                    <label htmlFor="actual-result-note" className="mb-1.5 block text-xs font-semibold text-[#4A433B]">
-                      Final Score / Actual Outcome (Optional)
-                    </label>
-                    <input
-                      id="actual-result-note"
-                      type="text"
-                      placeholder="e.g. 2-1 Home Win"
-                      value={actualResultNote}
-                      onChange={(e) => setActualResultNote(e.target.value)}
-                      className="min-h-[40px] w-full rounded-xl border border-[#DECBB5] bg-white px-3 text-sm text-[#181A1F] placeholder:text-[#8A8075] focus:border-[#D9A418] focus:outline-none"
-                    />
+
+                  {/* Analysis Notes for Saving */}
+                  <div className="mt-6 grid grid-cols-1 gap-4 border-t border-[#1E2B44] pt-5 sm:grid-cols-2">
+                    <div>
+                      <label htmlFor="analysis-notes" className="mb-1.5 block text-xs font-semibold text-slate-400">
+                        Analyst Notes (Saved to History)
+                      </label>
+                      <input
+                        id="analysis-notes"
+                        type="text"
+                        placeholder="Optional tactical or selection notes"
+                        value={userNotes}
+                        onChange={(e) => setUserNotes(e.target.value)}
+                        className="min-h-[40px] w-full rounded-sm border border-[#253552] bg-[#0B111E] px-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-[#D9232E] focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="actual-result-note" className="mb-1.5 block text-xs font-semibold text-slate-400">
+                        Final Score / Actual Outcome (Optional)
+                      </label>
+                      <input
+                        id="actual-result-note"
+                        type="text"
+                        placeholder="e.g. 2-1 Home Win"
+                        value={actualResultNote}
+                        onChange={(e) => setActualResultNote(e.target.value)}
+                        className="min-h-[40px] w-full rounded-sm border border-[#253552] bg-[#0B111E] px-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-[#D9232E] focus:outline-none"
+                      />
+                    </div>
                   </div>
-                </div>
                 </div>
               </section>
 
               {/* Head to Head Statistics & Prediction Stats Card */}
-              <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
-                <div className="border-b border-[#E2D0BA] px-5 py-3.5 text-center sm:px-6">
-                  <h2 className="text-base font-bold text-[#181A1F]">
-                    Head to Head Statistics
+              <section className="overflow-hidden rounded-lg border border-[#1E2B44] bg-[#111A2B] text-slate-100">
+                <div
+                  className="border-b border-[#253552] px-5 py-3.5 text-center sm:px-6"
+                  style={{
+                    background:
+                      'linear-gradient(90deg, rgba(185, 28, 38, 0.25) 0%, rgba(17, 26, 43, 0.96) 55%)',
+                  }}
+                >
+                  <h2 className="font-display text-lg font-bold uppercase tracking-wide text-white">
+                    HEAD TO HEAD <span className="text-[#FF4D58]">STATISTICS</span>
                   </h2>
                 </div>
 
-                <div className="p-5 sm:p-6 space-y-6">
+                <div className="space-y-6 p-5 sm:p-6">
                   {h2hStats && h2hStats.total > 0 ? (
                     <>
                       {/* Win / Draw / Win Bar */}
-                      <div className="rounded-xl border border-[#DECBB5] bg-white p-4 sm:p-5">
+                      <div className="rounded-sm border border-[#1E2B44] bg-[#0D1524] p-4 sm:p-5">
                         <div className="text-center">
-                          <div className="font-mono-num text-xl font-bold text-[#181A1F]">
+                          <div className="font-mono-num text-xl font-bold text-white">
                             {h2hStats.total}
                           </div>
-                          <div className="text-xs font-medium text-[#5E564D]">
+                          <div className="text-xs font-medium text-slate-400">
                             {h2hStats.total === 1 ? 'Match' : 'Matches'}
                           </div>
                         </div>
 
                         <div className="mt-3 grid grid-cols-1 items-center gap-3 sm:grid-cols-[140px_1fr_140px]">
                           <div className="text-center sm:text-left">
-                            <div className="text-sm font-bold text-[#181A1F]">
+                            <div className="text-sm font-bold text-white">
                               {analysisBundle.homeProfile.team}
                             </div>
-                            <div className="font-mono-num text-xs text-[#5E564D]">
+                            <div className="font-mono-num text-xs text-slate-400">
                               ({h2hStats.homeWinPct}%) · {h2hStats.homeWins}{' '}
                               {h2hStats.homeWins === 1 ? 'Win' : 'Wins'}
                             </div>
                           </div>
 
                           <div>
-                            <div className="flex h-7 w-full overflow-hidden rounded-md bg-[#EFE4D6] font-mono-num text-xs font-bold">
+                            <div className="flex h-7 w-full overflow-hidden rounded-sm bg-[#1B2842] font-mono-num text-xs font-bold">
                               {h2hStats.homeWinPct > 0 && (
                                 <div
-                                  className="flex items-center justify-center bg-[#A3E68B] text-[#181A1F]"
+                                  className="flex items-center justify-center bg-emerald-500 text-slate-950"
                                   style={{ width: `${h2hStats.homeWinPct}%` }}
                                 >
                                   {h2hStats.homeWinPct}%
@@ -928,7 +948,7 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
                               )}
                               {h2hStats.drawPct > 0 && (
                                 <div
-                                  className="flex items-center justify-center bg-[#FAD493] text-[#181A1F]"
+                                  className="flex items-center justify-center bg-amber-400 text-slate-950"
                                   style={{ width: `${h2hStats.drawPct}%` }}
                                 >
                                   {h2hStats.drawPct}%
@@ -936,23 +956,23 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
                               )}
                               {h2hStats.awayWinPct > 0 && (
                                 <div
-                                  className="flex items-center justify-center bg-[#FCA5A5] text-[#181A1F]"
+                                  className="flex items-center justify-center bg-[#D9232E] text-white"
                                   style={{ width: `${h2hStats.awayWinPct}%` }}
                                 >
                                   {h2hStats.awayWinPct}%
                                 </div>
                               )}
                             </div>
-                            <div className="mt-1.5 text-center font-mono-num text-xs font-medium text-[#4A433B]">
+                            <div className="mt-1.5 text-center font-mono-num text-xs font-medium text-slate-400">
                               {h2hStats.draws} {h2hStats.draws === 1 ? 'Draw' : 'Draws'} ({h2hStats.drawPct}%)
                             </div>
                           </div>
 
                           <div className="text-center sm:text-right">
-                            <div className="text-sm font-bold text-[#181A1F]">
+                            <div className="text-sm font-bold text-white">
                               {analysisBundle.awayProfile.team}
                             </div>
-                            <div className="font-mono-num text-xs text-[#5E564D]">
+                            <div className="font-mono-num text-xs text-slate-400">
                               ({h2hStats.awayWinPct}%) · {h2hStats.awayWins}{' '}
                               {h2hStats.awayWins === 1 ? 'Win' : 'Wins'}
                             </div>
@@ -1010,18 +1030,18 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
                         ).map((card, idx) => (
                           <div
                             key={`${card.title}-${idx}`}
-                            className="overflow-hidden rounded-xl border border-[#DECBB5] bg-white"
+                            className="overflow-hidden rounded-sm border border-[#1E2B44] bg-[#0D1524]"
                           >
                             <div className="px-4 py-3">
                               <div className="flex items-baseline gap-2">
-                                <span className="font-mono-num text-xl font-bold text-[#181A1F]">
+                                <span className="font-mono-num text-xl font-bold text-white">
                                   {card.pct}%
                                 </span>
-                                <span className="text-sm font-semibold text-[#181A1F]">
+                                <span className="text-sm font-semibold text-slate-200">
                                   {card.title}
                                 </span>
                               </div>
-                              <div className="mt-1 font-mono-num text-xs text-[#5E564D]">
+                              <div className="mt-1 font-mono-num text-xs text-slate-400">
                                 {card.sub}
                               </div>
                             </div>
@@ -1034,7 +1054,7 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
 
                       {/* Past H2H Results Horizontal Strip */}
                       <div>
-                        <div className="mb-2.5 text-center text-xs font-semibold text-[#5E564D]">
+                        <div className="mb-2.5 text-center text-xs font-semibold text-slate-400">
                           {analysisBundle.homeProfile.team} v {analysisBundle.awayProfile.team} Past H2H Results
                         </div>
                         <div className="flex gap-3 overflow-x-auto pb-2">
@@ -1044,33 +1064,33 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
                             return (
                               <div
                                 key={m.id}
-                                className="min-w-[170px] shrink-0 rounded-xl border border-[#DECBB5] bg-white p-3"
+                                className="min-w-[170px] shrink-0 rounded-sm border border-[#1E2B44] bg-[#0D1524] p-3"
                               >
-                                <div className="text-[11px] font-medium text-[#5E564D]">
+                                <div className="text-[11px] font-medium text-slate-400">
                                   {m.label}
                                 </div>
                                 <div className="mt-2 space-y-1.5 text-xs">
                                   <div className="flex items-center justify-between gap-2">
                                     <span
                                       className={`truncate ${
-                                        homeWon ? 'font-bold text-[#181A1F]' : 'text-[#4A433B]'
+                                        homeWon ? 'font-bold text-white' : 'text-slate-400'
                                       }`}
                                     >
                                       {m.homeTeam}
                                     </span>
-                                    <span className="font-mono-num font-bold text-[#181A1F]">
+                                    <span className="font-mono-num font-bold text-white">
                                       {m.hg}
                                     </span>
                                   </div>
                                   <div className="flex items-center justify-between gap-2">
                                     <span
                                       className={`truncate ${
-                                        awayWon ? 'font-bold text-[#181A1F]' : 'text-[#4A433B]'
+                                        awayWon ? 'font-bold text-white' : 'text-slate-400'
                                       }`}
                                     >
                                       {m.awayTeam}
                                     </span>
-                                    <span className="font-mono-num font-bold text-[#181A1F]">
+                                    <span className="font-mono-num font-bold text-white">
                                       {m.ag}
                                     </span>
                                   </div>
@@ -1082,21 +1102,21 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
                       </div>
                     </>
                   ) : (
-                    <div className="rounded-xl border border-dashed border-[#DECBB5] bg-white px-4 py-5 text-center text-xs text-[#5E564D]">
+                    <div className="rounded-sm border border-dashed border-[#253552] bg-[#0D1524] px-4 py-5 text-center text-xs text-slate-400">
                       No Head-to-Head matches recorded yet between{' '}
-                      <strong className="text-[#181A1F]">{analysisBundle.homeProfile.team}</strong> and{' '}
-                      <strong className="text-[#181A1F]">{analysisBundle.awayProfile.team}</strong> in Saved Weeks or Formation H2H.
+                      <strong className="text-white">{analysisBundle.homeProfile.team}</strong> and{' '}
+                      <strong className="text-white">{analysisBundle.awayProfile.team}</strong> in Saved Weeks or Formation H2H.
                     </div>
                   )}
 
                   {/* Prediction Stats vs League Average */}
                   {predictionStats && (
-                    <div className="border-t border-[#E2D0BA] pt-5">
+                    <div className="border-t border-[#1E2B44] pt-5">
                       <div className="mb-4 text-center">
-                        <h3 className="text-base font-bold text-[#1D4ED8]">
-                          Prediction Stats
+                        <h3 className="font-display text-lg font-bold uppercase tracking-wide text-white">
+                          PREDICTION <span className="text-[#FF4D58]">STATS</span>
                         </h3>
-                        <p className="mt-0.5 text-[11px] text-[#5E564D]">
+                        <p className="mt-0.5 text-[11px] text-slate-400">
                           Combined season rates across {predictionStats.sampleMatches} team matches vs EPL League Average
                         </p>
                       </div>
@@ -1152,18 +1172,18 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
                         ).map((stat) => (
                           <div
                             key={stat.label}
-                            className="overflow-hidden rounded-xl border border-[#DECBB5] bg-white"
+                            className="overflow-hidden rounded-sm border border-[#1E2B44] bg-[#0D1524]"
                           >
                             <div className="px-4 py-3">
                               <div className="flex items-baseline gap-2">
-                                <span className="font-mono-num text-xl font-bold text-[#181A1F]">
+                                <span className="font-mono-num text-xl font-bold text-white">
                                   {stat.value}
                                 </span>
-                                <span className="text-sm font-semibold text-[#181A1F]">
+                                <span className="text-sm font-semibold text-slate-200">
                                   {stat.label}
                                 </span>
                               </div>
-                              <div className="mt-1 font-mono-num text-xs text-[#5E564D]">
+                              <div className="mt-1 font-mono-num text-xs text-slate-400">
                                 {stat.leagueAvg}
                               </div>
                             </div>
@@ -1182,250 +1202,256 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
           {activeTab === 'comparison' && (
             <div className="space-y-6">
               {/* Header Banner */}
-              <div className="grid grid-cols-3 items-center rounded-2xl border border-[#E6D1BA] bg-[#FCEAD7] px-5 py-4 text-[#181A1F]">
+              <div
+                className="grid grid-cols-3 items-center rounded-lg border border-[#D9232E] bg-[#111A2B] px-5 py-4 text-slate-100"
+                style={{
+                  background:
+                    'linear-gradient(90deg, rgba(185, 28, 38, 0.25) 0%, rgba(17, 26, 43, 0.96) 55%)',
+                }}
+              >
                 <div>
-                  <div className="text-xs font-medium text-[#5E564D]">Home</div>
-                  <div className="text-base font-bold text-[#EAB308]">{analysisBundle.homeProfile.team}</div>
+                  <div className="text-xs font-medium text-slate-400">Home</div>
+                  <div className="text-base font-bold text-[#FF4D58]">{analysisBundle.homeProfile.team}</div>
                 </div>
-                <div className="text-center text-xs font-bold text-[#4A433B]">Side-by-Side Metrics</div>
+                <div className="text-center text-xs font-bold uppercase tracking-wider text-slate-200">Side-by-Side Metrics</div>
                 <div className="text-right">
-                  <div className="text-xs font-medium text-[#5E564D]">Away</div>
-                  <div className="text-base font-bold text-[#EAB308]">{analysisBundle.awayProfile.team}</div>
+                  <div className="text-xs font-medium text-slate-400">Away</div>
+                  <div className="text-base font-bold text-[#FF4D58]">{analysisBundle.awayProfile.team}</div>
                 </div>
               </div>
 
               {/* A. Team Performance */}
-              <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
-                <div className="border-b border-[#E2D0BA] px-5 py-3">
-                  <h2 className="text-sm font-bold text-[#EAB308]">Team Performance &amp; Home/Away Split</h2>
+              <section className="overflow-hidden rounded-lg border border-[#1E2B44] bg-[#111A2B] text-slate-100">
+                <div className="border-b border-[#253552] px-5 py-3">
+                  <h2 className="text-sm font-bold text-[#FF4D58]">Team Performance &amp; Home/Away Split</h2>
                 </div>
                 <div className="p-5">
-                <ComparisonRow
-                  label="Last 5 Matches"
-                  homeVal={null}
-                  awayVal={null}
-                  noBar
-                  homeText={
-                    analysisBundle.homeProfile.last5Matches?.filter(Boolean).join('-') || 'N/A'
-                  }
-                  awayText={
-                    analysisBundle.awayProfile.last5Matches?.filter(Boolean).join('-') || 'N/A'
-                  }
-                />
-                <ComparisonRow
-                  label="Goals Scored (Venue Avg)"
-                  homeVal={analysisBundle.homeProfile.goalsScoredVenue ?? analysisBundle.homeProfile.goalsScored}
-                  awayVal={analysisBundle.awayProfile.goalsScoredVenue ?? analysisBundle.awayProfile.goalsScored}
-                />
-                <ComparisonRow
-                  label="Goals Conceded (Venue Avg)"
-                  homeVal={analysisBundle.homeProfile.goalsConcededVenue ?? analysisBundle.homeProfile.goalsConceded}
-                  awayVal={analysisBundle.awayProfile.goalsConcededVenue ?? analysisBundle.awayProfile.goalsConceded}
-                  higherIsBetter={false}
-                />
-                <ComparisonRow
-                  label="Points per Game"
-                  homeVal={analysisBundle.homeProfile.pointsPerGame}
-                  awayVal={analysisBundle.awayProfile.pointsPerGame}
-                />
-                <ComparisonRow
-                  label="Expected Points (xPTS)"
-                  homeVal={analysisBundle.homeProfile.xpts}
-                  awayVal={analysisBundle.awayProfile.xpts}
-                />
-                <ComparisonRow
-                  label="League Position"
-                  homeVal={analysisBundle.homeProfile.leaguePosition}
-                  awayVal={analysisBundle.awayProfile.leaguePosition}
-                  higherIsBetter={false}
-                />
+                  <ComparisonRow
+                    label="Last 5 Matches"
+                    homeVal={null}
+                    awayVal={null}
+                    noBar
+                    homeText={
+                      analysisBundle.homeProfile.last5Matches?.filter(Boolean).join('-') || 'N/A'
+                    }
+                    awayText={
+                      analysisBundle.awayProfile.last5Matches?.filter(Boolean).join('-') || 'N/A'
+                    }
+                  />
+                  <ComparisonRow
+                    label="Goals Scored (Venue Avg)"
+                    homeVal={analysisBundle.homeProfile.goalsScoredVenue ?? analysisBundle.homeProfile.goalsScored}
+                    awayVal={analysisBundle.awayProfile.goalsScoredVenue ?? analysisBundle.awayProfile.goalsScored}
+                  />
+                  <ComparisonRow
+                    label="Goals Conceded (Venue Avg)"
+                    homeVal={analysisBundle.homeProfile.goalsConcededVenue ?? analysisBundle.homeProfile.goalsConceded}
+                    awayVal={analysisBundle.awayProfile.goalsConcededVenue ?? analysisBundle.awayProfile.goalsConceded}
+                    higherIsBetter={false}
+                  />
+                  <ComparisonRow
+                    label="Points per Game"
+                    homeVal={analysisBundle.homeProfile.pointsPerGame}
+                    awayVal={analysisBundle.awayProfile.pointsPerGame}
+                  />
+                  <ComparisonRow
+                    label="Expected Points (xPTS)"
+                    homeVal={analysisBundle.homeProfile.xpts}
+                    awayVal={analysisBundle.awayProfile.xpts}
+                  />
+                  <ComparisonRow
+                    label="League Position"
+                    homeVal={analysisBundle.homeProfile.leaguePosition}
+                    awayVal={analysisBundle.awayProfile.leaguePosition}
+                    higherIsBetter={false}
+                  />
                 </div>
               </section>
 
               {/* B. Core Expected & Attacking/Defensive Quality */}
-              <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
-                <div className="border-b border-[#E2D0BA] px-5 py-3">
-                  <h2 className="text-sm font-bold text-[#EAB308]">Core Betting Metrics</h2>
+              <section className="overflow-hidden rounded-lg border border-[#1E2B44] bg-[#111A2B] text-slate-100">
+                <div className="border-b border-[#253552] px-5 py-3">
+                  <h2 className="text-sm font-bold text-[#FF4D58]">Core Betting Metrics</h2>
                 </div>
                 <div className="p-5">
-                <ComparisonRow label="xG" homeVal={analysisBundle.homeProfile.xg} awayVal={analysisBundle.awayProfile.xg} />
-                <ComparisonRow label="NP-xG (Non-Penalty)" homeVal={analysisBundle.homeProfile.npXg} awayVal={analysisBundle.awayProfile.npXg} />
-                <ComparisonRow label="xGA" homeVal={analysisBundle.homeProfile.xga} awayVal={analysisBundle.awayProfile.xga} higherIsBetter={false} />
-                <ComparisonRow label="xGD (xG − xGA)" homeVal={analysisBundle.homeProfile.xgd} awayVal={analysisBundle.awayProfile.xgd} />
-                <ComparisonRow label="Shots / Match" homeVal={analysisBundle.homeProfile.shots} awayVal={analysisBundle.awayProfile.shots} />
-                <ComparisonRow label="Shots on Target (SOT)" homeVal={analysisBundle.homeProfile.shotsOnTarget} awayVal={analysisBundle.awayProfile.shotsOnTarget} />
-                <ComparisonRow label="SOT Against (SOTA)" homeVal={analysisBundle.homeProfile.shotsOnTargetAgainst} awayVal={analysisBundle.awayProfile.shotsOnTargetAgainst} higherIsBetter={false} />
-                {(analysisBundle.homeProfile.xgot !== null || analysisBundle.awayProfile.xgot !== null) && (
-                  <ComparisonRow label="xGOT (Shot Quality)" homeVal={analysisBundle.homeProfile.xgot} awayVal={analysisBundle.awayProfile.xgot} />
-                )}
-                <ComparisonRow label="Big Chances Created" homeVal={analysisBundle.homeProfile.bigChancesCreated} awayVal={analysisBundle.awayProfile.bigChancesCreated} />
-                <ComparisonRow label="Big Chances Missed" homeVal={analysisBundle.homeProfile.bigChancesMissed} awayVal={analysisBundle.awayProfile.bigChancesMissed} higherIsBetter={false} />
-                <ComparisonRow label="GK Save %" homeVal={analysisBundle.homeProfile.gkSavePct} awayVal={analysisBundle.awayProfile.gkSavePct} suffix="%" />
-                {(analysisBundle.homeProfile.gkPsxgGa !== null || analysisBundle.awayProfile.gkPsxgGa !== null) && (
-                  <ComparisonRow label="GK PSxG-GA" homeVal={analysisBundle.homeProfile.gkPsxgGa} awayVal={analysisBundle.awayProfile.gkPsxgGa} />
-                )}
-                <ComparisonRow label="Possession %" homeVal={analysisBundle.homeProfile.possessionPct} awayVal={analysisBundle.awayProfile.possessionPct} suffix="%" />
-                <ComparisonRow label="Corners For" homeVal={analysisBundle.homeProfile.cornersFor} awayVal={analysisBundle.awayProfile.cornersFor} />
-                <ComparisonRow label="Corners Against" homeVal={analysisBundle.homeProfile.cornersAgainst} awayVal={analysisBundle.awayProfile.cornersAgainst} higherIsBetter={false} />
-                <ComparisonRow label="Set-Piece Goals" homeVal={analysisBundle.homeProfile.setPieceGoals} awayVal={analysisBundle.awayProfile.setPieceGoals} />
-                <ComparisonRow label="Clean Sheets" homeVal={analysisBundle.homeProfile.cleanSheets} awayVal={analysisBundle.awayProfile.cleanSheets} />
-                <ComparisonRow label="Failed to Score" homeVal={analysisBundle.homeProfile.failedToScore} awayVal={analysisBundle.awayProfile.failedToScore} higherIsBetter={false} />
-                <ComparisonRow label="Over 2.5 Match %" homeVal={analysisBundle.homeProfile.over25Pct} awayVal={analysisBundle.awayProfile.over25Pct} suffix="%" />
-                <ComparisonRow label="BTTS Yes %" homeVal={analysisBundle.homeProfile.bttsPct} awayVal={analysisBundle.awayProfile.bttsPct} suffix="%" />
-                <ComparisonRow
-                  label={
-                    analysisBundle.homeProfile.ppdaHigherIsBetter || analysisBundle.awayProfile.ppdaHigherIsBetter
-                      ? 'PPDA Index (Higher = Stronger Press)'
-                      : 'PPDA (Lower = Stronger Press)'
-                  }
-                  homeVal={analysisBundle.homeProfile.ppda}
-                  awayVal={analysisBundle.awayProfile.ppda}
-                  higherIsBetter={Boolean(
-                    analysisBundle.homeProfile.ppdaHigherIsBetter || analysisBundle.awayProfile.ppdaHigherIsBetter
+                  <ComparisonRow label="xG" homeVal={analysisBundle.homeProfile.xg} awayVal={analysisBundle.awayProfile.xg} />
+                  <ComparisonRow label="NP-xG (Non-Penalty)" homeVal={analysisBundle.homeProfile.npXg} awayVal={analysisBundle.awayProfile.npXg} />
+                  <ComparisonRow label="xGA" homeVal={analysisBundle.homeProfile.xga} awayVal={analysisBundle.awayProfile.xga} higherIsBetter={false} />
+                  <ComparisonRow label="xGD (xG − xGA)" homeVal={analysisBundle.homeProfile.xgd} awayVal={analysisBundle.awayProfile.xgd} />
+                  <ComparisonRow label="Shots / Match" homeVal={analysisBundle.homeProfile.shots} awayVal={analysisBundle.awayProfile.shots} />
+                  <ComparisonRow label="Shots on Target (SOT)" homeVal={analysisBundle.homeProfile.shotsOnTarget} awayVal={analysisBundle.awayProfile.shotsOnTarget} />
+                  <ComparisonRow label="SOT Against (SOTA)" homeVal={analysisBundle.homeProfile.shotsOnTargetAgainst} awayVal={analysisBundle.awayProfile.shotsOnTargetAgainst} higherIsBetter={false} />
+                  {(analysisBundle.homeProfile.xgot !== null || analysisBundle.awayProfile.xgot !== null) && (
+                    <ComparisonRow label="xGOT (Shot Quality)" homeVal={analysisBundle.homeProfile.xgot} awayVal={analysisBundle.awayProfile.xgot} />
                   )}
-                />
-                <ComparisonRow label="Rest Days" homeVal={analysisBundle.homeProfile.restDays} awayVal={analysisBundle.awayProfile.restDays} />
-                <ComparisonRow
-                  label="Formation"
-                  homeVal={null}
-                  awayVal={null}
-                  noBar
-                  homeText={analysisBundle.homeProfile.formation ?? 'N/A'}
-                  awayText={analysisBundle.awayProfile.formation ?? 'N/A'}
-                />
+                  <ComparisonRow label="Big Chances Created" homeVal={analysisBundle.homeProfile.bigChancesCreated} awayVal={analysisBundle.awayProfile.bigChancesCreated} />
+                  <ComparisonRow label="Big Chances Missed" homeVal={analysisBundle.homeProfile.bigChancesMissed} awayVal={analysisBundle.awayProfile.bigChancesMissed} higherIsBetter={false} />
+                  <ComparisonRow label="GK Save %" homeVal={analysisBundle.homeProfile.gkSavePct} awayVal={analysisBundle.awayProfile.gkSavePct} suffix="%" />
+                  {(analysisBundle.homeProfile.gkPsxgGa !== null || analysisBundle.awayProfile.gkPsxgGa !== null) && (
+                    <ComparisonRow label="GK PSxG-GA" homeVal={analysisBundle.homeProfile.gkPsxgGa} awayVal={analysisBundle.awayProfile.gkPsxgGa} />
+                  )}
+                  <ComparisonRow label="Possession %" homeVal={analysisBundle.homeProfile.possessionPct} awayVal={analysisBundle.awayProfile.possessionPct} suffix="%" />
+                  <ComparisonRow label="Corners For" homeVal={analysisBundle.homeProfile.cornersFor} awayVal={analysisBundle.awayProfile.cornersFor} />
+                  <ComparisonRow label="Corners Against" homeVal={analysisBundle.homeProfile.cornersAgainst} awayVal={analysisBundle.awayProfile.cornersAgainst} higherIsBetter={false} />
+                  <ComparisonRow label="Set-Piece Goals" homeVal={analysisBundle.homeProfile.setPieceGoals} awayVal={analysisBundle.awayProfile.setPieceGoals} />
+                  <ComparisonRow label="Clean Sheets" homeVal={analysisBundle.homeProfile.cleanSheets} awayVal={analysisBundle.awayProfile.cleanSheets} />
+                  <ComparisonRow label="Failed to Score" homeVal={analysisBundle.homeProfile.failedToScore} awayVal={analysisBundle.awayProfile.failedToScore} higherIsBetter={false} />
+                  <ComparisonRow label="Over 2.5 Match %" homeVal={analysisBundle.homeProfile.over25Pct} awayVal={analysisBundle.awayProfile.over25Pct} suffix="%" />
+                  <ComparisonRow label="BTTS Yes %" homeVal={analysisBundle.homeProfile.bttsPct} awayVal={analysisBundle.awayProfile.bttsPct} suffix="%" />
+                  <ComparisonRow
+                    label={
+                      analysisBundle.homeProfile.ppdaHigherIsBetter || analysisBundle.awayProfile.ppdaHigherIsBetter
+                        ? 'PPDA Index (Higher = Stronger Press)'
+                        : 'PPDA (Lower = Stronger Press)'
+                    }
+                    homeVal={analysisBundle.homeProfile.ppda}
+                    awayVal={analysisBundle.awayProfile.ppda}
+                    higherIsBetter={Boolean(
+                      analysisBundle.homeProfile.ppdaHigherIsBetter || analysisBundle.awayProfile.ppdaHigherIsBetter
+                    )}
+                  />
+                  <ComparisonRow label="Rest Days" homeVal={analysisBundle.homeProfile.restDays} awayVal={analysisBundle.awayProfile.restDays} />
+                  <ComparisonRow
+                    label="Formation"
+                    homeVal={null}
+                    awayVal={null}
+                    noBar
+                    homeText={analysisBundle.homeProfile.formation ?? 'N/A'}
+                    awayText={analysisBundle.awayProfile.formation ?? 'N/A'}
+                  />
                 </div>
               </section>
 
               {/* C. Squad Availability & H2H */}
-              <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
-                <div className="border-b border-[#E2D0BA] px-5 py-3">
-                  <h2 className="text-sm font-bold text-[#EAB308]">Squad Availability &amp; Head-to-Head</h2>
+              <section className="overflow-hidden rounded-lg border border-[#1E2B44] bg-[#111A2B] text-slate-100">
+                <div className="border-b border-[#253552] px-5 py-3">
+                  <h2 className="text-sm font-bold text-[#FF4D58]">Squad Availability &amp; Head-to-Head</h2>
                 </div>
-                <div className="p-5 space-y-4">
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                  <div className="rounded-xl border border-[#DECBB5] bg-white">
-                    <div className="border-b border-[#EFE4D6] px-4 py-2">
-                      <h3 className="text-xs font-bold text-[#EAB308]">Suspended Players</h3>
-                    </div>
-                    <div className="p-4">
-                    {(() => {
-                      const suspended = [
-                        ...analysisBundle.homeProfile.suspendedPlayers,
-                        ...analysisBundle.awayProfile.suspendedPlayers,
-                      ].filter((s) => s.playerName.trim() !== '');
-                      if (suspended.length === 0) return <p className="text-xs text-[#5E564D]">N/A</p>;
-                      return (
-                        <ul className="space-y-1 text-xs text-[#B91C1C]">
-                          {suspended.map((s, i) => (
-                            <li key={i}>
-                              {s.team ? `${s.team}: ` : ''}
-                              {s.playerName}
-                              {s.reason ? ` (${s.reason})` : ''}
-                            </li>
-                          ))}
-                        </ul>
-                      );
-                    })()}
-                    </div>
-                  </div>
-
-                  <div className="rounded-xl border border-[#DECBB5] bg-white">
-                    <div className="border-b border-[#EFE4D6] px-4 py-2">
-                      <h3 className="text-xs font-bold text-[#EAB308]">Substitutions (Bench)</h3>
-                    </div>
-                    <div className="p-4">
-                    {(() => {
-                      const subs = [
-                        ...analysisBundle.homeProfile.substitutions,
-                        ...analysisBundle.awayProfile.substitutions,
-                      ].filter((s) => s.playerName.trim() !== '');
-                      if (subs.length === 0) return <p className="text-xs text-[#5E564D]">N/A</p>;
-                      return (
-                        <ul className="space-y-1 text-xs text-[#181A1F]">
-                          {subs.map((s, i) => (
-                            <li key={i}>
-                              {s.team ? `${s.team}: ` : ''}
-                              {s.playerName}
-                              {s.roleNote ? ` (${s.roleNote})` : ''}
-                            </li>
-                          ))}
-                        </ul>
-                      );
-                    })()}
-                    </div>
-                  </div>
-
-                  <div className="rounded-xl border border-[#DECBB5] bg-white">
-                    <div className="border-b border-[#EFE4D6] px-4 py-2">
-                      <h3 className="text-xs font-bold text-[#EAB308]">Injuries & Availability</h3>
-                    </div>
-                    <div className="p-4">
-                    {analysisBundle.findings.importantMissingPlayers.length === 0 ? (
-                      <p className="text-xs text-[#5E564D]">N/A</p>
-                    ) : (
-                      <ul className="space-y-1 text-xs text-[#181A1F]">
-                        {analysisBundle.findings.importantMissingPlayers.map((p, i) => (
-                          <li key={i}>{p}</li>
-                        ))}
-                      </ul>
-                    )}
-                    </div>
-                  </div>
-
-                  <div className="rounded-xl border border-[#DECBB5] bg-white">
-                    <div className="border-b border-[#EFE4D6] px-4 py-2">
-                      <h3 className="text-xs font-bold text-[#EAB308]">Head-to-Head (Last 5)</h3>
-                    </div>
-                    <div className="p-4">
-                    {h2hEntries.length === 0 ? (
-                      <p className="text-xs text-[#5E564D]">N/A</p>
-                    ) : (
-                      <ul className="space-y-1 text-xs text-[#181A1F]">
-                        {h2hEntries.map((h, i) => (
-                          <li key={i} className="font-mono-num">
-                            {h.matchDate || 'No date'} · {h.homeTeam} {h.score || '-'} {h.awayTeam} ({h.matchResult || 'N/A'})
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Confirmed Starting XI */}
-                <div className="rounded-xl border border-[#DECBB5] bg-white">
-                  <div className="border-b border-[#EFE4D6] px-4 py-2">
-                    <h3 className="text-xs font-bold text-[#EAB308]">Confirmed Starting XI</h3>
-                  </div>
-                  <div className="p-4">
-                  {(() => {
-                    const xi =
-                      analysisBundle.homeProfile.confirmedStartingXI ??
-                      analysisBundle.awayProfile.confirmedStartingXI;
-                    const homeList = xi?.homePlayers.filter((p) => p.trim() !== '') ?? [];
-                    const awayList = xi?.awayPlayers.filter((p) => p.trim() !== '') ?? [];
-                    if (homeList.length === 0 && awayList.length === 0) {
-                      return <p className="text-xs text-[#5E564D]">N/A</p>;
-                    }
-                    return (
-                      <div className="grid grid-cols-1 gap-4 text-xs sm:grid-cols-2">
-                        <div>
-                          <div className="font-bold text-[#181A1F]">{analysisBundle.homeProfile.team}</div>
-                          <p className="mt-1 text-[#4A433B]">
-                            {homeList.length > 0 ? homeList.join(', ') : 'N/A'}
-                          </p>
-                        </div>
-                        <div>
-                          <div className="font-bold text-[#181A1F]">{analysisBundle.awayProfile.team}</div>
-                          <p className="mt-1 text-[#4A433B]">
-                            {awayList.length > 0 ? awayList.join(', ') : 'N/A'}
-                          </p>
-                        </div>
+                <div className="space-y-4 p-5">
+                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <div className="rounded-sm border border-[#1E2B44] bg-[#0D1524]">
+                      <div className="border-b border-[#1E2B44] px-4 py-2">
+                        <h3 className="text-xs font-bold text-[#FF4D58]">Suspended Players</h3>
                       </div>
-                    );
-                  })()}
+                      <div className="p-4">
+                        {(() => {
+                          const suspended = [
+                            ...analysisBundle.homeProfile.suspendedPlayers,
+                            ...analysisBundle.awayProfile.suspendedPlayers,
+                          ].filter((s) => s.playerName.trim() !== '');
+                          if (suspended.length === 0) return <p className="text-xs text-slate-400">N/A</p>;
+                          return (
+                            <ul className="space-y-1 text-xs text-[#FF5B64]">
+                              {suspended.map((s, i) => (
+                                <li key={i}>
+                                  {s.team ? `${s.team}: ` : ''}
+                                  {s.playerName}
+                                  {s.reason ? ` (${s.reason})` : ''}
+                                </li>
+                              ))}
+                            </ul>
+                          );
+                        })()}
+                      </div>
+                    </div>
+
+                    <div className="rounded-sm border border-[#1E2B44] bg-[#0D1524]">
+                      <div className="border-b border-[#1E2B44] px-4 py-2">
+                        <h3 className="text-xs font-bold text-[#FF4D58]">Substitutions (Bench)</h3>
+                      </div>
+                      <div className="p-4">
+                        {(() => {
+                          const subs = [
+                            ...analysisBundle.homeProfile.substitutions,
+                            ...analysisBundle.awayProfile.substitutions,
+                          ].filter((s) => s.playerName.trim() !== '');
+                          if (subs.length === 0) return <p className="text-xs text-slate-400">N/A</p>;
+                          return (
+                            <ul className="space-y-1 text-xs text-slate-200">
+                              {subs.map((s, i) => (
+                                <li key={i}>
+                                  {s.team ? `${s.team}: ` : ''}
+                                  {s.playerName}
+                                  {s.roleNote ? ` (${s.roleNote})` : ''}
+                                </li>
+                              ))}
+                            </ul>
+                          );
+                        })()}
+                      </div>
+                    </div>
+
+                    <div className="rounded-sm border border-[#1E2B44] bg-[#0D1524]">
+                      <div className="border-b border-[#1E2B44] px-4 py-2">
+                        <h3 className="text-xs font-bold text-[#FF4D58]">Injuries &amp; Availability</h3>
+                      </div>
+                      <div className="p-4">
+                        {analysisBundle.findings.importantMissingPlayers.length === 0 ? (
+                          <p className="text-xs text-slate-400">N/A</p>
+                        ) : (
+                          <ul className="space-y-1 text-xs text-slate-200">
+                            {analysisBundle.findings.importantMissingPlayers.map((p, i) => (
+                              <li key={i}>{p}</li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="rounded-sm border border-[#1E2B44] bg-[#0D1524]">
+                      <div className="border-b border-[#1E2B44] px-4 py-2">
+                        <h3 className="text-xs font-bold text-[#FF4D58]">Head-to-Head (Last 5)</h3>
+                      </div>
+                      <div className="p-4">
+                        {h2hEntries.length === 0 ? (
+                          <p className="text-xs text-slate-400">N/A</p>
+                        ) : (
+                          <ul className="space-y-1 text-xs text-slate-200">
+                            {h2hEntries.map((h, i) => (
+                              <li key={i} className="font-mono-num">
+                                {h.matchDate || 'No date'} · {h.homeTeam} {h.score || '-'} {h.awayTeam} ({h.matchResult || 'N/A'})
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    </div>
                   </div>
-                </div>
+
+                  {/* Confirmed Starting XI */}
+                  <div className="rounded-sm border border-[#1E2B44] bg-[#0D1524]">
+                    <div className="border-b border-[#1E2B44] px-4 py-2">
+                      <h3 className="text-xs font-bold text-[#FF4D58]">Confirmed Starting XI</h3>
+                    </div>
+                    <div className="p-4">
+                      {(() => {
+                        const xi =
+                          analysisBundle.homeProfile.confirmedStartingXI ??
+                          analysisBundle.awayProfile.confirmedStartingXI;
+                        const homeList = xi?.homePlayers.filter((p) => p.trim() !== '') ?? [];
+                        const awayList = xi?.awayPlayers.filter((p) => p.trim() !== '') ?? [];
+                        if (homeList.length === 0 && awayList.length === 0) {
+                          return <p className="text-xs text-slate-400">N/A</p>;
+                        }
+                        return (
+                          <div className="grid grid-cols-1 gap-4 text-xs sm:grid-cols-2">
+                            <div>
+                              <div className="font-bold text-white">{analysisBundle.homeProfile.team}</div>
+                              <p className="mt-1 text-slate-300">
+                                {homeList.length > 0 ? homeList.join(', ') : 'N/A'}
+                              </p>
+                            </div>
+                            <div>
+                              <div className="font-bold text-white">{analysisBundle.awayProfile.team}</div>
+                              <p className="mt-1 text-slate-300">
+                                {awayList.length > 0 ? awayList.join(', ') : 'N/A'}
+                              </p>
+                            </div>
+                          </div>
+                        );
+                      })()}
+                    </div>
+                  </div>
                 </div>
               </section>
             </div>
@@ -1434,116 +1460,124 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
           {/* TAB 3: AUTOMATIC ANALYTICAL ENGINE */}
           {activeTab === 'engine' && (
             <div className="space-y-6">
-              <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
-                <div className="border-b border-[#E2D0BA] px-5 py-3.5 sm:px-6">
-                  <h2 className="text-base font-bold text-[#EAB308]">Structured Match Evaluation</h2>
+              <section className="overflow-hidden rounded-lg border border-[#1E2B44] bg-[#111A2B] text-slate-100">
+                <div
+                  className="border-b border-[#253552] px-5 py-3.5 sm:px-6"
+                  style={{
+                    background:
+                      'linear-gradient(90deg, rgba(185, 28, 38, 0.25) 0%, rgba(17, 26, 43, 0.96) 55%)',
+                  }}
+                >
+                  <h2 className="font-display text-lg font-bold uppercase tracking-wide text-white">
+                    STRUCTURED MATCH <span className="text-[#FF4D58]">EVALUATION</span>
+                  </h2>
                 </div>
                 <div className="p-5 sm:p-6">
                   <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                  <div className="rounded-xl border border-[#DECBB5] bg-white p-4">
-                    <div className="text-xs font-bold text-[#15803D]">Stronger Team Assessment</div>
-                    <p className="mt-1.5 text-sm text-[#181A1F]">{analysisBundle.findings.strongerTeam}</p>
+                    <div className="rounded-sm border border-[#1E2B44] bg-[#0D1524] p-4">
+                      <div className="text-xs font-bold text-emerald-400">Stronger Team Assessment</div>
+                      <p className="mt-1.5 text-sm text-slate-200">{analysisBundle.findings.strongerTeam}</p>
+                    </div>
+                    <div className="rounded-sm border border-[#1E2B44] bg-[#0D1524] p-4">
+                      <div className="text-xs font-bold text-slate-400">Underdog / Weaker Side</div>
+                      <p className="mt-1.5 text-sm text-slate-200">{analysisBundle.findings.weakerTeam}</p>
+                    </div>
                   </div>
-                  <div className="rounded-xl border border-[#DECBB5] bg-white p-4">
-                    <div className="text-xs font-bold text-[#5E564D]">Underdog / Weaker Side</div>
-                    <p className="mt-1.5 text-sm text-[#181A1F]">{analysisBundle.findings.weakerTeam}</p>
-                  </div>
-                </div>
 
-                <div className="mt-5 overflow-x-auto">
-                  <table className="w-full text-left text-sm">
-                    <thead>
-                      <tr className="border-b border-[#E2D0BA] text-xs font-semibold text-[#5E564D]">
-                        <th className="py-2.5 pr-3">Dimension</th>
-                        <th className="px-3 py-2.5">Edge</th>
-                        <th className="pl-3 py-2.5">Analytical Assessment</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[#E8D8C5]">
-                      {analysisBundle.findings.categorySummaries.map((item) => (
-                        <tr key={item.category}>
-                          <td className="py-3 pr-3 font-semibold text-[#181A1F] whitespace-nowrap">
-                            {item.category}
-                          </td>
-                          <td className="px-3 py-3 whitespace-nowrap">
-                            <span
-                              className={`text-xs font-bold ${
-                                item.edge === 'Insufficient Data'
-                                  ? 'text-[#B45309]'
-                                  : item.edge === 'Balanced'
-                                    ? 'text-[#5E564D]'
-                                    : 'text-[#15803D]'
-                              }`}
-                            >
-                              {item.edge === 'Home'
-                                ? analysisBundle.homeProfile.team
-                                : item.edge === 'Away'
-                                  ? analysisBundle.awayProfile.team
-                                  : item.edge}
-                            </span>
-                          </td>
-                          <td className="pl-3 py-3 text-[#3B352F]">{item.assessment}</td>
+                  <div className="mt-5 overflow-x-auto">
+                    <table className="w-full text-left text-sm">
+                      <thead>
+                        <tr className="border-b border-[#253552] text-xs font-semibold uppercase tracking-wider text-slate-400">
+                          <th className="py-2.5 pr-3">Dimension</th>
+                          <th className="px-3 py-2.5">Edge</th>
+                          <th className="pl-3 py-2.5">Analytical Assessment</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                      </thead>
+                      <tbody className="divide-y divide-[#1C2942]">
+                        {analysisBundle.findings.categorySummaries.map((item) => (
+                          <tr key={item.category}>
+                            <td className="whitespace-nowrap py-3 pr-3 font-semibold text-white">
+                              {item.category}
+                            </td>
+                            <td className="whitespace-nowrap px-3 py-3">
+                              <span
+                                className={`text-xs font-bold ${
+                                  item.edge === 'Insufficient Data'
+                                    ? 'text-amber-300'
+                                    : item.edge === 'Balanced'
+                                      ? 'text-slate-400'
+                                      : 'text-emerald-400'
+                                }`}
+                              >
+                                {item.edge === 'Home'
+                                  ? analysisBundle.homeProfile.team
+                                  : item.edge === 'Away'
+                                    ? analysisBundle.awayProfile.team
+                                    : item.edge}
+                              </span>
+                            </td>
+                            <td className="py-3 pl-3 text-slate-300">{item.assessment}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
               </section>
 
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
-                  <div className="border-b border-[#E2D0BA] px-5 py-3">
-                    <h3 className="text-sm font-bold text-[#EAB308]">Statistical Contradictions</h3>
+                <section className="overflow-hidden rounded-lg border border-[#1E2B44] bg-[#111A2B] text-slate-100">
+                  <div className="border-b border-[#253552] px-5 py-3">
+                    <h3 className="text-sm font-bold text-[#FF4D58]">Statistical Contradictions</h3>
                   </div>
                   <div className="p-5">
-                  {analysisBundle.findings.statisticalContradictions.length === 0 ? (
-                    <p className="text-sm text-[#5E564D]">No major metric contradictions detected.</p>
-                  ) : (
-                    <ul className="list-disc space-y-1.5 pl-4 text-sm font-medium text-[#B45309]">
-                      {analysisBundle.findings.statisticalContradictions.map((c, i) => (
-                        <li key={i}>{c}</li>
-                      ))}
-                    </ul>
-                  )}
+                    {analysisBundle.findings.statisticalContradictions.length === 0 ? (
+                      <p className="text-sm text-slate-400">No major metric contradictions detected.</p>
+                    ) : (
+                      <ul className="list-disc space-y-1.5 pl-4 text-sm font-medium text-amber-300">
+                        {analysisBundle.findings.statisticalContradictions.map((c, i) => (
+                          <li key={i}>{c}</li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 </section>
 
-                <section className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]">
-                  <div className="border-b border-[#E2D0BA] px-5 py-3">
-                    <h3 className="text-sm font-bold text-[#EAB308]">Potential Risks & Absences</h3>
+                <section className="overflow-hidden rounded-lg border border-[#1E2B44] bg-[#111A2B] text-slate-100">
+                  <div className="border-b border-[#253552] px-5 py-3">
+                    <h3 className="text-sm font-bold text-[#FF4D58]">Potential Risks &amp; Absences</h3>
                   </div>
                   <div className="p-5">
-                  {analysisBundle.findings.potentialRisks.length === 0 &&
-                  analysisBundle.findings.importantMissingPlayers.length === 0 ? (
-                    <p className="text-sm text-[#5E564D]">No specific risks or player absences logged.</p>
-                  ) : (
-                    <ul className="list-disc space-y-1.5 pl-4 text-sm font-medium text-[#B91C1C]">
-                      {analysisBundle.findings.potentialRisks.map((r, i) => (
-                        <li key={`r-${i}`}>{r}</li>
-                      ))}
-                      {analysisBundle.findings.importantMissingPlayers.map((p, i) => (
-                        <li key={`p-${i}`}>{p}</li>
-                      ))}
-                    </ul>
-                  )}
+                    {analysisBundle.findings.potentialRisks.length === 0 &&
+                    analysisBundle.findings.importantMissingPlayers.length === 0 ? (
+                      <p className="text-sm text-slate-400">No specific risks or player absences logged.</p>
+                    ) : (
+                      <ul className="list-disc space-y-1.5 pl-4 text-sm font-medium text-[#FF5B64]">
+                        {analysisBundle.findings.potentialRisks.map((r, i) => (
+                          <li key={`r-${i}`}>{r}</li>
+                        ))}
+                        {analysisBundle.findings.importantMissingPlayers.map((p, i) => (
+                          <li key={`p-${i}`}>{p}</li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 </section>
               </div>
 
               {analysisBundle.findings.missingInformation.length > 0 && (
-                <section className="rounded-2xl border border-[#E6D1BA] bg-[#FCEAD7] text-[#181A1F]">
-                  <div className="border-b border-[#E2CBB2] px-5 py-3">
-                    <h3 className="text-sm font-bold text-[#EAB308]">
+                <section className="overflow-hidden rounded-lg border border-amber-500/35 bg-[#111A2B] text-slate-100">
+                  <div className="border-b border-[#253552] px-5 py-3">
+                    <h3 className="text-sm font-bold text-amber-300">
                       Missing Information (Reduces Confidence)
                     </h3>
                   </div>
                   <div className="p-5">
-                  <ul className="grid grid-cols-1 gap-1.5 text-xs text-[#4A433B] sm:grid-cols-2">
-                    {analysisBundle.findings.missingInformation.map((m, i) => (
-                      <li key={i}>· {m}</li>
-                    ))}
-                  </ul>
+                    <ul className="grid grid-cols-1 gap-1.5 text-xs text-slate-300 sm:grid-cols-2">
+                      {analysisBundle.findings.missingInformation.map((m, i) => (
+                        <li key={i}>· {m}</li>
+                      ))}
+                    </ul>
                   </div>
                 </section>
               )}
@@ -1553,24 +1587,24 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
           {/* TAB 4: BETTING MARKETS */}
           {activeTab === 'markets' && (
             <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] p-4 text-[#181A1F]">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#1E2B44] bg-[#111A2B] p-4 text-slate-100">
                 <div className="flex flex-wrap gap-1.5">
                   {marketGroups.map((grp) => (
                     <button
                       key={grp}
                       type="button"
                       onClick={() => setMarketGroupFilter(grp)}
-                      className={`min-h-[36px] rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                      className={`min-h-[34px] rounded-sm px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                         marketGroupFilter === grp
-                          ? 'bg-[#181A1F] text-[#F6C945]'
-                          : 'border border-[#DECBB5] bg-white text-[#4A433B] hover:bg-[#F3E5D3]'
+                          ? 'bg-[#D9232E] text-white'
+                          : 'border border-[#253552] bg-[#0D1524] text-slate-300 hover:border-[#D9232E] hover:text-white'
                       }`}
                     >
                       {grp}
                     </button>
                   ))}
                 </div>
-                <span className="text-xs font-medium text-[#5E564D]">
+                <span className="text-xs font-medium text-slate-400">
                   Probabilities are statistical estimates only; no market is guaranteed.
                 </span>
               </div>
@@ -1579,51 +1613,51 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
                 {filteredMarkets.map((item) => (
                   <article
                     key={`${item.group}-${item.market}`}
-                    className="rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6] text-[#181A1F]"
+                    className="overflow-hidden rounded-lg border border-[#1E2B44] bg-[#111A2B] text-slate-100"
                   >
-                    <div className="flex items-start justify-between gap-3 border-b border-[#E2D0BA] px-4 py-3 sm:px-5">
+                    <div className="flex items-start justify-between gap-3 border-b border-[#253552] px-4 py-3 sm:px-5">
                       <div>
-                        <div className="text-xs font-medium text-[#5E564D]">{item.group}</div>
-                        <h3 className="mt-0.5 text-base font-bold text-[#EAB308]">{item.market}</h3>
+                        <div className="text-xs font-medium text-slate-400">{item.group}</div>
+                        <h3 className="mt-0.5 text-base font-bold text-white">{item.market}</h3>
                       </div>
                       <div className="text-right">
-                        <div className="font-mono-num text-xl font-bold text-[#15803D]">
+                        <div className="font-mono-num text-xl font-bold text-emerald-400">
                           {item.probability !== null ? `${item.probability}%` : 'Insufficient Data'}
                         </div>
                         <div className="text-xs font-semibold">
                           <span className={confidenceColor(item.confidence)}>
                             {item.confidence} Confidence
                           </span>{' '}
-                          <span className="text-[#5E564D]">· {item.dataCompleteness}% Data</span>
+                          <span className="text-slate-400">· {item.dataCompleteness}% Data</span>
                         </div>
                       </div>
                     </div>
 
                     <div className="p-4 sm:p-5">
                       {item.probability !== null && (
-                        <div className="mb-3 h-2 w-full overflow-hidden rounded-full bg-white">
-                        <div
-                          className="h-full rounded-full bg-[#16A34A]"
-                          style={{ width: `${Math.min(100, Math.max(0, item.probability))}%` }}
-                        />
-                      </div>
-                    )}
+                        <div className="mb-3 h-2 w-full overflow-hidden rounded-sm bg-[#1B2842]">
+                          <div
+                            className="h-full rounded-sm bg-emerald-500"
+                            style={{ width: `${Math.min(100, Math.max(0, item.probability))}%` }}
+                          />
+                        </div>
+                      )}
 
-                    <p className="mt-3 text-xs text-[#3B352F]">{item.note}</p>
+                      <p className="mt-3 text-xs leading-relaxed text-slate-300">{item.note}</p>
 
-                    {item.supportingStats.length > 0 && (
-                      <div className="mt-3 border-t border-[#E2D0BA] pt-2.5 text-xs text-[#3B352F]">
-                        <span className="font-semibold text-[#5E564D]">Supporting: </span>
-                        {item.supportingStats.join(' · ')}
-                      </div>
-                    )}
+                      {item.supportingStats.length > 0 && (
+                        <div className="mt-3 border-t border-[#1E2B44] pt-2.5 text-xs text-slate-300">
+                          <span className="font-semibold text-slate-400">Supporting: </span>
+                          {item.supportingStats.join(' · ')}
+                        </div>
+                      )}
 
-                    {item.riskFactors.length > 0 && (
-                      <div className="mt-1.5 text-xs font-medium text-[#B45309]">
-                        <span>Risks: </span>
-                        {item.riskFactors[0]}
-                      </div>
-                    )}
+                      {item.riskFactors.length > 0 && (
+                        <div className="mt-1.5 text-xs font-medium text-amber-300">
+                          <span>Risks: </span>
+                          {item.riskFactors[0]}
+                        </div>
+                      )}
                     </div>
                   </article>
                 ))}

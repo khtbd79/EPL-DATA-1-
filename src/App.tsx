@@ -14,6 +14,7 @@ import { DataEntryView, type FormationSeedRequest, type WorkspaceSection } from 
 import { FixturesView } from './components/FixturesView';
 import { MatchAnalysisView } from './components/MatchAnalysisView';
 import { Navbar } from './components/Navbar';
+import { PageWatermark } from './components/FootballGraphic';
 import { SettingsView } from './components/SettingsView';
 import {
   AI_TEAM_SNAPSHOTS_KEY,
@@ -6095,33 +6096,43 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#16181D] text-slate-100">
-      <Navbar
-        activeSection={activeSection}
-        onNavigate={setActiveSection}
-        onNewAnalysis={handleNewAnalysis}
+    <div className="relative min-h-screen bg-[#0B111E] text-slate-100">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0"
+        style={{
+          background:
+            'radial-gradient(circle at 88% 18%, rgba(217, 35, 46, 0.14) 0%, transparent 42%), radial-gradient(circle at 12% 78%, rgba(185, 28, 38, 0.12) 0%, transparent 40%)',
+        }}
       />
+      <PageWatermark activeSection={activeSection} />
+      <div className="relative z-10">
+        <Navbar
+          activeSection={activeSection}
+          onNavigate={setActiveSection}
+          onNewAnalysis={handleNewAnalysis}
+        />
 
-      <main className="mx-auto max-w-7xl px-4 py-4 pb-24 sm:px-6 sm:py-4 md:pb-8">
-        {dbError && (
-          <div
-            role="alert"
-            className="mb-6 rounded-2xl border border-red-500/40 bg-red-500/15 px-4 py-3 text-sm text-red-200"
-          >
-            {dbError}
-          </div>
-        )}
-
-        {loading ? (
-          <div className="space-y-4">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {[1, 2, 3].map((k) => (
-                <div key={k} className="h-24 rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6]/20" />
-              ))}
+        <main className="mx-auto max-w-7xl px-4 py-5 pb-24 sm:px-6 sm:py-6 md:pb-10">
+          {dbError && (
+            <div
+              role="alert"
+              className="mb-6 rounded-lg border border-[#D9232E]/45 bg-[#D9232E]/15 px-4 py-3 text-sm text-red-200"
+            >
+              {dbError}
             </div>
-            <div className="h-56 rounded-2xl border border-[#E6D5C0] bg-[#FBF2E6]/20" />
-          </div>
-        ) : (
+          )}
+
+          {loading ? (
+            <div className="space-y-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                {[1, 2, 3].map((k) => (
+                  <div key={k} className="h-24 rounded-lg border border-[#1E2B44] bg-[#111A2B]" />
+                ))}
+              </div>
+              <div className="h-56 rounded-lg border border-[#1E2B44] bg-[#111A2B]" />
+            </div>
+          ) : (
           <>
             {activeSection === 'dashboard' && (
               <DashboardView
@@ -6222,7 +6233,8 @@ export default function App() {
             )}
           </>
         )}
-      </main>
+        </main>
+      </div>
     </div>
   );
 }
