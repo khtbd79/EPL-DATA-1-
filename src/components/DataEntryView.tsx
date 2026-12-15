@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDownUp, ArrowUp, Check, ChevronDown, Copy, Pencil, Plus, Trash2, Trophy, X } from 'lucide-react';
+import { ArrowUp, Check, ChevronDown, Copy, Pencil, Plus, Trash2, Trophy, X } from 'lucide-react';
 import {
   ABSENCE_STATUS_OPTIONS,
   EPL_TEAMS,
@@ -33,7 +33,6 @@ import type {
   MatchRecord,
   NavSection,
   PlayerAbsence,
-  StandingSplit,
   StandingSplitKey,
   SubstitutionEntry,
   SuspendedPlayerEntry,
@@ -159,39 +158,6 @@ function parseNum(raw: string, integerOnly = false): number | null {
   const parsed = integerOnly ? parseInt(trimmed, 10) : parseFloat(trimmed);
   if (Number.isNaN(parsed) || !Number.isFinite(parsed)) return null;
   return parsed;
-}
-
-type StandingDraftRow = {
-  played: string;
-  won: string;
-  drawn: string;
-  lost: string;
-  goalsFor: string;
-  goalsAgainst: string;
-  gd: string;
-  points: string;
-};
-
-type StandingNumericField = keyof StandingDraftRow;
-
-function splitToDraft(split: StandingSplit): StandingDraftRow {
-  return {
-    played: numVal(split.played),
-    won: numVal(split.won),
-    drawn: numVal(split.drawn),
-    lost: numVal(split.lost),
-    goalsFor: numVal(split.goalsFor),
-    goalsAgainst: numVal(split.goalsAgainst),
-    gd: numVal(split.goalDifference),
-    points: numVal(split.points),
-  };
-}
-
-function nextFormToken(token: FormToken): FormToken {
-  if (token === '') return 'W';
-  if (token === 'W') return 'D';
-  if (token === 'D') return 'L';
-  return '';
 }
 
 type VenuePerfDraft = {
@@ -379,18 +345,8 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [swapTargetSubId, setSwapTargetSubId] = useState<string | null>(null);
 
-  // Standings controls: Overall | Home | Away, Enter Scores
+  // Standings view split: Overall | Home | Away (read-only table)
   const [standingSplit, setStandingSplit] = useState<StandingSplitKey>('overall');
-  const [showEnterScores, setShowEnterScores] = useState(false);
-  const [scoreHomeTeam, setScoreHomeTeam] = useState<EplTeam | ''>('');
-  const [scoreAwayTeam, setScoreAwayTeam] = useState<EplTeam | ''>('');
-  const [scoreHomeGoals, setScoreHomeGoals] = useState('');
-  const [scoreAwayGoals, setScoreAwayGoals] = useState('');
-  const [scoreFeedback, setScoreFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
-
-  // Local draft strings keyed by `${split}:${team}` for smooth editing before sorting on blur/Enter/debounce
-  const [draftStandings, setDraftStandings] = useState<Record<string, StandingDraftRow>>({});
-  const debounceTimers = useRef<Record<string, number>>({});
 
   // Weekly Match Record Input state (Home Team 0-0 Away Team + Week 1-38)
   const [weeklyHomeTeam, setWeeklyHomeTeam] = useState<EplTeam | ''>('');
@@ -401,22 +357,6 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
   const [weeklyFeedback, setWeeklyFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [showWeeklyList, setShowWeeklyList] = useState(false);
   const [editingWeeklyMatch, setEditingWeeklyMatch] = useState<WeeklyMatchEntry | null>(null);
-
-  // Sync draft values when standings prop updates from IndexedDB
-  useEffect(() => {
-    setDraftStandings((prev) => {
-      const next: Record<string, StandingDraftRow> = { ...prev };
-      const splits: StandingSplitKey[] = ['overall', 'home', 'away'];
-      for (const team of EPL_TEAMS) {
-        const found = standings.find((s) => s.team === team);
-        for (const sp of splits) {
-          const splitData = readSplitFromEntry(found, sp);
-          next[`${sp}:${team}`] = splitToDraft(splitData);
-        }
-      }
-      return next;
-    });
-  }, [standings]);
 
   const lastHandledSeedNonceRef = useRef<number | null>(null);
   useEffect(() => {
@@ -806,169 +746,6 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
     () => rankTeamsFromStandings(standings, standingSplit, records, weeklyMatches),
     [standings, standingSplit, records, weeklyMatches]
   );
-
-  const commitTeamStanding = async (
-    team: EplTeam,
-    splitKey: StandingSplitKey,
-    override?: StandingDraftRow,
-    formOverride?: [FormToken, FormToken, FormToken, FormToken, FormToken]
-  ) => {
-    const existing = standingsMap.get(team);
-    const currentSplit = readSplitFromEntry(existing, splitKey);
-    const draftKey = `${splitKey}:${team}`;
-    const current = override ?? draftStandings[draftKey] ?? splitToDraft(currentSplit);
-
-    const nextSplit: StandingSplit = {
-      played: parseNum(current.played, true),
-      won: parseNum(current.won, true),
-      drawn: parseNum(current.drawn, true),
-      lost: parseNum(current.lost, true),
-      goalsFor: parseNum(current.goalsFor, true),
-      goalsAgainst: parseNum(current.goalsAgainst, true),
-      goalDifference: parseNum(current.gd, true),
-      points: parseNum(current.points, true),
-      recentForm: formOverride ?? currentSplit.recentForm,
-    };
-
-    const entry = applySplitToEntry(existing, team, splitKey, nextSplit);
-    await onSaveStanding(entry);
-  };
-
-  const handleStandingChange = (
-    team: EplTeam,
-    field: StandingNumericField,
-    value: string
-  ) => {
-    const draftKey = `${standingSplit}:${team}`;
-    const currentSplit = readSplitFromEntry(standingsMap.get(team), standingSplit);
-    const updatedDraft: StandingDraftRow = {
-      ...(draftStandings[draftKey] ?? splitToDraft(currentSplit)),
-      [field]: value,
-    };
-
-    // Auto-calculate GD when GF and GA are entered
-    if (field === 'goalsFor' || field === 'goalsAgainst') {
-      const gf = parseNum(updatedDraft.goalsFor, true);
-      const ga = parseNum(updatedDraft.goalsAgainst, true);
-      if (gf !== null && ga !== null) {
-        updatedDraft.gd = String(gf - ga);
-      }
-    }
-
-    // Auto-calculate MP and PTS when W, D, and L are all entered
-    if (field === 'won' || field === 'drawn' || field === 'lost') {
-      const w = parseNum(updatedDraft.won, true);
-      const d = parseNum(updatedDraft.drawn, true);
-      const l = parseNum(updatedDraft.lost, true);
-      if (w !== null && d !== null && l !== null) {
-        updatedDraft.played = String(w + d + l);
-        updatedDraft.points = String(w * 3 + d);
-      }
-    }
-
-    setDraftStandings((prev) => ({
-      ...prev,
-      [draftKey]: updatedDraft,
-    }));
-
-    if (debounceTimers.current[draftKey]) {
-      window.clearTimeout(debounceTimers.current[draftKey]);
-    }
-    const activeSplit = standingSplit;
-    debounceTimers.current[draftKey] = window.setTimeout(() => {
-      void commitTeamStanding(team, activeSplit, updatedDraft);
-    }, 900);
-  };
-
-  const handleStandingBlurOrEnter = (team: EplTeam) => {
-    const draftKey = `${standingSplit}:${team}`;
-    if (debounceTimers.current[draftKey]) {
-      window.clearTimeout(debounceTimers.current[draftKey]);
-    }
-    void commitTeamStanding(team, standingSplit);
-  };
-
-  const handleCycleFormBadge = (team: EplTeam, idx: number) => {
-    const existing = standingsMap.get(team);
-    const currentSplit = readSplitFromEntry(existing, standingSplit);
-    const nextForm: [FormToken, FormToken, FormToken, FormToken, FormToken] = [
-      ...currentSplit.recentForm,
-    ];
-    nextForm[idx] = nextFormToken(nextForm[idx]);
-    void commitTeamStanding(team, standingSplit, undefined, nextForm);
-  };
-
-  const handleApplyMatchScore = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setScoreFeedback(null);
-
-    if (!scoreHomeTeam || !scoreAwayTeam) {
-      setScoreFeedback({ type: 'error', text: 'Select both Home Team and Away Team.' });
-      return;
-    }
-    if (scoreHomeTeam === scoreAwayTeam) {
-      setScoreFeedback({ type: 'error', text: 'Home Team and Away Team must be different.' });
-      return;
-    }
-
-    const hg = parseNum(scoreHomeGoals, true);
-    const ag = parseNum(scoreAwayGoals, true);
-    if (hg === null || ag === null || hg < 0 || ag < 0) {
-      setScoreFeedback({ type: 'error', text: 'Enter valid non-negative goals for both teams.' });
-      return;
-    }
-
-    const homeExisting = standingsMap.get(scoreHomeTeam);
-    const awayExisting = standingsMap.get(scoreAwayTeam);
-
-    let updatedHome = applySplitToEntry(
-      homeExisting,
-      scoreHomeTeam,
-      'overall',
-      applyScoreToSplit(readSplitFromEntry(homeExisting, 'overall'), hg, ag)
-    );
-    updatedHome = applySplitToEntry(
-      updatedHome,
-      scoreHomeTeam,
-      'home',
-      applyScoreToSplit(readSplitFromEntry(updatedHome, 'home'), hg, ag)
-    );
-
-    let updatedAway = applySplitToEntry(
-      awayExisting,
-      scoreAwayTeam,
-      'overall',
-      applyScoreToSplit(readSplitFromEntry(awayExisting, 'overall'), ag, hg)
-    );
-    updatedAway = applySplitToEntry(
-      updatedAway,
-      scoreAwayTeam,
-      'away',
-      applyScoreToSplit(readSplitFromEntry(updatedAway, 'away'), ag, hg)
-    );
-
-    await onSaveStanding(updatedHome);
-    await onSaveStanding(updatedAway);
-
-    setScoreFeedback({
-      type: 'success',
-      text: `Updated standings: ${scoreHomeTeam} ${hg}–${ag} ${scoreAwayTeam}`,
-    });
-    setScoreHomeGoals('');
-    setScoreAwayGoals('');
-  };
-
-  const handleSelectTeamFromTable = (team: EplTeam, _rank: number | null) => {
-    setStatusMessage(null);
-    setManualFields(new Set());
-    setForm((prev) => ({
-      ...createEmptyForm(team),
-      opponent: prev.opponent === team ? '' : prev.opponent,
-      opponentCoachName: prev.opponent === team ? '' : prev.opponentCoachName,
-    }));
-    onNavigate('data-entry');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
 
   const handleClearWeeklyMatch = () => {
     setEditingWeeklyMatch(null);
@@ -1879,8 +1656,6 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
 
   const inputCls =
     'min-h-[42px] w-full rounded-sm border border-[#253552] bg-[#0B111E] px-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-[#D9232E] focus:outline-none font-mono-num';
-  const compactInputCls =
-    'h-[24px] w-full rounded-sm border border-[#253552] bg-[#0B111E]/85 px-1 text-center text-[11px] font-semibold text-slate-100 placeholder:text-slate-600 focus:border-[#D9232E] focus:outline-none font-mono-num [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none';
   const selectCls =
     'min-h-[42px] w-full rounded-sm border border-[#253552] bg-[#0B111E] px-3 text-sm text-slate-100 focus:border-[#D9232E] focus:outline-none';
   const miniSelectCls =
@@ -1891,7 +1666,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
 
   return (
     <div className="space-y-5">
-      {/* STEP 1: PREMIER LEAGUE STANDING (Standing Tab) */}
+      {/* STEP 1: PREMIER LEAGUE STANDING (Read-Only Standing Tab) */}
       {activeSection === 'standing' && (
       <section className="overflow-hidden rounded-lg border border-[#1E2B44] bg-[#111A2B]/72 text-slate-100">
         <div
@@ -1909,187 +1684,50 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
             </h1>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                setShowEnterScores((v) => !v);
-                setScoreFeedback(null);
-              }}
-              aria-expanded={showEnterScores}
-              className={`inline-flex h-[30px] items-center gap-1.5 rounded-sm px-3 text-xs font-bold transition-colors ${
-                showEnterScores
-                  ? 'bg-[#D9232E] text-white'
-                  : 'border border-[#253552] bg-[#162136] text-slate-200 hover:border-[#D9232E] hover:text-white'
-              }`}
-            >
-              <ArrowDownUp className="h-3.5 w-3.5" />
-              <span>Enter Scores</span>
-            </button>
-
-            <div className="inline-flex rounded-sm border border-[#253552] bg-[#0B111E] p-0.5" role="group" aria-label="Standings Split">
-              {(
-                [
-                  ['overall', 'Overall'],
-                  ['home', 'Home'],
-                  ['away', 'Away'],
-                ] as Array<[StandingSplitKey, string]>
-              ).map(([key, label]) => (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => setStandingSplit(key)}
-                  aria-pressed={standingSplit === key}
-                  className={`h-[26px] rounded-sm px-3 text-[11px] font-bold transition-colors ${
-                    standingSplit === key
-                      ? 'bg-[#D9232E] text-white'
-                      : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+          <div className="inline-flex rounded-sm border border-[#253552] bg-[#0B111E] p-0.5" role="group" aria-label="Standings Split">
+            {(
+              [
+                ['overall', 'Overall'],
+                ['home', 'Home'],
+                ['away', 'Away'],
+              ] as Array<[StandingSplitKey, string]>
+            ).map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setStandingSplit(key)}
+                aria-pressed={standingSplit === key}
+                className={`h-[26px] rounded-sm px-3 text-[11px] font-bold transition-colors ${
+                  standingSplit === key
+                    ? 'bg-[#D9232E] text-white'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* Enter Scores Collapsible Panel */}
-        {showEnterScores && (
-          <form
-            onSubmit={handleApplyMatchScore}
-            className="border-b border-[#253552] bg-[#0D1524] px-4 py-4 sm:px-6"
-          >
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#FF4D58]">
-                Record Match Result (Updates Overall &amp; Home/Away Standings)
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowEnterScores(false)}
-                className="text-xs font-semibold text-slate-400 hover:text-white"
-              >
-                Close
-              </button>
-            </div>
-
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-              <div>
-                <label htmlFor="score-home-team" className={labelCls}>
-                  Home Team
-                </label>
-                <select
-                  id="score-home-team"
-                  value={scoreHomeTeam}
-                  onChange={(e) => setScoreHomeTeam(e.target.value as EplTeam | '')}
-                  className={selectCls}
-                >
-                  <option value="">Select Home Club</option>
-                  {EPL_TEAMS.map((t) => (
-                    <option key={t} value={t}>
-                      {t}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label htmlFor="score-home-goals" className={labelCls}>
-                  Home Goals
-                </label>
-                <input
-                  id="score-home-goals"
-                  type="number"
-                  min="0"
-                  step="1"
-                  placeholder="0"
-                  value={scoreHomeGoals}
-                  onChange={(e) => setScoreHomeGoals(e.target.value)}
-                  className={inputCls}
-                />
-              </div>
-
-              <div>
-                <label htmlFor="score-away-goals" className={labelCls}>
-                  Away Goals
-                </label>
-                <input
-                  id="score-away-goals"
-                  type="number"
-                  min="0"
-                  step="1"
-                  placeholder="0"
-                  value={scoreAwayGoals}
-                  onChange={(e) => setScoreAwayGoals(e.target.value)}
-                  className={inputCls}
-                />
-              </div>
-
-              <div>
-                <label htmlFor="score-away-team" className={labelCls}>
-                  Away Team
-                </label>
-                <select
-                  id="score-away-team"
-                  value={scoreAwayTeam}
-                  onChange={(e) => setScoreAwayTeam(e.target.value as EplTeam | '')}
-                  className={selectCls}
-                >
-                  <option value="">Select Away Club</option>
-                  {EPL_TEAMS.map((t) => (
-                    <option key={t} value={t}>
-                      {t}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="flex items-end">
-                <button
-                  type="submit"
-                  className="min-h-[42px] w-full rounded-sm bg-[#D9232E] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#EF2B36] sm:text-sm"
-                >
-                  Apply Score
-                </button>
-              </div>
-            </div>
-
-            {scoreFeedback && (
-              <p
-                role="status"
-                className={`mt-3 text-xs font-semibold ${
-                  scoreFeedback.type === 'success' ? 'text-emerald-400' : 'text-[#FF5B64]'
-                }`}
-              >
-                {scoreFeedback.text}
-              </p>
-            )}
-          </form>
-        )}
-
         <div className="overflow-x-auto px-3 py-2 sm:px-5 sm:py-2.5">
-          <table className="w-full min-w-[820px] text-left text-xs">
+          <table className="w-full min-w-[720px] text-left text-xs">
             <thead>
               <tr className="border-b border-[#253552] text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                 <th className="w-9 py-2 pr-1.5 text-center">#</th>
-                <th className="min-w-[140px] px-1.5 py-2">Club</th>
-                <th className="w-11 px-0.5 py-2 text-center">MP</th>
-                <th className="w-11 px-0.5 py-2 text-center">W</th>
-                <th className="w-11 px-0.5 py-2 text-center">D</th>
-                <th className="w-11 px-0.5 py-2 text-center">L</th>
-                <th className="w-11 px-0.5 py-2 text-center">GF</th>
-                <th className="w-11 px-0.5 py-2 text-center">GA</th>
-                <th className="w-11 px-0.5 py-2 text-center">GD</th>
+                <th className="min-w-[160px] px-1.5 py-2">Club</th>
+                <th className="w-12 px-0.5 py-2 text-center">MP</th>
+                <th className="w-12 px-0.5 py-2 text-center">W</th>
+                <th className="w-12 px-0.5 py-2 text-center">D</th>
+                <th className="w-12 px-0.5 py-2 text-center">L</th>
+                <th className="w-12 px-0.5 py-2 text-center">GF</th>
+                <th className="w-12 px-0.5 py-2 text-center">GA</th>
+                <th className="w-12 px-0.5 py-2 text-center">GD</th>
                 <th className="w-12 px-0.5 py-2 text-center">PTS</th>
-                <th className="w-32 px-1.5 py-2 text-center">Recent Form</th>
-                <th className="w-24 pl-1.5 py-2 text-right">Select</th>
+                <th className="w-36 pl-1.5 py-2 text-center">Recent Form</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#1C2942]">
               {rankedTeams.map((row) => {
-                const isSelected = form.team === row.team;
-                const draftKey = `${standingSplit}:${row.team}`;
-                const draft = draftStandings[draftKey] ?? splitToDraft(row);
-
                 const rankBadgeClass =
                   row.rank === null
                     ? 'text-slate-500'
@@ -2101,32 +1739,15 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                           ? 'bg-red-500/15 text-[#FF5B64] border border-red-500/35'
                           : 'bg-[#162136] text-slate-300 border border-[#253552]';
 
-                const renderCellInput = (
-                  field: StandingNumericField,
-                  label: string,
-                  minZero = true,
-                  extraClass = ''
-                ) => (
-                  <input
-                    type="number"
-                    step="1"
-                    min={minZero ? '0' : undefined}
-                    aria-label={`${row.team} ${standingSplit} ${label}`}
-                    placeholder="—"
-                    value={draft[field]}
-                    onChange={(e) => handleStandingChange(row.team, field, e.target.value)}
-                    onBlur={() => handleStandingBlurOrEnter(row.team)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter') {
-                        e.preventDefault();
-                        handleStandingBlurOrEnter(row.team);
-                      }
-                    }}
-                    className={`${compactInputCls} ${extraClass}`}
-                  />
+                const renderReadOnlyCell = (val: number | null, extraClass = '') => (
+                  <span
+                    className={`inline-flex h-[24px] w-full items-center justify-center rounded-sm border border-[#1E2B44]/85 bg-[#0B111E]/75 px-1 font-mono-num text-[11px] font-semibold text-slate-200 select-text ${extraClass}`}
+                  >
+                    {val !== null && val !== undefined ? val : '—'}
+                  </span>
                 );
 
-                const gdNum = parseNum(draft.gd, true);
+                const gdNum = row.goalDifference;
                 const gdColorClass =
                   gdNum === null
                     ? ''
@@ -2139,70 +1760,48 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                 return (
                   <tr
                     key={row.team}
-                    className={`transition-colors ${
-                      isSelected ? 'bg-[#231424]/80' : 'hover:bg-[#162238]/75'
-                    }`}
+                    className="transition-colors hover:bg-[#162238]/75"
                   >
-                    <td className="py-[3px] pr-1.5 text-center">
+                    <td className="py-[4px] pr-1.5 text-center">
                       <span
                         className={`inline-flex h-5 w-5 items-center justify-center rounded-sm font-mono-num text-[11px] font-bold ${rankBadgeClass}`}
                       >
                         {row.rank !== null ? row.rank : '—'}
                       </span>
                     </td>
-                    <td className="px-1.5 py-[3px]">
-                      <button
-                        type="button"
-                        onClick={() => handleSelectTeamFromTable(row.team, row.rank)}
-                        className="text-left text-xs font-bold leading-tight text-white hover:text-[#FF4D58]"
-                      >
+                    <td className="px-1.5 py-[4px]">
+                      <span className="text-xs font-bold leading-tight text-white">
                         {row.team}
-                      </button>
+                      </span>
                     </td>
-                    <td className="px-0.5 py-[3px]">{renderCellInput('played', 'MP')}</td>
-                    <td className="px-0.5 py-[3px]">{renderCellInput('won', 'W', true, 'text-emerald-400')}</td>
-                    <td className="px-0.5 py-[3px]">{renderCellInput('drawn', 'D', true, 'text-amber-300')}</td>
-                    <td className="px-0.5 py-[3px]">{renderCellInput('lost', 'L', true, 'text-[#FF5B64]')}</td>
-                    <td className="px-0.5 py-[3px]">{renderCellInput('goalsFor', 'GF')}</td>
-                    <td className="px-0.5 py-[3px]">{renderCellInput('goalsAgainst', 'GA')}</td>
-                    <td className="px-0.5 py-[3px]">{renderCellInput('gd', 'GD', false, gdColorClass)}</td>
-                    <td className="px-0.5 py-[3px]">{renderCellInput('points', 'PTS', true, 'font-bold text-white')}</td>
-                    <td className="px-1.5 py-[3px]">
-                      <div className="flex items-center justify-center gap-0.5" title="Click badge to set W / D / L">
+                    <td className="px-0.5 py-[4px]">{renderReadOnlyCell(row.played)}</td>
+                    <td className="px-0.5 py-[4px]">{renderReadOnlyCell(row.won, 'text-emerald-400')}</td>
+                    <td className="px-0.5 py-[4px]">{renderReadOnlyCell(row.drawn, 'text-amber-300')}</td>
+                    <td className="px-0.5 py-[4px]">{renderReadOnlyCell(row.lost, 'text-[#FF5B64]')}</td>
+                    <td className="px-0.5 py-[4px]">{renderReadOnlyCell(row.goalsFor)}</td>
+                    <td className="px-0.5 py-[4px]">{renderReadOnlyCell(row.goalsAgainst)}</td>
+                    <td className="px-0.5 py-[4px]">{renderReadOnlyCell(row.goalDifference, gdColorClass)}</td>
+                    <td className="px-0.5 py-[4px]">{renderReadOnlyCell(row.points, 'font-bold text-white')}</td>
+                    <td className="pl-1.5 py-[4px]">
+                      <div className="flex items-center justify-center gap-0.5">
                         {row.recentForm.map((token, idx) => (
-                          <button
+                          <span
                             key={idx}
-                            type="button"
                             aria-label={`${row.team} ${standingSplit} form ${idx + 1}: ${token || 'Empty'}`}
-                            onClick={() => handleCycleFormBadge(row.team, idx)}
-                            className={`flex h-5 w-5 items-center justify-center rounded-sm text-[10px] font-bold transition-colors ${
+                            className={`flex h-5 w-5 items-center justify-center rounded-sm text-[10px] font-bold ${
                               token === 'W'
                                 ? 'bg-emerald-600 text-white'
                                 : token === 'D'
                                   ? 'bg-amber-500 text-slate-950'
                                   : token === 'L'
                                     ? 'bg-[#D9232E] text-white'
-                                    : 'border border-[#253552] bg-[#0B111E] text-slate-500 hover:bg-[#162136]'
+                                    : 'border border-[#253552] bg-[#0B111E] text-slate-500'
                             }`}
                           >
                             {token || '—'}
-                          </button>
+                          </span>
                         ))}
                       </div>
-                    </td>
-                    <td className="pl-1.5 py-[3px] text-right">
-                      <button
-                        type="button"
-                        onClick={() => handleSelectTeamFromTable(row.team, row.rank)}
-                        className={`inline-flex h-[24px] items-center gap-1 rounded-sm px-2.5 text-[11px] font-bold transition-colors ${
-                          isSelected
-                            ? 'border border-[#D9232E] bg-[#D9232E]/15 text-[#FF4D58]'
-                            : 'bg-[#D9232E] text-white hover:bg-[#EF2B36]'
-                        }`}
-                      >
-                        {isSelected && <Check className="h-3 w-3" />}
-                        <span>{isSelected ? 'Selected' : 'Enter Data'}</span>
-                      </button>
                     </td>
                   </tr>
                 );
