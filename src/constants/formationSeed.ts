@@ -926,6 +926,8 @@ function buildFormationSeedRecord(params: {
   suspended: SuspendedPlayerEntry[];
   weekTag: string;
   timestampIso: string;
+  referee?: string;
+  weather?: string;
 }): MatchRecord {
   return {
     id: params.id,
@@ -995,8 +997,8 @@ function buildFormationSeedRecord(params: {
     },
     restDays: null,
     fixtureCongestion: [],
-    referee: '',
-    weather: '',
+    referee: params.referee ?? '',
+    weather: params.weather ?? '',
     motivation: '',
     marketOdds: {
       homeWin: null,
@@ -1331,5 +1333,334 @@ export const W16_FORMATION_BUILDERS: Array<(timestampIso: string) => MatchRecord
   buildW16CheAvlFormationRecord,
 ];
 
+// =============================================================================
+// Matchweek 18 Possible Lineups, Formations, Injuries & Suspensions (Batch 1)
+// Verified from user's Sofascore screenshots (Dec 29, 2026)
+// =============================================================================
 
+// 1. Fulham vs Arsenal (Thu, Dec 31 · 01:30 BST)
+const W18_FUL_ARS_INJURIES: PlayerAbsence[] = [
+  { id: 'abs_w18_ful_lecomte', playerName: 'Benjamin Lecomte', team: 'Fulham', status: 'Injured', impactNote: 'Achilles tendon' },
+  { id: 'abs_w18_ful_king', playerName: 'Josh King', team: 'Fulham', status: 'Injured', impactNote: 'Ankle' },
+  { id: 'abs_w18_ful_bobb', playerName: 'Oscar Bobb', team: 'Fulham', status: 'Injured', impactNote: 'Groin' },
+  { id: 'abs_w18_ful_sessegnon', playerName: 'Ryan Sessegnon', team: 'Fulham', status: 'Injured', impactNote: 'Hamstring' },
+  { id: 'abs_w18_ars_lewis_skelly', playerName: 'Myles Lewis-Skelly', team: 'Arsenal', status: 'Doubtful', impactNote: 'Back' },
+];
 
+// Fulham (4-3-3): GK, LB, LCB, RCB, RB, LCM, CDM, RCM, LW, ST, RW
+const W18_FUL_STARTERS = [
+  'Bernd Leno',
+  'Antonee Robinson',
+  'Calvin Bassey',
+  'David Affengruber',
+  'Kenny Tete',
+  'Shea Charles',
+  'Harrison Reed',
+  'Sander Berge',
+  'Alex Iwobi',
+  'Rodrigo Muniz',
+  'M. Zepa',
+];
+
+// Arsenal (4-2-3-1): GK, LB, LCB, RCB, RB, LDM, RDM, LAM, CAM, RAM, ST
+const W18_ARS_STARTERS = [
+  'David Raya',
+  'Piero Hincapié',
+  'Gabriel Magalhães',
+  'William Saliba',
+  'Jurriën Timber',
+  'Bruno Guimarães',
+  'Declan Rice',
+  'Christos Tzolis',
+  'Martin Ødegaard',
+  'Noni Madueke',
+  'Kai Havertz',
+];
+
+export function buildW18FulArsFormationRecord(timestampIso: string): MatchRecord {
+  return buildFormationSeedRecord({
+    id: 'formation_w18_ful_ars_20261231',
+    homeTeam: 'Fulham',
+    awayTeam: 'Arsenal',
+    matchDate: '2026-12-31',
+    homeFormation: '4-3-3',
+    awayFormation: '4-2-3-1',
+    homeCoach: 'Álvaro Arbeloa',
+    awayCoach: 'Mikel Arteta',
+    homeStarters: W18_FUL_STARTERS,
+    awayStarters: W18_ARS_STARTERS,
+    injuries: W18_FUL_ARS_INJURIES,
+    suspended: [],
+    referee: 'Craig Pawson',
+    weather: '6°C Clear, 16 km/h',
+    weekTag: 'w18',
+    timestampIso,
+  });
+}
+
+// 2. Everton vs Manchester City (Wed, Dec 30 · 02:15 BST)
+const W18_EVE_MCI_INJURIES: PlayerAbsence[] = [
+  { id: 'abs_w18_eve_norgaard', playerName: 'Christian Nørgaard', team: 'Everton', status: 'Injured', impactNote: 'Achilles tendon' },
+  { id: 'abs_w18_mci_kovacic', playerName: 'Mateo Kovačić', team: 'Manchester City', status: 'Injured', impactNote: 'Muscle' },
+];
+
+const W18_EVE_MCI_SUSPENDED: SuspendedPlayerEntry[] = [
+  { id: 'susp_w18_eve_grealish', team: 'Everton', playerName: 'Jack Grealish', reason: "Club's decision" },
+];
+
+// Everton (4-2-3-1): GK, LB, LCB, RCB, RB, LDM, RDM, LAM, CAM, RAM, ST
+const W18_EVE_STARTERS = [
+  'Jordan Pickford',
+  'Vitalii Mykolenko',
+  'Jarrad Branthwaite',
+  'James Tarkowski',
+  'Merlin Röhl',
+  'James Garner',
+  'Hayden Hackney',
+  'Tyrique George',
+  'Kiernan Dewsbury-Hall',
+  'Tyler Dibling',
+  'Thierno Barry',
+];
+
+// Manchester City (4-3-3): GK, LB, LCB, RCB, RB, LCM, CDM, RCM, LW, ST, RW
+const W18_MCI_STARTERS = [
+  'Gerónimo Rulli',
+  'Joško Gvardiol',
+  'Marc Guéhi',
+  'Rúben Dias',
+  'Abdukodir Khusanov',
+  'Elliot Anderson',
+  'Enzo Fernández',
+  'Ayyoub Bouaddi',
+  'Jérémy Doku',
+  'Erling Haaland',
+  'Antoine Semenyo',
+];
+
+export function buildW18EveMciFormationRecord(timestampIso: string): MatchRecord {
+  return buildFormationSeedRecord({
+    id: 'formation_w18_eve_mci_20261230',
+    homeTeam: 'Everton',
+    awayTeam: 'Manchester City',
+    matchDate: '2026-12-30',
+    homeFormation: '4-2-3-1',
+    awayFormation: '4-3-3',
+    homeCoach: 'David Moyes',
+    awayCoach: 'Enzo Maresca',
+    homeStarters: W18_EVE_STARTERS,
+    awayStarters: W18_MCI_STARTERS,
+    injuries: W18_EVE_MCI_INJURIES,
+    suspended: W18_EVE_MCI_SUSPENDED,
+    referee: 'Chris Kavanagh',
+    weather: '10°C Light rain, 37 km/h',
+    weekTag: 'w18',
+    timestampIso,
+  });
+}
+
+// 3. Tottenham Hotspur vs Brighton (Wed, Dec 30 · 01:30 BST)
+const W18_TOT_BHA_INJURIES: PlayerAbsence[] = [
+  { id: 'abs_w18_tot_mudryk', playerName: 'Mykhailo Mudryk', team: 'Tottenham Hotspur', status: 'Injured', impactNote: 'Ankle' },
+  { id: 'abs_w18_tot_savio', playerName: 'Sávio', team: 'Tottenham Hotspur', status: 'Injured', impactNote: 'Muscle' },
+  { id: 'abs_w18_tot_adarabioyo', playerName: 'Tosin Adarabioyo', team: 'Tottenham Hotspur', status: 'Injured', impactNote: 'Unknown' },
+  { id: 'abs_w18_tot_odobert', playerName: 'Wilson Odobert', team: 'Tottenham Hotspur', status: 'Injured', impactNote: 'Cruciate ligament' },
+  { id: 'abs_w18_tot_simons', playerName: 'Xavi Simons', team: 'Tottenham Hotspur', status: 'Injured', impactNote: 'Cruciate ligament' },
+  { id: 'abs_w18_tot_marmoush', playerName: 'Omar Marmoush', team: 'Tottenham Hotspur', status: 'Doubtful', impactNote: 'Match fitness' },
+  { id: 'abs_w18_bha_dunk', playerName: 'Lewis Dunk', team: 'Brighton', status: 'Injured', impactNote: 'Knock' },
+  { id: 'abs_w18_bha_yalcouye', playerName: 'Malick Yalcouyé', team: 'Brighton', status: 'Injured', impactNote: 'Appendicitis' },
+];
+
+const W18_TOT_BHA_SUSPENDED: SuspendedPlayerEntry[] = [
+  { id: 'susp_w18_tot_richarlison', team: 'Tottenham Hotspur', playerName: 'Richarlison', reason: "Coach's decision" },
+];
+
+// Tottenham Hotspur (4-2-3-1): GK, LB, LCB, RCB, RB, LDM, RDM, LAM, CAM, RAM, ST
+const W18_TOT_STARTERS = [
+  'Antonín Kinsky',
+  'Andy Robertson',
+  'Micky van de Ven',
+  'Jan Paul van Hecke',
+  'Pedro Porro',
+  'Mateus Fernandes',
+  'Sandro Tonali',
+  'L. Williams-Barnett',
+  'James Maddison',
+  'Mohammed Kudus',
+  'Dominic Solanke',
+];
+
+// Brighton (4-2-3-1): GK, LB, LCB, RCB, RB, LDM, RDM, LAM, CAM, RAM, ST
+const W18_BHA_STARTERS = [
+  'Bart Verbruggen',
+  'Olivier Boscagli',
+  'Pascal Struijk',
+  'Luka Vušković',
+  'Ferdi Kadıoğlu',
+  'Chema Andrés',
+  'Pascal Groß',
+  'Maxim De Cuyper',
+  'Jack Hinshelwood',
+  'Diego Gómez',
+  'Charalampos Kostoulas',
+];
+
+export function buildW18TotBhaFormationRecord(timestampIso: string): MatchRecord {
+  return buildFormationSeedRecord({
+    id: 'formation_w18_tot_bha_20261230',
+    homeTeam: 'Tottenham Hotspur',
+    awayTeam: 'Brighton',
+    matchDate: '2026-12-30',
+    homeFormation: '4-2-3-1',
+    awayFormation: '4-2-3-1',
+    homeCoach: 'Roberto De Zerbi',
+    awayCoach: 'Fabian Hürzeler',
+    homeStarters: W18_TOT_STARTERS,
+    awayStarters: W18_BHA_STARTERS,
+    injuries: W18_TOT_BHA_INJURIES,
+    suspended: W18_TOT_BHA_SUSPENDED,
+    referee: 'Jarred Gillett',
+    weather: '9°C Cloudy, 20 km/h',
+    weekTag: 'w18',
+    timestampIso,
+  });
+}
+
+// 4. Ipswich Town vs Chelsea (Thu, Dec 31 · 02:15 BST)
+const W18_IPS_CHE_INJURIES: PlayerAbsence[] = [
+  { id: 'abs_w18_ips_furlong', playerName: 'Darnell Furlong', team: 'Ipswich Town', status: 'Injured', impactNote: 'Knee' },
+  { id: 'abs_w18_ips_emersonn', playerName: 'Emersonn Correia da Silva', team: 'Ipswich Town', status: 'Injured', impactNote: 'Knee' },
+  { id: 'abs_w18_ips_palacios', playerName: 'Exequiel Palacios', team: 'Ipswich Town', status: 'Injured', impactNote: 'Hamstring' },
+  { id: 'abs_w18_che_anselmino', playerName: 'Aaron Anselmino', team: 'Chelsea', status: 'Injured', impactNote: 'Knock' },
+  { id: 'abs_w18_che_emegha', playerName: 'Emanuel Emegha', team: 'Chelsea', status: 'Injured', impactNote: 'Hamstring' },
+  { id: 'abs_w18_che_hato', playerName: 'Jorrel Hato', team: 'Chelsea', status: 'Injured', impactNote: 'Back' },
+  { id: 'abs_w18_che_joao_pedro', playerName: 'João Pedro', team: 'Chelsea', status: 'Injured', impactNote: 'Knee' },
+  { id: 'abs_w18_che_james', playerName: 'Reece James', team: 'Chelsea', status: 'Injured', impactNote: 'Knee' },
+];
+
+// Ipswich Town (4-2-3-1): GK, LB, LCB, RCB, RB, LDM, RDM, LAM, CAM, RAM, ST
+const W18_IPS_STARTERS = [
+  'Christian Walton',
+  'Leif Davis',
+  "Dara O'Shea",
+  'Issa Diop',
+  'Abdoul Ouattara',
+  'Saša Lukić',
+  'Azor Matusiwa',
+  'Jack Clarke',
+  'Florentino Luís',
+  'Abdul Fatawu Issahaku',
+  'Zian Flemming',
+];
+
+// Chelsea (4-2-3-1): GK, LB, LCB, RCB, RB, LDM, RDM, LAM, CAM, RAM, ST
+const W18_CHE_STARTERS = [
+  'Emiliano Martínez',
+  'Pep Chavarría',
+  'Levi Colwill',
+  'Josh Acheampong',
+  'Malo Gusto',
+  'Moisés Caicedo',
+  'Jordan Henderson',
+  'Pedro Neto',
+  'Morgan Rogers',
+  'Cole Palmer',
+  'Danny Welbeck',
+];
+
+export function buildW18IpsCheFormationRecord(timestampIso: string): MatchRecord {
+  return buildFormationSeedRecord({
+    id: 'formation_w18_ips_che_20261231',
+    homeTeam: 'Ipswich Town',
+    awayTeam: 'Chelsea',
+    matchDate: '2026-12-31',
+    homeFormation: '4-2-3-1',
+    awayFormation: '4-2-3-1',
+    homeCoach: 'Sone Aluko',
+    awayCoach: 'Xabi Alonso',
+    homeStarters: W18_IPS_STARTERS,
+    awayStarters: W18_CHE_STARTERS,
+    injuries: W18_IPS_CHE_INJURIES,
+    suspended: [],
+    referee: 'Darren England',
+    weather: '5°C Clear, 21 km/h',
+    weekTag: 'w18',
+    timestampIso,
+  });
+}
+
+// 5. Coventry City vs Brentford (Thu, Dec 31 · 01:30 BST)
+const W18_COV_BRE_INJURIES: PlayerAbsence[] = [
+  { id: 'abs_w18_cov_wright', playerName: 'Haji Wright', team: 'Coventry City', status: 'Injured', impactNote: 'Muscle' },
+  { id: 'abs_w18_cov_eccles', playerName: 'Josh Eccles', team: 'Coventry City', status: 'Injured', impactNote: 'Knock' },
+  { id: 'abs_w18_cov_awoniyi', playerName: 'Taiwo Awoniyi', team: 'Coventry City', status: 'Injured', impactNote: 'Ankle' },
+  { id: 'abs_w18_cov_rudoni', playerName: 'Jack Rudoni', team: 'Coventry City', status: 'Doubtful', impactNote: 'Shoulder' },
+  { id: 'abs_w18_bre_hickey', playerName: 'Aaron Hickey', team: 'Brentford', status: 'Injured', impactNote: 'Hamstring' },
+  { id: 'abs_w18_bre_wilson', playerName: 'Callum Wilson', team: 'Brentford', status: 'Injured', impactNote: 'Foot' },
+  { id: 'abs_w18_bre_schuster', playerName: 'Jannik Schuster', team: 'Brentford', status: 'Injured', impactNote: 'Ankle' },
+  { id: 'abs_w18_bre_collins', playerName: 'Nathan Collins', team: 'Brentford', status: 'Injured', impactNote: 'Knee' },
+  { id: 'abs_w18_bre_henry', playerName: 'Rico Henry', team: 'Brentford', status: 'Injured', impactNote: 'Muscle' },
+];
+
+const W18_COV_BRE_SUSPENDED: SuspendedPlayerEntry[] = [
+  { id: 'susp_w18_cov_yirenkyi', team: 'Coventry City', playerName: 'Caleb Yirenkyi', reason: 'Acc. yellow cards' },
+];
+
+// Coventry City (3-4-2-1): GK, LCB, CB, RCB, LM, LCM, RCM, RM, LAM, RAM, ST
+const W18_COV_STARTERS = [
+  'Carl Rushworth',
+  'Ethan Pinnock',
+  'Bobby Thomas',
+  'Aurèle Amenda',
+  'Stephen Mfuni',
+  'Gustavo Hamer',
+  'Victor Torp',
+  'Milan van Ewijk',
+  'Tatsuhiro Sakamoto',
+  'Yann Gboho',
+  'Brandon Thomas-Asante',
+];
+
+// Brentford (4-2-3-1): GK, LB, LCB, RCB, RB, LDM, RDM, LAM, CAM, RAM, ST
+const W18_BRE_STARTERS = [
+  'Caoimhín Kelleher',
+  'Keane Lewis-Potter',
+  'Kristoffer Ajer',
+  'Sepp van den Berg',
+  'Michael Kayode',
+  'Vitaly Janelt',
+  'Mamadou Sangaré',
+  'Jaidon Anthony',
+  'Mikkel Damsgaard',
+  'Dango Ouattara',
+  'Igor Thiago',
+];
+
+export function buildW18CovBreFormationRecord(timestampIso: string): MatchRecord {
+  return buildFormationSeedRecord({
+    id: 'formation_w18_cov_bre_20261231',
+    homeTeam: 'Coventry City',
+    awayTeam: 'Brentford',
+    matchDate: '2026-12-31',
+    homeFormation: '3-4-2-1',
+    awayFormation: '4-2-3-1',
+    homeCoach: 'Frank Lampard',
+    awayCoach: 'Keith Andrews',
+    homeStarters: W18_COV_STARTERS,
+    awayStarters: W18_BRE_STARTERS,
+    injuries: W18_COV_BRE_INJURIES,
+    suspended: W18_COV_BRE_SUSPENDED,
+    referee: 'Josh Smith',
+    weather: '4°C Partly cloudy, 19 km/h',
+    weekTag: 'w18',
+    timestampIso,
+  });
+}
+
+export const W18_FORMATION_BUILDERS_BATCH1: Array<(timestampIso: string) => MatchRecord> = [
+  buildW18FulArsFormationRecord,
+  buildW18EveMciFormationRecord,
+  buildW18TotBhaFormationRecord,
+  buildW18IpsCheFormationRecord,
+  buildW18CovBreFormationRecord,
+];

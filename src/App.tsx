@@ -89,6 +89,7 @@ import {
   buildW15IpsNewFormationRecord,
   buildW15MciCheFormationRecord,
   W16_FORMATION_BUILDERS,
+  W18_FORMATION_BUILDERS_BATCH1,
 } from './constants/formationSeed';
 import {
   STATSNEXT_ADVANCED_SEED,
@@ -7091,6 +7092,126 @@ export default function App() {
           }
         } catch {
           // Ignore Pre-Matchweek 18 Rest Days seed failure
+        }
+      }
+
+      if (
+        typeof window !== 'undefined' &&
+        window.localStorage.getItem('epl_w18_formations_batch1_v1') !== '1'
+      ) {
+        try {
+          const nowIso = new Date().toISOString();
+          let updatedW18Formations = false;
+          let updatedW18Analyses = false;
+
+          for (const buildSeed of W18_FORMATION_BUILDERS_BATCH1) {
+            const seedRecord = buildSeed(nowIso);
+            const existingMatchup = loadedRecords.find(
+              (r) =>
+                ((r.team === seedRecord.team && r.opponent === seedRecord.opponent) ||
+                  (r.team === seedRecord.opponent && r.opponent === seedRecord.team)) &&
+                r.matchDate === seedRecord.matchDate
+            );
+
+            if (
+              !existingMatchup ||
+              (!existingMatchup.formation?.trim() && !existingMatchup.opponentFormation?.trim())
+            ) {
+              if (existingMatchup) {
+                await saveMatchRecord({
+                  ...existingMatchup,
+                  team: seedRecord.team,
+                  opponent: seedRecord.opponent,
+                  homeAway: 'Home',
+                  matchDate: seedRecord.matchDate,
+                  formation: seedRecord.formation,
+                  opponentFormation: seedRecord.opponentFormation,
+                  coachName: seedRecord.coachName,
+                  opponentCoachName: seedRecord.opponentCoachName,
+                  injuriesSuspensions: seedRecord.injuriesSuspensions,
+                  suspendedPlayers: seedRecord.suspendedPlayers,
+                  substitutions: seedRecord.substitutions,
+                  confirmedStartingXI: seedRecord.confirmedStartingXI,
+                  referee: seedRecord.referee,
+                  weather: seedRecord.weather,
+                  updatedAt: nowIso,
+                });
+              } else {
+                await saveMatchRecord(seedRecord);
+              }
+              updatedW18Formations = true;
+            }
+          }
+
+          if (updatedW18Formations) {
+            loadedRecords = await getAllMatchRecords();
+          }
+
+          const readinessW18 = getWeekDataEntryReadiness(18, loadedWeekly, loadedRecords);
+          if (readinessW18.isReady) {
+            for (let idx = 0; idx < W18_FORMATION_BUILDERS_BATCH1.length; idx += 1) {
+              const seedRecord = W18_FORMATION_BUILDERS_BATCH1[idx](nowIso);
+              const homeTeam = seedRecord.team as EplTeam;
+              const awayTeam = seedRecord.opponent as EplTeam;
+              const matchDate = seedRecord.matchDate;
+
+              const homeProfile = buildTeamProfile(
+                homeTeam,
+                'Home',
+                matchDate,
+                awayTeam,
+                loadedRecords,
+                loadedStandings,
+                loadedWeekly
+              );
+              const awayProfile = buildTeamProfile(
+                awayTeam,
+                'Away',
+                matchDate,
+                homeTeam,
+                loadedRecords,
+                loadedStandings,
+                loadedWeekly
+              );
+              const prediction = calculatePoissonPrediction(homeProfile, awayProfile);
+              const findings = runFootballAnalysisEngine(homeProfile, awayProfile, prediction);
+              const markets = evaluateBettingMarkets(homeProfile, awayProfile, prediction);
+
+              const existingAnalysis = loadedAnalyses.find(
+                (a) =>
+                  a.homeTeam === homeTeam &&
+                  a.awayTeam === awayTeam &&
+                  a.matchDate === matchDate
+              );
+              const analysisTime = new Date(Date.now() + idx).toISOString();
+
+              await saveAnalysis({
+                id: existingAnalysis ? existingAnalysis.id : `analysis_w18_${seedRecord.id}`,
+                season: SEASONS[0],
+                matchDate,
+                homeTeam,
+                awayTeam,
+                homeProfileSnapshot: homeProfile,
+                awayProfileSnapshot: awayProfile,
+                prediction,
+                findings,
+                markets,
+                actualResultNote: existingAnalysis?.actualResultNote ?? '',
+                userNotes: existingAnalysis?.userNotes ?? '',
+                createdAt: existingAnalysis ? existingAnalysis.createdAt : analysisTime,
+                updatedAt: analysisTime,
+              });
+              updatedW18Analyses = true;
+            }
+
+            if (updatedW18Analyses) {
+              loadedAnalyses = await getAllSavedAnalyses();
+            }
+          }
+
+          window.localStorage.setItem('epl_w18_formations_batch1_v1', '1');
+        } catch {
+          // Ignore Week 18 formation seed failure
         }
       }
 
