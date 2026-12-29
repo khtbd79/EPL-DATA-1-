@@ -98,6 +98,8 @@ import { WEEK_12_MATCHES_SEED } from './constants/week12Seed';
 import { WEEK_13_MATCHES_SEED } from './constants/week13Seed';
 import { WEEK_14_MATCHES_SEED } from './constants/week14Seed';
 import { WEEK_15_MATCHES_SEED } from './constants/week15Seed';
+import { WEEK_16_MATCHES_SEED } from './constants/week16Seed';
+import { WEEK_17_MATCHES_SEED } from './constants/week17Seed';
 import {
   WHOSCORED_NP_XG_TOTAL_W14_SEED,
   WHOSCORED_SET_PIECE_SEED,
@@ -5900,6 +5902,200 @@ export default function App() {
           window.localStorage.setItem('epl_w16_formations_v1', '1');
         } catch {
           // Ignore Week 16 formation seed failure
+        }
+      }
+
+      if (typeof window !== 'undefined' && window.localStorage.getItem('epl_week16_matches_v1') !== '1') {
+        try {
+          const existingSnapshots = loadPreMatchAiSnapshots();
+          if (!existingSnapshots.some((s) => s.week === 16)) {
+            const preMatchW16Top5 = getTopFiveAiMatches(
+              16,
+              loadedRecords,
+              loadedStandings,
+              loadedWeekly
+            );
+            syncPreMatchAiSnapshots(16, preMatchW16Top5, loadedWeekly);
+          }
+
+          const nowIso = new Date().toISOString();
+          const standingMap = new Map<EplTeam, TeamPointsEntry>();
+          for (const st of loadedStandings) {
+            standingMap.set(st.team, st);
+          }
+
+          const week16Teams = new Set<EplTeam>();
+          for (const wm of loadedWeekly) {
+            if (wm.week === 16) {
+              week16Teams.add(wm.team);
+              week16Teams.add(wm.opponent);
+            }
+          }
+
+          let addedAnyWeek16 = false;
+          for (let idx = 0; idx < WEEK_16_MATCHES_SEED.length; idx += 1) {
+            const match = WEEK_16_MATCHES_SEED[idx];
+            if (week16Teams.has(match.home) || week16Teams.has(match.away)) {
+              continue;
+            }
+
+            const entryId = `week16_${match.home.toLowerCase().replace(/[^a-z0-9]+/g, '_')}_${match.away.toLowerCase().replace(/[^a-z0-9]+/g, '_')}`;
+            await saveWeeklyMatch({
+              id: entryId,
+              week: 16,
+              team: match.home,
+              opponent: match.away,
+              homeAway: 'Home',
+              teamGoals: match.homeGoals,
+              opponentGoals: match.awayGoals,
+              createdAt: new Date(Date.now() + idx).toISOString(),
+            });
+
+            const homeExisting = standingMap.get(match.home);
+            let updatedHome = applySplitToEntry(
+              homeExisting,
+              match.home,
+              'overall',
+              applyScoreToSplit(readSplitFromEntry(homeExisting, 'overall'), match.homeGoals, match.awayGoals)
+            );
+            updatedHome = applySplitToEntry(
+              updatedHome,
+              match.home,
+              'home',
+              applyScoreToSplit(readSplitFromEntry(updatedHome, 'home'), match.homeGoals, match.awayGoals)
+            );
+            updatedHome = { ...updatedHome, updatedAt: nowIso };
+            standingMap.set(match.home, updatedHome);
+            await saveTeamStanding(updatedHome);
+
+            const awayExisting = standingMap.get(match.away);
+            let updatedAway = applySplitToEntry(
+              awayExisting,
+              match.away,
+              'overall',
+              applyScoreToSplit(readSplitFromEntry(awayExisting, 'overall'), match.awayGoals, match.homeGoals)
+            );
+            updatedAway = applySplitToEntry(
+              updatedAway,
+              match.away,
+              'away',
+              applyScoreToSplit(readSplitFromEntry(updatedAway, 'away'), match.awayGoals, match.homeGoals)
+            );
+            updatedAway = { ...updatedAway, updatedAt: nowIso };
+            standingMap.set(match.away, updatedAway);
+            await saveTeamStanding(updatedAway);
+
+            week16Teams.add(match.home);
+            week16Teams.add(match.away);
+            addedAnyWeek16 = true;
+          }
+
+          window.localStorage.setItem('epl_week16_matches_v1', '1');
+          if (addedAnyWeek16) {
+            [loadedStandings, loadedWeekly] = await Promise.all([
+              getAllTeamStandings(),
+              getAllWeeklyMatches(),
+            ]);
+          }
+        } catch {
+          // Ignore Week 16 seed failure
+        }
+      }
+
+      if (typeof window !== 'undefined' && window.localStorage.getItem('epl_week17_matches_v1') !== '1') {
+        try {
+          const existingSnapshots = loadPreMatchAiSnapshots();
+          if (!existingSnapshots.some((s) => s.week === 17)) {
+            const preMatchW17Top5 = getTopFiveAiMatches(
+              17,
+              loadedRecords,
+              loadedStandings,
+              loadedWeekly
+            );
+            syncPreMatchAiSnapshots(17, preMatchW17Top5, loadedWeekly);
+          }
+
+          const nowIso = new Date().toISOString();
+          const standingMap = new Map<EplTeam, TeamPointsEntry>();
+          for (const st of loadedStandings) {
+            standingMap.set(st.team, st);
+          }
+
+          const week17Teams = new Set<EplTeam>();
+          for (const wm of loadedWeekly) {
+            if (wm.week === 17) {
+              week17Teams.add(wm.team);
+              week17Teams.add(wm.opponent);
+            }
+          }
+
+          let addedAnyWeek17 = false;
+          for (let idx = 0; idx < WEEK_17_MATCHES_SEED.length; idx += 1) {
+            const match = WEEK_17_MATCHES_SEED[idx];
+            if (week17Teams.has(match.home) || week17Teams.has(match.away)) {
+              continue;
+            }
+
+            const entryId = `week17_${match.home.toLowerCase().replace(/[^a-z0-9]+/g, '_')}_${match.away.toLowerCase().replace(/[^a-z0-9]+/g, '_')}`;
+            await saveWeeklyMatch({
+              id: entryId,
+              week: 17,
+              team: match.home,
+              opponent: match.away,
+              homeAway: 'Home',
+              teamGoals: match.homeGoals,
+              opponentGoals: match.awayGoals,
+              createdAt: new Date(Date.now() + idx).toISOString(),
+            });
+
+            const homeExisting = standingMap.get(match.home);
+            let updatedHome = applySplitToEntry(
+              homeExisting,
+              match.home,
+              'overall',
+              applyScoreToSplit(readSplitFromEntry(homeExisting, 'overall'), match.homeGoals, match.awayGoals)
+            );
+            updatedHome = applySplitToEntry(
+              updatedHome,
+              match.home,
+              'home',
+              applyScoreToSplit(readSplitFromEntry(updatedHome, 'home'), match.homeGoals, match.awayGoals)
+            );
+            updatedHome = { ...updatedHome, updatedAt: nowIso };
+            standingMap.set(match.home, updatedHome);
+            await saveTeamStanding(updatedHome);
+
+            const awayExisting = standingMap.get(match.away);
+            let updatedAway = applySplitToEntry(
+              awayExisting,
+              match.away,
+              'overall',
+              applyScoreToSplit(readSplitFromEntry(awayExisting, 'overall'), match.awayGoals, match.homeGoals)
+            );
+            updatedAway = applySplitToEntry(
+              updatedAway,
+              match.away,
+              'away',
+              applyScoreToSplit(readSplitFromEntry(updatedAway, 'away'), match.awayGoals, match.homeGoals)
+            );
+            updatedAway = { ...updatedAway, updatedAt: nowIso };
+            standingMap.set(match.away, updatedAway);
+            await saveTeamStanding(updatedAway);
+
+            week17Teams.add(match.home);
+            week17Teams.add(match.away);
+            addedAnyWeek17 = true;
+          }
+
+          window.localStorage.setItem('epl_week17_matches_v1', '1');
+          if (addedAnyWeek17) {
+            [loadedStandings, loadedWeekly] = await Promise.all([
+              getAllTeamStandings(),
+              getAllWeeklyMatches(),
+            ]);
+          }
+        } catch {
+          // Ignore Week 17 seed failure
         }
       }
 
