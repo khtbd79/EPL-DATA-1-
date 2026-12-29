@@ -18,6 +18,9 @@ import {
   syncPreMatchAiSnapshots,
   type PreMatchAiSnapshot,
 } from '../engine/accuracy';
+import { EPL_TEAMS } from '../constants/teams';
+import { buildTeamProfile } from '../engine/aggregator';
+import { scanUpcomingWeekForAiTeam } from '../engine/aiTeam';
 import { detectUpcomingTargetWeek, getTopFiveAiMatches } from './AiTeamView';
 import { HeroFootballGraphic } from './FootballGraphic';
 
@@ -97,6 +100,40 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     () => getTopFiveAiMatches(targetWeek, records, standings, weeklyMatches, customFixturesByWeek),
     [targetWeek, records, standings, weeklyMatches, customFixturesByWeek]
   );
+
+  const dashboardInsights = useMemo(() => {
+    const autoFixtures = getAutoUpcomingFixtures(targetWeek, weeklyMatches, customFixturesByWeek);
+    const scanResult = scanUpcomingWeekForAiTeam(
+      autoFixtures,
+      records,
+      standings,
+      weeklyMatches
+    );
+    const teamPowerRanking = scanResult.teamPowerRanking;
+    const fatiguedTeams = teamPowerRanking
+      .filter((entry) => entry.restDays !== null && entry.restDays <= 3)
+      .sort((a, b) => (a.restDays ?? 99) - (b.restDays ?? 99) || b.powerScore - a.powerScore);
+
+    const completenessList = EPL_TEAMS.map((team) => {
+      const profile = buildTeamProfile(
+        team,
+        'Home',
+        '',
+        team,
+        records,
+        standings,
+        weeklyMatches
+      );
+      return {
+        team,
+        completenessPct: profile.completenessPct,
+      };
+    }).sort((a, b) => a.completenessPct - b.completenessPct || a.team.localeCompare(b.team));
+
+    const lowCompletenessCount = completenessList.filter((t) => t.completenessPct < 70).length;
+
+    return { fatiguedTeams, completenessList, lowCompletenessCount };
+  }, [targetWeek, records, standings, weeklyMatches, customFixturesByWeek]);
 
   const [aiSnapshots, setAiSnapshots] = useState<PreMatchAiSnapshot[]>(() =>
     loadPreMatchAiSnapshots()
@@ -514,6 +551,134 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 })}
               </div>
             )}
+          </div>
+        </section>
+      </div>
+
+      {/* Fatigue / Rest Alert + Data Completeness */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        {/* Fatigue / Rest Alert */}
+        <section className="flex flex-col overflow-hidden rounded-lg border border-[#1E2B44] bg-[#111A2B] text-slate-100">
+          <div className="flex items-center justify-between gap-3 border-b border-[#1E2B44] px-5 py-3.5 sm:px-6">
+            <h2 className="font-display text-lg font-bold text-white sm:text-xl">
+              Fatigue / <span className="text-[#FF4D58]">Rest Alert</span>
+            </h2>
+            <span className="rounded-sm border border-[#D9232E]/40 bg-[#D9232E]/15 px-2 py-0.5 font-mono-num text-[11px] font-bold text-[#FF5B64]">
+              {dashboardInsights.fatiguedTeams.length}
+            </span>
+          </div>
+
+          <div className="flex-1 p-4 sm:p-5">
+            {dashboardInsights.fatiguedTeams.length === 0 ? (
+              <div className="flex h-full min-h-[160px] items-center justify-center rounded-md border border-dashed border-[#253552] bg-[#0D1524] px-4 py-8 text-center text-xs font-medium text-slate-400">
+                No clubs currently have 3 or fewer rest days.
+              </div>
+            ) : (
+              <div className="max-h-[420px] space-y-2 overflow-y-auto pr-0.5">
+                {dashboardInsights.fatiguedTeams.map((entry) => {
+                  const isCritical = (entry.restDays ?? 99) <= 2;
+                  return (
+                    <div
+                      key={entry.team}
+                      className={`flex items-center justify-between gap-3 rounded-md border px-3.5 py-2.5 ${
+                        isCritical
+                          ? 'border-red-500/50 bg-red-500/10'
+                          : 'border-amber-500/40 bg-amber-500/10'
+                      }`}
+                    >
+                      <div className="min-w-0">
+                        <div className="truncate text-sm font-bold text-white">
+                          {entry.team}
+                        </div>
+                        <div className="text-[11px] font-medium text-slate-300">
+                          Power Score {entry.powerScore.toFixed(1)}
+                        </div>
+                      </div>
+                      <span
+                        className={`shrink-0 rounded-sm border px-2 py-0.5 font-mono-num text-xs font-extrabold ${
+                          isCritical
+                            ? 'border-red-500/60 bg-red-500/20 text-red-300'
+                            : 'border-amber-500/50 bg-amber-500/20 text-amber-300'
+                        }`}
+                      >
+                        {entry.restDays}d rest
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* Data Completeness */}
+        <section className="overflow-hidden rounded-lg border border-[#1E2B44] bg-[#111A2B] text-slate-100 lg:col-span-2">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1E2B44] px-5 py-3.5 sm:px-6">
+            <div className="flex items-center gap-3">
+              <span className="inline-block rounded-sm border border-[#253552] bg-[#0D1524] px-2 py-0.5 text-[11px] font-semibold text-slate-300">
+                Data Health
+              </span>
+              <h2 className="font-display text-lg font-bold text-white sm:text-xl">
+                Data <span className="text-[#FF4D58]">Completeness</span>
+              </h2>
+            </div>
+
+            {dashboardInsights.lowCompletenessCount > 0 ? (
+              <span className="rounded-sm border border-amber-500/40 bg-amber-500/15 px-2.5 py-0.5 text-xs font-semibold text-amber-300">
+                Warning: {dashboardInsights.lowCompletenessCount}{' '}
+                {dashboardInsights.lowCompletenessCount === 1 ? 'team' : 'teams'} below 70%
+              </span>
+            ) : (
+              <span className="rounded-sm border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-300">
+                All 20 teams at or above 70%
+              </span>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-4">
+            {dashboardInsights.completenessList.map((item) => {
+              const isLow = item.completenessPct < 70;
+              const barColor = isLow
+                ? 'bg-amber-400'
+                : item.completenessPct >= 90
+                  ? 'bg-emerald-500'
+                  : 'bg-sky-400';
+
+              return (
+                <div
+                  key={item.team}
+                  className={`rounded-md border px-3.5 py-2.5 ${
+                    isLow
+                      ? 'border-amber-500/50 bg-amber-500/10'
+                      : 'border-[#1E2B44] bg-[#0D1524]'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="truncate text-xs font-bold text-white">
+                      {item.team}
+                    </span>
+                    <span
+                      className={`font-mono-num text-xs font-extrabold ${
+                        isLow ? 'text-amber-300' : 'text-emerald-400'
+                      }`}
+                    >
+                      {item.completenessPct}%
+                    </span>
+                  </div>
+                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-sm bg-[#1B2842]">
+                    <div
+                      className={`h-full rounded-sm ${barColor}`}
+                      style={{ width: `${Math.min(100, Math.max(0, item.completenessPct))}%` }}
+                    />
+                  </div>
+                  {isLow && (
+                    <div className="mt-1.5 text-[10px] font-semibold text-amber-300">
+                      Low completeness (&lt; 70%)
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </section>
       </div>

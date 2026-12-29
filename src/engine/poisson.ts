@@ -31,12 +31,64 @@ function perMatchRate(val: number | null | undefined, sampleSize: number): numbe
   return val;
 }
 
+function resolveNormalizedSplitRate(
+  homeVal: number | null | undefined,
+  awayVal: number | null | undefined,
+  overallVal: number | null,
+  isAway: boolean,
+  homeSample: number,
+  awaySample: number
+): number | null {
+  const rawVenue = isAway ? awayVal : homeVal;
+  if (!isNum(rawVenue)) return null;
+
+  const targetSample = (isAway ? awaySample : homeSample) || 1;
+  const venuePerMatch = perMatchRate(rawVenue, targetSample);
+  if (!isNum(venuePerMatch)) return null;
+
+  // Normalize venue ratio onto the overall baseline when both splits and overall exist.
+  // Identical when same provider; removes cross-provider inflation/deflation when mixed.
+  if (isNum(homeVal) && isNum(awayVal) && isNum(overallVal) && overallVal > 0) {
+    const hRate = perMatchRate(homeVal, homeSample || targetSample);
+    const aRate = perMatchRate(awayVal, awaySample || targetSample);
+    if (isNum(hRate) && isNum(aRate)) {
+      const hasSplitCounts = homeSample > 0 && awaySample > 0;
+      const splitMean = hasSplitCounts
+        ? (hRate * homeSample + aRate * awaySample) / (homeSample + awaySample)
+        : (hRate + aRate) / 2;
+      if (splitMean > 0) {
+        const ratio = Math.min(1.45, Math.max(0.65, venuePerMatch / splitMean));
+        return overallVal * ratio;
+      }
+    }
+  }
+
+  return venuePerMatch;
+}
+
 function blendAttackRate(
   profile: AggregatedTeamProfile,
   isAway: boolean
 ): { rate: number | null; usedVenue: boolean } {
   const venueSample = (isAway ? profile.awaySampleSize : profile.homeSampleSize) || profile.sampleSize;
-  const xgV = perMatchRate(profile.xgVenue, venueSample);
+  const xgPerMatch = perMatchRate(profile.xg, profile.sampleSize);
+  const npXgPerMatch = perMatchRate(profile.npXg, profile.sampleSize);
+  const effectiveXg =
+    isNum(xgPerMatch) && isNum(npXgPerMatch)
+      ? xgPerMatch * 0.75 + npXgPerMatch * 0.25
+      : xgPerMatch;
+
+  const normalizedSplitXg = resolveNormalizedSplitRate(
+    profile.homeXG,
+    profile.awayXG,
+    xgPerMatch,
+    isAway,
+    profile.homeSampleSize,
+    profile.awaySampleSize
+  );
+  const xgV = isNum(normalizedSplitXg)
+    ? normalizedSplitXg
+    : perMatchRate(profile.xgVenue, venueSample);
   const venueRate =
     isNum(xgV) && isNum(profile.goalsScoredVenue)
       ? xgV * 0.6 + profile.goalsScoredVenue * 0.4
@@ -45,13 +97,6 @@ function blendAttackRate(
         : isNum(profile.goalsScoredVenue)
           ? profile.goalsScoredVenue
           : null;
-
-  const xgPerMatch = perMatchRate(profile.xg, profile.sampleSize);
-  const npXgPerMatch = perMatchRate(profile.npXg, profile.sampleSize);
-  const effectiveXg =
-    isNum(xgPerMatch) && isNum(npXgPerMatch)
-      ? xgPerMatch * 0.75 + npXgPerMatch * 0.25
-      : xgPerMatch;
 
   const overallRate =
     isNum(effectiveXg) && isNum(profile.goalsScored)
@@ -63,7 +108,7 @@ function blendAttackRate(
           : null;
 
   if (venueRate !== null && overallRate !== null) {
-    const venueWeight = isNum(xgV) ? 0.65 : 0.35;
+    const venueWeight = isNum(xgV) ? (venueSample > 10 ? 0.55 : 0.45) : 0.35;
     return {
       rate: venueRate * venueWeight + overallRate * (1 - venueWeight),
       usedVenue: true,
@@ -80,7 +125,18 @@ function blendDefenseRate(
   isAway: boolean
 ): { rate: number | null; usedVenue: boolean } {
   const venueSample = (isAway ? profile.awaySampleSize : profile.homeSampleSize) || profile.sampleSize;
-  const xgaV = perMatchRate(profile.xgaVenue, venueSample);
+  const xgaPerMatch = perMatchRate(profile.xga, profile.sampleSize);
+  const normalizedSplitXga = resolveNormalizedSplitRate(
+    profile.homeXGA,
+    profile.awayXGA,
+    xgaPerMatch,
+    isAway,
+    profile.homeSampleSize,
+    profile.awaySampleSize
+  );
+  const xgaV = isNum(normalizedSplitXga)
+    ? normalizedSplitXga
+    : perMatchRate(profile.xgaVenue, venueSample);
   const venueRate =
     isNum(xgaV) && isNum(profile.goalsConcededVenue)
       ? xgaV * 0.6 + profile.goalsConcededVenue * 0.4
@@ -90,7 +146,6 @@ function blendDefenseRate(
           ? profile.goalsConcededVenue
           : null;
 
-  const xgaPerMatch = perMatchRate(profile.xga, profile.sampleSize);
   const overallRate =
     isNum(xgaPerMatch) && isNum(profile.goalsConceded)
       ? xgaPerMatch * 0.6 + profile.goalsConceded * 0.4
@@ -101,7 +156,7 @@ function blendDefenseRate(
           : null;
 
   if (venueRate !== null && overallRate !== null) {
-    const venueWeight = isNum(xgaV) ? 0.65 : 0.35;
+    const venueWeight = isNum(xgaV) ? (venueSample > 10 ? 0.55 : 0.45) : 0.35;
     return {
       rate: venueRate * venueWeight + overallRate * (1 - venueWeight),
       usedVenue: true,
@@ -370,7 +425,7 @@ export function calculatePoissonPrediction(
     lambdaAway *= clamp(1 + (home.shotsOnTargetAgainst - 4.3) * 0.012, 0.96, 1.04);
   }
 
-  // Shot placement & finishing accuracy: use xGOT vs xG if entered, else Shots on Target (SOT) + Accuracy (SOT/Shots)
+  // Shot placement & finishing accuracy: prioritize xGOT vs xG if entered, else Shots on Target (SOT) + Accuracy (SOT/Shots)
   if (isNum(home.xgot) && isNum(home.xg)) {
     lambdaHome *= clamp(1 + (home.xgot - home.xg) * 0.12, 0.94, 1.06);
   } else if (isNum(home.shotsOnTarget)) {

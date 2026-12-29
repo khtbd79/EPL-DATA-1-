@@ -300,6 +300,8 @@ export function buildTeamProfile(
 
   // Attacking
   const xg = avgStat((r) => r.xg);
+  const homeXG = avgStat((r) => r.homeXG);
+  const awayXG = avgStat((r) => r.awayXG);
   const npXg = avgStat((r) => r.npXg);
   const xgVenue = avgField(specificPlayedVenueRecords, (r) => r.xg);
   const xgot = avgStat((r) => r.xgot);
@@ -313,6 +315,8 @@ export function buildTeamProfile(
 
   // Defensive
   const xga = avgStat((r) => r.xga);
+  const homeXGA = avgStat((r) => r.homeXGA);
+  const awayXGA = avgStat((r) => r.awayXGA);
   const xgd = isNum(xg) && isNum(xga) ? Number((xg - xga).toFixed(2)) : null;
   const xgaVenue = avgField(specificPlayedVenueRecords, (r) => r.xga);
   const xgotAgainst = avgStat((r) => r.xgotAgainst);
@@ -593,6 +597,8 @@ export function buildTeamProfile(
     leaguePosition,
     opponentStrength,
     xg,
+    homeXG,
+    awayXG,
     npXg,
     xgVenue,
     xgot,
@@ -604,6 +610,8 @@ export function buildTeamProfile(
     firstHalfGoals,
     secondHalfGoals,
     xga,
+    homeXGA,
+    awayXGA,
     xgd,
     xgaVenue,
     xgotAgainst,

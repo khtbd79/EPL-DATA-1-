@@ -30,6 +30,7 @@ import {
   DATAGAFFER_PPDA_W17_SEED,
 } from './constants/ppdaSeed';
 import {
+  FOOTYSTATS_SPLIT_XG_W17_SEED,
   FOOTYSTATS_XPTS_SEED,
   FOOTYSTATS_XPTS_W12_SEED,
   FOOTYSTATS_XPTS_W15_SEED,
@@ -6738,6 +6739,136 @@ export default function App() {
           }
         } catch {
           // Ignore Opta Analyst Week 17 NP-xG seed failure
+        }
+      }
+
+      if (
+        typeof window !== 'undefined' &&
+        window.localStorage.getItem('epl_footystats_split_xg_w17_v1') !== '1'
+      ) {
+        try {
+          const nowIso = new Date().toISOString();
+          const todayDate = nowIso.slice(0, 10);
+          let updatedSplitXgW17 = false;
+
+          for (const club of EPL_TEAMS) {
+            const split = FOOTYSTATS_SPLIT_XG_W17_SEED[club];
+            const homeXG = Number((split.homeXg / split.homeMp).toFixed(2));
+            const homeXGA = Number((split.homeXga / split.homeMp).toFixed(2));
+            const awayXG = Number((split.awayXg / split.awayMp).toFixed(2));
+            const awayXGA = Number((split.awayXga / split.awayMp).toFixed(2));
+
+            const clubRecords = loadedRecords.filter((r) => r.team === club);
+            const existingSheetRec =
+              clubRecords.find(
+                (r) => !r.opponent.trim() && (r.homeAway === 'Home' || r.homeAway === '')
+              ) ?? clubRecords[0];
+
+            if (existingSheetRec) {
+              await saveMatchRecord({
+                ...existingSheetRec,
+                homeXG,
+                homeXGA,
+                awayXG,
+                awayXGA,
+                updatedAt: nowIso,
+              });
+            } else {
+              await saveMatchRecord({
+                id: crypto.randomUUID
+                  ? crypto.randomUUID()
+                  : `split_xg_w17_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+                season: SEASONS[0],
+                team: club,
+                matchDate: todayDate,
+                opponent: '',
+                homeAway: 'Home',
+                matchResult: 'Upcoming',
+                last5Matches: ['', '', '', '', ''],
+                homeAwayPerformance: 'Home',
+                goalsScored: null,
+                goalsConceded: null,
+                pointsPerGame: null,
+                leaguePosition: null,
+                opponentStrength: '',
+                xg: null,
+                homeXG,
+                awayXG,
+                npXg: null,
+                xgot: null,
+                shots: null,
+                shotsOnTarget: null,
+                bigChancesCreated: null,
+                bigChancesMissed: null,
+                cornersFor: null,
+                firstHalfGoals: null,
+                secondHalfGoals: null,
+                xga: null,
+                homeXGA,
+                awayXGA,
+                xgotAgainst: null,
+                shotsAgainst: null,
+                shotsOnTargetAgainst: null,
+                cleanSheets: null,
+                failedToScore: null,
+                cornersAgainst: null,
+                firstHalfConceded: null,
+                secondHalfConceded: null,
+                gkSavePct: null,
+                gkPsxgGa: null,
+                defensiveErrors: null,
+                xpts: null,
+                cardsPerMatch: null,
+                cardsAgainstPerMatch: null,
+                bttsPct: null,
+                over25Pct: null,
+                ppda: null,
+                opponentPpda: null,
+                possessionPct: null,
+                formation: '',
+                opponentFormation: '',
+                setPieceGoals: null,
+                coachName: '',
+                opponentCoachName: '',
+                headToHead: [],
+                injuriesSuspensions: [],
+                suspendedPlayers: [],
+                substitutions: [],
+                confirmedStartingXI: {
+                  homePlayers: Array.from({ length: 11 }, () => ''),
+                  awayPlayers: Array.from({ length: 11 }, () => ''),
+                },
+                restDays: null,
+                fixtureCongestion: [],
+                referee: '',
+                weather: '',
+                motivation: '',
+                marketOdds: {
+                  homeWin: null,
+                  draw: null,
+                  awayWin: null,
+                  over25: null,
+                  under25: null,
+                  bttsYes: null,
+                  bttsNo: null,
+                  doubleChance1X: null,
+                  doubleChanceX2: null,
+                  doubleChance12: null,
+                  cornersOverUnder: null,
+                },
+                createdAt: nowIso,
+                updatedAt: nowIso,
+              });
+            }
+            updatedSplitXgW17 = true;
+          }
+
+          window.localStorage.setItem('epl_footystats_split_xg_w17_v1', '1');
+          if (updatedSplitXgW17) {
+            loadedRecords = await getAllMatchRecords();
+          }
+        } catch {
+          // Ignore FootyStats Week 17 Home/Away xG split seed failure
         }
       }
 

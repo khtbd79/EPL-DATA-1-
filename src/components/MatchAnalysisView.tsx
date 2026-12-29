@@ -685,8 +685,18 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
 
                   <div className="text-right">
                     <div className="text-[11px] font-medium text-slate-400">Data Reliability</div>
-                    <div className={`text-sm font-bold ${confidenceColor(analysisBundle.prediction.confidence)}`}>
-                      {analysisBundle.prediction.confidence} Confidence
+                    <div className="flex flex-wrap items-center justify-end gap-1.5">
+                      <span className={`text-sm font-bold ${confidenceColor(analysisBundle.prediction.confidence)}`}>
+                        {analysisBundle.prediction.confidence} Confidence
+                      </span>
+                      {analysisBundle.prediction.confidenceBreakdown.dataCompleteness < 70 && (
+                        <span
+                          title={`Data completeness is ${analysisBundle.prediction.confidenceBreakdown.dataCompleteness}%`}
+                          className="rounded-sm border border-amber-500/40 bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300"
+                        >
+                          Low data completeness
+                        </span>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -1624,10 +1634,18 @@ export const MatchAnalysisView: React.FC<MatchAnalysisViewProps> = ({
                         <div className="font-mono-num text-xl font-bold text-emerald-400">
                           {item.probability !== null ? `${item.probability}%` : 'Insufficient Data'}
                         </div>
-                        <div className="text-xs font-semibold">
+                        <div className="flex flex-wrap items-center justify-end gap-1.5 text-xs font-semibold">
                           <span className={confidenceColor(item.confidence)}>
                             {item.confidence} Confidence
-                          </span>{' '}
+                          </span>
+                          {item.dataCompleteness < 70 && (
+                            <span
+                              title={`Data completeness is ${item.dataCompleteness}%`}
+                              className="rounded-sm border border-amber-500/40 bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300"
+                            >
+                              Low data completeness
+                            </span>
+                          )}
                           <span className="text-slate-400">· {item.dataCompleteness}% Data</span>
                         </div>
                       </div>

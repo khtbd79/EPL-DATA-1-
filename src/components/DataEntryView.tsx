@@ -84,6 +84,8 @@ function createEmptyForm(team: EplTeam | '' = ''): MatchRecord {
     opponentStrength: '',
     xg: null,
     npXg: null,
+    homeXG: null,
+    awayXG: null,
     xgot: null,
     shots: null,
     shotsOnTarget: null,
@@ -93,6 +95,8 @@ function createEmptyForm(team: EplTeam | '' = ''): MatchRecord {
     firstHalfGoals: null,
     secondHalfGoals: null,
     xga: null,
+    homeXGA: null,
+    awayXGA: null,
     xgotAgainst: null,
     shotsAgainst: null,
     shotsOnTargetAgainst: null,
@@ -278,6 +282,7 @@ interface SheetColumnDef {
   max?: string;
   integer?: boolean;
   readOnly?: boolean;
+  optional?: boolean;
   widthClass: string;
 }
 
@@ -294,7 +299,7 @@ const ESSENTIAL_SHEET_COLUMNS: SheetColumnDef[] = [
   { key: 'bigChancesMissed', label: 'BCM', bnLabel: 'বড় সুযোগ নষ্ট', tooltip: 'Big Chances Missed per match', step: '0.1', min: '0', widthClass: 'w-[62px]' },
   { key: 'gkSavePct', label: 'Save%', bnLabel: 'গোলকিপার সেভ %', tooltip: 'Goalkeeper Save Percentage (Replaces PSxG-GA)', step: '0.1', min: '0', max: '100', widthClass: 'w-[64px]' },
   { key: 'ppda', label: 'PPDA', bnLabel: 'প্রেসিং তীব্রতা', tooltip: 'Passes Allowed Per Defensive Action', step: '0.1', min: '0', widthClass: 'w-[62px]' },
-  { key: 'possessionPct', label: 'Poss%', bnLabel: 'বল দখল %', tooltip: 'Average Possession % (Game control)', step: '0.1', min: '0', max: '100', widthClass: 'w-[62px]' },
+  { key: 'possessionPct', label: 'Poss%', bnLabel: 'বল দখল %', tooltip: 'Possession % (Game control)', step: '0.1', min: '0', max: '100', widthClass: 'w-[62px]' },
   { key: 'setPieceGoals', label: 'SP', bnLabel: 'সেট-পিস গোল', tooltip: 'Set-Piece Goals (Dead-ball & corner threat)', step: '1', min: '0', integer: true, widthClass: 'w-[60px]' },
   { key: 'cornersFor', label: 'Cor', bnLabel: 'কর্নার পক্ষে', tooltip: 'Corners Won per match (Unlocks Corners market)', step: '0.1', min: '0', widthClass: 'w-[58px]' },
   { key: 'cornersAgainst', label: 'CorA', bnLabel: 'কর্নার বিপক্ষে', tooltip: 'Corners Conceded per match (Unlocks Corners market)', step: '0.1', min: '0', widthClass: 'w-[58px]' },
@@ -303,6 +308,10 @@ const ESSENTIAL_SHEET_COLUMNS: SheetColumnDef[] = [
   { key: 'bttsPct', label: 'BTTS%', bnLabel: 'উভয় দল গোল %', tooltip: 'Both Teams To Score % (Auto-filled from weekly scores)', step: '0.1', min: '0', max: '100', widthClass: 'w-[64px]' },
   { key: 'cleanSheets', label: 'CS', bnLabel: 'ক্লিন শিট', tooltip: 'Clean Sheets (Auto-filled from weekly scores)', step: '1', min: '0', integer: true, widthClass: 'w-[56px]' },
   { key: 'failedToScore', label: 'FTS', bnLabel: 'গোলহীন ম্যাচ', tooltip: 'Failed to Score matches (Auto-filled from weekly scores)', step: '1', min: '0', integer: true, widthClass: 'w-[58px]' },
+  { key: 'homeXG', label: 'Home xG', bnLabel: 'হোম xG (ঐচ্ছিক)', tooltip: 'Home xG per match (Optional — prioritized in Poisson when filled)', step: '0.01', min: '0', optional: true, widthClass: 'w-[70px]' },
+  { key: 'awayXG', label: 'Away xG', bnLabel: 'অ্যাওয়ে xG (ঐচ্ছিক)', tooltip: 'Away xG per match (Optional — prioritized in Poisson when filled)', step: '0.01', min: '0', optional: true, widthClass: 'w-[70px]' },
+  { key: 'homeXGA', label: 'Home xGA', bnLabel: 'হোম xGA (ঐচ্ছিক)', tooltip: 'Home xGA per match (Optional — prioritized in Poisson when filled)', step: '0.01', min: '0', optional: true, widthClass: 'w-[74px]' },
+  { key: 'awayXGA', label: 'Away xGA', bnLabel: 'অ্যাওয়ে xGA (ঐচ্ছিক)', tooltip: 'Away xGA per match (Optional — prioritized in Poisson when filled)', step: '0.01', min: '0', optional: true, widthClass: 'w-[74px]' },
 ];
 
 export const DataEntryView: React.FC<DataEntryViewProps> = ({
@@ -600,6 +609,8 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
       : '';
 
     markAuto('xg', profile.xg);
+    markAuto('homeXG', profile.homeXG ?? null);
+    markAuto('awayXG', profile.awayXG ?? null);
     markAuto('xgot', profile.xgot);
     markAuto('shots', profile.shots);
     markAuto('shotsOnTarget', profile.shotsOnTarget);
@@ -609,6 +620,8 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
     markAuto('firstHalfGoals', profile.firstHalfGoals);
     markAuto('secondHalfGoals', profile.secondHalfGoals);
     markAuto('xga', profile.xga);
+    markAuto('homeXGA', profile.homeXGA ?? null);
+    markAuto('awayXGA', profile.awayXGA ?? null);
     markAuto('xgotAgainst', profile.xgotAgainst);
     markAuto('shotsAgainst', profile.shotsAgainst);
     markAuto('shotsOnTargetAgainst', profile.shotsOnTargetAgainst);
@@ -659,6 +672,8 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
         pointsPerGame: activeSplit.pointsPerGame,
         leaguePosition: activeSplit.leaguePosition ?? derived.leaguePosition,
         xg: manual.has('xg') ? prev.xg : profile.xg,
+        homeXG: manual.has('homeXG') ? prev.homeXG ?? null : profile.homeXG ?? null,
+        awayXG: manual.has('awayXG') ? prev.awayXG ?? null : profile.awayXG ?? null,
         xgot: manual.has('xgot') ? prev.xgot : profile.xgot,
         shots: manual.has('shots') ? prev.shots : profile.shots,
         shotsOnTarget: manual.has('shotsOnTarget') ? prev.shotsOnTarget : profile.shotsOnTarget,
@@ -668,6 +683,8 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
         firstHalfGoals: manual.has('firstHalfGoals') ? prev.firstHalfGoals : profile.firstHalfGoals,
         secondHalfGoals: manual.has('secondHalfGoals') ? prev.secondHalfGoals : profile.secondHalfGoals,
         xga: manual.has('xga') ? prev.xga : profile.xga,
+        homeXGA: manual.has('homeXGA') ? prev.homeXGA ?? null : profile.homeXGA ?? null,
+        awayXGA: manual.has('awayXGA') ? prev.awayXGA ?? null : profile.awayXGA ?? null,
         xgotAgainst: manual.has('xgotAgainst') ? prev.xgotAgainst : profile.xgotAgainst,
         shotsAgainst: manual.has('shotsAgainst') ? prev.shotsAgainst : profile.shotsAgainst,
         shotsOnTargetAgainst: manual.has('shotsOnTargetAgainst')
@@ -1097,6 +1114,10 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
         bttsPct: numVal(profile.bttsPct),
         cleanSheets: numVal(resolvedCleanSheets),
         failedToScore: numVal(resolvedFailedToScore),
+        homeXG: numVal(profile.homeXG ?? null),
+        awayXG: numVal(profile.awayXG ?? null),
+        homeXGA: numVal(profile.homeXGA ?? null),
+        awayXGA: numVal(profile.awayXGA ?? null),
       };
 
       const autoKeys = new Set<string>(['xgd']);
@@ -1187,7 +1208,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
     const pending: Record<string, boolean> = {};
 
     for (const col of ESSENTIAL_SHEET_COLUMNS) {
-      if (col.key === 'xgd' || WEEKLY_DERIVED_SHEET_KEYS.has(col.key)) continue;
+      if (col.key === 'xgd' || col.optional || WEEKLY_DERIVED_SHEET_KEYS.has(col.key)) continue;
       const colWeek = columnWeeks[col.key] ?? 0;
       pending[col.key] =
         !allFilled[col.key] || (currentTargetWeek > 0 && colWeek < currentTargetWeek);
@@ -1277,6 +1298,10 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
       xg: parseNum(draft.xg ?? ''),
       xga: parseNum(draft.xga ?? ''),
       npXg: parseNum(draft.npXg ?? ''),
+      homeXG: parseNum(draft.homeXG ?? ''),
+      awayXG: parseNum(draft.awayXG ?? ''),
+      homeXGA: parseNum(draft.homeXGA ?? ''),
+      awayXGA: parseNum(draft.awayXGA ?? ''),
       xpts: parseNum(draft.xpts ?? ''),
       shots: parseNum(draft.shots ?? ''),
       shotsOnTarget: parseNum(draft.shotsOnTarget ?? ''),
@@ -1301,7 +1326,7 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
     try {
       const editedColumns: string[] = [];
       for (const col of ESSENTIAL_SHEET_COLUMNS) {
-        if (col.readOnly || WEEKLY_DERIVED_SHEET_KEYS.has(col.key)) continue;
+        if (col.readOnly || col.optional || WEEKLY_DERIVED_SHEET_KEYS.has(col.key)) continue;
         const nextRaw = (draft[col.key] ?? '').trim();
         const prevRaw = (baseline.values[col.key] ?? '').trim();
         const wasManual = Boolean(sheetManualKeys[club]?.has(col.key));
@@ -1889,9 +1914,9 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
                 {ESSENTIAL_SHEET_COLUMNS.map((col) => {
                   const isPending = Boolean(sheetColumnPendingMap[col.key]);
                   const headingTitle =
-                    currentTargetWeek > 0
-                      ? `${col.tooltip} (${isPending ? `Week ${currentTargetWeek} আপডেট বাকি` : `Week ${currentTargetWeek} আপডেটেড`})`
-                      : col.tooltip;
+                    col.optional || currentTargetWeek <= 0
+                      ? col.tooltip
+                      : `${col.tooltip} (${isPending ? `Week ${currentTargetWeek} আপডেট বাকি` : `Week ${currentTargetWeek} আপডেটেড`})`;
                   return (
                     <th
                       key={col.key}
@@ -2020,9 +2045,10 @@ export const DataEntryView: React.FC<DataEntryViewProps> = ({
 
                       const val = draft[col.key] ?? '';
                       const isManualCell =
-                        !baseline.autoKeys.has(col.key) ||
-                        Boolean(manualSet?.has(col.key)) ||
-                        val.trim() === '';
+                        !col.optional &&
+                        (!baseline.autoKeys.has(col.key) ||
+                          Boolean(manualSet?.has(col.key)) ||
+                          val.trim() === '');
 
                       const cellBorderCls = isManualCell
                         ? '!border-2 !border-blue-500'

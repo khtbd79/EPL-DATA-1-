@@ -104,6 +104,8 @@ export interface MatchRecord {
 
   // B. Attacking Strength
   xg: number | null;
+  homeXG?: number | null;
+  awayXG?: number | null;
   npXg?: number | null;
   xgot: number | null;
   shots: number | null;
@@ -116,6 +118,8 @@ export interface MatchRecord {
 
   // C. Defensive Strength
   xga: number | null;
+  homeXGA?: number | null;
+  awayXGA?: number | null;
   xgotAgainst: number | null;
   shotsAgainst: number | null;
   shotsOnTargetAgainst?: number | null;
@@ -183,6 +187,8 @@ export interface AggregatedTeamProfile {
 
   // Attacking
   xg: number | null;
+  homeXG?: number | null;
+  awayXG?: number | null;
   npXg: number | null;
   xgVenue: number | null;
   xgot: number | null;
@@ -196,6 +202,8 @@ export interface AggregatedTeamProfile {
 
   // Defensive
   xga: number | null;
+  homeXGA?: number | null;
+  awayXGA?: number | null;
   xgd: number | null;
   xgaVenue: number | null;
   xgotAgainst: number | null;
