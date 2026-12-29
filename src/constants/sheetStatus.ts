@@ -148,6 +148,49 @@ const SEED_FLAG_COLUMN_WEEKS: Array<{
     week: 15,
     columns: ['possessionPct'],
   },
+  {
+    flag: 'epl_statsnext_advanced_dec19_v1',
+    week: 16,
+    columns: [
+      'xg',
+      'xga',
+      'npXg',
+      'shots',
+      'shotsOnTarget',
+      'shotsOnTargetAgainst',
+      'bigChancesCreated',
+      'gkSavePct',
+      'possessionPct',
+      'cornersFor',
+      'cornersAgainst',
+    ],
+  },
+  {
+    flag: 'epl_whoscored_sp_w17_v1',
+    week: 17,
+    columns: ['setPieceGoals'],
+  },
+  {
+    flag: 'epl_datagaffer_ppda_w17_v1',
+    week: 17,
+    columns: ['ppda'],
+  },
+  {
+    flag: 'epl_w17_screenshots_bundle_v1',
+    week: 17,
+    columns: [
+      'xg',
+      'xga',
+      'xpts',
+      'cornersFor',
+      'cornersAgainst',
+      'possessionPct',
+      'shots',
+      'shotsOnTarget',
+      'shotsOnTargetAgainst',
+      'gkSavePct',
+    ],
+  },
 ];
 
 export function readSheetColumnWeeks(): SheetColumnWeeksMap {

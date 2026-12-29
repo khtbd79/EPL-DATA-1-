@@ -96,4 +96,26 @@ export const DATAGAFFER_PPDA_W15_SEED: Record<EplTeam, number> = {
   'Coventry City': 1.3,
 };
 
-
+// Week 17 PPDA Index values (0–100 scale, Higher = Stronger Press) from DataGaffer Indexes (live dg_ratings.json, Dec 29, 2026)
+export const DATAGAFFER_PPDA_W17_SEED: Record<EplTeam, number> = {
+  Arsenal: 63.8,
+  'Manchester City': 81.0,
+  Brighton: 98.4,
+  Liverpool: 82.1,
+  Bournemouth: 74.1,
+  Brentford: 43.1,
+  'Aston Villa': 38.2,
+  'Leeds United': 58.7,
+  Chelsea: 42.0,
+  'Tottenham Hotspur': 97.3,
+  'Newcastle United': 52.0,
+  Everton: 4.9,
+  Fulham: 23.9,
+  'Hull City': 0.4,
+  'Nottingham Forest': 60.0,
+  'Manchester United': 63.4,
+  Sunderland: 31.2,
+  'Ipswich Town': 11.6,
+  'Coventry City': 1.1,
+  'Crystal Palace': 20.1,
+};

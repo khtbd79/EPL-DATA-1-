@@ -72,3 +72,26 @@ export const FOOTYSTATS_XPTS_W15_SEED: Record<EplTeam, number> = {
   'Coventry City': 8,
 };
 
+// Overall Expected Points (xPTS) from FootyStats Premier League Expected Points table (MP = 17, Dec 29, 2026)
+export const FOOTYSTATS_XPTS_W17_SEED: Record<EplTeam, number> = {
+  Brighton: 31.4,
+  'Manchester City': 30.1,
+  Liverpool: 28.6,
+  'Manchester United': 28.6,
+  'Tottenham Hotspur': 27.8,
+  Bournemouth: 27.6,
+  Arsenal: 27.3,
+  'Nottingham Forest': 25.9,
+  Chelsea: 25.6,
+  'Leeds United': 23.4,
+  'Aston Villa': 22.6,
+  Everton: 22.2,
+  Fulham: 22.1,
+  'Newcastle United': 21.2,
+  Brentford: 21.0,
+  Sunderland: 19.6,
+  'Coventry City': 18.2,
+  'Ipswich Town': 17.9,
+  'Hull City': 16.1,
+  'Crystal Palace': 15.2,
+};

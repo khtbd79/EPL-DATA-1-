@@ -240,6 +240,52 @@ export const WHOSCORED_SET_PIECE_W15_SEED: Record<EplTeam, number> = {
   Sunderland: 3,
 };
 
+// Season total Set-Piece Goals (Overall · For) from WhoScored Situational Statistics (Week 17, Dec 29, 2026)
+// Sum = 99 (matches Against sum = 99)
+export const WHOSCORED_SET_PIECE_W17_SEED: Record<EplTeam, number> = {
+  'Manchester City': 6,
+  Arsenal: 5,
+  Chelsea: 9,
+  'Aston Villa': 7,
+  Brentford: 7,
+  Brighton: 9,
+  Liverpool: 3,
+  'Crystal Palace': 4,
+  Bournemouth: 3,
+  'Newcastle United': 4,
+  'Ipswich Town': 2,
+  'Tottenham Hotspur': 4,
+  'Manchester United': 4,
+  'Nottingham Forest': 0,
+  'Coventry City': 2,
+  Everton: 7,
+  'Leeds United': 9,
+  'Hull City': 6,
+  Fulham: 3,
+  Sunderland: 6,
+};
 
-
-
+// Season total Set-Piece Goals Conceded (Overall · Against) from WhoScored Situational Statistics (Week 17, Dec 29, 2026)
+// Sum = 99 (matches For sum = 99) — stored for reference; MatchRecord currently tracks setPieceGoals (For) only
+export const WHOSCORED_SET_PIECE_AGAINST_W17_SEED: Record<EplTeam, number> = {
+  'Coventry City': 5,
+  'Crystal Palace': 9,
+  'Ipswich Town': 6,
+  'Manchester United': 9,
+  Sunderland: 4,
+  Fulham: 5,
+  'Newcastle United': 3,
+  'Aston Villa': 5,
+  'Manchester City': 5,
+  Everton: 8,
+  Bournemouth: 6,
+  'Hull City': 3,
+  Chelsea: 8,
+  'Leeds United': 1,
+  'Nottingham Forest': 7,
+  'Tottenham Hotspur': 4,
+  Brentford: 1,
+  Liverpool: 2,
+  Arsenal: 5,
+  Brighton: 4,
+};
