@@ -120,3 +120,26 @@ export const OPTA_SP_GOALS_W13_SEED: Record<EplTeam, number> = {
   'Ipswich Town': 2,
 };
 
+// Season total Non-Penalty Expected Goals (NP-xG) from Opta Analyst EPL 2026/2027 (17 matches played)
+export const OPTA_NP_XG_TOTAL_W17_SEED: Record<EplTeam, number> = {
+  Brighton: 33.28,
+  'Manchester City': 33.06,
+  Liverpool: 31.26,
+  Bournemouth: 30.4,
+  'Manchester United': 28.3,
+  Arsenal: 27.26,
+  Brentford: 26.6,
+  'Nottingham Forest': 25.78,
+  'Aston Villa': 25.49,
+  'Leeds United': 24.89,
+  Chelsea: 24.51,
+  'Tottenham Hotspur': 22.74,
+  Everton: 22.32,
+  Fulham: 21.13,
+  'Crystal Palace': 20.92,
+  'Newcastle United': 19.62,
+  Sunderland: 18.82,
+  'Ipswich Town': 17.78,
+  'Coventry City': 17.45,
+  'Hull City': 16.36,
+};

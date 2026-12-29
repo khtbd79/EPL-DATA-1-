@@ -61,3 +61,29 @@ export const W16_REST_DAYS_BATCH2_SEED: Partial<Record<EplTeam, number>> = {
   'Manchester United': 7, // Mon Dec 14 1:00 AM (@ Crystal Palace, Sun UK) -> Sun Dec 20 10:30 PM (@ Arsenal, 6d 21.5h)
   'Crystal Palace': 3, // Thu Dec 17 1:30 AM (EFL Cup vs Sunderland) -> Sun Dec 20 8:00 PM (@ Sunderland)
 };
+
+// Pre-Matchweek 18 rest days (Dec 26-28 MW17 -> Dec 30-31 MW18, BST UTC+6)
+// Top 9 verified directly via user's FotMob team fixture screenshots (no cup/European matches between Dec 26 and Dec 31);
+// remaining 11 derived from verified official MW17-MW18 kickoff schedule.
+export const W18_REST_DAYS_SEED: Record<EplTeam, number> = {
+  Arsenal: 3, // Mon Dec 28 1:00 AM (@ Crystal Palace) -> Thu Dec 31 1:30 AM (@ Fulham) — 72.5h
+  'Aston Villa': 4, // Sat Dec 26 6:30 PM (vs Leeds) -> Thu Dec 31 2:15 AM (vs Liverpool) — 103.75h
+  Bournemouth: 4, // Sat Dec 26 9:00 PM (@ Tottenham) -> Thu Dec 31 1:30 AM (@ Crystal Palace) — 100.5h
+  Brentford: 4, // Sat Dec 26 9:00 PM (@ Ipswich) -> Thu Dec 31 1:30 AM (@ Coventry) — 100.5h
+  Brighton: 3, // Sat Dec 26 9:00 PM (@ Fulham) -> Wed Dec 30 1:30 AM (@ Tottenham) — 76.5h
+  Chelsea: 3, // Sun Dec 27 8:00 PM (@ Coventry) -> Thu Dec 31 2:15 AM (@ Ipswich) — 78.25h
+  'Coventry City': 3, // Sun Dec 27 8:00 PM (vs Chelsea) -> Thu Dec 31 1:30 AM (vs Brentford) — 77.5h
+  'Crystal Palace': 3, // Mon Dec 28 1:00 AM (vs Arsenal) -> Thu Dec 31 1:30 AM (vs Bournemouth) — 72.5h
+  Everton: 3, // Sat Dec 26 9:00 PM (vs Sunderland) -> Wed Dec 30 2:15 AM (vs Man City) — 77.25h
+  Fulham: 4, // Sat Dec 26 9:00 PM (vs Brighton) -> Thu Dec 31 1:30 AM (vs Arsenal) — 100.5h
+  'Hull City': 3, // Sat Dec 26 11:30 PM (vs Liverpool) -> Wed Dec 30 1:30 AM (vs Leeds) — 74.0h
+  'Ipswich Town': 4, // Sat Dec 26 9:00 PM (vs Brentford) -> Thu Dec 31 2:15 AM (vs Chelsea) — 101.25h
+  'Leeds United': 3, // Sat Dec 26 6:30 PM (@ Aston Villa) -> Wed Dec 30 1:30 AM (@ Hull) — 79.0h
+  Liverpool: 4, // Sat Dec 26 11:30 PM (@ Hull) -> Thu Dec 31 2:15 AM (@ Aston Villa) — 98.75h
+  'Manchester City': 3, // Sun Dec 27 2:00 AM (@ Newcastle) -> Wed Dec 30 2:15 AM (@ Everton) — 72.25h
+  'Manchester United': 3, // Sun Dec 27 10:30 PM (vs Nottm Forest) -> Thu Dec 31 1:30 AM (vs Sunderland) — 75.0h
+  'Newcastle United': 4, // Sun Dec 27 2:00 AM (vs Man City) -> Thu Dec 31 1:30 AM (vs Nottm Forest) — 95.5h (~4d)
+  'Nottingham Forest': 3, // Sun Dec 27 10:30 PM (@ Man United) -> Thu Dec 31 1:30 AM (@ Newcastle) — 75.0h
+  Sunderland: 4, // Sat Dec 26 9:00 PM (@ Everton) -> Thu Dec 31 1:30 AM (@ Man United) — 100.5h
+  'Tottenham Hotspur': 3, // Sat Dec 26 9:00 PM (vs Bournemouth) -> Wed Dec 30 1:30 AM (vs Brighton) — 76.5h
+};

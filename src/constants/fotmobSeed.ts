@@ -479,3 +479,51 @@ export const STATZ_CORNERS_AGAINST_W17_SEED: Record<EplTeam, number> = {
   'Tottenham Hotspur': 4.0,
   Bournemouth: 3.9,
 };
+
+// Season total Big Chances Missed (BCM) from FotMob Premier League 2026/2027 (Week 17, Pl = 17)
+export const FOTMOB_BCM_TOTAL_W17_SEED: Record<EplTeam, number> = {
+  Brighton: 46,
+  Everton: 38,
+  Bournemouth: 36,
+  'Manchester City': 35,
+  Arsenal: 34,
+  'Crystal Palace': 34,
+  'Leeds United': 34,
+  'Nottingham Forest': 34,
+  Liverpool: 32,
+  'Tottenham Hotspur': 28,
+  'Manchester United': 27,
+  'Newcastle United': 26,
+  Fulham: 24,
+  Chelsea: 22,
+  Brentford: 22,
+  Sunderland: 22,
+  'Aston Villa': 21,
+  'Coventry City': 20,
+  'Hull City': 15,
+  'Ipswich Town': 15,
+};
+
+// Season total Big Chances Created (BCC) from FotMob Premier League 2026/2027 (Week 17, Pl = 17)
+export const FOTMOB_BCC_TOTAL_W17_SEED: Record<EplTeam, number> = {
+  Brighton: 68,
+  'Manchester City': 56,
+  Bournemouth: 53,
+  Arsenal: 52,
+  'Crystal Palace': 50,
+  'Leeds United': 50,
+  Everton: 49,
+  Liverpool: 46,
+  'Nottingham Forest': 46,
+  'Manchester United': 44,
+  'Aston Villa': 43,
+  Brentford: 43,
+  Chelsea: 42,
+  'Newcastle United': 39,
+  'Tottenham Hotspur': 39,
+  Sunderland: 35,
+  'Coventry City': 31,
+  Fulham: 30,
+  'Hull City': 29,
+  'Ipswich Town': 29,
+};

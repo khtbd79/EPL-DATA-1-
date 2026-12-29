@@ -191,6 +191,26 @@ const SEED_FLAG_COLUMN_WEEKS: Array<{
       'gkSavePct',
     ],
   },
+  {
+    flag: 'epl_opta_npxg_w17_v1',
+    week: 17,
+    columns: ['npXg'],
+  },
+  {
+    flag: 'epl_fotmob_bcm_w17_v1',
+    week: 17,
+    columns: ['bigChancesMissed'],
+  },
+  {
+    flag: 'epl_fotmob_bcc_w17_v1',
+    week: 17,
+    columns: ['bigChancesCreated'],
+  },
+  {
+    flag: 'epl_w18_rest_days_v1',
+    week: 17,
+    columns: ['restDays'],
+  },
 ];
 
 export function readSheetColumnWeeks(): SheetColumnWeeksMap {
