@@ -4,6 +4,7 @@ import { getWeekDataEntryReadiness } from '../constants/sheetStatus';
 import type { EplTeam } from '../constants/teams';
 import { getAutoUpcomingFixtures } from '../constants/upcomingFixtures';
 import { syncPreMatchAiSnapshots } from '../engine/accuracy';
+import { syncInvestEntriesFromAiTeam } from '../engine/invest';
 import { resolveFixtureFormations } from '../engine/aggregator';
 import {
   scanUpcomingWeekForAiTeam,
@@ -122,17 +123,24 @@ function marketChipClass(prob: number): string {
   return 'border-amber-500/35 bg-amber-500/15 text-amber-300';
 }
 
+export function formatShortMarketLabelFromRaw(
+  homeTeam: EplTeam,
+  awayTeam: EplTeam,
+  marketLabel: string
+): string {
+  const hShort = SHORT_CLUB_NAME[homeTeam] ?? homeTeam;
+  const aShort = SHORT_CLUB_NAME[awayTeam] ?? awayTeam;
+  if (marketLabel.startsWith(`${homeTeam} Win`)) return `${hShort} Win`;
+  if (marketLabel.startsWith(`${awayTeam} Win`)) return `${aShort} Win`;
+  if (marketLabel.startsWith('1X (')) return `1X (${hShort})`;
+  if (marketLabel.startsWith('X2 (')) return `X2 (${aShort})`;
+  if (marketLabel === `Draw No Bet — ${homeTeam}`) return `DNB ${hShort}`;
+  if (marketLabel === `Draw No Bet — ${awayTeam}`) return `DNB ${aShort}`;
+  return marketLabel;
+}
+
 function formatShortMarketLabel(pick: AiTeamPickCandidate): string {
-  const label = pick.marketLabel;
-  const hShort = SHORT_CLUB_NAME[pick.homeTeam] ?? pick.homeTeam;
-  const aShort = SHORT_CLUB_NAME[pick.awayTeam] ?? pick.awayTeam;
-  if (label.startsWith(`${pick.homeTeam} Win`)) return `${hShort} Win`;
-  if (label.startsWith(`${pick.awayTeam} Win`)) return `${aShort} Win`;
-  if (label.startsWith('1X (')) return `1X (${hShort})`;
-  if (label.startsWith('X2 (')) return `X2 (${aShort})`;
-  if (label === `Draw No Bet — ${pick.homeTeam}`) return `DNB ${hShort}`;
-  if (label === `Draw No Bet — ${pick.awayTeam}`) return `DNB ${aShort}`;
-  return label;
+  return formatShortMarketLabelFromRaw(pick.homeTeam, pick.awayTeam, pick.marketLabel);
 }
 
 export const AiTeamView: React.FC<AiTeamViewProps> = ({
@@ -156,6 +164,7 @@ export const AiTeamView: React.FC<AiTeamViewProps> = ({
 
   useEffect(() => {
     syncPreMatchAiSnapshots(targetWeek, topFiveMatches, weeklyMatches);
+    syncInvestEntriesFromAiTeam(targetWeek, topFiveMatches, formatShortMarketLabelFromRaw);
   }, [targetWeek, topFiveMatches, weeklyMatches]);
 
   const handleDownloadPdf = () => {

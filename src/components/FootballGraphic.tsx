@@ -297,6 +297,11 @@ const SECTION_WATERMARK_MAP: Record<NavSection, WatermarkConfig> = {
     side: 'left',
     alt: 'Football player dribbling ball watermark',
   },
+  invest: {
+    asset: 'goal-net',
+    side: 'right',
+    alt: 'Stadium goal bar and net watermark',
+  },
   settings: {
     asset: 'crimson-ball',
     side: 'right',

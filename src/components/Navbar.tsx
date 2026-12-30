@@ -1,5 +1,5 @@
 import React from 'react';
-import { BarChart3, CalendarDays, Database, LayoutDashboard, Settings, Shield, Sparkles, Trophy } from 'lucide-react';
+import { BarChart3, CalendarDays, Database, LayoutDashboard, Settings, Shield, Sparkles, Trophy, Wallet } from 'lucide-react';
 import type { NavSection } from '../types/epl';
 import { FootballMark } from './FootballGraphic';
 
@@ -17,6 +17,7 @@ const NAV_ITEMS: Array<{ id: NavSection; label: string; mobileLabel: string; ico
   { id: 'fixtures', label: 'Fixtures', mobileLabel: 'Fixtures', icon: CalendarDays },
   { id: 'match-analysis', label: 'Match Analysis', mobileLabel: 'Analysis', icon: BarChart3 },
   { id: 'ai-team', label: 'AI Team', mobileLabel: 'AI Team', icon: Sparkles },
+  { id: 'invest', label: 'Invest', mobileLabel: 'Invest', icon: Wallet },
   { id: 'settings', label: 'Settings', mobileLabel: 'Settings', icon: Settings },
 ];
 
@@ -39,7 +40,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate, onNew
           </button>
 
           {/* Zone 2: Clean Single-Line Nav Links (Desktop) */}
-          <nav className="hidden items-center gap-4 lg:gap-6 md:flex" aria-label="Main Navigation">
+          <nav className="hidden items-center gap-3 lg:gap-5 md:flex" aria-label="Main Navigation">
             {NAV_ITEMS.map((item) => {
               const active = activeSection === item.id;
               return (
@@ -78,7 +79,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate, onNew
         className="fixed right-0 bottom-0 left-0 z-40 border-t border-[#1D2A42] bg-[#0B111E]/95 backdrop-blur-md md:hidden print:hidden"
         aria-label="Mobile Navigation"
       >
-        <div className="grid h-14 grid-cols-8 items-center">
+        <div className="grid h-14 grid-cols-9 items-center">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = activeSection === item.id;

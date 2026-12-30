@@ -8,6 +8,7 @@ export type NavSection =
   | 'fixtures'
   | 'match-analysis'
   | 'ai-team'
+  | 'invest'
   | 'settings';
 
 export interface UpcomingFixtureEntry {

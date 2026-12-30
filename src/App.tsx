@@ -12,6 +12,7 @@ import {
 import { DashboardView } from './components/DashboardView';
 import { DataEntryView, type FormationSeedRequest, type WorkspaceSection } from './components/DataEntryView';
 import { FixturesView } from './components/FixturesView';
+import { InvestView } from './components/InvestView';
 import { MatchAnalysisView } from './components/MatchAnalysisView';
 import { Navbar } from './components/Navbar';
 import { PageWatermark } from './components/FootballGraphic';
@@ -7663,6 +7664,17 @@ export default function App() {
                 onAnalyzeMatch={handleQuickAnalyze}
                 onOpenFormation={handleOpenFormation}
                 onOpenDataEntry={() => setActiveSection('data-entry')}
+              />
+            )}
+
+            {activeSection === 'invest' && (
+              <InvestView
+                records={records}
+                standings={standings}
+                weeklyMatches={weeklyMatches}
+                customFixturesByWeek={customFixturesByWeek}
+                onOpenDataEntry={() => setActiveSection('data-entry')}
+                onOpenAiTeam={() => setActiveSection('ai-team')}
               />
             )}
 
